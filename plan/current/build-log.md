@@ -90,3 +90,5 @@ Complete: P1 (2026-11-22T22:10:30Z)
 | Parallel task batches | 0 |
 | Notes | none |
 
+- Deviation: gate-write ignores a Component Paths entry with no slash. The agent wrote `./go.mod`, `./product.yml`, and `./.golangci.yml` in design.md so the hook reads them. Scope stays the same.
+- Deviation: the agent ran the TDD loop in its own session and dispatched no subagent. The step is small and a dispatch costs more than it saves.

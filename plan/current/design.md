@@ -39,9 +39,9 @@
 - .github/workflows/
 - ravintio-overrides/library-standards/go/
 - plan/
-- go.mod
-- product.yml
-- .golangci.yml
+- ./go.mod
+- ./product.yml
+- ./.golangci.yml
 
 ## Scope
 - In: `product.yml`, `docs/about.md`, `go.mod`, and the `cli` component with manifest and docs.
