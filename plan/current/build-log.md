@@ -44,3 +44,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Dependencies: golangci-lint, gofumpt, govulncheck approved as dev tools (initiative chart)
 - Environment: the machine had no Go toolchain. The agent installed go, golangci-lint, and gofumpt with brew and govulncheck with go install, as the chart approved the dev tools.
 - Version: baseline 0.0.0, so the charted minor bump releases 0.1.0 at merge. The merge queue writes the released version.
+- Scope Lock (happy path): `ccl --version --json` prints the version as JSON and exits 0 [source: draft-accepted (initiative)]
+- Scope Lock (first-run path): the scaffold reads no state and `ccl doctor` runs on a clean machine [source: draft-accepted (initiative)]
+- Scope Lock (error path): an unknown command exits 2 and a failed check exits 1, with JSON errors under `--json` [source: draft-accepted (initiative)]
+- Scope Lock (cross-session continuity): the scaffold stores no state, so an interruption loses nothing [source: draft-accepted (initiative)]
+- Scope Lock complete. All four scenario paths captured.
