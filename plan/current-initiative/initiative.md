@@ -1,7 +1,7 @@
 ---
 title: "Initiative: 0000001 - Initial build"
 summary: "Builds ccl, a Go CLI that opens, closes, resumes, and updates visible Claude Code sessions with Remote Control, driven from a hub session."
-status: "proposed"
+status: "active"
 ---
 # Initiative: 0000001 - Initial build
 
@@ -9,7 +9,7 @@ status: "proposed"
 
 **Branch:** initiative/0000001-initial-build
 
-**Status:** proposed
+**Status:** active
 
 **Position:** 1
 
@@ -74,6 +74,7 @@ status: "proposed"
 | 7 | The transcript format has drifted | Skip unknown records and keep the rest | none |
 | 9 | Neither `claude-code@latest` nor `claude-code` is installed | Report it and reopen the sessions without upgrading | none |
 | 9 | launchd needs a GUI session that CI lacks | Test the plist with `plutil` and use a fake `launchctl` | none |
+| 12 | The Terminal permission test has no recorded result | Read the result from this row once the human records it. While it reads "pending", stop with `Blocked:`. Result: pending | none |
 
 ## Baselines
 
