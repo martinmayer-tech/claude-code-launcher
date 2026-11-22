@@ -26,8 +26,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-22T22:07:43Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-11-22T22:09:01Z` |
+| Wall clock | `1` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | 0 |
@@ -49,3 +49,23 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Scope Lock (error path): an unknown command exits 2 and a failed check exits 1, with JSON errors under `--json` [source: draft-accepted (initiative)]
 - Scope Lock (cross-session continuity): the scaffold stores no state, so an interruption loses nothing [source: draft-accepted (initiative)]
 - Scope Lock complete. All four scenario paths captured.
+
+Complete: P0 (2026-11-22T22:09:01Z)
+
+---
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-22T22:09:01Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | none |
+
+- ADR ids 0000001 and 0000002 reserved from docs/adr/.next-id
