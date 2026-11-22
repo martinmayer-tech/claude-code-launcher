@@ -92,3 +92,13 @@ Complete: P1 (2026-11-22T22:10:30Z)
 
 - Deviation: gate-write ignores a Component Paths entry with no slash. The agent wrote `./go.mod`, `./product.yml`, and `./.golangci.yml` in design.md so the hook reads them. Scope stays the same.
 - Deviation: the agent ran the TDD loop in its own session and dispatched no subagent. The step is small and a dispatch costs more than it saves.
+- RED: REQ-001 to REQ-003 (2026-11-22T22:14:17Z)
+- GREEN: REQ-001 to REQ-003 (2026-11-22T22:14:17Z)
+- RED: REQ-004 (2026-11-22T22:14:17Z)
+- GREEN: REQ-004 (2026-11-22T22:14:17Z)
+- Done: REQ-001 to REQ-004 (content, primary, none, 2026-11-22T22:14:17Z)
+- Tests run: REQ-001: src/cli/cli_test.go (2026-11-22T22:14:17Z)
+- Tests run: REQ-002: src/cli/cli_test.go (2026-11-22T22:14:17Z)
+- Tests run: REQ-003: src/cli/doctor_test.go (2026-11-22T22:14:17Z)
+- Tests run: REQ-004: src/cli/gates_test.go (2026-11-22T22:14:17Z)
+- Go suite: go test -race passes at 97.5% statement coverage. gofumpt, golangci-lint, govulncheck, coverage gate, and file gates pass locally.
