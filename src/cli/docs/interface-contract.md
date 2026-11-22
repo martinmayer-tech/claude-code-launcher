@@ -1,0 +1,35 @@
+# Interface contract: cli
+
+## Command line
+
+`ccl [--json] <command> [args]`
+
+| Call | Result |
+|------|--------|
+| `ccl --version` | Prints `ccl {version}`. Exit 0. |
+| `ccl --version --json` | Prints `{"version":"{version}"}`. Exit 0. |
+| `ccl`, `ccl --help`, `ccl -h`, `ccl help` | Prints the sorted command list. Exit 0. |
+| `ccl doctor` | Prints one line per check. Exit 0, or exit 1 if a check fails. |
+| `ccl doctor --json` | Prints `{"checks":[{"name","ok","detail"}]}`. |
+| `ccl nope` | Prints a usage error to stderr. Exit 2. |
+
+`--json` works in any position. With `--json`, an error is `{"error":"..."}` on stderr.
+
+## Exit codes
+
+| Code | Meaning |
+|------|---------|
+| 0 | Success |
+| 1 | Runtime failure, or a failed doctor check |
+| 2 | Usage error |
+
+## Go API for later steps
+
+| Name | Use |
+|------|-----|
+| `Register(Command)` | Add a command from `init`. Panics on an empty or duplicate name. |
+| `RegisterCheck(Check)` | Add a doctor check from `init`. Panics on an empty or duplicate name. |
+| `Context.Print(human, v)` | Print text, or `v` as JSON when `--json` is set. |
+| `UsageErrorf(format, ...)` | Return from a command to exit 2. |
+| `ErrReported` | Return after the command printed its own failure. Exit 1. |
+| `Version` | Set at build time with `-ldflags "-X .../src/cli.Version=x.y.z"`. Defaults to `dev`. |
