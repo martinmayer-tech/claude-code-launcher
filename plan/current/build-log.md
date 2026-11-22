@@ -1,0 +1,46 @@
+---
+title: "Build Log - 0000002-scaffold-and-gates"
+summary: "Working record of the pipeline run, maintained by the orchestrator."
+---
+# Build Log - 0000002-scaffold-and-gates
+
+> Created at discovery (P0). Appended by the orchestrator at each phase boundary. Survives session changes.
+
+## Header
+
+| Field | Value |
+|-------|-------|
+| Feature ID | `0000002-scaffold-and-gates` |
+| Pipeline start | `2026-11-22T22:07:43Z` |
+| Tool | `claude-code` |
+| Primary model | `claude-sonnet-5-5` |
+| Cheaper model | `claude-haiku-5-5` |
+| Run speed | `standard` |
+
+---
+
+## Phase Log
+
+### P0: Discovery
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-22T22:07:43Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | initiative 0000001 step 1 |
+
+- Run mode: autonomous (2026-11-22T22:07:43Z, initiative step)
+- Adoption mode: greenfield (signal: no product.yml, no docs/about.md, no go.mod, no archive)
+- Decision applied (initiative chart): The testing standard asks for a 70% branch coverage gate
+- Decision applied (initiative chart): The CI runner's Go version differs from the local one
+- Decision applied (initiative chart): Two steps conflict on the same file
+- Queue: no items name step 1
+- Dependencies: golangci-lint, gofumpt, govulncheck approved as dev tools (initiative chart)
+- Environment: the machine had no Go toolchain. The agent installed go, golangci-lint, and gofumpt with brew and govulncheck with go install, as the chart approved the dev tools.
+- Version: baseline 0.0.0, so the charted minor bump releases 0.1.0 at merge. The merge queue writes the released version.
