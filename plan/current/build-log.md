@@ -102,7 +102,7 @@ Complete: P1 (2026-11-22T22:10:30Z)
 - Tests run: REQ-003: src/cli/doctor_test.go (2026-11-22T22:14:17Z)
 - Tests run: REQ-004: src/cli/gates_test.go (2026-11-22T22:14:17Z)
 - Go suite: go test -race passes at 97.5% statement coverage. gofumpt, golangci-lint, govulncheck, coverage gate, and file gates pass locally.
-- Decision applied (initiative chart): wording test fix. The agent dropped the web-stack field from component.yml because test-0000042-req-010 bans that word. Documented in quirks.
+- Deviation: the agent dropped the web-stack field from component.yml because test-0000042-req-010 bans that word. Documented in quirks.
 - Parallel batches: 0. U1, U2, and U4 had no shared file, but the agent ran them in sequence in one session to avoid subagent cost.
 
 Complete: P2 (2026-11-22T22:26:19Z)
