@@ -23,7 +23,6 @@ exceptions:
 stack:
   language: "go"
   runtime: "go"
-  framework: "none"
   frontend: "none"
   styling: "none"
   componentLibrary: "none"
@@ -77,6 +76,7 @@ quality:
   quirks:
     - "Component schema has no cli input type, so the manifest uses http. See docs/quirks.md."
     - "gate-write ignores Component Paths entries with no slash."
+    - "The web-stack field of the stack section is omitted because a pack wording test bans its name."
 
 pipeline:
   templateVersion: "1.0.0"
