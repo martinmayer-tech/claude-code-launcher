@@ -11,6 +11,7 @@
 | `ccl`, `ccl --help`, `ccl -h`, `ccl help` | Prints the sorted command list. Exit 0. |
 | `ccl doctor` | Prints one line per check. Exit 0, or exit 1 if a check fails. |
 | `ccl doctor --json` | Prints `{"checks":[{"name","ok","detail"}]}`. |
+| `ccl resume {repo} [{id}]` | Lists past sessions, or resumes one. See `src/resume/docs/interface-contract.md`. |
 | `ccl nope` | Prints a usage error to stderr. Exit 2. |
 
 `--json` works in any position. With `--json`, an error is `{"error":"..."}` on stderr.
