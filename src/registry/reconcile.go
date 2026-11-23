@@ -1,0 +1,155 @@
+package registry
+
+import (
+	"errors"
+	"os/exec"
+	"strings"
+)
+
+// Window is one live Terminal window.
+type Window struct {
+	ID    string
+	Title string
+	TTY   string
+}
+
+// WindowLister reports the live Terminal windows. Step 2's adapter supplies
+// the real one.
+type WindowLister interface {
+	Windows() ([]Window, error)
+}
+
+// ProcessLister reports the command lines of the processes on a tty.
+type ProcessLister interface {
+	Commands(tty string) ([]string, error)
+}
+
+// processMarker names the program that a live session runs.
+const processMarker = "claude"
+
+// psLister runs `ps -t {tty}`. A shell can outlive claude on the same tty, so
+// it counts only command lines that name claude.
+type psLister struct {
+	run func(name string, args ...string) ([]byte, error)
+}
+
+func defaultProcessLister() ProcessLister {
+	return psLister{run: func(name string, args ...string) ([]byte, error) {
+		return exec.Command(name, args...).Output()
+	}}
+}
+
+func (p psLister) Commands(tty string) ([]string, error) {
+	out, err := p.run("ps", "-t", strings.TrimPrefix(tty, "/dev/"), "-o", "command=")
+	if err != nil {
+		var exit *exec.ExitError
+		if errors.As(err, &exit) {
+			return nil, nil // ps exits 1 when the tty has no process or does not exist
+		}
+		return nil, err
+	}
+	var cmds []string
+	for _, line := range strings.Split(string(out), "\n") {
+		if line = strings.TrimSpace(line); line != "" {
+			cmds = append(cmds, line)
+		}
+	}
+	return cmds, nil
+}
+
+type verdict struct {
+	status Status
+	tty    string
+}
+
+// Reconcile compares every entry with the live windows and processes, stores
+// the new statuses, and returns the entries. A lister failure gives status
+// unknown and no error.
+func (r *Registry) Reconcile() ([]Entry, error) {
+	if r.windows == nil {
+		return nil, ErrNoWindowLister
+	}
+	entries, err := r.List()
+	if err != nil {
+		return nil, err
+	}
+	windows, werr := r.windows.Windows()
+	verdicts := make(map[string]verdict, len(entries))
+	for _, e := range entries {
+		verdicts[e.Name] = r.judge(e, windows, werr)
+	}
+	var out []Entry
+	err = r.change(func(f *file) (bool, error) {
+		changed := false
+		for i := range f.Sessions {
+			e := &f.Sessions[i]
+			v, ok := verdicts[e.Name]
+			if !ok || (e.Status == v.status && e.TTY == v.tty) {
+				continue
+			}
+			e.Status, e.TTY, e.UpdatedAt = v.status, v.tty, r.now().UTC()
+			changed = true
+		}
+		out = append([]Entry(nil), f.Sessions...)
+		return changed, nil
+	})
+	return out, err
+}
+
+func (r *Registry) judge(e Entry, windows []Window, werr error) verdict {
+	v := verdict{status: StatusUnknown, tty: e.TTY}
+	if werr != nil {
+		return v
+	}
+	w, found := matchWindow(e, windows)
+	if v.tty == "" && found {
+		v.tty = w.TTY
+	}
+	if v.tty == "" {
+		return v
+	}
+	cmds, err := r.procs.Commands(v.tty)
+	if err != nil {
+		return v
+	}
+	alive := false
+	for _, c := range cmds {
+		if strings.Contains(c, processMarker) {
+			alive = true
+			break
+		}
+	}
+	switch {
+	case alive && found:
+		v.status = StatusRunning
+	case alive:
+		v.status = StatusWindowLost
+	default:
+		v.status = StatusExited
+	}
+	return v
+}
+
+// matchWindow finds the window of an entry by tty, then window id, then title.
+func matchWindow(e Entry, windows []Window) (Window, bool) {
+	if e.TTY != "" {
+		for _, w := range windows {
+			if w.TTY == e.TTY {
+				return w, true
+			}
+		}
+	}
+	if e.WindowID != "" {
+		for _, w := range windows {
+			if w.ID == e.WindowID {
+				return w, true
+			}
+		}
+	}
+	for _, w := range windows {
+		if e.Name != "" && strings.Contains(w.Title, e.Name) {
+			return w, true
+		}
+	}
+	return Window{}, false
+}

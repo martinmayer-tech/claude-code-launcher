@@ -73,11 +73,13 @@ risk:
 
 quality:
   testCoverage:
-    unit: 0
+    unit: 91
     integration: 0
     e2e: 0
   techDebt: []
-  quirks: []
+  quirks:
+    - "Component schema has no go-package input type, so the manifest uses http. See docs/quirks.md."
+    - "The process lister counts only command lines that contain claude, because a shell can outlive claude on a tty."
 
 pipeline:
   templateVersion: "1.0.0"
