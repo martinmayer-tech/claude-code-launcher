@@ -26,8 +26,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-23T01:34:51Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-11-23T01:35:42Z` |
+| Wall clock | `1` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | 0 |
@@ -43,3 +43,14 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Queue: `plan/.initiative-queue/` does not exist, so no item names step 3
 - Dependencies: none (initiative chart)
 - Deviation: the agent first wrote `.orchestrator-active` and `.run-mode` into the main checkout by mistake. It deleted both at once and wrote them again in the step worktree.
+- Scope Lock (happy path): a caller adds an entry. The next load returns it [source: draft-accepted (initiative)]
+- Scope Lock (first-run path): no file exists. The first load returns an empty registry. The first save sets `0700` and `0600` [source: draft-accepted (initiative)]
+- Scope Lock (error path): a stop mid-write leaves the old file intact. An unknown schema version fails with no write [source: draft-accepted (initiative)]
+- Scope Lock (cross-session continuity): after a reboot, reconciliation marks each entry that has no live window and no live process [source: draft-accepted (initiative)]
+- Scope Lock complete. All four scenario paths captured.
+- Design confirmed: draft-accepted (initiative)
+- Baseline: Go suite passes on the base commit. Recorded in `plan/current/baseline-failures.md`.
+
+Complete: P0 (2026-11-23T01:35:42Z)
+
+---
