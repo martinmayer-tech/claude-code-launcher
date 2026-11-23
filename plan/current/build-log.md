@@ -123,10 +123,40 @@ Complete: P2 (2026-11-23T01:40:25Z)
 | Notes | none |
 
 - Checks: gofumpt, golangci-lint, govulncheck, go test -race (91.7% registry, 93.4% module), coverage gate, and file gates pass. Clean clone passes. Self-correction cycles: 0.
-- Rework: REQ-003: the security review found that a tty starting with `-` could act as a ps flag, so the lister now rejects it (2026-11-23T01:41:31Z)
+- Hardening: REQ-003: no check failed. The security review found that a tty starting with `-` could act as a ps flag, so the lister now rejects it (2026-11-23T01:41:31Z)
 - Skipped: docs edit pass subagent. prose-check.mjs exited 0 on 5 changed docs.
 - Deviation: the repo has no pack suite, so the baseline lists no failure and the step compares nothing.
 
 Complete: P3 (2026-11-23T01:41:31Z)
 
 ---
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-23T01:41:31Z` |
+| End | `2026-11-23T01:41:42Z` |
+| Wall clock | `1` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | none |
+
+Complete: P4 (2026-11-23T01:41:42Z)
+
+## Summary (filled at ship, P4)
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | `5` |
+| Total wall clock | `7` |
+| Total agents spawned | `0` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `0` |
+| Primary tier agent calls | `0` |
+| Cheaper tier agent calls | `0` |
+| Self-corrections | `0` |
+| Phases skipped | `none` |
