@@ -90,3 +90,8 @@ Complete: P1 (2026-11-23T01:38:44Z)
 | Parallel task batches | 0 |
 | Notes | none |
 - In progress: U1 REQ-001 REQ-002 test-writer (2026-11-23T01:39:49Z)
+- RED: U1 REQ-001 REQ-002 (2026-11-23T01:40:41Z)
+- GREEN: U1 REQ-001 REQ-002 (2026-11-23T01:40:41Z)
+- Done: U1 REQ-001 REQ-002 (code, primary, none) (2026-11-23T01:40:41Z)
+- Tests run: REQ-001: src/terminal/terminal_test.go (2026-11-23T01:40:41Z)
+- Tests run: REQ-002: src/terminal/launcher_test.go (2026-11-23T01:40:41Z)
