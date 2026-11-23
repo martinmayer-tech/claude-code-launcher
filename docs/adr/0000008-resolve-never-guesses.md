@@ -1,7 +1,7 @@
 ---
 title: "ADR 0000008: Name resolution never guesses"
 summary: "A name resolves by exact match, then by unique prefix. Any other result fails and names the candidates."
-status: "proposed"
+status: "accepted"
 component: "repos"
 version: "0.2.0"
 ---

@@ -84,7 +84,7 @@ quality:
 pipeline:
   templateVersion: "1.0.0"
   featureMode: "greenfield"
-  domainKnowledgePath: "plan/current"
+  domainKnowledgePath: "plan/_archive/0000008-repo-catalogue-2026-11-23"
 
 metadata:
   createdAt: "2026-11-23T01:38:00Z"
