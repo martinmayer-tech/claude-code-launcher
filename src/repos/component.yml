@@ -1,0 +1,95 @@
+# RAVINTIO Component Manifest
+id: "repos"
+name: "ccl repo catalogue"
+feature: "0000008-repo-catalogue"
+version: "0.2.0"
+status: "active"
+type: "component-pack"
+domain: "session-launching"
+summary: "Owns the repo config, scans the roots for git repos, and resolves a short name to exactly one repo."
+systemContext: "The cli component calls it for ccl repos. Later steps call it to turn a name into a path before they open a session."
+
+responsibilities:
+  - "Read the repo config file and apply the roots rule: CCL_ROOTS, then the config, then ~/d"
+  - "Scan the first level of each root for folders that hold .git"
+  - "Resolve a name by exact match, then by unique prefix, and refuse an ambiguous or unknown name"
+  - "Enforce the name rule ^[A-Za-z0-9._-]+$"
+
+exceptions:
+  - "Must not write the config file"
+  - "Must not import another component"
+  - "Must not open a session or call a network service"
+  - "Must not link a third-party Go module"
+
+stack:
+  language: "go"
+  runtime: "go"
+  frontend: "none"
+  styling: "none"
+  componentLibrary: "none"
+  database: "none"
+  orm: "none"
+  testing: "go-test"
+  iac: "none"
+  cloud: "none"
+  compute: "none"
+  ci: "github-actions"
+
+contract:
+  apiSpec: "none"
+  inputs:
+    - name: "repos.Load, Roots, Scan, Resolve"
+      type: "http"
+      description: "Go package calls. The type field reads http because the schema has no library value."
+  outputs:
+    - name: "Repo list and resolved Repo"
+      type: "http"
+      description: "A sorted list of name and path pairs, one resolved pair, or a typed error."
+  consumedBy: []
+  consumes: []
+  breakingChangePolicy: "requires-adr"
+
+data:
+  ownsData: true
+  dataContract: "src/repos/docs/data-contract.md"
+  tables: []
+  schemaVersion: "1"
+  migrationPath: "src/repos/docs/migrations/"
+
+scope:
+  inScope:
+    - "The roots rule, the scan, the aliases, and name resolution"
+  outOfScope:
+    - "A command that edits the config file"
+    - "A scan below the first level of a root"
+    - "Opening a session"
+  deferred: []
+
+risk:
+  level: "low"
+  items:
+    - "R-001: two repos share a name under two roots"
+    - "R-002: a name with a path separator reaches a path join"
+
+quality:
+  testCoverage:
+    unit: 90
+    integration: 0
+    e2e: 0
+  techDebt: []
+  quirks:
+    - "Component schema has no library input type, so the manifest uses http. See docs/quirks.md."
+
+pipeline:
+  templateVersion: "1.0.0"
+  featureMode: "greenfield"
+  domainKnowledgePath: "plan/current"
+
+metadata:
+  createdAt: "2026-11-23T01:38:00Z"
+  updatedAt: "2026-11-23T01:38:00Z"
+  createdBy: "agent"
+  lastModifiedBy: "agent"
+  skill: "ravintio-plan"
+  tool: "claude-code"
+  model: "claude-sonnet-5-5"
