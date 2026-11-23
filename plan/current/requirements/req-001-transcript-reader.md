@@ -20,7 +20,7 @@ As an operator, I read a session title and folder from a transcript, so that a l
 - The reader parses each complete line as one JSON record and ignores a partial line.
 - The reader ignores a malformed line and a record of an unknown type, and it keeps the rest.
 - The session folder comes from the first `cwd` value in a record, never from the folder name of the transcript.
-- The session id comes from the first `sessionId` value, or from the file name when no record has one.
+- The session id is the file name without `.jsonl`. If that name is not a valid id, it comes from the first `sessionId` value.
 - The title comes from the latest `custom-title` record, then the latest `ai-title` record, then the latest `last-prompt` record. A prompt title holds at most 80 characters on one line.
 - The reader reports `sdk-cli` entrypoints as non-interactive.
 - The reader never panics, whatever the bytes of the file.

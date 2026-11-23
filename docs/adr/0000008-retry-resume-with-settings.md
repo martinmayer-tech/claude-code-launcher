@@ -19,7 +19,7 @@ version: "0.4.0"
 
 ## Decision
 
-After `Terminal.Open`, `Resume` watches the window tty for 10 seconds. If `claude` ends before then, the attempt failed. `Resume` closes that window and opens one more with the `--settings` pair. If the second attempt also fails, `Resume` closes the window, removes any registry entry it added, and returns `ErrResumeFailed`. The clock and the check of `claude` on a tty come from injected functions.
+After `Terminal.Open`, `Resume` watches the window tty for 10 seconds. If `claude` ends before then, the attempt failed. `Resume` closes that window and opens one more with the `--settings` pair. If the second attempt also fails, `Resume` closes the window and returns `ErrResumeFailed`. It writes a registry entry only after an attempt survives. The clock and the check of `claude` on a tty come from injected functions.
 
 ## Alternatives Considered
 

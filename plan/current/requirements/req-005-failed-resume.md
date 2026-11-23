@@ -19,7 +19,7 @@ As an operator, I see a failure when the session exits within 10 seconds, so tha
 - After `Terminal.Open`, `Resume` watches the window tty for 10 seconds with an injected clock and an injected check of `claude` on that tty.
 - If `claude` is gone before the 10 seconds end, the attempt failed.
 - After a failed first attempt, `Resume` closes the window and opens a second one with the extra argument pair `--settings` and `{"remoteControlAtStartup":true}`.
-- After a failed second attempt, `Resume` closes the window, removes any entry it added, and returns `ErrResumeFailed`. The command exits 1.
+- `Resume` writes a registry entry only after an attempt survives. After a failed second attempt, `Resume` closes the window and returns `ErrResumeFailed`. The command exits 1.
 - If the first attempt survives 10 seconds, `Resume` opens no second window.
 
 ## Acceptance Criteria
