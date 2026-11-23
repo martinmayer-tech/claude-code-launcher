@@ -99,7 +99,20 @@ func TestReq002ScanAliases(t *testing.T) {
 	}
 }
 
-func TestReq002ScanAliasDedupesWithRoot(t *testing.T) {
+func TestReq002ScanAliasKeepsItsNameForARootRepo(t *testing.T) {
+	root := t.TempDir()
+	p := mkRepo(t, root, "long-project-name")
+	got, _ := Scan([]string{root}, map[string]string{"lp": p})
+	if len(got) != 2 || got[0].Name != "long-project-name" || got[1].Name != "lp" {
+		t.Fatalf("got %v", got)
+	}
+	r, err := Resolve(got, "lp")
+	if err != nil || r.Path != p {
+		t.Fatalf("alias does not resolve: %v, %v", r, err)
+	}
+}
+
+func TestReq002ScanDropsRepeatedNameAndPath(t *testing.T) {
 	root := t.TempDir()
 	p := mkRepo(t, root, "proj")
 	got, _ := Scan([]string{root}, map[string]string{"proj": p})

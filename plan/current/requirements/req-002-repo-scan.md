@@ -20,7 +20,7 @@ As an operator, I run `ccl repos --json`, so that I see every git repo under my 
 - The scan skips a child whose name fails the name rule.
 - A root that does not exist adds no repo and returns no error.
 - Each alias adds one repo whose path is the alias target. The scan keeps it only if the target is a folder that holds `.git`.
-- The scan removes a repo whose path matches an earlier one and sorts the result by name, then by path.
+- The scan removes a repeat of the same name and path, and sorts the result by name, then by path. A repo that an alias also names appears under both names.
 - `ccl repos` prints one `name  path` line for each repo. `ccl repos --json` prints `{"roots":[...],"repos":[{"name","path"}]}`.
 
 ## Acceptance Criteria

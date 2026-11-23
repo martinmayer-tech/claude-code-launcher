@@ -7,7 +7,7 @@
 | `ConfigPath(home)` | Returns `{home}/.ccl/repos.json`. |
 | `Load(path)` | Reads the config. A missing file gives an empty `Config`. A bad file returns an error that names it. |
 | `Roots(cfg, env, home)` | Returns the roots. `CCL_ROOTS` wins, then `cfg.Roots`, then `{home}/d`. |
-| `Scan(roots, aliases)` | Returns the sorted, de-duplicated `[]Repo`. |
+| `Scan(roots, aliases)` | Returns the sorted `[]Repo`. A repo that an alias also names appears under both names. |
 | `Resolve(list, query)` | Returns one `Repo`, or `ErrInvalidName`, `ErrNotFound`, or `*AmbiguousError`. |
 | `ValidName(s)` | Reports whether `s` matches `^[A-Za-z0-9._-]+$` and holds 255 characters or fewer. |
 

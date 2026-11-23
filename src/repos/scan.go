@@ -26,14 +26,16 @@ func isGitRepo(dir string) bool {
 
 // Scan lists the git repos directly under each root, plus each alias whose
 // target is a git repo. A missing root adds nothing. Scan drops a repeated
-// path and sorts the result by name, then by path.
+// name and path pair and sorts the result by name, then by path. A repo that
+// an alias also names appears under both names.
 func Scan(roots []string, aliases map[string]string) ([]Repo, error) {
-	seen := map[string]bool{}
+	seen := map[Repo]bool{}
 	var out []Repo
 	add := func(name, path string) {
-		if !seen[path] {
-			seen[path] = true
-			out = append(out, Repo{Name: name, Path: path})
+		r := Repo{Name: name, Path: path}
+		if !seen[r] {
+			seen[r] = true
+			out = append(out, r)
 		}
 	}
 	for _, root := range roots {
