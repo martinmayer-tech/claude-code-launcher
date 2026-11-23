@@ -87,14 +87,16 @@ Read from `origin/initiative/0000001-initial-build` at commit `37cb524`.
 
 ## Concurrency plan
 
+U1 writes the name rule and the config. U2 writes the scan. U3 writes resolution. U4 writes the `ccl repos` command. U5 writes the component docs. U6 writes the living docs.
+
 | Unit | Depends on | Writes | Batch | Sequential reason | Shared resources |
 |------|-----------|--------|-------|-------------------|------------------|
-| U1 names and config | none | `src/repos/names.go`, `src/repos/config.go`, `src/repos/config_test.go` | 1 | none | none |
-| U5 component docs | none | `src/repos/component.yml`, `src/repos/docs/*` | 1 | none | none |
-| U2 scan | U1 | `src/repos/scan.go`, `src/repos/scan_test.go` | 2 | The scan uses the name rule from U1. | none |
-| U3 resolve | U2 | `src/repos/resolve.go`, `src/repos/resolve_test.go` | 3 | Resolution reads the `Repo` type from U2. | none |
-| U4 command | U3 | `src/cli/repos.go`, `src/cli/repos_test.go` | 4 | The command calls every function of `repos`. | none |
-| U6 living docs | U4, U5 | `docs/*`, `src/cli/component.yml`, `src/cli/docs/*`, `product.yml` | 5 | The docs describe the finished code. | none |
+| U1 | none | `src/repos/names.go`, `src/repos/config.go`, `src/repos/config_test.go` | 1 | none | none |
+| U5 | none | `src/repos/component.yml`, `src/repos/docs/*` | 1 | none | none |
+| U2 | U1 | `src/repos/scan.go`, `src/repos/scan_test.go` | 2 | The scan uses the name rule from U1. | none |
+| U3 | U2 | `src/repos/resolve.go`, `src/repos/resolve_test.go` | 3 | Resolution reads the `Repo` type from U2. | none |
+| U4 | U3 | `src/cli/repos.go`, `src/cli/repos_test.go` | 4 | The command calls every function of `repos`. | none |
+| U6 | U4, U5 | `docs/*`, `src/cli/component.yml`, `src/cli/docs/*`, `product.yml` | 5 | The docs describe the finished code. | none |
 
 ## Assumptions
 
