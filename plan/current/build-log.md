@@ -147,8 +147,8 @@ Complete: P3 (2026-11-23T01:46:31Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-23T01:46:31Z` |
-| End | `2026-11-23T01:46:54Z` |
-| Wall clock | `0` |
+| End | `2026-11-23T01:49:36Z` |
+| Wall clock | `3` |
 | Model tier | primary |
 | Skills loaded | ravintio-ship |
 | Agents spawned | 0 |
@@ -156,8 +156,10 @@ Complete: P3 (2026-11-23T01:46:31Z)
 | Parallel task batches | 0 |
 | Notes | none |
 - Changelog written. The merge queue sets the version at merge.
+- Pull request: #4. CI passed on the first run.
+- CI duration: 32s (run 45096659793, 2026-11-23T01:49:36Z)
 
-Complete: P4 (2026-11-23T01:46:54Z)
+Complete: P4 (2026-11-23T01:49:36Z)
 
 ---
 
@@ -166,7 +168,7 @@ Complete: P4 (2026-11-23T01:46:54Z)
 | Metric | Value |
 |--------|-------|
 | Total phases completed | `5` |
-| Total wall clock | `11` |
+| Total wall clock | `14` |
 | Total agents spawned | `0` |
 | Total MCP calls | `0` |
 | Phases using parallelism | `0` |
