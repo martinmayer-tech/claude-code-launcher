@@ -8,3 +8,5 @@ releaseSize: "medium"
 components:
   - id: "cli"
     path: "src/cli/component.yml"
+  - id: "repos"
+    path: "src/repos/component.yml"

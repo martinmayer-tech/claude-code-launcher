@@ -45,7 +45,8 @@ contract:
     - name: "Repo list and resolved Repo"
       type: "http"
       description: "A sorted list of name and path pairs, one resolved pair, or a typed error."
-  consumedBy: []
+  consumedBy:
+    - "cli"
   consumes: []
   breakingChangePolicy: "requires-adr"
 
@@ -73,7 +74,7 @@ risk:
 
 quality:
   testCoverage:
-    unit: 90
+    unit: 100
     integration: 0
     e2e: 0
   techDebt: []

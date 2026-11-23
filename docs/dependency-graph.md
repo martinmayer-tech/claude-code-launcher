@@ -2,11 +2,11 @@
 
 > Living document. Shows which component calls which.
 
-Last updated: 0000002-scaffold-and-gates
+Last updated: 0000008-repo-catalogue
 
 ```mermaid
 flowchart LR
-    cli
+    cli --> repos
 ```
 
-The `cli` component calls no other component and no network service.
+The `cli` component calls `repos`. The `repos` component calls no other component. Neither calls a network service.

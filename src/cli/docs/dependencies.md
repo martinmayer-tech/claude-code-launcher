@@ -14,4 +14,6 @@ None. The component uses the Go standard library only (ADR-0000001).
 
 ## Other components
 
-None.
+| Component | Use |
+|-----------|-----|
+| `repos` | `src/cli/repos.go` calls `Load`, `ConfigPath`, `List`, and `Resolve` for `ccl repos`. |
