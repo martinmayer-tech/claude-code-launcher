@@ -37,6 +37,7 @@
 - src/terminal/
 - docs/
 - plan/
+- ./product.yml
 
 ## Scope
 - In: the `Terminal` interface, the AppleScript adapter, and the two fixed script files.
