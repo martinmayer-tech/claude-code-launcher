@@ -40,3 +40,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Decision applied (initiative chart): Two steps conflict on the same file => Keep both changes
 - Queue: no item names step 4.
 - Migration: none pending.
+- Backlog entry 0000009 pulled in, and its folder deleted with the brief.
+- Scope Lock Challenge: happy, first-run, sad, and continuity paths are in the brief. [source: draft-accepted (initiative)]
+- Design confirmed: draft-accepted (initiative)
