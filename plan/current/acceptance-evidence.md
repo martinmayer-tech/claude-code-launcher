@@ -5,7 +5,7 @@
 - `gofumpt -l .` printed nothing.
 - `golangci-lint run ./...` reported 0 issues.
 - `govulncheck ./...` found no vulnerability.
-- `go test -race -cover ./...` passed with 93.8% total statement coverage and 91.8% in `src/terminal`.
+- `go test -race -cover ./...` passed with 92.8% total statement coverage after the merge and 91.8% in `src/terminal`.
 - `scripts/coverage-gate.sh 80` and `scripts/file-gates.sh .` passed. `osacompile` compiles both new AppleScript files.
 - `go.mod` holds no `require` line.
 - `archetype-gates.mjs` reported no gates installed and exited 0.
