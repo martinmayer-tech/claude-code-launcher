@@ -167,6 +167,18 @@ func TestReq003PsListerReportsOtherErrors(t *testing.T) {
 	}
 }
 
+func TestReq003PsListerRejectsFlagLikeTTY(t *testing.T) {
+	run := func(string, ...string) ([]byte, error) {
+		t.Error("ps must not run for an invalid tty")
+		return nil, nil
+	}
+	for _, tty := range []string{"-A", "/dev/-A", "", "/dev/"} {
+		if _, err := (psLister{run: run}).Commands(tty); err == nil {
+			t.Errorf("accepted %q", tty)
+		}
+	}
+}
+
 func TestReq003DefaultPsListerRuns(t *testing.T) {
 	// A tty that does not exist gives an exit error or no output, never an error.
 	cmds, err := defaultProcessLister().Commands("/dev/ttys-does-not-exist")

@@ -1,6 +1,6 @@
 # Test coverage: registry
 
-Statement coverage of the package is 91.4%. The module gate fails below 80%.
+Statement coverage of the package is 91.7%. The module gate fails below 80%.
 
 | Requirement | Tests |
 |-------------|-------|

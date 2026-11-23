@@ -2,6 +2,7 @@ package registry
 
 import (
 	"errors"
+	"fmt"
 	"os/exec"
 	"strings"
 )
@@ -40,7 +41,11 @@ func defaultProcessLister() ProcessLister {
 }
 
 func (p psLister) Commands(tty string) ([]string, error) {
-	out, err := p.run("ps", "-t", strings.TrimPrefix(tty, "/dev/"), "-o", "command=")
+	name := strings.TrimPrefix(tty, "/dev/")
+	if name == "" || strings.HasPrefix(name, "-") {
+		return nil, fmt.Errorf("registry: invalid tty %q", tty)
+	}
+	out, err := p.run("ps", "-t", name, "-o", "command=")
 	if err != nil {
 		var exit *exec.ExitError
 		if errors.As(err, &exit) {
