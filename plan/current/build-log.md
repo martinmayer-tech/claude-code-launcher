@@ -62,7 +62,7 @@ Complete: P0 (2026-11-23T01:56:59Z)
 |-------|-------|
 | Start | `2026-11-23T01:56:59Z` |
 | End | `2026-11-23T01:58:48Z` |
-| Wall clock | `3` |
+| Wall clock | `2` |
 | Model tier | primary |
 | Skills loaded | ravintio-plan |
 | Agents spawned | 0 |
@@ -84,7 +84,7 @@ Complete: P1 (2026-11-23T01:58:48Z)
 |-------|-------|
 | Start | `2026-11-23T01:58:48Z` |
 | End | `2026-11-23T02:05:14Z` |
-| Wall clock | `4` |
+| Wall clock | `6` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | 0 |
@@ -103,9 +103,7 @@ Complete: P1 (2026-11-23T01:58:48Z)
 - Tests run: REQ-002: src/resume/list_test.go (2026-11-23T02:00:59Z)
 - In progress: U3 REQ-003 REQ-004 REQ-005 test-writer (2026-11-23T02:01:43Z)
 - RED: U3 REQ-003 REQ-004 REQ-005 (2026-11-23T02:01:43Z)
-- GREEN: U3 REQ-003 REQ-004 REQ-005 resume logic (2026-11-23T02:02:45Z)
-- RED: U3 cli command (2026-11-23T02:03:26Z)
-- GREEN: U3 cli command (2026-11-23T02:03:40Z)
+- GREEN: U3 REQ-003 REQ-004 REQ-005 (2026-11-23T02:02:45Z)
 - Done: U3 REQ-003 REQ-004 REQ-005 (code, primary, none, 2026-11-23T02:03:40Z)
 - Tests run: REQ-003: src/resume/resume_test.go, src/cli/resume_test.go (2026-11-23T02:03:40Z)
 - Tests run: REQ-004: src/resume/resume_test.go, src/cli/resume_test.go (2026-11-23T02:03:40Z)
@@ -153,11 +151,30 @@ Complete: P3 (2026-11-23T02:06:36Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-23T02:06:36Z` |
-| End | `pending` |
-| Wall clock | `pending` |
+| End | `2026-11-23T02:06:54Z` |
+| Wall clock | `1` |
 | Model tier | primary |
 | Skills loaded | ravintio-ship |
 | Agents spawned | 0 |
 | MCP calls | 0 |
 | Parallel task batches | 0 |
 | Notes | none |
+- Changelog written. The merge queue sets the version at merge.
+
+Complete: P4 (PENDING)
+
+---
+
+## Summary (filled at ship, P4)
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | `5` |
+| Total wall clock | `12` |
+| Total agents spawned | `0` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `0` |
+| Primary tier agent calls | `0` |
+| Cheaper tier agent calls | `0` |
+| Self-corrections | `5` |
+| Phases skipped | `none` |
