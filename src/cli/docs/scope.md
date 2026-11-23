@@ -11,4 +11,4 @@
 
 ## Deferred
 
-- The `plutil` and `osacompile` gates find no file today. Steps 2 and 9 add the first files.
+- The `plutil` gate finds no file until step 9 adds a plist. The `osacompile` gate compiles the two terminal scripts.

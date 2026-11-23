@@ -72,11 +72,13 @@ risk:
 
 quality:
   testCoverage:
-    unit: 0
+    unit: 91
     integration: 0
     e2e: 0
   techDebt: []
-  quirks: []
+  quirks:
+    - "Component schema has no library input type, so the manifest uses http. See docs/quirks.md."
+    - "No agent has run the real-Terminal contract. The human records it."
 
 pipeline:
   templateVersion: "1.0.0"
@@ -85,9 +87,9 @@ pipeline:
 
 metadata:
   createdAt: "2026-11-23T01:38:00Z"
-  updatedAt: "2026-11-23T01:38:00Z"
+  updatedAt: "2026-11-23T01:43:00Z"
   createdBy: "agent"
   lastModifiedBy: "agent"
-  skill: "ravintio-plan"
+  skill: "ravintio-implement"
   tool: "claude-code"
   model: "claude-sonnet-5-5"
