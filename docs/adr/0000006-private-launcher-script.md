@@ -1,7 +1,7 @@
 ---
 title: "ADR 0000006: Run Claude Code through a private launcher script"
 summary: "Terminal runs only a 0700 launcher script that ends in exec with every argument single-quoted."
-status: "proposed"
+status: "accepted"
 component: "terminal"
 version: "0.3.0"
 ---

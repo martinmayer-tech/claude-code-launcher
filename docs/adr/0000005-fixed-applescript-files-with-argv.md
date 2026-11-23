@@ -1,7 +1,7 @@
 ---
 title: "ADR 0000005: Run fixed AppleScript files and pass values through argv"
 summary: "The terminal component embeds one AppleScript file per operation and passes every value through argv, so user text never enters script source."
-status: "proposed"
+status: "accepted"
 component: "terminal"
 version: "0.3.0"
 ---
