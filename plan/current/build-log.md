@@ -39,3 +39,11 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Decision applied (initiative chart): Two steps conflict on the same file
 - Decision applied (initiative chart): A real-window test needs a Terminal Automation grant
 - Queue: no items name step 2
+- Adoption mode: standard-iterative (signal: source under src/cli/ and one archived run)
+- Dependencies: none for step 2 (initiative chart)
+- Version: baseline 0.1.0, so the charted minor bump releases 0.2.0 at merge. The merge queue writes the released version.
+- Scope Lock (happy path): the caller opens a window, gets the window id and tty, and closes it by id [source: draft-accepted (initiative)]
+- Scope Lock (first-run path): the launcher folder does not exist, so the adapter creates it with mode 0700 [source: draft-accepted (initiative)]
+- Scope Lock (error path): hostile names, timeouts, error -1743, and a missing window each return a distinct error [source: draft-accepted (initiative)]
+- Scope Lock (cross-session continuity): the adapter keeps no state, and an interrupted open leaves at most one launcher file [source: draft-accepted (initiative)]
+- Scope Lock complete. All four scenario paths captured.
