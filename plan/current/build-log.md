@@ -138,7 +138,7 @@ Complete: P3 (2026-11-23T00:52:09Z)
 |-------|-------|
 | Start | `2026-11-23T00:52:09Z` |
 | End | `2026-11-23T00:52:52Z` |
-| Wall clock | `3` |
+| Wall clock | `1` |
 | Model tier | primary |
 | Skills loaded | ravintio-ship |
 | Agents spawned | 0 |
