@@ -1,0 +1,42 @@
+---
+title: "Build Log - 0000008-repo-catalogue"
+summary: "Working record of the pipeline run, maintained by the orchestrator."
+---
+# Build Log - 0000008-repo-catalogue
+
+> Created at discovery (P0). Appended by the orchestrator at each phase boundary. Survives session changes.
+
+## Header
+
+| Field | Value |
+|-------|-------|
+| Feature ID | `0000008-repo-catalogue` |
+| Pipeline start | `2026-11-23T01:34:51Z` |
+| Tool | `claude-code` |
+| Primary model | `sonnet` |
+| Cheaper model | `haiku` |
+| Run speed | `standard` |
+
+---
+
+## Phase Log
+
+### P0: Discovery
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-23T01:34:51Z` |
+| End | |
+| Wall clock | |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | Initiative 0000001 step 4. Adoption mode standard-iterative, assumed from the archive beside `src/`. |
+
+- Run mode: autonomous (2026-11-23T01:34:51Z)
+- Decisions applied below come from `plan/current-initiative/initiative.md`.
+- Decision applied (initiative chart): Two steps conflict on the same file => Keep both changes
+- Queue: no item names step 4.
+- Migration: none pending.
