@@ -156,7 +156,7 @@ Complete: P3 (2026-11-23T01:46:31Z)
 | Parallel task batches | 0 |
 | Notes | none |
 - Changelog written. The merge queue sets the version at merge.
-- Pull request: #4. CI passed on the first run.
+- Pull request: #4. CI passed on the PR push. The closing push failed once when govulncheck lost its network connection, and passed on rerun.
 - CI duration: 32s (run 45096659793, 2026-11-23T01:49:36Z)
 
 Complete: P4 (2026-11-23T01:49:36Z)
