@@ -1,0 +1,94 @@
+# RAVINTIO Component Manifest
+id: "resume"
+name: "Session resume"
+feature: "0000014-resume-session"
+version: "0.4.0"
+status: "active"
+type: "component-pack"
+domain: "session-launching"
+summary: "Reads Claude Code transcripts, lists the past sessions of a repo, and reopens one in a Terminal window with Remote Control on."
+systemContext: "The ccl resume command and the restore step call this component. It reads transcripts under ~/.claude/projects/, opens windows through the terminal interface, and records the session through the registry API."
+
+responsibilities:
+  - "Read the folder, session id, entrypoint, and title from the head and tail of a transcript"
+  - "List the past sessions of a repo, newest first, and skip -p sessions"
+  - "Resolve a session id or prefix and refuse an ambiguous prefix"
+  - "Refuse to resume a session that is still open"
+  - "Open a window that runs claude --resume with Remote Control, retry once with --settings, and fail an early exit"
+
+exceptions:
+  - "Must not write or delete a transcript"
+  - "Must not hold session state beyond the registry entry it writes"
+  - "Must not link a third-party Go module"
+  - "Must not print a prompt beyond an 80 character title"
+
+stack:
+  language: "go"
+  runtime: "go"
+  frontend: "none"
+  styling: "none"
+  componentLibrary: "none"
+  database: "none"
+  orm: "none"
+  testing: "go-test"
+  iac: "none"
+  cloud: "none"
+  compute: "none"
+  ci: "github-actions"
+
+contract:
+  apiSpec: "none"
+  inputs:
+    - name: "ReadTranscript, ListSessions, and Resume"
+      type: "http"
+      description: "Go function calls. The type field reads http because the schema has no library value."
+  outputs:
+    - name: "Sessions, a registry entry, and errors"
+      type: "http"
+      description: "A list of Session values, a running window, or one of ErrSessionOpen, ErrResumeFailed, ErrAmbiguous, ErrNoSession."
+  consumedBy: []
+  consumes: []
+  breakingChangePolicy: "requires-adr"
+
+data:
+  ownsData: false
+  dataContract: "none"
+  tables: []
+  schemaVersion: "0.0.0"
+  migrationPath: "src/resume/docs/migrations/"
+
+scope:
+  inScope:
+    - "The transcript reader, the session list, the open check, and the resume logic"
+  outOfScope:
+    - "Repo aliases, ccl open, ccl list, ccl close, and any change to a transcript"
+  deferred:
+    - "A real claude --resume run needs a login and an Automation grant and stays human-verified"
+
+risk:
+  level: "medium"
+  items:
+    - "R-001: the transcript format drifts"
+    - "R-002: --resume with --remote-control leaves Remote Control off"
+
+quality:
+  testCoverage:
+    unit: 0
+    integration: 0
+    e2e: 0
+  techDebt: []
+  quirks: []
+
+pipeline:
+  templateVersion: "1.0.0"
+  featureMode: "iterative"
+  domainKnowledgePath: "plan/current"
+
+metadata:
+  createdAt: "2026-11-23T01:58:00Z"
+  updatedAt: "2026-11-23T01:58:00Z"
+  createdBy: "agent"
+  lastModifiedBy: "agent"
+  skill: "ravintio-plan"
+  tool: "claude-code"
+  model: "claude-sonnet-5-5"
