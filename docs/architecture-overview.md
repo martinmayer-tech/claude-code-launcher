@@ -7,7 +7,7 @@ Last updated: 0000008-repo-catalogue
 
 ## System Summary
 
-`ccl` is a macOS command-line tool written in Go. It will open, close, resume, and update visible Claude Code sessions. Today it holds the entry point, the command registry, the doctor skeleton, and a repo catalogue.
+`ccl` is a macOS command-line tool written in Go. Its aim is to open, close, resume, and update visible Claude Code sessions. Today it holds the entry point, the command registry, the doctor skeleton, and a repo catalogue.
 
 ## Components
 
