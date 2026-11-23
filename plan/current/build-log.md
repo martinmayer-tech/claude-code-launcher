@@ -83,8 +83,8 @@ Complete: P1 (2026-11-23T01:58:48Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-23T01:58:48Z` |
-| End | `pending` |
-| Wall clock | `pending` |
+| End | `2026-11-23T02:05:14Z` |
+| Wall clock | `4` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | 0 |
@@ -110,3 +110,30 @@ Complete: P1 (2026-11-23T01:58:48Z)
 - Tests run: REQ-003: src/resume/resume_test.go, src/cli/resume_test.go (2026-11-23T02:03:40Z)
 - Tests run: REQ-004: src/resume/resume_test.go, src/cli/resume_test.go (2026-11-23T02:03:40Z)
 - Tests run: REQ-005: src/resume/resume_test.go, src/cli/resume_test.go (2026-11-23T02:03:40Z)
+- Done: U4 docs and manifest (content, primary, none, 2026-11-23T02:05:14Z)
+- Tests run: full suite: go test -race ./... passes at 92.7% statement coverage. gofumpt, golangci-lint, the coverage gate, and the file gates pass locally (2026-11-23T02:05:14Z)
+- Deviation: the agent ran the TDD loop in its own session and dispatched no subagent. The units are small, and a dispatch costs more than it saves.
+- Deviation: REQ-001 now takes the session id from the file name first, because a resumed session can hold records with an older sessionId. The requirement file matches.
+- Deviation: REQ-005 and ADR-0000008 now say the registry entry appears only after an attempt survives, so a failed resume removes nothing. The files match.
+- Deviation: a session whose claude never starts within 10 seconds also counts as failed. docs/quirks.md records it.
+- Deviation: the host had no govulncheck at the start of the run. The agent installed it in the background and runs it in P3.
+- Deviation: the real claude --resume run stays human-verified. The unattended step never ran it (chart decision).
+- Parallel batches: 0. U1 to U4 depend on each other.
+
+Complete: P2 (2026-11-23T02:05:14Z)
+
+---
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-23T02:05:14Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | none |
