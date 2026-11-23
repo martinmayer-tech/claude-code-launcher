@@ -72,8 +72,8 @@ Complete: P1 (2026-11-23T01:38:20Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-23T01:38:20Z` |
-| End | |
-| Wall clock | |
+| End | `2026-11-23T01:43:33Z` |
+| Wall clock | 5 |
 | Model tier | primary |
 | Skills loaded | ravintio-implement, ravintio-test-writer, ravintio-implementer, ravintio-refactor |
 | Agents spawned | 0 |
@@ -105,8 +105,8 @@ Complete: P1 (2026-11-23T01:38:20Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-23T01:43:33Z` |
-| End | |
-| Wall clock | |
+| End | `2026-11-23T02:06:33Z` |
+| Wall clock | 23 |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
 | Agents spawned | 0 |
@@ -118,3 +118,24 @@ Complete: P1 (2026-11-23T01:38:20Z)
 - RED: scan alias keeps its name (2026-11-23T01:43:33Z)
 - GREEN: scan alias keeps its name (2026-11-23T01:43:33Z)
 - Tests run: REQ-002: src/repos/scan_test.go (2026-11-23T01:43:33Z)
+- Tests run: full suite: 73 failed suites in a clean clone of HEAD, all inherited, 0 new (2026-11-23T02:06:33Z)
+- Tests run: baseline on 37cb524: 73 failing suites, recorded in baseline-failures.md (2026-11-23T02:06:33Z)
+- Docs edit pass: 1 cycle, 2 files changed, prose-check exit 0 (2026-11-23T02:06:33Z)
+- Security review: 0 critical or high findings (2026-11-23T02:06:33Z)
+- Execution verification: every criterion verified except the macOS CI job (2026-11-23T02:06:33Z)
+
+Complete: P3 (2026-11-23T02:06:33Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-23T02:06:33Z` |
+| End | |
+| Wall clock | |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | Initiative step. The merge queue sets the version and merges. |
