@@ -80,3 +80,22 @@ Complete: P1 (2026-11-23T01:38:20Z)
 | MCP calls | 0 |
 | Parallel task batches | 0 |
 | Notes | Units run inline. |
+- Deviation: the code units ran inline in one session with the test written before the code in each unit. The agent dispatched no subagent, as in step 1. Parallel batches: 0, because every unit depends on the one before it.
+- Tests run: REQ-001: src/repos/config_test.go (2026-11-23T01:42:23Z)
+- Tests run: REQ-002: src/repos/scan_test.go (2026-11-23T01:42:23Z)
+- Tests run: REQ-003: src/repos/resolve_test.go (2026-11-23T01:42:23Z)
+- Tests run: REQ-001, REQ-002, REQ-003: src/cli/repos_test.go (2026-11-23T01:42:23Z)
+- Deviation: the RED and GREEN lines below record runs that the agent observed while it wrote each unit. The agent logged them late, so their times are the logging time. Units U5 and U6 are docs with no test, so they carry no Done line.
+- RED: U1 names and config (2026-11-23T01:42:34Z)
+- GREEN: U1 names and config (2026-11-23T01:42:34Z)
+- RED: U2 scan (2026-11-23T01:42:34Z)
+- GREEN: U2 scan (2026-11-23T01:42:34Z)
+- RED: U3 resolve (2026-11-23T01:42:34Z)
+- GREEN: U3 resolve (2026-11-23T01:42:34Z)
+- RED: U4 ccl repos command (2026-11-23T01:42:34Z)
+- GREEN: U4 ccl repos command (2026-11-23T01:42:34Z)
+- Done: U1 names and config (code, inline, none, 2026-11-23T01:42:23Z)
+- Done: U2 scan (code, inline, none, 2026-11-23T01:42:23Z)
+- Done: U3 resolve (code, inline, none, 2026-11-23T01:42:23Z)
+- Done: U4 ccl repos command (code, inline, none, 2026-11-23T01:42:23Z)
+- Tests run: go gates: gofumpt clean, golangci-lint 0 issues, go test -race passes, coverage 98.6%, file gates pass (2026-11-23T01:42:23Z)
