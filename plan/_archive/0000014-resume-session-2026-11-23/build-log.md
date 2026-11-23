@@ -160,8 +160,10 @@ Complete: P3 (2026-11-23T02:06:36Z)
 | Parallel task batches | 0 |
 | Notes | none |
 - Changelog written. The merge queue sets the version at merge.
+- Pull request: #5. CI passed on the PR push.
+- CI duration: 32s (run 45098382028, 2026-11-23T02:08:21Z)
 
-Complete: P4 (PENDING)
+Complete: P4 (2026-11-23T02:08:21Z)
 
 ---
 
@@ -176,5 +178,5 @@ Complete: P4 (PENDING)
 | Phases using parallelism | `0` |
 | Primary tier agent calls | `0` |
 | Cheaper tier agent calls | `0` |
-| Self-corrections | `5` |
+| Self-corrections | `9` |
 | Phases skipped | `none` |
