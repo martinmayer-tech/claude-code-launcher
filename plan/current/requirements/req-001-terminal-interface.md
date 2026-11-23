@@ -2,7 +2,7 @@
 title: "Requirement: REQ-001 - Terminal interface and fake"
 summary: "A Go interface opens and closes windows, and a fake serves tests."
 status: "active"
-version: "0.2.0"
+version: "0.3.0"
 ---
 # Requirement: REQ-001 - Terminal interface and fake
 

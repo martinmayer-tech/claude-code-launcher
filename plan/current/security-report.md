@@ -2,7 +2,7 @@
 
 **Skill:** [validate-and-accept](../../ravintio-zero/skills/ravintio-validate-and-accept/SKILL.md)
 **Feature:** 0000004-terminal-adapter
-**Version:** 0.2.0
+**Version:** 0.3.0
 
 > It is advisory. The review makes no code changes.
 

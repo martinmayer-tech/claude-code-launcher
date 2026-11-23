@@ -108,6 +108,7 @@ Complete: P1 (2026-11-23T01:38:44Z)
 - Tests run: REQ-005: src/terminal/contract_test.go, src/terminal/emulator_test.go (2026-11-23T01:42:15Z)
 - Done: U4 docs and manifest (content, primary, none, 2026-11-23T01:43:16Z)
 - Tests run: full suite: go test -race ./... passes at 93.8% statement coverage. gofumpt, golangci-lint, govulncheck, the coverage gate, and the file gates pass locally (2026-11-23T01:43:16Z)
+- Deviation: step 3 merged into the initiative branch while this step ran. The agent merged the initiative branch into this branch and kept both sides of the living docs. It renumbered this step's ADRs from 0000003 and 0000004 to 0000005 and 0000006. The version baseline moved from 0.1.0 to 0.2.0, so the manifest and the plan files now name 0.3.0. The merge queue still sets the released version.
 - Deviation: the agent ran the TDD loop in its own session and dispatched no subagent. The units are small, and a dispatch costs more than it saves.
 - Deviation: REQ-005 AC-3 and the contract text now name a hostile working folder and an emulated Terminal runner. The contract suite runs the adapter with the emulator in every run, so CI exercises the adapter path. The requirement file matches.
 - Deviation: the real-Terminal contract run stays human-verified. The unattended step never ran it (chart decision).

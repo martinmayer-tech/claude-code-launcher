@@ -2,7 +2,7 @@
 title: "Requirement: REQ-002 - Launcher script"
 summary: "A private launcher script runs exec claude with every argument quoted."
 status: "active"
-version: "0.2.0"
+version: "0.3.0"
 ---
 # Requirement: REQ-002 - Launcher script
 

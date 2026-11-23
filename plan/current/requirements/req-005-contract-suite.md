@@ -2,7 +2,7 @@
 title: "Requirement: REQ-005 - Contract suite"
 summary: "One suite runs against the fake always and against real Terminal when CCL_E2E=1."
 status: "active"
-version: "0.2.0"
+version: "0.3.0"
 ---
 # Requirement: REQ-005 - Contract suite
 

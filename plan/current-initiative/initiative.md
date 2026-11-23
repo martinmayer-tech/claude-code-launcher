@@ -135,7 +135,7 @@ status: "active"
 |------|------------|-------|-----------------|------|---------|--------|------|-------|
 | 1 | 0000002-scaffold-and-gates | Scaffold and quality gates | 0000003 | minor | 0.1.0 | merged | core | |
 | 2 | 0000004-terminal-adapter | Terminal adapter | 0000005 | minor |  | pending | terminal | 1 |
-| 3 | 0000006-session-registry | Session registry | 0000007 | minor |  | pending | registry | 1 |
+| 3 | 0000006-session-registry | Session registry | 0000007 | minor | 0.2.0 | merged | registry | 1 |
 | 4 | 0000008-repo-catalogue | Repo catalogue | 0000009 | minor |  | pending | repos | 1 |
 | 5 | 0000010-open-session | Open a session with Remote Control | 0000011 | minor |  | pending | sessions | 2-4 |
 | 6 | 0000012-list-close-sessions | List and close sessions | 0000013 | minor |  | pending | sessions | 5 |
@@ -153,3 +153,4 @@ The merge queue adds one row for each step it merges. See the merge queue sectio
 | Step | PR | Merge commit | Version | Merged at |
 |------|----|--------------|---------|-----------|
 | 1 | #2 | tag v0.1.0 | 0.1.0 | 2026-11-23T01:33:03Z |
+| 3 | #3 | tag v0.2.0 | 0.2.0 | 2026-11-23T01:44:33Z |

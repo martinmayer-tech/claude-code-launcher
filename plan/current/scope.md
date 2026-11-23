@@ -2,13 +2,13 @@
 title: "Scope - Terminal adapter"
 summary: "Defines explicit boundaries of what is in scope and out of scope."
 status: "active"
-version: "0.2.0"
+version: "0.3.0"
 ---
 # Scope - Terminal adapter
 
 **Skill:** [plan](../../ravintio-zero/skills/ravintio-plan/SKILL.md)
 **Feature:** 0000004-terminal-adapter
-**Version:** 0.2.0
+**Version:** 0.3.0
 
 ## In Scope
 

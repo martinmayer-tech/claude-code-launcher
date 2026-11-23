@@ -2,7 +2,7 @@
 title: "Requirement: REQ-004 - Timeouts and error mapping"
 summary: "Every call has a timeout, and osascript errors map to named errors."
 status: "active"
-version: "0.2.0"
+version: "0.3.0"
 ---
 # Requirement: REQ-004 - Timeouts and error mapping
 

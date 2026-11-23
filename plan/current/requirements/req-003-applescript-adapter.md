@@ -2,7 +2,7 @@
 title: "Requirement: REQ-003 - AppleScript adapter"
 summary: "One fixed AppleScript file per operation, called through osascript with argv."
 status: "active"
-version: "0.2.0"
+version: "0.3.0"
 ---
 # Requirement: REQ-003 - AppleScript adapter
 

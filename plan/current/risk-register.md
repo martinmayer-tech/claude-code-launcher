@@ -2,13 +2,13 @@
 title: "Risk Register - Terminal adapter"
 summary: "Technical, operational, and security risks with their mitigations."
 status: "active"
-version: "0.2.0"
+version: "0.3.0"
 ---
 # Risk Register - Terminal adapter
 
 **Skill:** [plan](../../ravintio-zero/skills/ravintio-plan/SKILL.md)
 **Feature:** 0000004-terminal-adapter
-**Version:** 0.2.0
+**Version:** 0.3.0
 **Overall Risk Level:** medium
 
 ## Risks

@@ -1,16 +1,16 @@
 ---
-title: "ADR 0000003: Run fixed AppleScript files and pass values through argv"
+title: "ADR 0000005: Run fixed AppleScript files and pass values through argv"
 summary: "The terminal component embeds one AppleScript file per operation and passes every value through argv, so user text never enters script source."
 status: "proposed"
 component: "terminal"
-version: "0.2.0"
+version: "0.3.0"
 ---
-# ADR-0000003 - Run fixed AppleScript files and pass values through argv
+# ADR-0000005 - Run fixed AppleScript files and pass values through argv
 
 **Skill:** [plan](../../ravintio-zero/skills/ravintio-plan/SKILL.md)
 **Feature:** 0000004-terminal-adapter
 **Component:** terminal
-**File:** `docs/adr/0000003-fixed-applescript-files-with-argv.md`
+**File:** `docs/adr/0000005-fixed-applescript-files-with-argv.md`
 **Date:** 2026-11-23
 
 ## Context

@@ -2,7 +2,7 @@
 title: "Feature Brief - Terminal adapter"
 summary: "A terminal component that opens and closes visible Terminal.app windows through fixed AppleScript files and a private launcher script."
 status: "approved"
-version: "0.2.0"
+version: "0.3.0"
 ---
 # Feature Brief - Terminal adapter
 

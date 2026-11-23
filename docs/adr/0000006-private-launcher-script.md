@@ -1,16 +1,16 @@
 ---
-title: "ADR 0000004: Run Claude Code through a private launcher script"
+title: "ADR 0000006: Run Claude Code through a private launcher script"
 summary: "Terminal runs only a 0700 launcher script that ends in exec with every argument single-quoted."
 status: "proposed"
 component: "terminal"
-version: "0.2.0"
+version: "0.3.0"
 ---
-# ADR-0000004 - Run Claude Code through a private launcher script
+# ADR-0000006 - Run Claude Code through a private launcher script
 
 **Skill:** [plan](../../ravintio-zero/skills/ravintio-plan/SKILL.md)
 **Feature:** 0000004-terminal-adapter
 **Component:** terminal
-**File:** `docs/adr/0000004-private-launcher-script.md`
+**File:** `docs/adr/0000006-private-launcher-script.md`
 **Date:** 2026-11-23
 
 ## Context
@@ -48,7 +48,7 @@ Terminal's `do script` runs a command string in a shell. A repo name with quotes
 
 ## Related ADRs
 
-- ADR-0000003 - related-to
+- ADR-0000005 - related-to
 
 ## Supersedes
 

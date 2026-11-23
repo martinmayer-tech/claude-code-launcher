@@ -4,7 +4,7 @@
 
 **Skill:** [plan](../../ravintio-zero/skills/ravintio-plan/SKILL.md)
 **Feature:** 0000004-terminal-adapter
-**Version:** 0.2.0
+**Version:** 0.3.0
 **Status:** active
 
 ## Active Skills
