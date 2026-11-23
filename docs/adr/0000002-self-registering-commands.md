@@ -1,7 +1,7 @@
 ---
 title: "ADR 0000002: Register commands and checks from init functions"
 summary: "Each command and doctor check registers itself from its own file, so steps add a file and edit no shared list."
-status: "proposed"
+status: "accepted"
 component: "cli"
 version: "0.1.0"
 ---

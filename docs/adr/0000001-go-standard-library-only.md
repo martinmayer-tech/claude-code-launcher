@@ -1,7 +1,7 @@
 ---
 title: "ADR 0000001: Build ccl in Go with the standard library only"
 summary: "ccl uses Go and no third-party module, so supply chain risk stays low and builds stay fast."
-status: "proposed"
+status: "accepted"
 component: "cli"
 version: "0.1.0"
 ---
