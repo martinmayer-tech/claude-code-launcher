@@ -100,6 +100,8 @@ Complete: P1 (2026-11-23T01:38:20Z)
 - Done: U4 ccl repos command (code, inline, none, 2026-11-23T01:42:23Z)
 - Tests run: go gates: gofumpt clean, golangci-lint 0 issues, go test -race passes, coverage 98.6%, file gates pass (2026-11-23T01:42:23Z)
 
+Complete: P2 (2026-11-23T01:43:33Z)
+
 ### P3: Validate and Accept
 
 | Field | Value |
@@ -109,7 +111,7 @@ Complete: P1 (2026-11-23T01:38:20Z)
 | Wall clock | 23 |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
-| Agents spawned | 0 |
+| Agents spawned | 1 |
 | MCP calls | 0 |
 | Parallel task batches | 0 |
 | Notes | The agent ran the suites in clean clones in the background. |
@@ -131,11 +133,31 @@ Complete: P3 (2026-11-23T02:06:33Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-23T02:06:33Z` |
-| End | |
-| Wall clock | |
+| End | `2026-11-23T02:06:47Z` |
+| Wall clock | 1 |
 | Model tier | primary |
 | Skills loaded | ravintio-ship |
 | Agents spawned | 0 |
 | MCP calls | 0 |
 | Parallel task batches | 0 |
 | Notes | Initiative step. The merge queue sets the version and merges. |
+
+- Postmortem: plan/postmortems/2026-11-23-alias-lost-under-root.md REQ-002 (2026-11-23T02:07:05Z)
+
+Complete: P4 (2026-11-23T02:07:05Z)
+
+---
+
+## Summary (filled at ship, P4)
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | `5` |
+| Total wall clock | `32` |
+| Total agents spawned | `1` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `0` |
+| Primary tier agent calls | `1` |
+| Cheaper tier agent calls | `0` |
+| Self-corrections | `1` |
+| Phases skipped | `none` |
