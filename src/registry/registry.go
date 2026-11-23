@@ -1,0 +1,161 @@
+// Package registry owns sessions.json, the durable record of every session
+// ccl opened. Other components read and write sessions only through this API.
+package registry
+
+import (
+	"errors"
+	"fmt"
+	"os"
+	"path/filepath"
+	"sort"
+	"time"
+)
+
+// SchemaVersion is the only sessions.json schema this package reads or writes.
+const SchemaVersion = 1
+
+const (
+	fileName = "sessions.json"
+	lockName = "sessions.lock"
+)
+
+// Status is the reconciled state of a session.
+type Status string
+
+// The four statuses of a session entry.
+const (
+	StatusRunning    Status = "running"
+	StatusWindowLost Status = "window-lost"
+	StatusExited     Status = "exited"
+	StatusUnknown    Status = "unknown"
+)
+
+// Errors that callers can test with errors.Is.
+var (
+	ErrSchemaVersion  = errors.New("registry: unsupported schema version")
+	ErrExists         = errors.New("registry: session already exists")
+	ErrNotFound       = errors.New("registry: session not found")
+	ErrInvalidName    = errors.New("registry: session name is empty")
+	ErrNoWindowLister = errors.New("registry: no window lister set")
+)
+
+// Entry is the record of one session.
+type Entry struct {
+	Name      string    `json:"name"`
+	RepoPath  string    `json:"repoPath"`
+	SessionID string    `json:"sessionId"`
+	WindowID  string    `json:"windowId"`
+	TTY       string    `json:"tty"`
+	Status    Status    `json:"status"`
+	Hub       bool      `json:"hub"`
+	CreatedAt time.Time `json:"createdAt"`
+	UpdatedAt time.Time `json:"updatedAt"`
+}
+
+// Registry is a handle on one registry folder. Handles hold no cached state,
+// so any number of handles and processes can share a folder.
+type Registry struct {
+	dir          string
+	now          func() time.Time
+	windows      WindowLister
+	procs        ProcessLister
+	beforeRename func() error
+}
+
+// Option configures a Registry.
+type Option func(*Registry)
+
+// WithClock sets the clock that stamps createdAt and updatedAt.
+func WithClock(now func() time.Time) Option {
+	return func(r *Registry) { r.now = now }
+}
+
+// WithWindowLister sets the source of live Terminal windows.
+func WithWindowLister(w WindowLister) Option {
+	return func(r *Registry) { r.windows = w }
+}
+
+// WithProcessLister sets the source of processes on a tty.
+func WithProcessLister(p ProcessLister) Option {
+	return func(r *Registry) { r.procs = p }
+}
+
+// withBeforeRename injects a fault between the temp write and the rename.
+func withBeforeRename(f func() error) Option {
+	return func(r *Registry) { r.beforeRename = f }
+}
+
+// DefaultDir returns ~/Library/Application Support/ccl.
+func DefaultDir() (string, error) {
+	home, err := os.UserHomeDir()
+	if err != nil {
+		return "", err
+	}
+	return filepath.Join(home, "Library", "Application Support", "ccl"), nil
+}
+
+// Open returns a handle on dir. It touches no file until a call needs one.
+func Open(dir string, opts ...Option) *Registry {
+	r := &Registry{dir: dir, now: time.Now, procs: defaultProcessLister()}
+	for _, o := range opts {
+		o(r)
+	}
+	return r
+}
+
+// List returns every entry, sorted by name. A missing file gives an empty list.
+func (r *Registry) List() ([]Entry, error) {
+	f, err := r.read()
+	if err != nil {
+		return nil, err
+	}
+	return f.Sessions, nil
+}
+
+// Add stores a new entry. It sets the timestamps and a default status.
+func (r *Registry) Add(e Entry) error {
+	if e.Name == "" {
+		return ErrInvalidName
+	}
+	return r.change(func(f *file) (bool, error) {
+		if f.find(e.Name) >= 0 {
+			return false, fmt.Errorf("%w: %s", ErrExists, e.Name)
+		}
+		now := r.now().UTC()
+		e.CreatedAt, e.UpdatedAt = now, now
+		if e.Status == "" {
+			e.Status = StatusUnknown
+		}
+		f.Sessions = append(f.Sessions, e)
+		sort.Slice(f.Sessions, func(i, j int) bool { return f.Sessions[i].Name < f.Sessions[j].Name })
+		return true, nil
+	})
+}
+
+// Update applies fn to the entry called name. Name and createdAt stay fixed.
+func (r *Registry) Update(name string, fn func(*Entry)) error {
+	return r.change(func(f *file) (bool, error) {
+		i := f.find(name)
+		if i < 0 {
+			return false, fmt.Errorf("%w: %s", ErrNotFound, name)
+		}
+		e := f.Sessions[i]
+		fn(&e)
+		e.Name, e.CreatedAt = f.Sessions[i].Name, f.Sessions[i].CreatedAt
+		e.UpdatedAt = r.now().UTC()
+		f.Sessions[i] = e
+		return true, nil
+	})
+}
+
+// Remove deletes the entry called name.
+func (r *Registry) Remove(name string) error {
+	return r.change(func(f *file) (bool, error) {
+		i := f.find(name)
+		if i < 0 {
+			return false, fmt.Errorf("%w: %s", ErrNotFound, name)
+		}
+		f.Sessions = append(f.Sessions[:i], f.Sessions[i+1:]...)
+		return true, nil
+	})
+}

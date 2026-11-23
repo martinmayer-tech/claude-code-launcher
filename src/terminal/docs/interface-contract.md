@@ -1,0 +1,45 @@
+# Interface contract: terminal
+
+## Go API
+
+| Name | Use |
+|------|-----|
+| `Terminal` | The interface with `Open` and `Close`. |
+| `Open(ctx, OpenRequest) (Window, error)` | Write a launcher, open a window, and return its id, tty, title, and launcher path. |
+| `Close(ctx, Window) error` | Close the window by id and remove its launcher. |
+| `AppleScript{Dir, Runner, Timeout, NewID}` | The real adapter. `Dir` is required. |
+| `Fake{Dir, NewID}` | An in-memory Terminal that writes real launchers and opens no window. |
+| `Title(name, uuid)` | Build `ccl:{name}:{uuid}`. |
+| `NewUUID()` | Return a random version 4 UUID. |
+
+## OpenRequest
+
+| Field | Meaning |
+|-------|---------|
+| `Name` | The window name, 1 to 255 characters, with no control character. |
+| `Dir` | The working folder. The launcher changes into it. |
+| `Command` | The program that the launcher runs with `exec`. |
+| `Args` | The arguments of `Command`. Each reaches it as one argument. |
+
+## Errors
+
+| Error | Cause |
+|-------|-------|
+| `ErrInvalid` | A bad request, a bad window id, or a launcher folder that others can access. |
+| `ErrTimeout` | A call outlived its timeout. The default is 15 seconds. |
+| `ErrPermission` | AppleScript error -1743. The message names the Automation setting. |
+| `ErrWindowNotFound` | The window does not exist. Close returns it for AppleScript error -1728. |
+
+A cancelled caller context returns `context.Canceled`. Any other failure returns the script name, the exit status, and the osascript message.
+
+## Files
+
+| Path | Mode | Holds |
+|------|------|-------|
+| `{Dir}` | `0700` | The launcher folder |
+| `{Dir}/launcher-{uuid}.sh` | `0700` | One launcher per window. `Close` removes it. |
+| `{Dir}/open.applescript`, `{Dir}/close.applescript` | `0600` | Copies of the embedded scripts. |
+
+## Process call
+
+`/usr/bin/osascript {Dir}/open.applescript {launcher} {title}` and `/usr/bin/osascript {Dir}/close.applescript {window id}`. No shell runs. No script holds a caller value.
