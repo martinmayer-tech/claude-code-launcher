@@ -1,0 +1,80 @@
+package terminal
+
+import (
+	"context"
+	"fmt"
+	"sort"
+	"strconv"
+	"sync"
+)
+
+// Fake is an in-memory Terminal for tests. It opens no window. It writes a
+// real launcher script, so tests can run it.
+type Fake struct {
+	// Dir is the launcher folder.
+	Dir string
+	// NewID returns the uuid of a window. It defaults to NewUUID.
+	NewID func() string
+
+	mu      sync.Mutex
+	next    int
+	windows map[string]Window
+}
+
+// Open records a window and writes its launcher.
+func (f *Fake) Open(_ context.Context, req OpenRequest) (Window, error) {
+	if err := validate(req); err != nil {
+		return Window{}, err
+	}
+	newID := f.NewID
+	if newID == nil {
+		newID = NewUUID
+	}
+	uuid := newID()
+	launcher, err := writeLauncher(f.Dir, uuid, req)
+	if err != nil {
+		return Window{}, err
+	}
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	f.next++
+	w := Window{
+		ID:       strconv.Itoa(f.next),
+		TTY:      fmt.Sprintf("/dev/ttys%03d", f.next),
+		Title:    Title(req.Name, uuid),
+		Launcher: launcher,
+	}
+	if f.windows == nil {
+		f.windows = map[string]Window{}
+	}
+	f.windows[w.ID] = w
+	return w, nil
+}
+
+// Close forgets the window and removes its launcher.
+func (f *Fake) Close(_ context.Context, w Window) error {
+	f.mu.Lock()
+	known, ok := f.windows[w.ID]
+	delete(f.windows, w.ID)
+	f.mu.Unlock()
+	if !ok {
+		return fmt.Errorf("%w: window %s", ErrWindowNotFound, w.ID)
+	}
+	return removeLauncher(known.Launcher)
+}
+
+// Windows lists the open windows, ordered by id.
+func (f *Fake) Windows() []Window {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	out := make([]Window, 0, len(f.windows))
+	for _, w := range f.windows {
+		out = append(out, w)
+	}
+	sort.Slice(out, func(i, j int) bool {
+		a, _ := strconv.Atoi(out[i].ID)
+		b, _ := strconv.Atoi(out[j].ID)
+		return a < b
+	})
+	return out
+}
