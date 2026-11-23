@@ -114,7 +114,7 @@ Complete: P2 (2026-11-22T22:26:19Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-22T22:26:19Z` |
-| End | `2026-11-23T00:52:09Z` | |
+| End | `2026-11-23T00:52:09Z` |
 | Wall clock | `146` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
@@ -129,3 +129,35 @@ Complete: P2 (2026-11-22T22:26:19Z)
 - Deviation: the pack suite did not finish in 500 seconds. The partial run showed 1 failure unrelated to this step.
 
 Complete: P3 (2026-11-23T00:52:09Z)
+
+---
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-23T00:52:09Z` |
+| End | `2026-11-23T00:52:52Z` |
+| Wall clock | `3` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | none |
+
+Complete: P4 (2026-11-23T00:52:52Z)
+
+## Summary (filled at ship, P4)
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | `5` |
+| Total wall clock | `167` |
+| Total agents spawned | `0` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `0` |
+| Primary tier agent calls | `0` |
+| Cheaper tier agent calls | `0` |
+| Self-corrections | `3` |
+| Phases skipped | `none` |
