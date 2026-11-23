@@ -48,7 +48,7 @@
 - Deferred: a real `claude --resume` run needs a login and an Automation grant and stays human-verified. Alias resolution of `{repo}` waits for step 4.
 
 ## Assumptions
-- Conversation records carry `cwd` and `sessionId`, and a `-p` run has `entrypoint` `sdk-cli` - impact if wrong: the reader lists a `-p` run or skips a session. The unknown-record rule keeps the list working.
+- Conversation records carry `cwd` and `sessionId`. A `-p` run has `entrypoint` `sdk-cli`. If wrong, the reader lists a `-p` run or skips a session. The unknown-record rule keeps the list working.
 - `claude --resume {id}` finds a session from the folder it starts in - impact if wrong: the human-run check fails and the step records it.
 - `{repo}` is a folder path in this step - impact if wrong: step 4 swaps the resolver through one function, with no change to the reader.
 
