@@ -26,8 +26,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-23T01:34:56Z` |
-| End | `pending` |
-| Wall clock | `pending` |
+| End | `2026-11-23T01:36:52Z` |
+| Wall clock | `1` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | 0 |
@@ -47,3 +47,24 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Scope Lock (error path): hostile names, timeouts, error -1743, and a missing window each return a distinct error [source: draft-accepted (initiative)]
 - Scope Lock (cross-session continuity): the adapter keeps no state, and an interrupted open leaves at most one launcher file [source: draft-accepted (initiative)]
 - Scope Lock complete. All four scenario paths captured.
+- Baseline: the clean-clone pack suite started in the background at P0. Its result lands in baseline-failures.md.
+
+Complete: P0 (2026-11-23T01:36:52Z)
+
+---
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-23T01:36:52Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | none |
+
+- ADR ids 0000003 and 0000004 reserved from docs/adr/.next-id
