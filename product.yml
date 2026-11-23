@@ -10,3 +10,5 @@ components:
     path: "src/cli/component.yml"
   - id: "terminal"
     path: "src/terminal/component.yml"
+  - id: "resume"
+    path: "src/resume/component.yml"

@@ -20,4 +20,5 @@ The `cli` component provides the `ccl` entry point. It parses the global flags, 
 |------|-------|
 | `src/cli/cli.go` | Registry, dispatch, output, and exit codes |
 | `src/cli/doctor.go` | The check registry and `ccl doctor` |
+| `src/cli/resume.go` | The `ccl resume` command. It wires the real terminal, registry, and process list. |
 | `src/cli/cmd/ccl/main.go` | The `main` function |

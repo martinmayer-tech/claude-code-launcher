@@ -1,7 +1,7 @@
 ---
 title: "ADR 0000008: Retry a failed resume once with --settings"
 summary: "A resume that exits within 10 seconds retries once with remoteControlAtStartup in --settings, then fails."
-status: "proposed"
+status: "accepted"
 component: "resume"
 version: "0.4.0"
 ---

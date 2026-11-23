@@ -3,11 +3,11 @@
 > Living document. Reflects current system state. Updated after every pipeline run.
 > Do not archive this file. Update it in place.
 
-Last updated: 0000004-terminal-adapter
+Last updated: 0000014-resume-session
 
 ## System Summary
 
-`ccl` is a macOS command-line tool written in Go. It will open, close, resume, and update visible Claude Code sessions. Today it holds the entry point, the command registry, the doctor skeleton, the session registry, and the terminal adapter.
+`ccl` is a macOS command-line tool written in Go. It will open, close, resume, and update visible Claude Code sessions. Today it holds the entry point, the command registry, the doctor skeleton, the session registry, the terminal adapter, and the resume component.
 
 ## Components
 
@@ -16,6 +16,7 @@ Last updated: 0000004-terminal-adapter
 | cli | component-pack | The `ccl` entry point, command registry, output helpers, and doctor check registry | active |
 | registry | component-pack | The owner of `sessions.json`, with safe writes and reconciliation | active |
 | terminal | component-pack | Opens and closes Terminal windows, writes launcher scripts, and offers a fake | active |
+| resume | component-pack | Reads transcripts, lists past sessions, and reopens one with Remote Control | active |
 
 ## Communication Patterns
 
@@ -30,6 +31,10 @@ flowchart LR
     T --> TF[fake]
     A -->|osascript file argv| W[Terminal.app]
     A -->|writes| L[launcher script]
+    C -->|resume| Q[resume logic]
+    Q --> T
+    Q --> S
+    Q -->|reads| J[(transcripts)]
 ```
 
 ## Data Ownership
@@ -38,6 +43,7 @@ flowchart LR
 |------------|-------|-----------|
 | `~/Library/Application Support/ccl/sessions.json` | registry | none. Other components use the registry API. |
 | Launcher script files | terminal | none |
+| `~/.claude/projects/` transcripts | Claude Code (external) | resume reads only |
 
 ## External Dependencies
 
@@ -53,3 +59,5 @@ flowchart LR
 - ADR-0000004: The registry writes through a temp file under an `flock` lock, so a crash keeps the old file.
 - ADR-0000005: The terminal component runs fixed AppleScript files and passes every value through `argv`.
 - ADR-0000006: Terminal runs only a private `0700` launcher script that quotes every value.
+- ADR-0000007: The resume reader takes the head and tail of each transcript and the folder from the records.
+- ADR-0000008: A resume that exits within 10 seconds retries once with `--settings`, then fails.

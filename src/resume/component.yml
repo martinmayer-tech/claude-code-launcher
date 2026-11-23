@@ -73,11 +73,14 @@ risk:
 
 quality:
   testCoverage:
-    unit: 0
+    unit: 93
     integration: 0
     e2e: 0
   techDebt: []
-  quirks: []
+  quirks:
+    - "Component schema has no library input type, so the manifest uses http. See docs/quirks.md."
+    - "No agent has run a real claude --resume. The human records it."
+    - "A healthy resume waits 10 seconds before it reports success."
 
 pipeline:
   templateVersion: "1.0.0"

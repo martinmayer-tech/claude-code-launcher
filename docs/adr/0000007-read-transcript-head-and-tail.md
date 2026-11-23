@@ -1,7 +1,7 @@
 ---
 title: "ADR 0000007: Read only the head and tail of a transcript"
 summary: "The reader takes the folder from the records and the title from the first and last 64 KiB of each file."
-status: "proposed"
+status: "accepted"
 component: "resume"
 version: "0.4.0"
 ---
