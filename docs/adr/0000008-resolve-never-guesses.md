@@ -1,16 +1,16 @@
 ---
-title: "ADR 0000004: Name resolution never guesses"
+title: "ADR 0000008: Name resolution never guesses"
 summary: "A name resolves by exact match, then by unique prefix. Any other result fails and names the candidates."
 status: "proposed"
 component: "repos"
 version: "0.2.0"
 ---
-# ADR-0000004 - Name resolution never guesses
+# ADR-0000008 - Name resolution never guesses
 
 **Skill:** [plan](../../ravintio-zero/skills/ravintio-plan/SKILL.md)
 **Feature:** 0000008-repo-catalogue
 **Component:** repos
-**File:** `docs/adr/0000004-resolve-never-guesses.md`
+**File:** `docs/adr/0000008-resolve-never-guesses.md`
 **Date:** 2026-11-23
 
 ## Context
@@ -50,7 +50,7 @@ The phone user types a short name. A wrong match opens Claude Code in the wrong 
 
 ## Related ADRs
 
-- ADR-0000003 - related-to
+- ADR-0000007 - related-to
 
 ## Supersedes
 

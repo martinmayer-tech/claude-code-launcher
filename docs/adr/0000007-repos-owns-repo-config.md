@@ -1,16 +1,16 @@
 ---
-title: "ADR 0000003: The repos component owns the repo config"
+title: "ADR 0000007: The repos component owns the repo config"
 summary: "The repos component owns ~/.ccl/repos.json, and the cli component calls it through a Go package API."
 status: "proposed"
 component: "repos"
 version: "0.2.0"
 ---
-# ADR-0000003 - The repos component owns the repo config
+# ADR-0000007 - The repos component owns the repo config
 
 **Skill:** [plan](../../ravintio-zero/skills/ravintio-plan/SKILL.md)
 **Feature:** 0000008-repo-catalogue
 **Component:** repos
-**File:** `docs/adr/0000003-repos-owns-repo-config.md`
+**File:** `docs/adr/0000007-repos-owns-repo-config.md`
 **Date:** 2026-11-23
 
 ## Context

@@ -53,8 +53,8 @@ flowchart LR
 
 - ADR-0000001: Go with the standard library only, so `go.mod` holds no `require` line.
 - ADR-0000002: Commands and checks register from `init`, so a step adds a file and edits no shared list.
-- ADR-0000003: The `repos` component owns the repo config, and `cli` calls it through a Go API.
-- ADR-0000004: Name resolution takes an exact name, then a unique prefix, and never guesses.
+- ADR-0000007: The `repos` component owns the repo config, and `cli` calls it through a Go API.
+- ADR-0000008: Name resolution takes an exact name, then a unique prefix, and never guesses.
 - ADR-0000003: The `registry` component owns `sessions.json`, and every other component uses its API.
 - ADR-0000004: The registry writes through a temp file under an `flock` lock, so a crash keeps the old file.
 - ADR-0000005: The terminal component runs fixed AppleScript files and passes every value through `argv`.
