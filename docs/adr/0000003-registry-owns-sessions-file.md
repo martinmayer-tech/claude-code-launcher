@@ -1,7 +1,7 @@
 ---
 title: "ADR 0000003: The registry component owns sessions.json"
 summary: "One component owns the session file, and every other component reads and writes through its API."
-status: "proposed"
+status: "accepted"
 component: "registry"
 version: "0.2.0"
 ---

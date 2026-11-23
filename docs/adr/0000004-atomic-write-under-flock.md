@@ -1,7 +1,7 @@
 ---
 title: "ADR 0000004: Write sessions.json through a temp file under an flock lock"
 summary: "Each change locks a separate lock file, writes a temp file, and renames it over the session file."
-status: "proposed"
+status: "accepted"
 component: "registry"
 version: "0.2.0"
 ---
