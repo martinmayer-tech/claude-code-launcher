@@ -54,3 +54,26 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 Complete: P0 (2026-11-23T01:35:42Z)
 
 ---
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-23T01:36:23Z` |
+| End | `2026-11-23T01:37:42Z` |
+| Wall clock | `1` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | none |
+
+- ADR ids 0000003 and 0000004 reserved from docs/adr/.next-id
+- Plan artifacts: 4 requirements, scope, risks, glossary, story map, execution plan, 2 ADRs, registry manifest, data contract
+- Schema change approved (initiative chart): src/registry/docs/migrations/proposed-initial-sessions-file.md
+- consistency-check: clean. human-settings-check: none.
+
+Complete: P1 (2026-11-23T01:37:42Z)
+
+---
