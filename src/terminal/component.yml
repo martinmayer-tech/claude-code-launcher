@@ -1,0 +1,93 @@
+# RAVINTIO Component Manifest
+id: "terminal"
+name: "Terminal adapter"
+feature: "0000004-terminal-adapter"
+version: "0.2.0"
+status: "active"
+type: "component-pack"
+domain: "session-launching"
+summary: "Opens and closes visible Terminal.app windows through fixed AppleScript files and a private launcher script, and offers a fake for tests."
+systemContext: "Later steps open and close sessions through the Terminal interface. The component calls only /usr/bin/osascript and keeps no session state."
+
+responsibilities:
+  - "Open a Terminal window that runs a launcher script, and return the window id, the tab tty, and the title"
+  - "Close a window by id with saving no"
+  - "Write each launcher script with mode 0700 and quote every argument"
+  - "Time out each call and map osascript errors to named errors"
+  - "Offer a fake Terminal and one contract suite"
+
+exceptions:
+  - "Must not build AppleScript source from user text"
+  - "Must not hold session, registry, or repo state"
+  - "Must not link a third-party Go module"
+
+stack:
+  language: "go"
+  runtime: "go"
+  frontend: "none"
+  styling: "none"
+  componentLibrary: "none"
+  database: "none"
+  orm: "none"
+  testing: "go-test"
+  iac: "none"
+  cloud: "none"
+  compute: "none"
+  ci: "github-actions"
+
+contract:
+  apiSpec: "none"
+  inputs:
+    - name: "Terminal.Open and Terminal.Close"
+      type: "http"
+      description: "Go interface calls. The type field reads http because the schema has no library value."
+  outputs:
+    - name: "Window and errors"
+      type: "http"
+      description: "A Window with the id, tty, title, and launcher path, or one of ErrInvalid, ErrTimeout, ErrPermission, ErrWindowNotFound."
+  consumedBy: []
+  consumes: []
+  breakingChangePolicy: "requires-adr"
+
+data:
+  ownsData: false
+  dataContract: "none"
+  tables: []
+  schemaVersion: "0.0.0"
+  migrationPath: "src/terminal/docs/migrations/"
+
+scope:
+  inScope:
+    - "The Terminal interface, the AppleScript adapter, the launcher writer, the fake, and the contract suite"
+  outOfScope:
+    - "Any ccl command, session state, and other terminal emulators"
+  deferred:
+    - "The real-window contract run needs an Automation grant and stays human-verified"
+
+risk:
+  level: "medium"
+  items:
+    - "R-001: a name breaks the launcher quoting"
+    - "R-003: real Terminal differs from the fake"
+
+quality:
+  testCoverage:
+    unit: 0
+    integration: 0
+    e2e: 0
+  techDebt: []
+  quirks: []
+
+pipeline:
+  templateVersion: "1.0.0"
+  featureMode: "iterative"
+  domainKnowledgePath: "plan/current"
+
+metadata:
+  createdAt: "2026-11-23T01:38:00Z"
+  updatedAt: "2026-11-23T01:38:00Z"
+  createdBy: "agent"
+  lastModifiedBy: "agent"
+  skill: "ravintio-plan"
+  tool: "claude-code"
+  model: "claude-sonnet-5-5"
