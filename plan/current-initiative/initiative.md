@@ -11,7 +11,7 @@ status: "active"
 
 **Status:** active
 
-**Position:** 1
+**Position:** 2
 
 **Speed:** standard
 
@@ -133,7 +133,7 @@ status: "active"
 
 | Step | Feature id | Title | Backlog entries | Bump | Version | Status | Lane | After |
 |------|------------|-------|-----------------|------|---------|--------|------|-------|
-| 1 | 0000002-scaffold-and-gates | Scaffold and quality gates | 0000003 | minor |  | pending | core |  |
+| 1 | 0000002-scaffold-and-gates | Scaffold and quality gates | 0000003 | minor | 0.1.0 | merged | core | |
 | 2 | 0000004-terminal-adapter | Terminal adapter | 0000005 | minor |  | pending | terminal | 1 |
 | 3 | 0000006-session-registry | Session registry | 0000007 | minor |  | pending | registry | 1 |
 | 4 | 0000008-repo-catalogue | Repo catalogue | 0000009 | minor |  | pending | repos | 1 |
@@ -152,3 +152,4 @@ The merge queue adds one row for each step it merges. See the merge queue sectio
 
 | Step | PR | Merge commit | Version | Merged at |
 |------|----|--------------|---------|-----------|
+| 1 | #2 | tag v0.1.0 | 0.1.0 | 2026-11-23T01:33:03Z |

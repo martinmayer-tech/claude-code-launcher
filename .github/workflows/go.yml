@@ -1,0 +1,54 @@
+name: Go quality gates
+
+on:
+  pull_request:
+    types: [ opened, synchronize, reopened ]
+    branches: [ main, master, 'initiative/**' ]
+  push:
+    branches: [ main, master, 'initiative/**' ]
+
+permissions:
+  contents: read
+
+jobs:
+  gates:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+
+      - name: Install the dev tools
+        run: |
+          go install mvdan.cc/gofumpt@v0.12.0
+          go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.15.0
+          go install golang.org/x/vuln/cmd/govulncheck@v1.10.0
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+
+      - name: Check formatting with gofumpt
+        run: |
+          UNFORMATTED=$(gofumpt -l .)
+          if [ -n "$UNFORMATTED" ]; then
+            echo "::error title=gofumpt::These files need formatting:"
+            echo "$UNFORMATTED"
+            exit 1
+          fi
+
+      - name: Lint with golangci-lint
+        run: golangci-lint run ./...
+
+      - name: Scan for vulnerabilities with govulncheck
+        run: govulncheck ./...
+
+      - name: Test with the race detector
+        run: go test -race -coverprofile=cover.out ./...
+
+      - name: Gate on 80% statement coverage
+        run: go tool cover -func=cover.out | bash scripts/coverage-gate.sh 80
+
+      - name: Lint plist and AppleScript files
+        run: bash scripts/file-gates.sh .
