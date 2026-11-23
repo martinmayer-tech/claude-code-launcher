@@ -18,7 +18,8 @@ As a maintainer, I run one suite against the fake and the real Terminal, so that
 ## Functional Requirements
 - One contract function takes a `Terminal` factory and checks open, title, tty, launcher file, close, and a second close.
 - A test runs the suite against the fake in every run.
-- A test runs the suite against the AppleScript adapter only when `CCL_E2E=1`. Otherwise it skips and says why.
+- A test runs the suite against the AppleScript adapter with an emulated Terminal runner in every run.
+- A test runs the suite against the AppleScript adapter with real Terminal only when `CCL_E2E=1`. Otherwise it skips and says why.
 - The real run closes every window it opens, also after a failure.
 - The human records the real run result. The test report states it as human-verified.
 
@@ -32,9 +33,9 @@ As a maintainer, I run one suite against the fake and the real Terminal, so that
   - When `go test` runs
   - Then the real-Terminal test skips and names `CCL_E2E=1`
 - [ ] AC-3: Hostile name through the contract
-  - Given a repo name with quotes, spaces, `$()`, and backticks
-  - When the suite opens a window with it
-  - Then the launcher holds the name as one quoted argument and the open call succeeds
+  - Given a repo name and a working folder with quotes, spaces, `$()`, and backticks
+  - When the suite opens a window with them
+  - Then the title holds the name unchanged, the launcher quotes the folder as one word, and the open call succeeds
 
 ## Dependencies
 - REQ-001
