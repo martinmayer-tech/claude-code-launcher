@@ -87,7 +87,7 @@ flowchart LR
 
 | Unit | Depends on | Writes | Batch | Sequential reason | Shared resources |
 |------|-----------|--------|-------|-------------------|------------------|
-| U1 | none | src/terminal/ (types, fake, launcher, tests) | 1 | none | none |
+| U1 | none | src/terminal/ (types, fake, launcher, tests) | 1 | Every later unit uses its types and launcher writer. | none |
 | U2 | U1 | src/terminal/ (adapter, scripts, tests) | 2 | The adapter uses the types and the launcher writer from U1. | none |
 | U3 | U2 | src/terminal/ (contract suite) | 3 | The suite runs the fake and the adapter. | none |
 | U4 | U3 | docs/, src/terminal/component.yml, src/terminal/docs/ | 4 | The manifest and docs describe the finished code. | none |
