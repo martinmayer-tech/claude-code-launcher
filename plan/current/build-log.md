@@ -26,8 +26,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-23T01:34:51Z` |
-| End | |
-| Wall clock | |
+| End | `2026-11-23T01:36:06Z` |
+| Wall clock | 2 |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | 0 |
@@ -43,3 +43,19 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Backlog entry 0000009 pulled in, and its folder deleted with the brief.
 - Scope Lock Challenge: happy, first-run, sad, and continuity paths are in the brief. [source: draft-accepted (initiative)]
 - Design confirmed: draft-accepted (initiative)
+
+Complete: P0 (2026-11-23T01:36:06Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-23T01:36:06Z` |
+| End | |
+| Wall clock | |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | Artifacts written inline. |
