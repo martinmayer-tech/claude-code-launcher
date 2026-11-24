@@ -70,8 +70,8 @@ Complete: P1 (2026-11-24T09:26:24Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-24T09:27:16Z` |
-| End | `` |
-| Wall clock | |
+| End | `2026-11-24T09:35:31Z` |
+| Wall clock | 12 |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | 0 |
@@ -95,3 +95,19 @@ Complete: P1 (2026-11-24T09:26:24Z)
 - Deviation: the hub Bash probe waits up to 120 seconds, not 30, because a model runs the command. REQ-004 and ADR-0000017 say so.
 - Deviation: the units ran the TDD loop in the main context and dispatched no subagent.
 - Real check: pmset and defaults output on this Mac match the parsers. `claude --help` lists `--remote-control`. The three probes need the human's Mac and stay pending.
+
+Complete: P2 (2026-11-24T09:35:31Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-24T09:35:31Z` |
+| End | `` |
+| Wall clock | |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | Initiative 0000001 step 12. |
