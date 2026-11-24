@@ -1,6 +1,6 @@
 # Interface contract: lifecycle
 
-The package path is `github.com/martinmayer-tech/claude-code-launcher/src/lifecycle`. The commands live in `src/cli/snapshot.go` and `src/cli/restore.go`.
+The package path is `github.com/martinmayer-tech/claude-code-launcher/src/lifecycle`. The commands live in `src/cli/snapshot.go`, `src/cli/restore.go`, and `src/cli/update.go`.
 
 ## Command line
 
@@ -8,24 +8,36 @@ The package path is `github.com/martinmayer-tech/claude-code-launcher/src/lifecy
 |------|--------|
 | `ccl snapshot` | Records the running sessions except the hub, closes them, and prints each state. Exit 1 if any close failed. |
 | `ccl snapshot --json` | Prints `{"phase","idle","sessions":[{"name","state","detail"}]}`. |
-| `ccl restore` | Closes any session still pending, reopens each closed session once, and prints each state. Prints `No job is waiting.` and exits 0 when no job is open. |
+| `ccl restore` | Closes any session still pending, reopens each closed session once with the hub last, and prints each state. Prints `No job is waiting.` and exits 0 when no job is open. |
 | `ccl restore --json` | Prints the same shape as `ccl snapshot --json`. |
+| `ccl update` | Starts the update job in launchd, prints the job id and the status file path, and returns. |
+| `ccl restart` | Starts the same job with no upgrade. |
+| `ccl update --json`, `ccl restart --json` | Print `{"id","kind"}`. |
+| `ccl job-run {update or restart} {id}` | Hidden. The plist calls it. It runs the job, writes `update.json`, and runs `launchctl bootout`. |
 
 | Exit code | Cause |
 |-----------|-------|
 | 0 | The command finished, or no job was waiting. |
-| 1 | A close failed in `ccl snapshot`, the job stayed open in `ccl restore`, a job is open, another job holds the lock, or a system call failed. |
-| 2 | An argument to either command. |
+| 1 | A close failed in `ccl snapshot`, the job stayed open, a job is open, another job holds the lock, `launchctl` failed, or a system call failed. |
+| 2 | An argument to `snapshot`, `restore`, `update`, or `restart`, or a bad argument to `job-run`. |
 
 ## Go API
 
 | Name | Use |
 |------|-----|
-| `Job{Dir, Registry, Closer, Reopener, Alive, PID, Now, RepoExists}` | The job. The first four fields are required. The others default to a signal 0 probe, `os.Getpid`, `time.Now`, and `os.Stat`. |
-| `Snapshot(ctx) (Report, error)` | Records, writes `snapshotted`, and closes. Refuses with `ErrJobOpen` while a job is open. |
+| `Job{Dir, Registry, Closer, Reopener, Alive, PID, Now, RepoExists, IncludeHub}` | The job. The first four fields are required. The others default to a signal 0 probe, `os.Getpid`, `time.Now`, `os.Stat`, and false. |
+| `Snapshot(ctx) (Report, error)` | Records, writes `snapshotted`, and closes. Refuses with `ErrJobOpen` while a job is open. Records the hub when `IncludeHub` is set. |
 | `Restore(ctx) (Report, error)` | Finishes the open job. Returns an idle report when none is open. |
-| `Run(ctx) (Report, error)` | Takes a snapshot, then restores, under one lock. Step 9 calls it. |
+| `Run(ctx) (Report, error)` | Takes a snapshot, then restores, under one lock. |
 | `Report{Phase, Sessions, Idle}` | The result. `Count(state)` counts the sessions in a state. |
+| `Launcher{Dir, Exe, UID, Home, Path, Runner, Rand, Now}` | Writes the plist and runs `launchctl bootstrap`. |
+| `Launcher.Start(ctx, kind) (string, error)` | Returns the job id. Refuses with `ErrJobOpen` while a job is open. |
+| `Bootout(ctx, runner, uid, id)` | Runs `launchctl bootout` and ignores a failure. |
+| `Updater{Job, Runner, Timeout, BrewPath, ClaudePath, Exists, LookPath, Now, Log}` | Runs the snapshot, the upgrade, and the restore. |
+| `Updater.Run(ctx, kind, id) (Status, error)` | Writes `update.json` before the first step and after the last. Returns `ErrSessionsOpen` when a session stays closed. |
+| `ReadStatus(dir) (Status, bool, error)` | Reads `update.json`. |
+| `Runner`, `Cmd`, `ExecRunner` | The process call. `ExecRunner` runs a process in its own group and stops the group when the context ends. |
+| `ValidID(s) bool` | Checks for 16 lowercase hex digits. |
 
 `Closer` fits `*sessions.Closer`. `Reopener` fits `*resume.Resumer`. `Registry` fits `*registry.Registry`.
 
@@ -47,6 +59,17 @@ The package path is `github.com/martinmayer-tech/claude-code-launcher/src/lifecy
 | `reopen-failed` | The reopen failed. The next restore retries it. |
 | `skipped` | The repo folder is missing. |
 
+## Outcomes
+
+| Outcome | Meaning |
+|---------|---------|
+| `upgraded` | `brew upgrade` exited 0 and the version changed. |
+| `unchanged` | `brew upgrade` exited 0 and the version stayed the same. |
+| `failed` | `brew upgrade` exited non-zero, or the job could not start. |
+| `timeout` | `brew upgrade` ran past the limit. The runner stopped its process group. |
+| `not-installed` | Neither `claude-code@latest` nor `claude-code` shows in `brew list --cask`, or brew is missing. |
+| `restarted` | A restart job ran with no upgrade. |
+
 ## Errors
 
-`ErrJobOpen`, `ErrLocked`, and `ErrSchemaVersion`. Test them with `errors.Is`. Errors from `sessions`, `resume`, and `registry` pass through unchanged.
+`ErrJobOpen`, `ErrLocked`, `ErrSchemaVersion`, and `ErrSessionsOpen`. Test them with `errors.Is`. Errors from `sessions`, `resume`, and `registry` pass through unchanged.
