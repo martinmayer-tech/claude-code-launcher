@@ -41,7 +41,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Queue: the one item, resume-uses-repo-names, names step 5. Step 10 acts on no item.
 - Migration: none pending.
 - Backlog entry 0000021 pulled in, and its folder deleted with the brief.
-- Baseline: recorded after the clean-clone run (see the baseline commit).
+- Baseline: 58 failing suites on the base commit, recorded in baseline-failures.md.
 - Scope Lock Challenge: happy, first-run, sad, and continuity paths are in the brief. [source: draft-accepted (initiative)]
 - Design confirmed: draft-accepted (initiative)
 
@@ -106,12 +106,34 @@ Complete: P2 (2026-11-24T01:13:36Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-24T01:13:36Z` |
-| End | |
-| Wall clock | |
+| End | `2026-11-24T01:43:39Z` |
+| Wall clock | 31 |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
 | Agents spawned | 0 |
 | MCP calls | 0 |
 | Parallel task batches | 0 |
-| Notes | none |
+| Notes | The agent ran the pack suites in two clean clones in the background. OS gap: local macos, CI ubuntu. |
+
+- Tests run: full suite: 58 failed suites in a clean clone of HEAD, all inherited, 0 new (2026-11-24T01:43:39Z)
+- Tests run: baseline on 08d8a99: 58 failing suites, recorded in baseline-failures.md (2026-11-24T01:43:39Z)
+- Docs edit pass: 1 cycle, prose-check run on the changed docs (2026-11-24T01:43:39Z)
+- Security review: 0 critical or high findings (2026-11-24T01:43:39Z)
+- Execution verification: every criterion verified except the real-window run, the close --all prompt check, and the macOS CI job (2026-11-24T01:43:39Z)
+
+Complete: P3 (2026-11-24T01:43:39Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-24T01:43:39Z` |
+| End | |
+| Wall clock | |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | Initiative step. The merge queue sets the version and merges. |
 
