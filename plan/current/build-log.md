@@ -103,10 +103,32 @@ Complete: P2 (2026-11-24T09:35:31Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-24T09:35:31Z` |
+| End | `2026-11-24T09:58:28Z` |
+| Wall clock | 35 |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | Initiative 0000001 step 12. |
+
+- OS gap: local macos, CI ubuntu
+- Tests run: full suite: 58 inherited failed suites, 0 new (2026-11-24T09:58:28Z)
+- Skipped: docs edit subagent. prose-check.mjs check exits 0 for the 23 changed docs. The agent dispatched no subagent for the pass.
+- Security: 0 critical or high findings.
+- Execution: 11 criteria verified, 3 not-verifiable. The human runs the three real-Mac checks.
+
+Complete: P3 (2026-11-24T09:58:28Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-24T09:58:28Z` |
 | End | `` |
 | Wall clock | |
 | Model tier | primary |
-| Skills loaded | ravintio-validate-and-accept |
+| Skills loaded | ravintio-ship |
 | Agents spawned | 0 |
 | MCP calls | 0 |
 | Parallel task batches | 0 |
