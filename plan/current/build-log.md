@@ -60,3 +60,9 @@ Complete: P0 (2026-11-24T01:50:35Z)
 | MCP calls | 0 |
 | Parallel task batches | 0 |
 | Notes | Artifacts written inline. One ADR, 0000012, for the job file and the exactly-once reopen. |
+
+- Schema change approved (initiative chart): src/lifecycle/docs/migrations/proposed-initial-job-file.md
+- Tests run: none (plan phase)
+- Consistency check: clean (2026-11-24T01:52:14Z)
+
+Complete: P1 (2026-11-24T01:52:14Z)
