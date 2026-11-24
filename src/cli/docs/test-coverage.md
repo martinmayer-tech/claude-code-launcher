@@ -7,6 +7,9 @@ Statement coverage of the package is 91.1%. The gate fails below 80%.
 | REQ-001 | `TestReq001VersionJSON`, `TestReq001VersionText` |
 | REQ-002 | `TestReq002*` in `cli_test.go` |
 | REQ-003 | `TestReq003*` in `doctor_test.go` |
+| Step 12 REQ-003 | `TestReq003*` in `doctor_levels_test.go` and `doctor_checks_test.go` |
+| Step 12 REQ-001, REQ-002, REQ-004 | `TestReq001*`, `TestReq002*`, and `TestReq004*` in `install_test.go` |
+| Step 12 REQ-005 | `TestReq005*` in `guide_test.go` |
 | REQ-004 | `TestReq004*` in `gates_test.go` |
 | `ccl repos` | `TestReq001Repos*`, `TestReq002Repos*`, and `TestReq003Repos*` in `repos_test.go` |
 | `ccl open` | `TestReq001Open*` and `TestReq002Open*` in `open_test.go` |

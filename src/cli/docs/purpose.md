@@ -6,6 +6,9 @@ The `cli` component provides the `ccl` entry point. It parses the global flags, 
 
 - Parse `--version`, `--help`, and `--json`.
 - Hold the command registry and the doctor check registry.
+- Report each doctor check as `ok`, `warn`, or `fail`, with a fix (ADR-0000018).
+- Run the doctor checks for Claude Code, auth, Remote Control, sleep, window restore, and the install.
+- Run `ccl install`, `ccl uninstall`, and the hidden `ccl probe` through the `install` component.
 - Print results through `Context.Print`.
 - Keep a hidden command out of the help.
 
@@ -20,7 +23,9 @@ The `cli` component provides the `ccl` entry point. It parses the global flags, 
 | Path | Holds |
 |------|-------|
 | `src/cli/cli.go` | Registry, dispatch, output, and exit codes |
-| `src/cli/doctor.go` | The check registry and `ccl doctor` |
+| `src/cli/doctor.go` | The check registry, the levels, and `ccl doctor` |
+| `src/cli/doctor_checks.go` | The system checks and the probe checks |
+| `src/cli/install.go` | `ccl install`, `ccl uninstall`, and `ccl probe`, which wire the real home, launchd, and Terminal |
 | `src/cli/resume.go` | The `ccl resume` command. It wires the real terminal, registry, and process list. |
 | `src/cli/repos.go` | `ccl repos`, which calls the `repos` component |
 | `src/cli/list.go` | `ccl list`, which reconciles the registry and prints each entry |
