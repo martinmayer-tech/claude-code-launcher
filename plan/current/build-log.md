@@ -70,14 +70,14 @@ Complete: P1 (2026-11-24T01:09:49Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-24T01:10:00Z` |
-| End | `pending` |
-| Wall clock | pending |
+| End | `2026-11-24T01:15:13Z` |
+| Wall clock | 6 |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | 0 |
 | MCP calls | 0 |
 | Parallel task batches | 0 |
-| Notes | Units run inline, each test file before its code. |
+| Notes | Units run inline, each test file before its code. Unit U4 and U5 are docs with no test, so they carry no Done line. |
 
 - RED: U1 terminal list and send (2026-11-24T01:11:11Z)
 - GREEN: U1 terminal list and send (2026-11-24T01:11:11Z)
@@ -88,3 +88,12 @@ Complete: P1 (2026-11-24T01:09:49Z)
 - Done: U2 sessions close (code, inline, none, 2026-11-24T01:12:56Z)
 - Tests run: REQ-002, REQ-003: src/sessions/close_test.go (2026-11-24T01:12:56Z)
 - Deviation: the tty check lets a matching claude process win over other processes on the tty. Claude child processes, such as MCP servers, then never refuse a close. A tty with no matching claude refuses on any non-shell process. The agent updates design D-2, REQ-002, and ADR 0000011 to match.
+- Deviation: the units ran inline in one session with each test file written before its code. The agent dispatched no subagent. Parallel batches: 0.
+- RED: U3 list and close commands (2026-11-24T01:15:13Z)
+- GREEN: U3 list and close commands (2026-11-24T01:15:13Z)
+- Done: U3 list and close commands (code, inline, none, 2026-11-24T01:15:13Z)
+- Tests run: REQ-001: src/cli/list_test.go, src/sessions/close_test.go (2026-11-24T01:15:13Z)
+- Tests run: REQ-002, REQ-003: src/cli/close_test.go (2026-11-24T01:15:13Z)
+- Tests run: go gates: gofumpt clean, golangci-lint 0 issues, go test -race passes, coverage 92.0%, file gates pass (2026-11-24T01:15:13Z)
+
+Complete: P2 (2026-11-24T01:15:13Z)
