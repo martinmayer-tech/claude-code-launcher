@@ -98,8 +98,8 @@ Complete: P1 (2026-11-24T03:30:13Z)
 - GREEN: U4 hub ensure and agent commands (2026-11-24T03:33:43Z)
 - Done: U4 hub ensure and agent commands (code, inline, none, 2026-11-24T03:33:43Z)
 - Tests run: REQ-001, REQ-002, REQ-003, REQ-004: src/cli/hub_supervisor_test.go, src/cli/hub_test.go (2026-11-24T03:33:43Z)
-- Done: U5 component docs (content, inline, none, 2026-11-24T03:34:53Z)
-- Done: U6 living docs (content, inline, none, 2026-11-24T03:35:13Z)
+- Docs written: component docs for hub, lifecycle, and cli (2026-11-24T03:34:53Z)
+- Docs written: living docs and decisions index (2026-11-24T03:35:13Z)
 - Full suite on HEAD started in a clean clone, background (2026-11-24T03:35:17Z)
 - Baseline: 58 failing suites on the base commit, recorded in baseline-failures.md (2026-11-24T03:54:35Z)
 - Deviation: the units ran inline in one session with each test file written before its code. U3 and U4 ran no separate RED run, because the tests named symbols that did not exist yet. The agent dispatched no subagent. Parallel batches: 0.
@@ -135,8 +135,8 @@ Complete: P3 (2026-11-24T03:58:10Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-24T03:58:31Z` |
-| End | `pending` |
-| Wall clock | pending |
+| End | `2026-11-24T03:58:36Z` |
+| Wall clock | 1 |
 | Model tier | primary |
 | Skills loaded | ravintio-ship |
 | Agents spawned | 0 |
@@ -145,3 +145,21 @@ Complete: P3 (2026-11-24T03:58:10Z)
 | Notes | Initiative step. The merge queue sets the version and merges. |
 
 - Decisions: the agent applied the chart row that keeps both changes when two steps conflict. No other row names step 11.
+
+Complete: P4 (2026-11-24T03:58:36Z)
+
+---
+
+## Summary (filled at ship, P4)
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | 5 |
+| Total wall clock | 32 |
+| Total agents spawned | 0 |
+| Total MCP calls | 0 |
+| Phases using parallelism | 0 |
+| Primary tier agent calls | 0 |
+| Cheaper tier agent calls | 0 |
+| Self-corrections | 0 |
+| Phases skipped | none |
