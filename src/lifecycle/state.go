@@ -129,7 +129,17 @@ func (s store) save(f *File) error {
 	if err != nil {
 		return err
 	}
-	tmp, err := os.CreateTemp(s.dir, jobFile+".tmp-*")
+	return writeAtomic(s.dir, jobFile, b, s.beforeRename)
+}
+
+// writeAtomic writes b to dir/name through a temp file, an fsync, and a
+// rename, with mode 0600 in a folder of mode 0700. before runs between the
+// temp write and the rename.
+func writeAtomic(dir, name string, b []byte, before func() error) error {
+	if err := os.MkdirAll(dir, 0o700); err != nil {
+		return err
+	}
+	tmp, err := os.CreateTemp(dir, name+".tmp-*")
 	if err != nil {
 		return err
 	}
@@ -153,12 +163,12 @@ func (s store) save(f *File) error {
 	if err := os.Chmod(tmp.Name(), 0o600); err != nil {
 		return err
 	}
-	if s.beforeRename != nil {
-		if err := s.beforeRename(); err != nil {
+	if before != nil {
+		if err := before(); err != nil {
 			return err
 		}
 	}
-	if err := os.Rename(tmp.Name(), filepath.Join(s.dir, jobFile)); err != nil {
+	if err := os.Rename(tmp.Name(), filepath.Join(dir, name)); err != nil {
 		return err
 	}
 	keep = true
