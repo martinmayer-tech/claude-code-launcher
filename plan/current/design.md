@@ -34,7 +34,7 @@
 - Data ownership: `registry` owns `sessions.json`. `sessions` writes it only through the registry API.
 - Decisions:
   - D-1: `close` takes a registry name only, with no prefix match.
-  - D-2: The tty check passes when a `claude` process on the tty names the entry's session id. A `claude` process with another id, or no tty on the entry, refuses with `ErrWrongProcess`. A tty with no `claude` process skips `/exit` and closes the window.
+  - D-2: The tty check passes when a `claude` process on the tty names the entry's session id. Any other non-shell process on the tty refuses with `ErrWrongProcess`, and so does an entry with no tty. A tty that holds only shells (`login`, `zsh`, `bash`, `sh`, `fish`) means the session already ended. The close then skips `/exit` and closes the window.
   - D-3: The timeline runs `/exit`, waits 15 seconds, sends `SIGTERM`, then waits up to 10 more seconds. It polls every 500 milliseconds on an injected clock. A process that survives leaves the window open and the entry `running`, and the close fails with `ErrStillRunning`.
   - D-4: The close marks the entry `exited` and keeps the session id, the repo path, and the name.
   - D-5: `close --all` skips an entry with `Hub` set and an entry that is already `exited`. It continues after a failure and exits 1 if any session failed.

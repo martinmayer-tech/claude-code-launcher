@@ -50,13 +50,17 @@ Complete: P0 (2026-11-24T01:07:46Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-24T01:07:46Z` |
-| End | `pending` |
-| Wall clock | pending |
+| End | `2026-11-24T01:09:49Z` |
+| Wall clock | 2 |
 | Model tier | primary |
 | Skills loaded | ravintio-plan |
 | Agents spawned | 0 |
 | MCP calls | 0 |
 | Parallel task batches | 0 |
-| Notes | Artifacts written inline. |
+| Notes | Artifacts written inline. One ADR, 0000011, for the tty check and the close timeline. |
 
 - Decision applied (initiative chart): schema row for step 6 reads none. No migration.
+- Tests run: none (plan phase)
+- Consistency check: clean (2026-11-24T01:09:49Z)
+
+Complete: P1 (2026-11-24T01:09:49Z)
