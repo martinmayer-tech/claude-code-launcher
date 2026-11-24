@@ -27,7 +27,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 |-------|-------|
 | Start | `2026-11-24T01:06:02Z` |
 | End | `2026-11-24T01:07:46Z` |
-| Wall clock | 3 |
+| Wall clock | 2 |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | 0 |
@@ -119,3 +119,38 @@ Complete: P2 (2026-11-24T01:15:13Z)
 - Execution verification: every criterion verified except the real-window run and the macOS CI job (2026-11-24T01:43:20Z)
 
 Complete: P3 (2026-11-24T01:43:20Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-24T01:43:33Z` |
+| End | `2026-11-24T01:43:33Z` |
+| Wall clock | 1 |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | Initiative step. The merge queue sets the version and merges. |
+
+- Queue item resume-uses-repo-names names step 5, so step 6 acts on no item.
+- Decisions: the agent applied the one chart row for step 6. It keeps both changes where steps touch one file.
+
+Complete: P4 (2026-11-24T01:43:33Z)
+
+---
+
+## Summary (filled at ship, P4)
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | 5 |
+| Total wall clock | 40 |
+| Total agents spawned | 0 |
+| Total MCP calls | 0 |
+| Phases using parallelism | 0 |
+| Primary tier agent calls | 0 |
+| Cheaper tier agent calls | 0 |
+| Self-corrections | 0 |
+| Phases skipped | none |
