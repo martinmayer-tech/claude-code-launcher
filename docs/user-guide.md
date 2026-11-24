@@ -1,0 +1,166 @@
+# User guide
+
+> Living document. Describes how to install, check, and recover `ccl`.
+
+Last updated: 0000024-install-doctor-guide
+
+`ccl` opens Claude Code sessions in visible Terminal windows with Remote Control on. You drive them from the Claude phone app. A hub session coordinates the others. This guide covers setup, health checks, the security model, and recovery.
+
+## Install
+
+Build the binary, then run it once with `install`.
+
+```sh
+go build -o ccl ./src/cli/cmd/ccl
+./ccl install
+```
+
+Install does these steps:
+
+1. Copies the binary to `~/.local/bin/ccl`.
+2. Signs the copy with `codesign`.
+3. Writes the hub folder and loads the hub supervisor launch agent.
+4. Tests the Terminal Automation grant from three places.
+
+Add `~/.local/bin` to your `PATH` if it is not there. Add this line to `~/.zshrc`:
+
+```sh
+export PATH="$HOME/.local/bin:$PATH"
+```
+
+### Signing
+
+Install signs the binary ad hoc by default. An ad-hoc signature names no certificate, so it changes with each build. macOS may then ask for the Automation grant again.
+
+To keep one identity, set `CCL_SIGN_ID` to the name of a signing certificate in your keychain.
+
+```sh
+CCL_SIGN_ID="Developer ID Application: Your Name (TEAMID)" ./ccl install
+```
+
+Install accepts letters, digits, spaces, and `. _ ( ) @ : -` in the identity. It stops with exit code 2 on any other character.
+
+### The Automation prompts
+
+macOS asks once for each place that controls Terminal. Install triggers all three prompts so that you answer them in one sitting. Click **OK** or **Allow** on each.
+
+| Place | What runs there |
+|-------|-----------------|
+| A Terminal window | `ccl probe terminal` in a window that `ccl` opens |
+| The hub's Bash tool | `claude -p` in the hub folder, with one allowed command |
+| A launchd job | A one-off job with `RunAtLoad` |
+
+If you want install to skip the probes, pass `--no-probe`.
+
+## Check health
+
+Run `ccl doctor`. Each check reports one of three levels.
+
+| Level | Meaning | Exit code |
+|-------|---------|-----------|
+| `ok` | The check passed. | 0 |
+| `warn` | Something is off, but `ccl` still works. | 0 |
+| `fail` | `ccl` cannot work until you fix it. | 1 |
+
+Each check that is not `ok` prints a fix. Run `ccl doctor --json` to read the same result as data. Each check has `name`, `status`, `detail`, and `fix`.
+
+| Check | What it tests |
+|-------|---------------|
+| `platform` | The Mac runs macOS. |
+| `claude-code` | The Homebrew cask `claude-code@latest` or `claude-code` exists, and `claude --version` runs. |
+| `claude-auth` | `claude auth status` reports a login. |
+| `remote-control` | `claude --help` lists `remote-control`. |
+| `automation-terminal-window` | A Terminal window can control Terminal. |
+| `automation-hub-bash` | The hub's Bash tool can control Terminal. |
+| `automation-launchd` | A launchd job can control Terminal. |
+| `sleep-assertion` | Something keeps the Mac awake. |
+| `window-restore` | Terminal does not restore old windows beside the ones `ccl` reopens. |
+| `install` | The binary and the hub agent exist, and `~/.local/bin` is on the `PATH`. |
+
+The `remote-control` and `window-restore` checks rest on behaviour that Anthropic and Apple do not document. They report `warn` and never `fail`.
+
+## Uninstall
+
+Run `ccl uninstall`. It removes the hub agent, the binary, and the data folder at `~/Library/Application Support/ccl`. It then removes each empty folder that install made.
+
+The data folder holds your session registry and repo config. To keep them, run `ccl uninstall --keep-data`.
+
+Uninstall refuses while an update or restart job is open. Wait for the job to end, or see the recovery section.
+
+## Security model
+
+Remote Control lets the Claude phone app drive a session that runs on your Mac. Read Anthropic's current Remote Control documentation for the full details. These points matter most for `ccl`.
+
+- The session runs on your Mac. Your files and tools stay there.
+- Your Mac connects outward to Anthropic. Remote Control needs no inbound port.
+- Anyone who signs in to your claude.ai account can drive your sessions. Protect that account with a strong password and two-factor sign-in.
+- A session has your user rights. It can read and change any file you can.
+- Claude Code still asks before it runs a tool outside the allowlist. You answer on the phone.
+
+### The hub allowlist
+
+The hub is the one session that you use to manage the others. Its folder limits what it can run.
+
+| List | Commands |
+|------|----------|
+| Allowed | `ccl list`, `open`, `resume`, `close`, and `repos` |
+| Asks first | `ccl update`, `ccl restart`, and `ccl close --all` |
+| Denied | `ccl install` and `ccl uninstall` |
+
+`ccl` rewrites these files on every hub start, so a hand edit does not last.
+
+### What `ccl` stores
+
+- Session names, folders, and ids in `~/Library/Application Support/ccl/sessions.json`, with mode `0600`.
+- Launcher scripts with mode `0700`. They hold no token.
+- Probe files that hold a status and a short note. Each probe deletes its file.
+
+`ccl` stores no token and no password.
+
+## Lid closed on battery
+
+A Mac sleeps when you close the lid on battery power. Sessions stop while it sleeps, and the phone loses its way in. No setting in `ccl` changes this.
+
+| Situation | Result |
+|-----------|--------|
+| Lid open, any power | `caffeinate -s` keeps the Mac awake on AC power. |
+| Lid closed, on AC power, with an external display | The Mac stays awake in clamshell mode. |
+| Lid closed, on battery | The Mac sleeps. |
+
+To keep sessions alive, leave the lid open or use AC power with an external display. Run `caffeinate -s` in a Terminal window to keep the Mac awake while it charges. The `sleep-assertion` check warns when nothing holds the Mac awake.
+
+## Recovery
+
+### A doctor check fails
+
+Read the `fix` line. Then run `ccl doctor` again.
+
+| Check | Fix |
+|-------|-----|
+| `claude-code` | `brew install --cask claude-code@latest` |
+| `claude-auth` | `claude auth login` |
+| `remote-control` | `brew upgrade --cask claude-code@latest`, then `claude auth login` |
+| Any `automation-` check | Open System Settings, then **Privacy & Security**, then **Automation**. Allow `ccl` to control Terminal. |
+| `sleep-assertion` | `caffeinate -s` |
+| `window-restore` | `defaults write com.apple.Terminal NSQuitAlwaysKeepsWindows -bool false` |
+| `install` | `ccl install` |
+
+If an Automation prompt never appeared, run `ccl install` again. If you clicked **Don't Allow**, change it in the Automation list.
+
+### The hub window is gone
+
+The hub agent reopens it within about a minute. To reopen it now, run `ccl hub start`. After three starts in ten minutes, the agent stops and `ccl hub ensure` reports `hub unhealthy`. Fix the cause, then run `ccl hub start`.
+
+To stop the agent from reopening a hub you closed on purpose, run `ccl hub agent remove`.
+
+### Sessions did not come back after an update
+
+Run `ccl restore`. It reopens each session once from the last snapshot. Run `ccl list` to see each session and its status.
+
+### A job looks stuck
+
+An update or restart job writes `job.json` and a log in `~/Library/Application Support/ccl/logs`. Read the newest log first. If the job process has ended, run `ccl restore`. The job lock clears when its process ends.
+
+### Start again from nothing
+
+Run `ccl uninstall`, then `ccl install`. Add `--keep-data` to uninstall to keep your sessions and repo list.
