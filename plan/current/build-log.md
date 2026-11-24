@@ -66,3 +66,23 @@ Complete: P0 (2026-11-24T01:50:35Z)
 - Consistency check: clean (2026-11-24T01:52:14Z)
 
 Complete: P1 (2026-11-24T01:52:14Z)
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-24T01:52:47Z` |
+| End | `pending` |
+| Wall clock | pending |
+| Model tier | primary |
+| Skills loaded | ravintio-implement |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | Units run inline, each test file before its code. |
+
+- In progress: U1 job state and lock (2026-11-24T01:53:02Z)
+- RED: U1 job state and lock (2026-11-24T01:53:18Z)
+- GREEN: U1 job state and lock (2026-11-24T01:53:23Z)
+- Done: U1 job state and lock (code, inline, none, 2026-11-24T01:53:23Z)
+- Tests run: REQ-001: src/lifecycle/state_test.go, src/lifecycle/lock_test.go (2026-11-24T01:53:23Z)
