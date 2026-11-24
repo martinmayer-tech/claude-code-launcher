@@ -76,14 +76,12 @@ func (s *Starter) Start(ctx context.Context) (Result, error) {
 	if err != nil {
 		return Result{}, err
 	}
-	if found && hub.TTY != "" {
-		cmds, err := s.Procs.OnTTY(hub.TTY)
-		if err != nil {
-			return Result{}, err
-		}
-		if runsClaude(cmds) {
-			return running(hub, status), nil
-		}
+	alive, err := s.alive(hub, found)
+	if err != nil {
+		return Result{}, err
+	}
+	if alive {
+		return running(hub, status), nil
 	}
 	if err := Install(s.Dir); err != nil {
 		return Result{}, err
@@ -104,6 +102,32 @@ func (s *Starter) Start(ctx context.Context) (Result, error) {
 		return Result{}, err
 	}
 	return Result{Name: Name, SessionID: id, Window: win, Resumed: found, UpdateStatus: status}, nil
+}
+
+// Running reports whether the hub runs. It holds true only when an entry
+// carries the hub flag, has a tty, and the tty runs a claude process.
+func (s *Starter) Running() (bool, error) {
+	entries, err := s.Registry.List()
+	if err != nil {
+		return false, err
+	}
+	hub, found, err := findHub(entries)
+	if err != nil {
+		return false, err
+	}
+	return s.alive(hub, found)
+}
+
+// alive tests the tty of the hub entry for a claude process.
+func (s *Starter) alive(hub registry.Entry, found bool) (bool, error) {
+	if !found || hub.TTY == "" {
+		return false, nil
+	}
+	cmds, err := s.Procs.OnTTY(hub.TTY)
+	if err != nil {
+		return false, err
+	}
+	return runsClaude(cmds), nil
 }
 
 func running(e registry.Entry, status string) Result {
