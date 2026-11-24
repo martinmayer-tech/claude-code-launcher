@@ -93,7 +93,7 @@ U1 writes the hub folder files. U2 writes the start logic. U3 writes the command
 
 | Unit | Depends on | Writes | Batch | Sequential reason | Shared resources |
 |------|-----------|--------|-------|-------------------|------------------|
-| U1 | none | `src/hub/files.go`, `src/hub/files_test.go` | 1 | none | none |
+| U1 | none | `src/hub/files.go`, `src/hub/files_test.go` | 1 | Every later unit builds on the folder files. | none |
 | U2 | U1 | `src/hub/start.go`, `src/hub/start_test.go` | 2 | `Start` calls `Install` from U1. | none |
 | U3 | U2 | `src/cli/hub.go`, `src/cli/hub_test.go` | 3 | The command calls `Start` from U2. | none |
 | U4 | U3 | `src/hub/docs/*` | 4 | The docs describe the finished code. | none |
