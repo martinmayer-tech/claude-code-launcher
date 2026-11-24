@@ -37,3 +37,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 
 - Run mode: autonomous (2026-11-24T01:48:55Z)
 - Run speed: standard (2026-11-24T01:48:55Z)
+- Decision applied (initiative chart): Two steps conflict on the same file => Keep both changes
+- Decision not applicable (initiative chart): the 1-12 row lists no other fork for step 8. P1 applies the schema row for step 8 (lifecycle, new job state file, additive).
+- Queue: the initiative queue holds one item, for step 5 (resume-uses-repo-names). No item names step 8.
