@@ -49,7 +49,7 @@ Two checks read text that no source documents. The Remote Control check reads `c
 - Two checks rest on undocumented behaviour, so they may warn for no reason.
 
 **Risks:**
-- A new macOS release may change `NSQuitAlwaysKeepsWindows`. The check warns, so no one is blocked.
+- A new macOS release may change `NSQuitAlwaysKeepsWindows`. The check warns and stops no one.
 
 ## Related ADRs
 
