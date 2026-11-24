@@ -82,7 +82,7 @@ quality:
 pipeline:
   templateVersion: "1.0.0"
   featureMode: "standard-iterative"
-  domainKnowledgePath: "plan/current"
+  domainKnowledgePath: "plan/_archive/0000010-open-session-2026-11-24"
 
 metadata:
   createdAt: "2026-11-24T00:35:00Z"
