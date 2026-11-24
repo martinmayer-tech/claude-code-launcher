@@ -11,7 +11,7 @@ status: "active"
 
 **Status:** active
 
-**Position:** 8
+**Position:** 9
 
 **Speed:** standard
 
@@ -140,7 +140,7 @@ status: "active"
 | 5 | 0000010-open-session | Open a session with Remote Control | 0000011 | minor | 0.6.0 | merged | sessions | 2-4 |
 | 6 | 0000012-list-close-sessions | List and close sessions | 0000013 | minor | 0.7.0 | merged | sessions | 5 |
 | 7 | 0000014-resume-session | Resume a past session | 0000015 | minor | 0.4.0 | merged | resume | 2, 3 |
-| 8 | 0000016-snapshot-restore | Snapshot, close all, and restore | 0000017 | minor |  | pending | lifecycle | 6, 7 |
+| 8 | 0000016-snapshot-restore | Snapshot, close all, and restore | 0000017 | minor | 0.8.0 | merged | lifecycle | 6, 7 |
 | 9 | 0000018-update-restart | Update and restart as a launchd job | 0000019 | minor |  | pending | lifecycle | 8 |
 | 10 | 0000020-hub-session | Hub session | 0000021 | minor |  | pending | hub | 5 |
 | 11 | 0000022-hub-supervisor | Hub supervisor | 0000023 | minor |  | pending | hub | 9, 10 |
@@ -159,3 +159,4 @@ The merge queue adds one row for each step it merges. See the merge queue sectio
 | 4 | #6 | tag v0.5.0 | 0.5.0 | 2026-11-24T00:30:18Z |
 | 5 | #7 | tag v0.6.0 | 0.6.0 | 2026-11-24T01:03:47Z |
 | 6 | #8 | tag v0.7.0 | 0.7.0 | 2026-11-24T01:46:41Z |
+| 8 | #10 | tag v0.8.0 | 0.8.0 | 2026-11-24T02:43:38Z |

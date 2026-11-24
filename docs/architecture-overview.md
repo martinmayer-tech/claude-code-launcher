@@ -3,16 +3,17 @@
 > Living document. Reflects current system state. Updated after every pipeline run.
 > Do not archive this file. Update it in place.
 
-Last updated: 0000012-list-close-sessions
+Last updated: 0000016-snapshot-restore
 
 ## System Summary
 
-`ccl` is a macOS command-line tool written in Go. It opens, lists, closes, and resumes visible Claude Code sessions. It will also update Claude Code. Today it holds these parts:
+`ccl` is a macOS command-line tool written in Go. It opens, lists, closes, snapshots, restores, and resumes visible Claude Code sessions. It will also update Claude Code. Today it holds these parts:
 
 - The entry point, the command registry, and the doctor skeleton.
 - The session registry and the terminal adapter.
 - The resume component, the repo catalogue, and the session opener.
 - The session list and the checked close.
+- The snapshot job that closes every session and reopens each one once.
 
 ## Components
 
@@ -24,6 +25,7 @@ Last updated: 0000012-list-close-sessions
 | terminal | component-pack | Opens, lists, and closes Terminal windows, types one line, writes launcher scripts, and offers a fake | active |
 | resume | component-pack | Reads transcripts, lists past sessions, and reopens one with Remote Control | active |
 | sessions | component-pack | Opens a session in a window with Remote Control, records it, and closes sessions with a checked timeline | active |
+| lifecycle | component-pack | Owns the job file and lock, closes the running sessions, and reopens each one exactly once | active |
 
 ## Communication Patterns
 
@@ -49,6 +51,10 @@ flowchart LR
     N --> S
     C -->|ccl list| S
     C -->|ccl close| N
+    C -->|ccl snapshot, ccl restore| B[lifecycle]
+    B -->|Close| N
+    B -->|Resume| Q
+    B -->|writes| K[job.json and job.lock]
     N -->|ps, SIGTERM| O[processes on the tty]
 ```
 
@@ -58,6 +64,7 @@ flowchart LR
 |------------|-------|-----------|
 | `~/.ccl/repos.json` | repos | cli, through the `repos` API |
 | `~/Library/Application Support/ccl/sessions.json` | registry | none. Other components use the registry API. |
+| `~/Library/Application Support/ccl/job.json` and `job.lock` | lifecycle | none |
 | Launcher script files | terminal | none |
 | `~/.claude/projects/` transcripts | Claude Code (external) | resume reads only |
 
@@ -81,3 +88,4 @@ flowchart LR
 - ADR-0000007: The resume reader takes the head and tail of each transcript and the folder from the records.
 - ADR-0000008: A resume that exits within 10 seconds retries once with `--settings`, then fails.
 - ADR-0000011: A close checks the tty for the session before it types, then runs `/exit`, `SIGTERM`, and the window close on an injected clock.
+- ADR-0000012: The `lifecycle` job writes each phase and session state before the next action, and treats `ErrSessionOpen` as a reopen that already happened.
