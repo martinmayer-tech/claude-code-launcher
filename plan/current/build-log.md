@@ -66,3 +66,17 @@ Complete: P0 (2026-11-24T02:49:47Z)
 - Consistency check: clean (2026-11-24T02:52:14Z)
 
 Complete: P1 (2026-11-24T02:52:14Z)
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-24T02:52:20Z` |
+| End | `PENDING_END` |
+| Wall clock | PENDING_WALL |
+| Model tier | primary |
+| Skills loaded | ravintio-implement |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | Units run inline, each test file before its code. |
