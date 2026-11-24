@@ -6,7 +6,7 @@
 - `golangci-lint run ./...` reported 0 issues.
 - `go test -race ./...` passed with 90.7% statement coverage. The gate needs 80%.
 - `scripts/coverage-gate.sh 80` and `scripts/file-gates.sh .` passed.
-- The pack suite ran in a clean clone of the final commit. See the baseline comparison below.
+- The pack suite ran in a clean clone of the final commit. It had 58 failing suites, all inherited from the base commit, and 0 new.
 - Self-corrections: 1. Execution verification found a blank first line in the `ccl restore` output for a job with no sessions. A test pins the fix.
 
 ## Security
