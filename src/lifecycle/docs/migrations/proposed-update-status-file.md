@@ -12,7 +12,7 @@
 
 ## Approval
 
-Row 9 of `## Schema changes` in `plan/current-initiative/initiative.md` lists change 1: step 9, component `lifecycle`, "New update status file", kind `additive`. The human's confirmation of the chart approved it.
+Row 9 of `## Schema changes` in `plan/_archive/0000001-initial-build-initiative-2026-11-24/initiative.md` lists change 1: step 9, component `lifecycle`, "New update status file", kind `additive`. The human's confirmation of the chart approved it.
 
 Change 2 matches no row. The chart sets `**Unpredicted additive changes:**` to `pre-approved`, so the agent applies the fallback. The change adds a field and removes nothing.
 

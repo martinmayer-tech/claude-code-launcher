@@ -1,7 +1,7 @@
 ---
 title: "Initiative: 0000001 - Initial build"
 summary: "Builds ccl, a Go CLI that opens, closes, resumes, and updates visible Claude Code sessions with Remote Control, driven from a hub session."
-status: "active"
+status: "delivered"
 ---
 # Initiative: 0000001 - Initial build
 
@@ -9,7 +9,7 @@ status: "active"
 
 **Branch:** initiative/0000001-initial-build
 
-**Status:** active
+**Status:** delivered
 
 **Position:** 13
 
