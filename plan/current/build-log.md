@@ -27,7 +27,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 |-------|-------|
 | Start | `2026-11-24T01:05:43Z` |
 | End | `2026-11-24T01:08:31Z` |
-| Wall clock | 6 |
+| Wall clock | 3 |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | 0 |
@@ -53,7 +53,7 @@ Complete: P0 (2026-11-24T01:08:31Z)
 |-------|-------|
 | Start | `2026-11-24T01:08:31Z` |
 | End | `2026-11-24T01:10:18Z` |
-| Wall clock | 5 |
+| Wall clock | 2 |
 | Model tier | primary |
 | Skills loaded | ravintio-plan |
 | Agents spawned | 0 |
@@ -74,7 +74,7 @@ Complete: P1 (2026-11-24T01:10:18Z)
 |-------|-------|
 | Start | `2026-11-24T01:10:18Z` |
 | End | `2026-11-24T01:13:36Z` |
-| Wall clock | 5 |
+| Wall clock | 3 |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | 0 |
@@ -128,8 +128,8 @@ Complete: P3 (2026-11-24T01:43:39Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-24T01:43:39Z` |
-| End | |
-| Wall clock | |
+| End | `2026-11-24T01:43:53Z` |
+| Wall clock | 1 |
 | Model tier | primary |
 | Skills loaded | ravintio-ship |
 | Agents spawned | 0 |
@@ -137,3 +137,22 @@ Complete: P3 (2026-11-24T01:43:39Z)
 | Parallel task batches | 0 |
 | Notes | Initiative step. The merge queue sets the version and merges. |
 
+- Decisions: the agent applied the chart row that keeps both changes when two steps conflict. No other row names step 10.
+
+Complete: P4 (2026-11-24T01:43:53Z)
+
+---
+
+## Summary (filled at ship, P4)
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | 5 |
+| Total wall clock | 38 |
+| Total agents spawned | 0 |
+| Total MCP calls | 0 |
+| Phases using parallelism | 0 |
+| Primary tier agent calls | 0 |
+| Cheaper tier agent calls | 0 |
+| Self-corrections | 0 |
+| Phases skipped | none |
