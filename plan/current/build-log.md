@@ -26,8 +26,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-24T01:05:43Z` |
-| End | |
-| Wall clock | |
+| End | `2026-11-24T01:08:31Z` |
+| Wall clock | 6 |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | 0 |
@@ -40,3 +40,24 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Decisions: no other row names step 10.
 - Queue: the one item, resume-uses-repo-names, names step 5. Step 10 acts on no item.
 - Migration: none pending.
+- Backlog entry 0000021 pulled in, and its folder deleted with the brief.
+- Baseline: recorded after the clean-clone run (see the baseline commit).
+- Scope Lock Challenge: happy, first-run, sad, and continuity paths are in the brief. [source: draft-accepted (initiative)]
+- Design confirmed: draft-accepted (initiative)
+
+Complete: P0 (2026-11-24T01:08:31Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-24T01:08:31Z` |
+| End | |
+| Wall clock | |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | Artifacts written inline. |
+
