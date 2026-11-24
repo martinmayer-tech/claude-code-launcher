@@ -1,0 +1,23 @@
+# Purpose: cli
+
+The `cli` component provides the `ccl` entry point. It parses the global flags, dispatches a command by name, and prints text or JSON.
+
+## Responsibilities
+
+- Parse `--version`, `--help`, and `--json`.
+- Hold the command registry and the doctor check registry.
+- Print results through `Context.Print`.
+
+## Not responsible for
+
+- Session, registry, or repo state.
+- Calls to a network service.
+- Any third-party Go module.
+
+## Layout
+
+| Path | Holds |
+|------|-------|
+| `src/cli/cli.go` | Registry, dispatch, output, and exit codes |
+| `src/cli/doctor.go` | The check registry and `ccl doctor` |
+| `src/cli/cmd/ccl/main.go` | The `main` function |

@@ -1,0 +1,17 @@
+# Dependencies: cli
+
+## Runtime
+
+None. The component uses the Go standard library only (ADR-0000001).
+
+## Build and CI tools
+
+| Tool | Version | Use |
+|------|---------|-----|
+| `gofumpt` | v0.12.0 | Format check |
+| `golangci-lint` | v2.15.0 | Lint |
+| `govulncheck` | v1.10.0 | Vulnerability scan |
+
+## Other components
+
+None.
