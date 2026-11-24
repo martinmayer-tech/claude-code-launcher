@@ -66,3 +66,34 @@ Complete: P0 (2026-11-24T00:33:30Z)
 - Consistency check: clean (2026-11-24T00:35:09Z)
 
 Complete: P1 (2026-11-24T00:35:09Z)
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-24T00:35:13Z` |
+| End | `2026-11-24T00:37:44Z` |
+| Wall clock | 4 |
+| Model tier | primary |
+| Skills loaded | ravintio-implement |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | Units run inline. |
+
+- Deviation: the units ran inline in one session with each test file written before its code. The agent dispatched no subagent, as in step 4. Parallel batches: 0.
+- Deviation: the agent moved the repo-catalogue load from `runRepos` into a shared `catalogue` helper in `src/cli/repos.go`, so `ccl open` reuses it. No behaviour changed.
+- Tests run: REQ-001: src/sessions/open_test.go, src/cli/open_test.go (2026-11-24T00:37:44Z)
+- Tests run: REQ-002: src/sessions/open_test.go, src/cli/open_test.go (2026-11-24T00:37:44Z)
+- Tests run: REQ-003: src/sessions/open_test.go (2026-11-24T00:37:44Z)
+- RED: U1 sessions open (2026-11-24T00:37:44Z)
+- GREEN: U1 sessions open (2026-11-24T00:37:44Z)
+- RED: U2 ccl open command (2026-11-24T00:37:44Z)
+- GREEN: U2 ccl open command (2026-11-24T00:37:44Z)
+- Done: U1 sessions open (code, inline, none, 2026-11-24T00:37:44Z)
+- Done: U2 ccl open command (code, inline, none, 2026-11-24T00:37:44Z)
+- Done: U3 sessions docs (docs, inline, none, 2026-11-24T00:37:44Z)
+- Done: U4 living docs (docs, inline, none, 2026-11-24T00:37:44Z)
+- Tests run: go gates: gofumpt clean, golangci-lint 0 issues, go test -race passes, coverage 93.3%, file gates pass (2026-11-24T00:37:44Z)
+
+Complete: P2 (2026-11-24T00:37:44Z)
