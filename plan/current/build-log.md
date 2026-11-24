@@ -46,3 +46,25 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Baseline: suite started in a clean clone, result recorded in baseline-failures.md before P3.
 
 Complete: P0 (2026-11-24T03:28:19Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-24T03:28:48Z` |
+| End | `2026-11-24T03:30:13Z` |
+| Wall clock | 1 |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | Artifacts written inline. |
+
+- Tests run: none (plan phase)
+- Decision applied (initiative chart): the schema row for step 11 reads none, and `hub-health.json` is additive. The chart fallback reads pre-approved, so the proposal carries the status `approved (initiative chart fallback)`.
+- Schema change approved (initiative chart fallback): src/hub/docs/migrations/proposed-hub-health-file.md
+- ADR-0000015 written with status proposed.
+- Consistency check: clean (2026-11-24T03:30:13Z)
+
+Complete: P1 (2026-11-24T03:30:13Z)
