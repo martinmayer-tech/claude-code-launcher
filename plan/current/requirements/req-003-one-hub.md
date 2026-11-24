@@ -17,7 +17,7 @@ As an operator, I run `ccl hub start` twice, so that the second call opens no se
 
 ## Functional Requirements
 - `Start` looks for the entry with `hub: true`. If its tty runs a `claude` process, `Start` opens no window and reports `alreadyRunning: true`.
-- A tty counts as running when the process list for it holds a command that contains `claude`.
+- A tty counts as running when its process list holds a `claude` command. The first word names `claude`, or `node` runs a `claude-code` script.
 - If two starts race, `Registry.Add` fails for the second. The second closes its window and reports `alreadyRunning: true`.
 
 ## Acceptance Criteria
