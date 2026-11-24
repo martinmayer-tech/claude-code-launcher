@@ -36,6 +36,8 @@ The package path is `github.com/martinmayer-tech/claude-code-launcher/src/lifecy
 | `Updater{Job, Runner, Timeout, BrewPath, ClaudePath, Exists, LookPath, Now, Log}` | Runs the snapshot, the upgrade, and the restore. |
 | `Updater.Run(ctx, kind, id) (Status, error)` | Writes `update.json` before the first step and after the last. Returns `ErrSessionsOpen` when a session stays closed. |
 | `ReadStatus(dir) (Status, bool, error)` | Reads `update.json`. |
+| `TakeLock(dir) (release, error)` | Takes `job.lock` for the current process. Returns `ErrLocked` while a live process holds it. Takes over a stale lock. |
+| `JobOpen(dir) (bool, error)` | Reports true when `job.json` holds a phase other than `done`. A missing file reports false. |
 | `Runner`, `Cmd`, `ExecRunner` | The process call. `ExecRunner` runs a process in its own group and stops the group when the context ends. |
 | `ValidID(s) bool` | Checks for 16 lowercase hex digits. |
 

@@ -19,7 +19,7 @@ responsibilities:
   - "Print the reconciled session list for ccl list, and print the close result for ccl close, through the sessions component"
   - "Run ccl snapshot and ccl restore through the lifecycle component and print each session state"
   - "Run ccl update, ccl restart, and the hidden ccl job-run through the lifecycle component"
-  - "Print the started hub session for ccl hub start, through the hub component"
+  - "Print the started hub session for ccl hub start, the check result for ccl hub ensure, and the agent result for ccl hub agent, through the hub component"
 
 exceptions:
   - "Must not hold session, registry, or repo state"
@@ -94,7 +94,7 @@ pipeline:
 
 metadata:
   createdAt: "2026-11-22T22:10:00Z"
-  updatedAt: "2026-11-24T02:58:00Z"
+  updatedAt: "2026-11-24T03:34:50Z"
   createdBy: "agent"
   lastModifiedBy: "agent"
   skill: "ravintio-implement"

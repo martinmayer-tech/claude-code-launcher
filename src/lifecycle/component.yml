@@ -1,8 +1,8 @@
 # RAVINTIO Component Manifest
 id: "lifecycle"
 name: "Session lifecycle job"
-feature: "0000018-update-restart"
-version: "0.10.0"
+feature: "0000022-hub-supervisor"
+version: "0.11.0"
 status: "active"
 type: "component-pack"
 domain: "session-launching"
@@ -18,6 +18,7 @@ responsibilities:
   - "Start a one-shot launchd job for an update or a restart and return its id"
   - "Upgrade the Claude Code cask with a timeout and write update.json"
   - "Reopen the hub after every other session"
+  - "Export TakeLock and JobOpen for the hub supervisor"
 
 exceptions:
   - "Must not write sessions.json"
@@ -72,7 +73,7 @@ scope:
     - "The job file, the lock, the phases, and the snapshot, close, and reopen steps"
     - "The launchd job, the cask upgrade, the status file, and the hub-last reopen"
   outOfScope:
-    - "The hub session and its supervisor"
+    - "The hub session and its supervisor, which the hub component owns"
     - "A retry of a close that failed"
   deferred: []
 
@@ -102,7 +103,7 @@ pipeline:
 
 metadata:
   createdAt: "2026-11-24T01:53:00Z"
-  updatedAt: "2026-11-24T02:52:00Z"
+  updatedAt: "2026-11-24T03:34:50Z"
   createdBy: "agent"
   lastModifiedBy: "agent"
   skill: "ravintio-plan"
