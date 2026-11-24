@@ -129,3 +129,19 @@ Complete: P2 (2026-11-24T03:57:20Z)
 - Execution verification: every criterion verified except the real launchd run and the real `launchctl` load, which the human runs (2026-11-24T03:58:10Z)
 
 Complete: P3 (2026-11-24T03:58:10Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-24T03:58:31Z` |
+| End | `pending` |
+| Wall clock | pending |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | Initiative step. The merge queue sets the version and merges. |
+
+- Decisions: the agent applied the chart row that keeps both changes when two steps conflict. No other row names step 11.
