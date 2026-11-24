@@ -40,3 +40,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Decision applied (initiative chart): Two steps conflict on the same file => Keep both changes
 - Decision not applicable (initiative chart): the 1-12 row lists no other fork for step 8. P1 applies the schema row for step 8 (lifecycle, new job state file, additive).
 - Queue: the initiative queue holds one item, for step 5 (resume-uses-repo-names). No item names step 8.
+- Backlog entry 0000017 pulled in, and its folder deleted with the brief.
+- Scope Lock Challenge: happy, first-run, sad, and continuity paths are in the brief. [source: draft-accepted (initiative)]
+- Design confirmed: draft-accepted (initiative)
+- Baseline: the pack suite runs in a clean clone in the background. The agent records it before P3.
+
+Complete: P0 (2026-11-24T01:50:35Z)
