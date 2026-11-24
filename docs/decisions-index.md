@@ -15,8 +15,10 @@ Last updated: 0000008-repo-catalogue
 | ADR-0000004 | Write sessions.json through a temp file under an flock lock | 0000006-session-registry | active | A crash keeps the old file and writers lose no entry. |
 | ADR-0000005 | Run fixed AppleScript files and pass values through argv | 0000004-terminal-adapter | active | User text never enters AppleScript source. |
 | ADR-0000006 | Run Claude Code through a private launcher script | 0000004-terminal-adapter | active | Terminal runs only a `0700` script that quotes every value. |
-| ADR-0000007 | The repos component owns the repo config | 0000008-repo-catalogue | active | One owner for the config, and `cli` calls it through a Go API. |
-| ADR-0000008 | Name resolution never guesses | 0000008-repo-catalogue | active | Exact name, then unique prefix, else a failure that names the candidates. |
+| ADR-0000007 | Read only the head and tail of a transcript | 0000014-resume-session | active | The reader takes the folder from the records and the title from the first and last 64 KiB. |
+| ADR-0000008 | Retry a failed resume once with --settings | 0000014-resume-session | active | A resume that exits within 10 seconds retries once, then fails. |
+| ADR-0000009 | The repos component owns the repo config | 0000008-repo-catalogue | active | One owner for the config, and `cli` calls it through a Go API. |
+| ADR-0000010 | Name resolution never guesses | 0000008-repo-catalogue | active | Exact name, then unique prefix, else a failure that names the candidates. |
 
 ## Status Definitions
 

@@ -1,6 +1,6 @@
 id: "claude-code-launcher"
 name: "Claude Code launcher"
-version: "0.3.0"
+version: "0.4.0"
 feature: "0000002-scaffold-and-gates"
 versionPolicy: "max-component-version"
 releaseSize: "medium"
@@ -12,3 +12,5 @@ components:
     path: "src/repos/component.yml"
   - id: "terminal"
     path: "src/terminal/component.yml"
+  - id: "resume"
+    path: "src/resume/component.yml"

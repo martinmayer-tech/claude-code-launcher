@@ -139,7 +139,7 @@ status: "active"
 | 4 | 0000008-repo-catalogue | Repo catalogue | 0000009 | minor |  | pending | repos | 1 |
 | 5 | 0000010-open-session | Open a session with Remote Control | 0000011 | minor |  | pending | sessions | 2-4 |
 | 6 | 0000012-list-close-sessions | List and close sessions | 0000013 | minor |  | pending | sessions | 5 |
-| 7 | 0000014-resume-session | Resume a past session | 0000015 | minor |  | pending | resume | 2, 3 |
+| 7 | 0000014-resume-session | Resume a past session | 0000015 | minor | 0.4.0 | merged | resume | 2, 3 |
 | 8 | 0000016-snapshot-restore | Snapshot, close all, and restore | 0000017 | minor |  | pending | lifecycle | 6, 7 |
 | 9 | 0000018-update-restart | Update and restart as a launchd job | 0000019 | minor |  | pending | lifecycle | 8 |
 | 10 | 0000020-hub-session | Hub session | 0000021 | minor |  | pending | hub | 5 |
@@ -155,3 +155,4 @@ The merge queue adds one row for each step it merges. See the merge queue sectio
 | 1 | #2 | tag v0.1.0 | 0.1.0 | 2026-11-23T01:33:03Z |
 | 3 | #3 | tag v0.2.0 | 0.2.0 | 2026-11-23T01:44:33Z |
 | 2 | #4 | tag v0.3.0 | 0.3.0 | 2026-11-23T01:53:35Z |
+| 7 | #5 | tag v0.4.0 | 0.4.0 | 2026-11-23T02:09:53Z |

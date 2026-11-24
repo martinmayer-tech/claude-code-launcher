@@ -9,6 +9,10 @@ flowchart LR
     cli --> repos
     registry
     terminal
+    resume
+    cli --> resume
+    resume --> terminal
+    resume --> registry
 ```
 
-The `cli` component calls `repos`. The `repos`, `registry`, and `terminal` components call no other component and no network service. Later commands in `cli` will call `registry`. The registry reads window and process state through interfaces that its callers inject. The `terminal` component calls `/usr/bin/osascript` on the local machine.
+The `registry`, `repos`, and `terminal` components call no other component and no network service. The `resume` component calls `registry` and `terminal`. The `cli` component calls `repos` from `ccl repos` and `resume` from `ccl resume`. Later commands in `cli` will call `registry`. The registry reads window and process state through interfaces that its callers inject. The `terminal` component calls `/usr/bin/osascript` on the local machine.

@@ -39,7 +39,7 @@ func runRepos(ctx *Context, args []string) error {
 		return err
 	}
 	if len(args) == 1 {
-		return resolveRepo(ctx, list, args[0])
+		return printResolvedRepo(ctx, list, args[0])
 	}
 	if list == nil {
 		list = []repos.Repo{}
@@ -55,7 +55,7 @@ func runRepos(ctx *Context, args []string) error {
 	return ctx.Print(text, map[string]any{"roots": roots, "repos": list})
 }
 
-func resolveRepo(ctx *Context, list []repos.Repo, name string) error {
+func printResolvedRepo(ctx *Context, list []repos.Repo, name string) error {
 	r, err := repos.Resolve(list, name)
 	if errors.Is(err, repos.ErrInvalidName) {
 		return UsageErrorf("%s", err.Error())
