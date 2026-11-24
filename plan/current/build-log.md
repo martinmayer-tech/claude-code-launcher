@@ -26,8 +26,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-24T00:32:42Z` |
-| End | `PENDING` |
-| Wall clock | PENDING |
+| End | `2026-11-24T00:33:30Z` |
+| Wall clock | 3 |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | 0 |
@@ -41,3 +41,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Decision applied (initiative chart): Two steps conflict on the same file => Keep both changes
 - Decision applied (initiative chart): A real-window test needs a Terminal Automation grant => Skip it unless `CCL_E2E=1`, and record it as human-verified
 - Decision applied (initiative chart): The folder-trust state can't be read => Open the session and report that it awaits trust
+- Backlog entry 0000011 pulled in, and its folder deleted with the brief.
+- Scope Lock Challenge: happy, first-run, sad, and continuity paths are in the brief. [source: draft-accepted (initiative)]
+- Design confirmed: draft-accepted (initiative)
+
+Complete: P0 (2026-11-24T00:33:30Z)
