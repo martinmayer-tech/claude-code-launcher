@@ -27,7 +27,7 @@ func runRestore(ctx *Context, args []string) error {
 	if err != nil {
 		return err
 	}
-	_, _ = fmt.Fprintln(ctx.Stderr, "Reopening the sessions. Each one waits up to 10 seconds to confirm that it stays up.")
+	_, _ = fmt.Fprintln(ctx.Stderr, "Reopening any recorded sessions. Each one waits up to 10 seconds to confirm that it stays up.")
 	runCtx, stop := signal.NotifyContext(context.Background(), os.Interrupt)
 	defer stop()
 	rep, err := job.Restore(runCtx)
@@ -36,7 +36,10 @@ func runRestore(ctx *Context, args []string) error {
 	}
 	text := "No job is waiting."
 	if !rep.Idle {
-		text = sessionLines(rep) + fmt.Sprintf("\nThe job reads %s.", rep.Phase)
+		text = fmt.Sprintf("The job reads %s.", rep.Phase)
+		if len(rep.Sessions) > 0 {
+			text = sessionLines(rep) + "\n" + text
+		}
 	}
 	if err := printJob(ctx, text, rep); err != nil {
 		return err

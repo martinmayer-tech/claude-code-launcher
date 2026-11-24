@@ -51,3 +51,12 @@ func TestReq003RestoreRejectsArguments(t *testing.T) {
 		t.Fatalf("exit %d, want 2", code)
 	}
 }
+
+func TestReq003RestoreOfAnEmptyJobPrintsNoBlankLine(t *testing.T) {
+	newJobEnv(t)
+	run("snapshot")
+	out, _, code := run("restore")
+	if code != 0 || out != "The job reads done.\n" {
+		t.Fatalf("exit %d, output %q", code, out)
+	}
+}
