@@ -3,7 +3,7 @@
 > Living document. Reflects current system state. Updated after every pipeline run.
 > Do not archive this file. Update it in place.
 
-Last updated: 0000022-hub-supervisor
+Last updated: 0000024-install-doctor-guide
 
 ## System Summary
 
@@ -29,6 +29,7 @@ Last updated: 0000022-hub-supervisor
 | sessions | component-pack | Opens a session in a window with Remote Control, records it, and closes sessions with a checked timeline | active |
 | lifecycle | component-pack | Owns the job file, lock, and update status file. Closes and reopens the sessions exactly once, and runs the update and restart as a launchd job | active |
 | hub | component-pack | Writes the hub folder, opens or resumes the hub session, records it with the hub flag, and supervises it with a launch agent | active |
+| install | component-pack | Copies and signs the binary at a fixed path, sets up and removes the hub folder and agent, and probes the Terminal Automation grant | active |
 
 ## Communication Patterns
 
@@ -71,6 +72,11 @@ flowchart LR
     H --> S
     H -->|writes| HF[hub folder]
     H -->|reads| US[update-status.json]
+    C -->|ccl install, uninstall, probe| I[install]
+    I -->|Install, Remove| H
+    I -->|codesign| CS[codesign]
+    I -->|writes| BIN[~/.local/bin/ccl]
+    I -->|writes| PF[probe files]
 ```
 
 ## Data Ownership
@@ -85,6 +91,8 @@ flowchart LR
 | Hub folder files in `~/Library/Application Support/ccl/hub` | hub | none |
 | `~/Library/Application Support/ccl/hub-health.json` | hub | none |
 | `~/Library/LaunchAgents/com.ccl.hub-supervisor.plist` | hub | none |
+| `~/.local/bin/ccl` | install | none. The hub agent runs it. |
+| `~/Library/Application Support/ccl/probe/` | install | none |
 | `~/.claude/projects/` transcripts | Claude Code (external) | resume reads only |
 
 ## External Dependencies
@@ -94,7 +102,9 @@ flowchart LR
 | Terminal.app | macOS application, driven through `/usr/bin/osascript` | terminal |
 | `ps` and `SIGTERM` | macOS system program and signal | sessions |
 | `launchctl` | macOS system program | lifecycle |
-| `brew` and `claude --version` | Homebrew and Claude Code programs | lifecycle |
+| `brew` and `claude --version` | Homebrew and Claude Code programs | lifecycle, cli |
+| `codesign` | macOS system program | install |
+| `pmset` and `defaults` | macOS system programs, read only | cli |
 
 ## Key Architectural Decisions
 
@@ -113,3 +123,6 @@ flowchart LR
 - ADR-0000013: The hub rewrites its folder on every start, and the folder allows five subcommands, asks for three, and denies two.
 - ADR-0000014: `ccl update` and `ccl restart` start a one-shot launchd job that outlives the hub, upgrades Claude Code, and reopens the hub last.
 - ADR-0000015: A launch agent runs `ccl hub ensure` at load and each minute. It takes the job lock, and it stops after three starts in ten minutes.
+- ADR-0000016: `ccl install` copies the binary to `~/.local/bin/ccl` and signs it ad hoc, or with the identity in `CCL_SIGN_ID`.
+- ADR-0000017: Three probes test the Automation grant, from a Terminal window, the hub's Bash tool, and a launchd job. Each runs `ccl probe terminal`.
+- ADR-0000018: Each doctor check reports `ok`, `warn`, or `fail` with a fix, and only a `fail` exits 1.

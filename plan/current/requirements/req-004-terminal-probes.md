@@ -20,7 +20,7 @@ As a human, I want the Automation grant tested from each context, so that a miss
 - The Terminal window probe opens a window that runs `{exe} probe terminal --out {file}`, waits for the file, and closes the window.
 - The hub Bash probe runs `claude -p` in the hub folder, with `--allowedTools` limited to the one probe command, and waits for the file.
 - The launchd probe writes a one-off plist with `RunAtLoad`, loads it with `launchctl bootstrap`, waits for the file, then runs `bootout` and deletes the plist.
-- Each probe waits up to 30 seconds. A timeout gives `fail` with a fix that names the context.
+- The Terminal window probe and the launchd probe wait up to 30 seconds. The hub Bash probe waits up to 120 seconds, because a model runs the command. A timeout gives `fail` with a fix that names the context.
 - Probe files live in `{ccl dir}/probe/` with mode `0700` and one random name each. Each probe deletes its file.
 - `ccl doctor` registers the three probes as checks. `ccl install` runs the same three.
 

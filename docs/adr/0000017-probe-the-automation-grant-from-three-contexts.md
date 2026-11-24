@@ -25,7 +25,7 @@ The hidden command `ccl probe terminal --out {file}` lists the Terminal windows 
 - The hub's Bash tool, through `claude -p` in the hub folder with `--allowedTools` limited to the probe command.
 - A one-off launchd job with `RunAtLoad`.
 
-Each probe waits up to 30 seconds for the file, then reports `fail` with a fix that names the context. The files live in `{ccl dir}/probe/` and each probe deletes its own.
+The window probe and the launchd probe wait up to 30 seconds for the file. The hub probe waits up to 120 seconds, because a model runs the command. Each then reports `fail` with a fix that names the context. The files live in `{ccl dir}/probe/` and each probe deletes its own.
 
 ## Alternatives Considered
 
@@ -50,7 +50,7 @@ Each probe waits up to 30 seconds for the file, then reports `fail` with a fix t
 - The human sees each prompt once, at install.
 
 **Negative:**
-- Install and the doctor take up to 90 seconds when every probe times out.
+- Install and the doctor take up to three minutes when every probe times out.
 - The hub probe runs `claude -p`, which needs a logged-in Claude Code.
 
 **Risks:**

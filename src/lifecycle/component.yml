@@ -19,6 +19,7 @@ responsibilities:
   - "Upgrade the Claude Code cask with a timeout and write update.json"
   - "Reopen the hub after every other session"
   - "Export TakeLock and JobOpen for the hub supervisor"
+  - "Run a process in a working folder through Cmd.Dir, so the install probes can run claude in the hub folder"
 
 exceptions:
   - "Must not write sessions.json"

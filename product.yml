@@ -20,3 +20,5 @@ components:
     path: "src/lifecycle/component.yml"
   - id: "hub"
     path: "src/hub/component.yml"
+  - id: "install"
+    path: "src/install/component.yml"
