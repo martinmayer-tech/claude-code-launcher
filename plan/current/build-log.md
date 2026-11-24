@@ -39,3 +39,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Run speed: standard (2026-11-24T01:06:02Z)
 - Queue: the initiative queue holds one item, for step 5 (resume-uses-repo-names). No item names step 6.
 - Decision applied (initiative chart): Two steps conflict on the same file => Keep both changes
+- Backlog entry 0000013 pulled in, and its folder deleted with the brief.
+- Scope Lock Challenge: happy, first-run, sad, and continuity paths are in the brief. [source: draft-accepted (initiative)]
+- Design confirmed: draft-accepted (initiative)
