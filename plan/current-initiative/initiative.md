@@ -11,7 +11,7 @@ status: "active"
 
 **Status:** active
 
-**Position:** 5
+**Position:** 6
 
 **Speed:** standard
 
@@ -137,7 +137,7 @@ status: "active"
 | 2 | 0000004-terminal-adapter | Terminal adapter | 0000005 | minor | 0.3.0 | merged | terminal | 1 |
 | 3 | 0000006-session-registry | Session registry | 0000007 | minor | 0.2.0 | merged | registry | 1 |
 | 4 | 0000008-repo-catalogue | Repo catalogue | 0000009 | minor | 0.5.0 | merged | repos | 1 |
-| 5 | 0000010-open-session | Open a session with Remote Control | 0000011 | minor |  | pending | sessions | 2-4 |
+| 5 | 0000010-open-session | Open a session with Remote Control | 0000011 | minor | 0.6.0 | merged | sessions | 2-4 |
 | 6 | 0000012-list-close-sessions | List and close sessions | 0000013 | minor |  | pending | sessions | 5 |
 | 7 | 0000014-resume-session | Resume a past session | 0000015 | minor | 0.4.0 | merged | resume | 2, 3 |
 | 8 | 0000016-snapshot-restore | Snapshot, close all, and restore | 0000017 | minor |  | pending | lifecycle | 6, 7 |
@@ -157,3 +157,4 @@ The merge queue adds one row for each step it merges. See the merge queue sectio
 | 2 | #4 | tag v0.3.0 | 0.3.0 | 2026-11-23T01:53:35Z |
 | 7 | #5 | tag v0.4.0 | 0.4.0 | 2026-11-23T02:09:53Z |
 | 4 | #6 | tag v0.5.0 | 0.5.0 | 2026-11-24T00:30:18Z |
+| 5 | #7 | tag v0.6.0 | 0.6.0 | 2026-11-24T01:03:47Z |

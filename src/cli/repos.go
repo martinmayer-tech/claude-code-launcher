@@ -26,15 +26,7 @@ func runRepos(ctx *Context, args []string) error {
 	if len(args) > 1 {
 		return UsageErrorf("usage: ccl repos [--json] [name]")
 	}
-	home, err := reposHome()
-	if err != nil {
-		return err
-	}
-	cfg, err := repos.Load(repos.ConfigPath(home))
-	if err != nil {
-		return err
-	}
-	roots, list, err := repos.List(cfg, reposEnv, home)
+	roots, list, err := catalogue()
 	if err != nil {
 		return err
 	}
@@ -64,4 +56,17 @@ func printResolvedRepo(ctx *Context, list []repos.Repo, name string) error {
 		return err
 	}
 	return ctx.Print(r.Name+"  "+r.Path, map[string]any{"repo": r})
+}
+
+// catalogue loads the repo config and lists the repos under its roots.
+func catalogue() ([]string, []repos.Repo, error) {
+	home, err := reposHome()
+	if err != nil {
+		return nil, nil, err
+	}
+	cfg, err := repos.Load(repos.ConfigPath(home))
+	if err != nil {
+		return nil, nil, err
+	}
+	return repos.List(cfg, reposEnv, home)
 }
