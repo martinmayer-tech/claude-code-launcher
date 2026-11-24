@@ -24,7 +24,10 @@ The human needs to see the open sessions and close one or all of them without lo
 
 ## Validation results
 
-Pending until P3.
+- `gofumpt`, `golangci-lint`, `go test -race` (92.0% total coverage), and the file gates pass. `govulncheck` is absent locally and runs in CI.
+- A clean clone of `HEAD` runs the pack suite with 58 failing suites. The base commit fails the same 58 suites, so the run adds none.
+- The security review found 6 findings, none critical or high.
+- Execution verification confirmed 17 criteria. Two are not-verifiable. A real `ccl close` run needs a login and an Automation grant, and the human records it. The macOS CI job needs the PR run.
 
 ## Skipped phases
 
