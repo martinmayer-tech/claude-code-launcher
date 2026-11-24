@@ -26,8 +26,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-24T09:22:08Z` |
-| End | `` |
-| Wall clock | |
+| End | `2026-11-24T09:23:31Z` |
+| Wall clock | 1 |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | 0 |
@@ -45,4 +45,22 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Design confirmed: draft-accepted (initiative)
 - Baseline: suite started in a clean clone, result recorded in baseline-failures.md before P3.
 
-Complete: P0 (2026-11-24T09:24:00Z)
+Complete: P0 (2026-11-24T09:23:31Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-24T09:23:55Z` |
+| End | `2026-11-24T09:26:24Z` |
+| Wall clock | 3 |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | Initiative 0000001 step 12. ADR numbers 0000016 to 0000018 reserved. |
+- Schema change approved (initiative chart fallback): src/install/docs/migrations/proposed-probe-result-file.md
+- Gate: autonomous run, plan gate self-confirmed. consistency-check clean.
+
+Complete: P1 (2026-11-24T09:26:24Z)
