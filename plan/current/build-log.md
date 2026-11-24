@@ -129,3 +129,38 @@ Complete: P2 (2026-11-24T02:58:15Z)
 - Execution verification: every criterion verified except the real launchd run and the macOS CI job (2026-11-24T03:20:03Z)
 
 Complete: P3 (2026-11-24T03:20:03Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-24T03:20:17Z` |
+| End | `2026-11-24T03:20:17Z` |
+| Wall clock | 1 |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | Initiative step. The merge queue sets the version and merges. |
+
+- Queue item check: no item in the initiative queue names step 9.
+- Decisions: the agent applied the chart rows for step 9.
+
+Complete: P4 (2026-11-24T03:20:17Z)
+
+---
+
+## Summary (filled at ship, P4)
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | 5 |
+| Total wall clock | 32 |
+| Total agents spawned | 0 |
+| Total MCP calls | 0 |
+| Phases using parallelism | 0 |
+| Primary tier agent calls | 0 |
+| Cheaper tier agent calls | 0 |
+| Self-corrections | 0 |
+| Phases skipped | none |
