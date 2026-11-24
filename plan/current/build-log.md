@@ -52,12 +52,33 @@ Complete: P0 (2026-11-24T01:08:31Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-24T01:08:31Z` |
-| End | |
-| Wall clock | |
+| End | `2026-11-24T01:10:18Z` |
+| Wall clock | 5 |
 | Model tier | primary |
 | Skills loaded | ravintio-plan |
 | Agents spawned | 0 |
 | MCP calls | 0 |
 | Parallel task batches | 0 |
 | Notes | Artifacts written inline. |
+
+- Tests run: none (plan phase)
+- Decision applied (initiative chart): schema row for step 10 is additive and matches no new field, because `Entry` already holds `hub`. No migration.
+- ADR-0000011 written with status proposed.
+- Consistency check: clean (2026-11-24T01:10:18Z)
+
+Complete: P1 (2026-11-24T01:10:18Z)
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-24T01:10:18Z` |
+| End | |
+| Wall clock | |
+| Model tier | primary |
+| Skills loaded | ravintio-implement |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | Units run inline. |
 
