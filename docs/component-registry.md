@@ -2,7 +2,7 @@
 
 > Living document. Lists every component and links its purpose doc.
 
-Last updated: 0000016-snapshot-restore
+Last updated: 0000018-update-restart
 
 | Component | Purpose | Manifest | Docs |
 |-----------|---------|----------|------|
@@ -12,4 +12,4 @@ Last updated: 0000016-snapshot-restore
 | terminal | Opens and closes Terminal windows through fixed AppleScript files and a private launcher script | [component.yml](../src/terminal/component.yml) | [purpose](../src/terminal/docs/purpose.md) |
 | resume | Reads transcripts, lists past sessions, and reopens one with Remote Control | [component.yml](../src/resume/component.yml) | [purpose](../src/resume/docs/purpose.md) |
 | sessions | Opens a session in a window with Remote Control, records it, and closes sessions with a checked timeline | [component.yml](../src/sessions/component.yml) | [purpose](../src/sessions/docs/purpose.md) |
-| lifecycle | Owns the job file and its lock, closes the running sessions, and reopens each one exactly once | [component.yml](../src/lifecycle/component.yml) | [purpose](../src/lifecycle/docs/purpose.md) |
+| lifecycle | Owns the job file, its lock, and the update status file. Closes and reopens the sessions exactly once, and runs the update and restart as a launchd job | [component.yml](../src/lifecycle/component.yml) | [purpose](../src/lifecycle/docs/purpose.md) |

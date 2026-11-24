@@ -106,7 +106,7 @@ U1 changes the job. U2 writes the status file and the process runner. U3 writes 
 
 | Unit | Depends on | Writes | Batch | Sequential reason | Shared resources |
 |------|-----------|--------|-------|-------------------|------------------|
-| U1 | none | `src/lifecycle/job.go`, `src/lifecycle/state.go`, `src/lifecycle/job_test.go`, `src/lifecycle/state_test.go` | 1 | none | none |
+| U1 | none | `src/lifecycle/job.go`, `src/lifecycle/state.go`, `src/lifecycle/hub_test.go` | 1 | none | none |
 | U2 | none | `src/lifecycle/status.go`, `src/lifecycle/brew.go`, `src/lifecycle/status_test.go`, `src/lifecycle/brew_test.go` | 1 | none | none |
 | U3 | none | `src/lifecycle/launchd.go`, `src/lifecycle/launchd_test.go` | 1 | none | none |
 | U4 | U1, U2 | `src/lifecycle/update.go`, `src/lifecycle/update_test.go` | 2 | The updater calls the job and the runner. | none |

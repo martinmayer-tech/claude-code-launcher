@@ -7,6 +7,7 @@ The `cli` component provides the `ccl` entry point. It parses the global flags, 
 - Parse `--version`, `--help`, and `--json`.
 - Hold the command registry and the doctor check registry.
 - Print results through `Context.Print`.
+- Keep a hidden command out of the help.
 
 ## Not responsible for
 
@@ -26,5 +27,6 @@ The `cli` component provides the `ccl` entry point. It parses the global flags, 
 | `src/cli/close.go` | `ccl close`, which calls the `sessions` component for one name or `--all` |
 | `src/cli/snapshot.go` | `ccl snapshot`, which builds the job and calls the `lifecycle` component |
 | `src/cli/restore.go` | `ccl restore`, which calls the same job to finish it |
+| `src/cli/update.go` | `ccl update`, `ccl restart`, and the hidden `ccl job-run`, which call the `lifecycle` launcher and updater |
 | `src/cli/open.go` | `ccl open`, which resolves the repo argument and calls the `sessions` component |
 | `src/cli/cmd/ccl/main.go` | The `main` function |

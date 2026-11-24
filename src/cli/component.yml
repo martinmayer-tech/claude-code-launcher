@@ -18,6 +18,7 @@ responsibilities:
   - "Resolve the repo argument of ccl open and print the opened session, through the sessions component"
   - "Print the reconciled session list for ccl list, and print the close result for ccl close, through the sessions component"
   - "Run ccl snapshot and ccl restore through the lifecycle component and print each session state"
+  - "Run ccl update, ccl restart, and the hidden ccl job-run through the lifecycle component"
 
 exceptions:
   - "Must not hold session, registry, or repo state"
@@ -91,7 +92,7 @@ pipeline:
 
 metadata:
   createdAt: "2026-11-22T22:10:00Z"
-  updatedAt: "2026-11-24T01:20:00Z"
+  updatedAt: "2026-11-24T02:58:00Z"
   createdBy: "agent"
   lastModifiedBy: "agent"
   skill: "ravintio-implement"

@@ -16,6 +16,7 @@
 | `ccl list` | Lists the sessions with their reconciled status. See `src/sessions/docs/interface-contract.md`. |
 | `ccl close {name}`, `ccl close --all` | Closes one session, or every session except the hub. See `src/sessions/docs/interface-contract.md`. |
 | `ccl snapshot`, `ccl restore` | Records and closes the running sessions, then reopens each one once. See `src/lifecycle/docs/interface-contract.md`. |
+| `ccl update`, `ccl restart` | Start a launchd job that closes every session, upgrades Claude Code for `update`, and reopens the sessions with the hub last. Print the job id. See `src/lifecycle/docs/interface-contract.md`. |
 | `ccl repos [name]` | Lists the repos, or resolves one name. See the `repos` interface contract. |
 | `ccl nope` | Prints a usage error to stderr. Exit 2. |
 
@@ -33,7 +34,7 @@
 
 | Name | Use |
 |------|-----|
-| `Register(Command)` | Add a command from `init`. Panics on an empty or duplicate name. |
+| `Register(Command)` | Add a command from `init`. Panics on an empty or duplicate name. `Hidden` keeps the command out of the help. |
 | `RegisterCheck(Check)` | Add a doctor check from `init`. Panics on an empty or duplicate name. |
 | `Context.Print(human, v)` | Print text, or `v` as JSON when `--json` is set. |
 | `UsageErrorf(format, ...)` | Return from a command to exit 2. |

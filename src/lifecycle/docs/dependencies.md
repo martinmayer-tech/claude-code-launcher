@@ -15,8 +15,14 @@ The component adds no tool.
 | registry | `Entry` and `Status` types, and `Reconcile` through the `Reconciler` interface |
 | sessions | `CloseResult` and the `Close` call through the `Closer` interface |
 | resume | `Request`, `Session`, `Result`, `ErrSessionOpen`, and the `Resume` call through the `Reopener` interface |
-| cli | The `ccl snapshot` and `ccl restore` command files call this component |
+| cli | The `ccl snapshot`, `ccl restore`, `ccl update`, `ccl restart`, and `ccl job-run` command files call this component |
 
 ## System programs
 
-None. The liveness check sends signal 0 with the `kill` system call.
+| Program | Use |
+|---------|-----|
+| `kill` system call | Signal 0 for the liveness check. Signal `SIGKILL` to a process group for the upgrade timeout. |
+| `/bin/launchctl` | `bootstrap` and `bootout` for the job. |
+| `brew` | `list --cask` and `upgrade --cask`. The component looks in `/opt/homebrew/bin` and `/usr/local/bin`. |
+| `claude` | `--version`, found on `PATH`. |
+| `plutil` | Only the test that lints the plist. The test skips when the program is absent. |
