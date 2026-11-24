@@ -22,6 +22,8 @@ type Cmd struct {
 	Args []string
 	// Env holds extra KEY=value pairs added to the current environment.
 	Env []string
+	// Dir is the working folder. An empty value keeps the current folder.
+	Dir string
 }
 
 // Runner runs a process and returns its combined output. Tests inject a fake.
@@ -37,6 +39,7 @@ type ExecRunner struct{}
 func (ExecRunner) Run(ctx context.Context, c Cmd) (string, error) {
 	cmd := exec.CommandContext(ctx, c.Path, c.Args...)
 	cmd.Env = append(os.Environ(), c.Env...)
+	cmd.Dir = c.Dir
 	cmd.SysProcAttr = &syscall.SysProcAttr{Setpgid: true}
 	cmd.Cancel = func() error { return syscall.Kill(-cmd.Process.Pid, syscall.SIGKILL) }
 	cmd.WaitDelay = 2 * time.Second

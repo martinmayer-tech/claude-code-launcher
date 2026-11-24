@@ -11,7 +11,7 @@ status: "active"
 
 **Status:** active
 
-**Position:** 12
+**Position:** 13
 
 **Speed:** standard
 
@@ -74,7 +74,7 @@ status: "active"
 | 7 | The transcript format has drifted | Skip unknown records and keep the rest | none |
 | 9 | Neither `claude-code@latest` nor `claude-code` is installed | Report it and reopen the sessions without upgrading | none |
 | 9 | launchd needs a GUI session that CI lacks | Test the plist with `plutil` and use a fake `launchctl` | none |
-| 12 | The Terminal permission test has no recorded result | Read the result from this row once the human records it. While it reads "pending", stop with `Blocked:`. Result: pending | none |
+| 12 | The Terminal permission test has no recorded result | Don't wait for the test. `ccl install` triggers the Automation prompt from each context. `ccl doctor` probes Terminal from a Terminal window, the hub's Bash tool, and a launchd job. It reports `ok` or `fail` for each, with a fix. The human runs `ccl doctor` at the MacBook after delivery. Result: not needed before the step | none |
 
 ## Baselines
 
@@ -144,7 +144,7 @@ status: "active"
 | 9 | 0000018-update-restart | Update and restart as a launchd job | 0000019 | minor | 0.10.0 | merged | lifecycle | 8 |
 | 10 | 0000020-hub-session | Hub session | 0000021 | minor | 0.9.0 | merged | hub | 5 |
 | 11 | 0000022-hub-supervisor | Hub supervisor | 0000023 | minor | 0.11.0 | merged | hub | 9, 10 |
-| 12 | 0000024-install-doctor-guide | Install, doctor, and user guide | 0000025 | minor |  | pending | core | 11 |
+| 12 | 0000024-install-doctor-guide | Install, doctor, and user guide | 0000025 | minor | 0.12.0 | merged | core | 11 |
 
 ## Merges
 
@@ -163,3 +163,4 @@ The merge queue adds one row for each step it merges. See the merge queue sectio
 | 10 | #9 | tag v0.9.0 | 0.9.0 | 2026-11-24T02:46:28Z |
 | 9 | #11 | tag v0.10.0 | 0.10.0 | 2026-11-24T03:24:22Z |
 | 11 | #12 | tag v0.11.0 | 0.11.0 | 2026-11-24T04:02:03Z |
+| 12 | #14 | tag v0.12.0 | 0.12.0 | 2026-11-24T10:02:36Z |

@@ -85,3 +85,15 @@ func TestReq002FileExists(t *testing.T) {
 		t.Fatal("fileExists gave a wrong answer")
 	}
 }
+
+func TestReq004ExecRunnerRunsInDir(t *testing.T) {
+	dir := t.TempDir()
+	out, err := ExecRunner{}.Run(context.Background(), Cmd{Path: "/bin/pwd", Dir: dir})
+	if err != nil {
+		t.Fatal(err)
+	}
+	got := strings.TrimPrefix(strings.TrimSpace(out), "/private")
+	if got != strings.TrimPrefix(dir, "/private") {
+		t.Fatalf("pwd = %q, want %q", got, dir)
+	}
+}
