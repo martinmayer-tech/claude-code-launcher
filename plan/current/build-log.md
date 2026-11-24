@@ -1,0 +1,41 @@
+---
+title: "Build Log - 0000012-list-close-sessions"
+summary: "Working record of the pipeline run, maintained by the orchestrator."
+---
+# Build Log - 0000012-list-close-sessions
+
+> Created at discovery (P0). Appended by the orchestrator at each phase boundary. Survives session changes.
+
+## Header
+
+| Field | Value |
+|-------|-------|
+| Feature ID | `0000012-list-close-sessions` |
+| Pipeline start | `2026-11-24T01:06:02Z` |
+| Tool | `claude-code` |
+| Primary model | `sonnet` |
+| Cheaper model | `haiku` |
+| Run speed | `standard` |
+
+---
+
+## Phase Log
+
+### P0: Discovery
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-24T01:06:02Z` |
+| End | `pending` |
+| Wall clock | pending |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | Initiative 0000001 step 6. Adoption mode standard-iterative, assumed from the archive beside `src/`. |
+
+- Run mode: autonomous (2026-11-24T01:06:02Z)
+- Run speed: standard (2026-11-24T01:06:02Z)
+- Queue: the initiative queue holds one item, for step 5 (resume-uses-repo-names). No item names step 6.
+- Decision applied (initiative chart): Two steps conflict on the same file => Keep both changes
