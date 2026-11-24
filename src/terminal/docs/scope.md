@@ -3,7 +3,8 @@
 ## In scope
 
 - The `Terminal` interface, the AppleScript adapter, the launcher writer, and the fake.
-- Two fixed AppleScript files.
+- Four fixed AppleScript files.
+- `List` and `Send` on the adapter and the fake.
 - The timeout, the error mapping, and the contract suite.
 
 ## Out of scope

@@ -26,6 +26,10 @@ var (
 	openScript string
 	//go:embed scripts/close.applescript
 	closeScript string
+	//go:embed scripts/list.applescript
+	listScript string
+	//go:embed scripts/send.applescript
+	sendScript string
 )
 
 // Runner runs a program and returns its output. ExecRunner is the real one.
@@ -99,15 +103,53 @@ func (a *AppleScript) Open(ctx context.Context, req OpenRequest) (Window, error)
 	return Window{ID: id, TTY: tty, Title: title, Launcher: launcher}, nil
 }
 
-// Close runs close.applescript for the window and removes its launcher.
+// Close runs close.applescript for the window and removes its launcher. If the
+// window holds no launcher path, Close finds the launcher from the title.
 func (a *AppleScript) Close(ctx context.Context, w Window) error {
-	if n, err := strconv.Atoi(w.ID); err != nil || n < 0 || strconv.Itoa(n) != w.ID {
-		return fmt.Errorf("%w: window id %q is not a number", ErrInvalid, w.ID)
+	if err := checkWindowID(w.ID); err != nil {
+		return err
 	}
 	if _, err := a.run(ctx, "close.applescript", closeScript, w.ID); err != nil {
 		return err
 	}
-	return removeLauncher(w.Launcher)
+	launcher := w.Launcher
+	if launcher == "" {
+		if uuid, ok := titleUUID(w.Title); ok {
+			launcher = launcherPath(a.Dir, uuid)
+		}
+	}
+	return removeLauncher(launcher)
+}
+
+// List runs list.applescript and returns each window with its id, tty, and title.
+// A line that does not hold three tab-separated fields is skipped.
+func (a *AppleScript) List(ctx context.Context) ([]Window, error) {
+	out, err := a.run(ctx, "list.applescript", listScript)
+	if err != nil {
+		return nil, err
+	}
+	var windows []Window
+	for _, line := range strings.Split(string(out), "\n") {
+		f := strings.SplitN(strings.TrimRight(line, "\r"), "\t", 3)
+		if len(f) != 3 || checkWindowID(f[0]) != nil || f[1] == "" {
+			continue
+		}
+		windows = append(windows, Window{ID: f[0], TTY: f[1], Title: f[2]})
+	}
+	return windows, nil
+}
+
+// Send types one line into the window's tab with send.applescript. The text
+// reaches the script through argv only.
+func (a *AppleScript) Send(ctx context.Context, w Window, text string) error {
+	if err := checkWindowID(w.ID); err != nil {
+		return err
+	}
+	if err := validateLine(text); err != nil {
+		return err
+	}
+	_, err := a.run(ctx, "send.applescript", sendScript, w.ID, text)
+	return err
 }
 
 // run writes the fixed script file, runs it under the timeout, and maps errors.
@@ -153,7 +195,7 @@ func mapError(ctx, callCtx context.Context, file string, err error, stderr []byt
 	switch {
 	case strings.Contains(msg, "(-1743)"):
 		return fmt.Errorf("%w: allow ccl to control Terminal in System Settings > Privacy & Security > Automation", ErrPermission)
-	case strings.Contains(msg, "(-1728)") && file == "close.applescript":
+	case strings.Contains(msg, "(-1728)") && (file == "close.applescript" || file == "send.applescript"):
 		return fmt.Errorf("%w: %s", ErrWindowNotFound, msg)
 	}
 	return fmt.Errorf("%s: %w: %s", file, err, msg)

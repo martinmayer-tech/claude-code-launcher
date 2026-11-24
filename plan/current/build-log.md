@@ -64,3 +64,22 @@ Complete: P0 (2026-11-24T01:07:46Z)
 - Consistency check: clean (2026-11-24T01:09:49Z)
 
 Complete: P1 (2026-11-24T01:09:49Z)
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-24T01:10:00Z` |
+| End | `pending` |
+| Wall clock | pending |
+| Model tier | primary |
+| Skills loaded | ravintio-implement |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | Units run inline, each test file before its code. |
+
+- RED: U1 terminal list and send (2026-11-24T01:11:11Z)
+- GREEN: U1 terminal list and send (2026-11-24T01:11:11Z)
+- Done: U1 terminal list and send (code, inline, none, 2026-11-24T01:11:11Z)
+- Tests run: REQ-004: src/terminal/list_send_test.go (2026-11-24T01:11:11Z)
