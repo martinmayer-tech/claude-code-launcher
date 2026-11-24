@@ -35,7 +35,7 @@ One wave. The five features ship together.
 | install | component-pack | new | Copy and sign the binary, run install and uninstall, and probe the Terminal grant from each context. |
 | cli | component-pack | existing | Register `install`, `uninstall`, and the hidden `probe` commands, and the doctor checks with three levels. |
 | hub | component-pack | existing | Unchanged. `install` calls `hub.Install` and `hub.Agent`. |
-| lifecycle | component-pack | existing | Unchanged. `install` uses `Runner` and `JobOpen`. |
+| lifecycle | component-pack | existing | Gains the field `Dir` on `Cmd`. `install` uses `Runner` and `JobOpen`. |
 | terminal | component-pack | existing | Unchanged. The probes use `Open`, `List`, and `Close`. |
 
 ### Data Ownership

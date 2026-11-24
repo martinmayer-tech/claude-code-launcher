@@ -91,6 +91,7 @@ Read from the local initiative branch at commit `454864f`. `origin` has no `init
 | `src/cli/cli.go`, `src/cli/cli_test.go` | d3ab7bf local | U6 |
 | `src/cli/component.yml`, `product.yml` | d3ab7bf local | U8 |
 | `src/hub/*.go` | d3ab7bf local | U1 |
+| `src/lifecycle/brew.go`, `src/lifecycle/brew_test.go` | d3ab7bf local | U3 |
 | `src/install/*` | new | U1, U2, U3, U4 |
 | `src/cli/install.go`, `src/cli/probe.go`, `src/cli/doctor_checks.go` | new | U5, U6 |
 | `docs/*` | d3ab7bf local | U8 |

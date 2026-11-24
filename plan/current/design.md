@@ -31,6 +31,7 @@
 - Components:
   - `install` (new) - copies and signs the binary, runs install and uninstall, and probes the Terminal grant from three contexts
   - `cli` - gains `install`, `uninstall`, the hidden `probe`, and the doctor checks with three levels, in `src/cli/`
+  - `lifecycle` - gains the field `Dir` on `Cmd`, so the hub probe runs `claude` in the hub folder
 - Data ownership: `install` owns the binary at `~/.local/bin/ccl` and the `probe/` folder under the data folder. `hub` owns the hub folder and the agent plist. `install` calls the `hub` API and never writes there. `uninstall` deletes the data folder as a whole.
 - Decisions:
   - D-1: The binary lives at `~/.local/bin/ccl`. Install copies the running binary there through a temp file and a rename, with mode `0755`. The launch agent runs that path.
@@ -53,6 +54,7 @@
 ## Component Paths
 - src/install/
 - src/cli/
+- src/lifecycle/
 - docs/
 - plan/
 - ./product.yml
