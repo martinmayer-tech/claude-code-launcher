@@ -124,6 +124,8 @@ Complete: P2 (2026-11-24T01:56:29Z)
 - Security review: 0 critical or high findings (2026-11-24T02:39:13Z)
 - Execution verification: every criterion verified except the real-window run and the macOS CI job (2026-11-24T02:39:13Z)
 
+- Postmortem: plan/postmortems/2026-11-24-restore-blank-line-for-empty-job.md REQ-003 (2026-11-24T02:39:44Z)
+
 Complete: P3 (2026-11-24T02:39:13Z)
 
 ### P4: Ship
