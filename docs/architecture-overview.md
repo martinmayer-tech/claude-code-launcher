@@ -3,11 +3,15 @@
 > Living document. Reflects current system state. Updated after every pipeline run.
 > Do not archive this file. Update it in place.
 
-Last updated: 0000008-repo-catalogue
+Last updated: 0000010-open-session
 
 ## System Summary
 
-`ccl` is a macOS command-line tool written in Go. It will open, close, resume, and update visible Claude Code sessions. Today it holds the entry point, the command registry, the doctor skeleton, the session registry, the terminal adapter, the resume component, and a repo catalogue.
+`ccl` is a macOS command-line tool written in Go. It will open, close, resume, and update visible Claude Code sessions. Today it holds these parts:
+
+- The entry point, the command registry, and the doctor skeleton.
+- The session registry and the terminal adapter.
+- The resume component, the repo catalogue, and the session opener.
 
 ## Components
 
@@ -18,6 +22,7 @@ Last updated: 0000008-repo-catalogue
 | registry | component-pack | The owner of `sessions.json`, with safe writes and reconciliation | active |
 | terminal | component-pack | Opens and closes Terminal windows, writes launcher scripts, and offers a fake | active |
 | resume | component-pack | Reads transcripts, lists past sessions, and reopens one with Remote Control | active |
+| sessions | component-pack | Opens a session in a window with Remote Control and records it | active |
 
 ## Communication Patterns
 
@@ -38,6 +43,9 @@ flowchart LR
     Q --> T
     Q --> S
     Q -->|reads| J[(transcripts)]
+    C -->|ccl open| N[sessions]
+    N --> T
+    N --> S
 ```
 
 ## Data Ownership

@@ -3,7 +3,7 @@
 > Living document. Index of all ADRs across all features. Updated after every pipeline run.
 > Do not archive this file. Update it in place.
 
-Last updated: 0000008-repo-catalogue
+Last updated: 0000010-open-session
 
 ## All Architecture Decision Records
 

@@ -15,6 +15,7 @@ responsibilities:
   - "Print text or JSON results and errors through one output helper"
   - "Run the registered doctor checks and report each result"
   - "Print the repo list and one resolved repo for ccl repos, through the repos component"
+  - "Resolve the repo argument of ccl open and print the opened session, through the sessions component"
 
 exceptions:
   - "Must not hold session, registry, or repo state"
@@ -48,6 +49,7 @@ contract:
   consumedBy: []
   consumes:
     - "repos"
+    - "sessions"
   breakingChangePolicy: "requires-adr"
 
 data:
@@ -61,7 +63,7 @@ scope:
   inScope:
     - "The ccl entry point, the command registry, and the doctor skeleton"
   outOfScope:
-    - "Every command except repos and resume"
+    - "Every command except repos, resume, and open"
   deferred: []
 
 risk:
