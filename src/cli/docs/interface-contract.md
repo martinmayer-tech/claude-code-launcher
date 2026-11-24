@@ -16,6 +16,7 @@
 | `ccl list` | Lists the sessions with their reconciled status. See `src/sessions/docs/interface-contract.md`. |
 | `ccl close {name}`, `ccl close --all` | Closes one session, or every session except the hub. See `src/sessions/docs/interface-contract.md`. |
 | `ccl snapshot`, `ccl restore` | Records and closes the running sessions, then reopens each one once. See `src/lifecycle/docs/interface-contract.md`. |
+| `ccl hub start` | Starts or resumes the hub session. See `src/hub/docs/interface-contract.md`. |
 | `ccl repos [name]` | Lists the repos, or resolves one name. See the `repos` interface contract. |
 | `ccl nope` | Prints a usage error to stderr. Exit 2. |
 

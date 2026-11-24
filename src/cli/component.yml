@@ -18,6 +18,7 @@ responsibilities:
   - "Resolve the repo argument of ccl open and print the opened session, through the sessions component"
   - "Print the reconciled session list for ccl list, and print the close result for ccl close, through the sessions component"
   - "Run ccl snapshot and ccl restore through the lifecycle component and print each session state"
+  - "Print the started hub session for ccl hub start, through the hub component"
 
 exceptions:
   - "Must not hold session, registry, or repo state"
@@ -52,6 +53,7 @@ contract:
   consumes:
     - "repos"
     - "sessions"
+    - "hub"
   breakingChangePolicy: "requires-adr"
 
 data:
@@ -65,7 +67,7 @@ scope:
   inScope:
     - "The ccl entry point, the command registry, and the doctor skeleton"
   outOfScope:
-    - "Every command except repos, resume, and open"
+    - "Every command except repos, resume, open, and hub"
   deferred: []
 
 risk:

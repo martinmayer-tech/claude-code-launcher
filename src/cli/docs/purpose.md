@@ -27,4 +27,5 @@ The `cli` component provides the `ccl` entry point. It parses the global flags, 
 | `src/cli/snapshot.go` | `ccl snapshot`, which builds the job and calls the `lifecycle` component |
 | `src/cli/restore.go` | `ccl restore`, which calls the same job to finish it |
 | `src/cli/open.go` | `ccl open`, which resolves the repo argument and calls the `sessions` component |
+| `src/cli/hub.go` | `ccl hub start`, which wires the real terminal, registry, and process list and calls the `hub` component |
 | `src/cli/cmd/ccl/main.go` | The `main` function |
