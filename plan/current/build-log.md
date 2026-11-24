@@ -41,3 +41,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Queue: no queue folder exists. Step 12 acts on no item.
 - Migration: none pending.
 - Backlog entry 0000025 pulled in, and its folder deleted with the brief.
+- Scope Lock Challenge: happy, first-run, sad, and continuity paths are in the brief. [source: draft-accepted (initiative)]
+- Design confirmed: draft-accepted (initiative)
+- Baseline: suite started in a clean clone, result recorded in baseline-failures.md before P3.
+
+Complete: P0 (2026-11-24T09:24:00Z)
