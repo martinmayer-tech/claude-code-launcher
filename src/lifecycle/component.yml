@@ -78,7 +78,7 @@ risk:
 
 quality:
   testCoverage:
-    unit: 0
+    unit: 85
     integration: 0
     e2e: 0
   techDebt: []
@@ -93,7 +93,7 @@ pipeline:
 
 metadata:
   createdAt: "2026-11-24T01:53:00Z"
-  updatedAt: "2026-11-24T01:53:00Z"
+  updatedAt: "2026-11-24T01:57:00Z"
   createdBy: "agent"
   lastModifiedBy: "agent"
   skill: "ravintio-plan"
