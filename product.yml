@@ -14,3 +14,5 @@ components:
     path: "src/terminal/component.yml"
   - id: "resume"
     path: "src/resume/component.yml"
+  - id: "sessions"
+    path: "src/sessions/component.yml"

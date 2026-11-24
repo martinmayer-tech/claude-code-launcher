@@ -2,7 +2,7 @@
 
 > Living document. Lists every component and links its purpose doc.
 
-Last updated: 0000008-repo-catalogue
+Last updated: 0000010-open-session
 
 | Component | Purpose | Manifest | Docs |
 |-----------|---------|----------|------|
@@ -11,3 +11,4 @@ Last updated: 0000008-repo-catalogue
 | registry | The owner of `sessions.json`, with safe writes and reconciliation | [component.yml](../src/registry/component.yml) | [purpose](../src/registry/docs/purpose.md) |
 | terminal | Opens and closes Terminal windows through fixed AppleScript files and a private launcher script | [component.yml](../src/terminal/component.yml) | [purpose](../src/terminal/docs/purpose.md) |
 | resume | Reads transcripts, lists past sessions, and reopens one with Remote Control | [component.yml](../src/resume/component.yml) | [purpose](../src/resume/docs/purpose.md) |
+| sessions | Opens a session in a window with Remote Control and records it | [component.yml](../src/sessions/component.yml) | [purpose](../src/sessions/docs/purpose.md) |
