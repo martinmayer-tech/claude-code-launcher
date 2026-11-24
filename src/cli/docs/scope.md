@@ -6,7 +6,7 @@
 
 ## Out of scope
 
-- Every real command. Later steps add them.
+- Session logic. The `sessions` component holds it.
 - Homebrew packaging.
 
 ## Deferred

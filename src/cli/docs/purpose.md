@@ -22,5 +22,7 @@ The `cli` component provides the `ccl` entry point. It parses the global flags, 
 | `src/cli/doctor.go` | The check registry and `ccl doctor` |
 | `src/cli/resume.go` | The `ccl resume` command. It wires the real terminal, registry, and process list. |
 | `src/cli/repos.go` | `ccl repos`, which calls the `repos` component |
+| `src/cli/list.go` | `ccl list`, which reconciles the registry and prints each entry |
+| `src/cli/close.go` | `ccl close`, which calls the `sessions` component for one name or `--all` |
 | `src/cli/open.go` | `ccl open`, which resolves the repo argument and calls the `sessions` component |
 | `src/cli/cmd/ccl/main.go` | The `main` function |

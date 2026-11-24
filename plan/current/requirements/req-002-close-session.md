@@ -17,7 +17,7 @@ As an operator, I run `ccl close {name}`, so that the session exits cleanly and 
 
 ## Functional Requirements
 - `ccl close {name}` takes one registry name. A name that no entry holds exits 1 with `ErrNotFound`. A prefix does not match.
-- The close reads the processes on the entry's tty. It refuses with `ErrWrongProcess` if the entry has no tty, if a `claude` process names another session id, or if any non-shell process runs there. It types nothing in those cases.
+- The close reads the processes on the entry's tty. It refuses with `ErrWrongProcess` if the entry has no tty. It also refuses if no `claude` process names the session id and a non-shell process runs there. Child processes of the named `claude` process do not refuse. It types nothing in those cases.
 - If a `claude` process names the session id, the close types `/exit` into the window with `Send`. It then polls every 500 milliseconds until no such process remains.
 - If the process remains 15 seconds after `/exit`, the close sends `SIGTERM` to each matching pid. It then polls for up to 10 more seconds.
 - If a process remains after that, the close fails with `ErrStillRunning`, leaves the window open, and leaves the entry `running`.

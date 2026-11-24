@@ -1,7 +1,7 @@
 ---
 title: "ADR 0000011: A close checks the tty before it types"
 summary: "ccl close types /exit only when a claude process on the entry's tty names the entry's session id. Any other non-shell process refuses the close."
-status: "proposed"
+status: "accepted"
 component: "sessions"
 version: "0.7.0"
 ---
@@ -19,7 +19,7 @@ The registry stores a tty for each session. A person can reuse a tab, or Termina
 
 ## Decision
 
-`Closer.Close` reads the processes on the entry's tty with `ps` before it acts. A `claude` process whose arguments name the entry's session id allows the close. A `claude` process with another id refuses it. Any other non-shell process refuses it. A tty that holds only shells means the session ended, so the close skips `/exit` and closes the window. The close signals only the pids that this read returned.
+`Closer.Close` reads the processes on the entry's tty with `ps` before it acts. A `claude` process whose arguments name the entry's session id allows the close, whatever else runs on the tty. Without such a process, a `claude` process with another id refuses the close, and so does any other non-shell program. A tty that holds only shells means the session ended, so the close skips `/exit` and closes the window. The close signals only the pids that this read returned.
 
 The close then runs a fixed timeline on an injected clock. It types `/exit`, waits 15 seconds, sends `SIGTERM`, and waits up to 10 more seconds. It polls every 500 milliseconds.
 

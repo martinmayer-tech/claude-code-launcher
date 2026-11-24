@@ -1,6 +1,6 @@
 # Risk: sessions
 
-Overall risk level: low.
+Overall risk level: medium.
 
 | ID | Risk | Mitigation |
 |----|------|-----------|
@@ -9,3 +9,6 @@ Overall risk level: low.
 | R-003 | A name reaches the launcher or the title as code | The name rule rejects it first. The launcher quotes each value. |
 | R-004 | The session waits on a trust prompt nobody sees | The output says that the session awaits folder trust. |
 | R-005 | The real `claude` rejects the argument set | The human runs the real-window check. |
+| R-006 | A close types `/exit` into a tab that runs another program | The tty check refuses unless a `claude` process names the session id. |
+| R-007 | `SIGTERM` ends a session that holds unsaved state | The close sends it only after 15 seconds of silence after `/exit`. |
+| R-008 | A process survives `SIGTERM` | The close fails with `ErrStillRunning` and leaves the window and the entry unchanged. |
