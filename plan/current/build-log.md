@@ -83,3 +83,8 @@ Complete: P1 (2026-11-24T01:09:49Z)
 - GREEN: U1 terminal list and send (2026-11-24T01:11:11Z)
 - Done: U1 terminal list and send (code, inline, none, 2026-11-24T01:11:11Z)
 - Tests run: REQ-004: src/terminal/list_send_test.go (2026-11-24T01:11:11Z)
+- RED: U2 sessions close (2026-11-24T01:12:56Z)
+- GREEN: U2 sessions close (2026-11-24T01:12:56Z)
+- Done: U2 sessions close (code, inline, none, 2026-11-24T01:12:56Z)
+- Tests run: REQ-002, REQ-003: src/sessions/close_test.go (2026-11-24T01:12:56Z)
+- Deviation: the tty check lets a matching claude process win over other processes on the tty. Claude child processes, such as MCP servers, then never refuse a close. A tty with no matching claude refuses on any non-shell process. The agent updates design D-2, REQ-002, and ADR 0000011 to match.
