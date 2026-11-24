@@ -15,6 +15,7 @@ The component adds no tool.
 | registry | `Entry` and `Status` types, and `Reconcile` through the `Reconciler` interface |
 | sessions | `CloseResult` and the `Close` call through the `Closer` interface |
 | resume | `Request`, `Session`, `Result`, `ErrSessionOpen`, and the `Resume` call through the `Reopener` interface |
+| hub | `Supervisor` calls `TakeLock` and `JobOpen`, and `Agent` uses `Runner`, `Cmd`, and `ErrLocked`. |
 | cli | The `ccl snapshot`, `ccl restore`, `ccl update`, `ccl restart`, and `ccl job-run` command files call this component |
 
 ## System programs

@@ -1,13 +1,13 @@
 # RAVINTIO Component Manifest
 id: "hub"
 name: "Hub session"
-feature: "0000020-hub-session"
-version: "0.7.0"
+feature: "0000022-hub-supervisor"
+version: "0.11.0"
 status: "active"
 type: "component-pack"
 domain: "session-launching"
-summary: "Writes the hub folder with its trust rules, ccl skill, and allowlist, then opens or resumes the one hub session and records it."
-systemContext: "The ccl hub start command calls this component. It opens windows through the terminal interface, writes sessions through the registry API, and reads the process table and the update status file. It calls no network service."
+summary: "Writes the hub folder with its trust rules, ccl skill, and allowlist, opens or resumes the one hub session and records it, and supervises it with a login launch agent."
+systemContext: "The ccl hub start, ensure, and agent commands call this component. It opens windows through the terminal interface, writes sessions through the registry API, and reads the process table and the update status file. It takes the lifecycle lock and runs launchctl. It calls no network service."
 
 responsibilities:
   - "Write CLAUDE.md, the ccl skill, and .claude/settings.json into the hub folder on every start"
@@ -15,11 +15,17 @@ responsibilities:
   - "Open one hub window that runs claude with --remote-control Launcher, and resume the hub session id when one exists"
   - "Record the hub entry with the hub flag, and open no second hub while the first runs"
   - "Read the update status file at start"
+  - "Check the hub on each ensure run and reopen a missing hub, with at most three starts in ten minutes"
+  - "Write hub-health.json with the state and the recent start times"
+  - "Take the lifecycle lock for each check and skip while a job runs or stays open"
+  - "Write and load the login launch agent that runs ccl hub ensure"
 
 exceptions:
   - "Must not write sessions.json except through the registry API"
   - "Must not build AppleScript or launcher text"
   - "Must not write the update status file"
+  - "Must not write job.json or update.json"
+  - "Must not write a token or a URL to hub-health.json or the plist"
   - "Must not link a third-party Go module"
 
 stack:
@@ -42,26 +48,34 @@ contract:
     - name: "hub.Starter.Start"
       type: "http"
       description: "Go call with no request fields. The type field reads http because the schema has no library value."
+    - name: "hub.Supervisor.Ensure"
+      type: "http"
+      description: "Go call that checks the hub once. Agent.Install and Agent.Remove write and unload the launch agent."
   outputs:
     - name: "Result and errors"
       type: "http"
-      description: "A Result with the name, session id, window, resumed and alreadyRunning flags, and the update status, or ErrNameInUse."
+      description: "A Result with the name, session id, window, resumed and alreadyRunning flags, and the update status, or ErrNameInUse. Ensure returns an EnsureResult or ErrUnhealthy."
+    - name: "hub-health.json"
+      type: "http"
+      description: "The JSON file at ~/Library/Application Support/ccl/hub-health.json. Only this component writes it."
   consumedBy: []
   consumes: []
   breakingChangePolicy: "requires-adr"
 
 data:
-  ownsData: false
-  dataContract: "none"
+  ownsData: true
+  dataContract: "src/hub/docs/data-contract.md"
   tables: []
-  schemaVersion: "0.0.0"
+  schemaVersion: "1.0.0"
   migrationPath: "src/hub/docs/migrations/"
 
 scope:
   inScope:
     - "The hub folder files, the allowlist, the open and resume of the hub session, and the registry record"
+    - "The supervisor check, the backoff, hub-health.json, and the launch agent"
   outOfScope:
-    - "Restart of a failed hub"
+    - "Sleep management"
+    - "Calling the agent install from ccl install"
     - "Writing the update status file"
     - "Writing the hub folder at install time"
   deferred: []
@@ -72,6 +86,8 @@ risk:
     - "R-001: the allowlist grants more than the five named commands"
     - "R-002: tool output gives the hub an order"
     - "R-003: a resumed hub has no saved conversation"
+    - "R-004: the supervisor and an update job race"
+    - "R-005: the supervisor reopens a hub that the human closed on purpose"
 
 quality:
   testCoverage:
@@ -82,15 +98,16 @@ quality:
   quirks:
     - "Component schema has no library input type, so the manifest uses http."
     - "The real-window check needs a Terminal Automation grant and stays human-verified."
+    - "The text hub unhealthy goes to hub-health.json, because no component writes update-status.json."
 
 pipeline:
   templateVersion: "1.0.0"
   featureMode: "standard-iterative"
-  domainKnowledgePath: "plan/current"
+  domainKnowledgePath: "plan/_archive/0000022-hub-supervisor-2026-11-24"
 
 metadata:
   createdAt: "2026-11-24T01:15:00Z"
-  updatedAt: "2026-11-24T01:15:00Z"
+  updatedAt: "2026-11-24T03:34:43Z"
   createdBy: "agent"
   lastModifiedBy: "agent"
   skill: "ravintio-plan"

@@ -3,7 +3,7 @@
 > Living document. Reflects current system state. Updated after every pipeline run.
 > Do not archive this file. Update it in place.
 
-Last updated: 0000018-update-restart
+Last updated: 0000022-hub-supervisor
 
 ## System Summary
 
@@ -15,7 +15,7 @@ Last updated: 0000018-update-restart
 - The session list and the checked close.
 - The snapshot job that closes every session and reopens each one once.
 - The update and restart job that runs in launchd, upgrades Claude Code, and reopens the hub last.
-- The hub component, which starts the session that coordinates the others.
+- The hub component, which starts the session that coordinates the others and reopens it when it goes missing.
 
 ## Components
 
@@ -28,7 +28,7 @@ Last updated: 0000018-update-restart
 | resume | component-pack | Reads transcripts, lists past sessions, and reopens one with Remote Control | active |
 | sessions | component-pack | Opens a session in a window with Remote Control, records it, and closes sessions with a checked timeline | active |
 | lifecycle | component-pack | Owns the job file, lock, and update status file. Closes and reopens the sessions exactly once, and runs the update and restart as a launchd job | active |
-| hub | component-pack | Writes the hub folder, opens or resumes the hub session, and records it with the hub flag | active |
+| hub | component-pack | Writes the hub folder, opens or resumes the hub session, records it with the hub flag, and supervises it with a launch agent | active |
 
 ## Communication Patterns
 
@@ -63,7 +63,10 @@ flowchart LR
     LD -->|runs ccl job-run| C
     B -->|upgrade| BR[brew]
     N -->|ps, SIGTERM| O[processes on the tty]
-    C -->|ccl hub start| H[hub]
+    C -->|ccl hub start, ensure, agent| H[hub]
+    H -->|TakeLock, JobOpen| B
+    H -->|writes| HH[hub-health.json]
+    H -->|bootstrap| LD
     H --> T
     H --> S
     H -->|writes| HF[hub folder]
@@ -80,6 +83,8 @@ flowchart LR
 | `~/Library/Application Support/ccl/jobs/` and `logs/` | lifecycle | none |
 | Launcher script files | terminal | none |
 | Hub folder files in `~/Library/Application Support/ccl/hub` | hub | none |
+| `~/Library/Application Support/ccl/hub-health.json` | hub | none |
+| `~/Library/LaunchAgents/com.ccl.hub-supervisor.plist` | hub | none |
 | `~/.claude/projects/` transcripts | Claude Code (external) | resume reads only |
 
 ## External Dependencies
@@ -107,3 +112,4 @@ flowchart LR
 - ADR-0000012: The `lifecycle` job writes each phase and session state before the next action, and treats `ErrSessionOpen` as a reopen that already happened.
 - ADR-0000013: The hub rewrites its folder on every start, and the folder allows five subcommands, asks for three, and denies two.
 - ADR-0000014: `ccl update` and `ccl restart` start a one-shot launchd job that outlives the hub, upgrades Claude Code, and reopens the hub last.
+- ADR-0000015: A launch agent runs `ccl hub ensure` at load and each minute. It takes the job lock, and it stops after three starts in ten minutes.

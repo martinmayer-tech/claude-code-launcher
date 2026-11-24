@@ -3,7 +3,7 @@
 > Living document. Index of all ADRs across all features. Updated after every pipeline run.
 > Do not archive this file. Update it in place.
 
-Last updated: 0000018-update-restart
+Last updated: 0000022-hub-supervisor
 
 ## All Architecture Decision Records
 
@@ -23,6 +23,7 @@ Last updated: 0000018-update-restart
 | ADR-0000012 | A job file makes the reopen run exactly once | 0000016-snapshot-restore | active | Each phase and state reaches `job.json` first, and `ErrSessionOpen` counts as reopened. |
 | ADR-0000013 | The hub runs under a fixed allowlist | 0000020-hub-session | active | The hub folder allows five subcommands, asks for three, and denies two. Every start rewrites it. |
 | ADR-0000014 | A one-shot launchd job runs the update and the restart | 0000018-update-restart | active | The job outlives the hub, closes every session, upgrades, and reopens the hub last. |
+| ADR-0000015 | The supervisor backs off and takes the job lock | 0000022-hub-supervisor | active | `ccl hub ensure` reopens a missing hub, stops after three starts in ten minutes, and skips while a job runs. |
 
 ## Status Definitions
 

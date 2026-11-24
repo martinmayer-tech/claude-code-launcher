@@ -10,6 +10,7 @@ The `lifecycle` component runs the job that closes every session and reopens it 
 - Hold a lock with the pid and the start time, and take over a stale lock.
 - Skip and report a session whose repo folder is missing.
 - Write a plist, run `launchctl bootstrap`, and return a job id for `ccl update` and `ccl restart`.
+- Export `TakeLock` and `JobOpen`, so the hub supervisor takes the same lock and reads the job phase.
 - Find the Claude Code cask, upgrade it with a 10-minute timeout, and write `update.json`.
 
 ## Not responsible for
