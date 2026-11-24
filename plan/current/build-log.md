@@ -73,12 +73,45 @@ Complete: P1 (2026-11-24T01:10:18Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-24T01:10:18Z` |
-| End | |
-| Wall clock | |
+| End | `2026-11-24T01:13:36Z` |
+| Wall clock | 5 |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | 0 |
 | MCP calls | 0 |
 | Parallel task batches | 0 |
 | Notes | Units run inline. |
+
+- Deviation: the units ran inline in one session with each test file written before its code. The agent dispatched no subagent, as in step 5. Parallel batches: 0.
+- Deviation: the hub reads the process table to find a running hub, because no real window lister exists. REQ-003 states the `claude` command rule that the code uses.
+- Tests run: REQ-001: src/hub/files_test.go (2026-11-24T01:13:36Z)
+- Tests run: REQ-002: src/hub/start_test.go, src/cli/hub_test.go (2026-11-24T01:13:36Z)
+- Tests run: REQ-003: src/hub/start_test.go, src/cli/hub_test.go (2026-11-24T01:13:36Z)
+- Tests run: REQ-004: src/hub/start_test.go (2026-11-24T01:13:36Z)
+- RED: U1 hub folder files (2026-11-24T01:13:36Z)
+- GREEN: U1 hub folder files (2026-11-24T01:13:36Z)
+- RED: U2 hub start (2026-11-24T01:13:36Z)
+- GREEN: U2 hub start (2026-11-24T01:13:36Z)
+- RED: U3 ccl hub command (2026-11-24T01:13:36Z)
+- GREEN: U3 ccl hub command (2026-11-24T01:13:36Z)
+- Done: U1 hub folder files (code, inline, none, 2026-11-24T01:13:36Z)
+- Done: U2 hub start (code, inline, none, 2026-11-24T01:13:36Z)
+- Done: U3 ccl hub command (code, inline, none, 2026-11-24T01:13:36Z)
+- Tests run: go gates: gofumpt clean, golangci-lint 0 issues, go test -race passes, coverage 92.2%, file gates pass (2026-11-24T01:13:36Z)
+
+Complete: P2 (2026-11-24T01:13:36Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-24T01:13:36Z` |
+| End | |
+| Wall clock | |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | none |
 
