@@ -19,7 +19,8 @@ Last updated: 0000020-hub-session
 | ADR-0000008 | Retry a failed resume once with --settings | 0000014-resume-session | active | A resume that exits within 10 seconds retries once, then fails. |
 | ADR-0000009 | The repos component owns the repo config | 0000008-repo-catalogue | active | One owner for the config, and `cli` calls it through a Go API. |
 | ADR-0000010 | Name resolution never guesses | 0000008-repo-catalogue | active | Exact name, then unique prefix, else a failure that names the candidates. |
-| ADR-0000011 | The hub runs under a fixed allowlist | 0000020-hub-session | active | The hub folder allows five subcommands, asks for three, and denies two. Every start rewrites it. |
+| ADR-0000011 | A close checks the tty before it types | 0000012-list-close-sessions | active | A matching claude process allows the close. Another program refuses it. |
+| ADR-0000012 | The hub runs under a fixed allowlist | 0000020-hub-session | active | The hub folder allows five subcommands, asks for three, and denies two. Every start rewrites it. |
 
 ## Status Definitions
 

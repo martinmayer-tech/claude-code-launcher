@@ -7,11 +7,12 @@ Last updated: 0000020-hub-session
 
 ## System Summary
 
-`ccl` is a macOS command-line tool written in Go. It will open, close, resume, and update visible Claude Code sessions. Today it holds these parts:
+`ccl` is a macOS command-line tool written in Go. It opens, lists, closes, and resumes visible Claude Code sessions. It will also update Claude Code. Today it holds these parts:
 
 - The entry point, the command registry, and the doctor skeleton.
 - The session registry and the terminal adapter.
 - The resume component, the repo catalogue, and the session opener.
+- The session list and the checked close.
 - The hub component, which starts the session that coordinates the others.
 
 ## Components
@@ -21,9 +22,9 @@ Last updated: 0000020-hub-session
 | cli | component-pack | The `ccl` entry point, command registry, output helpers, and doctor check registry | active |
 | repos | component-pack | The repo config, the root scan, and name resolution | active |
 | registry | component-pack | The owner of `sessions.json`, with safe writes and reconciliation | active |
-| terminal | component-pack | Opens and closes Terminal windows, writes launcher scripts, and offers a fake | active |
+| terminal | component-pack | Opens, lists, and closes Terminal windows, types one line, writes launcher scripts, and offers a fake | active |
 | resume | component-pack | Reads transcripts, lists past sessions, and reopens one with Remote Control | active |
-| sessions | component-pack | Opens a session in a window with Remote Control and records it | active |
+| sessions | component-pack | Opens a session in a window with Remote Control, records it, and closes sessions with a checked timeline | active |
 | hub | component-pack | Writes the hub folder, opens or resumes the hub session, and records it with the hub flag | active |
 
 ## Communication Patterns
@@ -48,6 +49,9 @@ flowchart LR
     C -->|ccl open| N[sessions]
     N --> T
     N --> S
+    C -->|ccl list| S
+    C -->|ccl close| N
+    N -->|ps, SIGTERM| O[processes on the tty]
     C -->|ccl hub start| H[hub]
     H --> T
     H --> S
@@ -70,6 +74,7 @@ flowchart LR
 | Dependency | Type | Components That Use It |
 |-----------|------|----------------------|
 | Terminal.app | macOS application, driven through `/usr/bin/osascript` | terminal |
+| `ps` and `SIGTERM` | macOS system program and signal | sessions |
 
 ## Key Architectural Decisions
 
@@ -83,4 +88,5 @@ flowchart LR
 - ADR-0000006: Terminal runs only a private `0700` launcher script that quotes every value.
 - ADR-0000007: The resume reader takes the head and tail of each transcript and the folder from the records.
 - ADR-0000008: A resume that exits within 10 seconds retries once with `--settings`, then fails.
-- ADR-0000011: The hub rewrites its folder on every start, and the folder allows five subcommands, asks for three, and denies two.
+- ADR-0000011: A close checks the tty for the session before it types, then runs `/exit`, `SIGTERM`, and the window close on an injected clock.
+- ADR-0000012: The hub rewrites its folder on every start, and the folder allows five subcommands, asks for three, and denies two.

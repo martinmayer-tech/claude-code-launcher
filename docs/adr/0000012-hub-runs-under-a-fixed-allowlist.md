@@ -1,16 +1,16 @@
 ---
-title: "ADR 0000011: The hub runs under a fixed allowlist"
+title: "ADR 0000012: The hub runs under a fixed allowlist"
 summary: "ccl hub start rewrites the hub folder on every start. The folder allows five subcommands, asks for three, and denies two."
 status: "accepted"
 component: "hub"
 version: "0.7.0"
 ---
-# ADR-0000011 - The hub runs under a fixed allowlist
+# ADR-0000012 - The hub runs under a fixed allowlist
 
 **Skill:** [plan](../../ravintio-zero/skills/ravintio-plan/SKILL.md)
 **Feature:** 0000020-hub-session
 **Component:** hub
-**File:** `docs/adr/0000011-hub-runs-under-a-fixed-allowlist.md`
+**File:** `docs/adr/0000012-hub-runs-under-a-fixed-allowlist.md`
 **Date:** 2026-11-24
 
 ## Context

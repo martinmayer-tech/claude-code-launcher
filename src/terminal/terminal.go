@@ -8,6 +8,8 @@ import (
 	"crypto/rand"
 	"errors"
 	"fmt"
+	"regexp"
+	"strconv"
 	"strings"
 	"unicode"
 )
@@ -59,6 +61,18 @@ type Terminal interface {
 	Close(ctx context.Context, w Window) error
 }
 
+// Lister lists the open Terminal windows. AppleScript and Fake implement it.
+type Lister interface {
+	// List returns each window with its id, tty, and title.
+	List(ctx context.Context) ([]Window, error)
+}
+
+// Sender types one line into a window. AppleScript and Fake implement it.
+type Sender interface {
+	// Send types text into the window's tab and presses return.
+	Send(ctx context.Context, w Window, text string) error
+}
+
 // Title builds the window title ccl:{name}:{uuid}.
 func Title(name, uuid string) string {
 	return "ccl:" + name + ":" + uuid
@@ -73,6 +87,42 @@ func NewUUID() string {
 	b[6] = b[6]&0x0f | 0x40
 	b[8] = b[8]&0x3f | 0x80
 	return fmt.Sprintf("%x-%x-%x-%x-%x", b[0:4], b[4:6], b[6:8], b[8:10], b[10:16])
+}
+
+// maxLineLen caps the text of one Send call in characters.
+const maxLineLen = 255
+
+// uuidRule matches the version 4 form that NewUUID makes.
+var uuidRule = regexp.MustCompile(`^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`)
+
+// titleUUID returns the uuid at the end of a ccl:{name}:{uuid} title.
+func titleUUID(title string) (string, bool) {
+	i := strings.LastIndex(title, ":")
+	if !strings.HasPrefix(title, "ccl:") || i < 0 || !uuidRule.MatchString(title[i+1:]) {
+		return "", false
+	}
+	return title[i+1:], true
+}
+
+// checkWindowID requires the canonical text of a non-negative whole number.
+func checkWindowID(id string) error {
+	if n, err := strconv.Atoi(id); err != nil || n < 0 || strconv.Itoa(n) != id {
+		return fmt.Errorf("%w: window id %q is not a number", ErrInvalid, id)
+	}
+	return nil
+}
+
+// validateLine checks the text of a Send call.
+func validateLine(text string) error {
+	switch {
+	case text == "":
+		return fmt.Errorf("%w: text is empty", ErrInvalid)
+	case len([]rune(text)) > maxLineLen:
+		return fmt.Errorf("%w: text is longer than %d characters", ErrInvalid, maxLineLen)
+	case strings.IndexFunc(text, unicode.IsControl) >= 0:
+		return fmt.Errorf("%w: text holds a control character", ErrInvalid)
+	}
+	return nil
 }
 
 // validate checks a request before any file is written.

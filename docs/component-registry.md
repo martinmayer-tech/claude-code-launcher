@@ -11,5 +11,5 @@ Last updated: 0000020-hub-session
 | registry | The owner of `sessions.json`, with safe writes and reconciliation | [component.yml](../src/registry/component.yml) | [purpose](../src/registry/docs/purpose.md) |
 | terminal | Opens and closes Terminal windows through fixed AppleScript files and a private launcher script | [component.yml](../src/terminal/component.yml) | [purpose](../src/terminal/docs/purpose.md) |
 | resume | Reads transcripts, lists past sessions, and reopens one with Remote Control | [component.yml](../src/resume/component.yml) | [purpose](../src/resume/docs/purpose.md) |
-| sessions | Opens a session in a window with Remote Control and records it | [component.yml](../src/sessions/component.yml) | [purpose](../src/sessions/docs/purpose.md) |
+| sessions | Opens a session in a window with Remote Control, records it, and closes sessions with a checked timeline | [component.yml](../src/sessions/component.yml) | [purpose](../src/sessions/docs/purpose.md) |
 | hub | Writes the hub folder, opens or resumes the hub session, and records it with the hub flag | [component.yml](../src/hub/component.yml) | [purpose](../src/hub/docs/purpose.md) |

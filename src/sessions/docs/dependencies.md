@@ -12,6 +12,13 @@ The component adds no tool.
 
 | Component | Use |
 |-----------|-----|
-| terminal | `Terminal.Open`, `Terminal.Close`, and `NewUUID` |
-| registry | `List` and `Add` on `sessions.json` |
-| cli | The `ccl open` command file calls this component |
+| terminal | `Terminal.Open`, `Terminal.Close`, `Lister.List`, `Sender.Send`, and `NewUUID` |
+| registry | `List`, `Add`, and `Update` on `sessions.json`, and the `WindowLister` type |
+| cli | The `ccl open` and `ccl close` command files call this component |
+
+## System programs
+
+| Program | Use |
+|---------|-----|
+| `ps` | `ps -t {tty} -o pid=,command=` reads the processes on a tty. |
+| `kill` (the `kill` system call) | `SIGTERM` to a pid that `ps` reported on the entry's tty. |

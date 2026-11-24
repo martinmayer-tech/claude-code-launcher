@@ -5,7 +5,7 @@ The `hub` component runs the hub, the one Claude Code session that coordinates t
 ## Responsibilities
 
 - Write `CLAUDE.md`, the `ccl` skill, and `.claude/settings.json` into the hub folder on every start.
-- Keep the allow, ask, and deny lists exact (ADR-0000011).
+- Keep the allow, ask, and deny lists exact (ADR-0000012).
 - Open one window that runs `claude --remote-control Launcher`, with `--session-id` for a new hub and `--resume` for an existing one.
 - Record an entry named `hub` with the hub flag, and open no second hub while the first runs.
 - Read the update status file at start.
