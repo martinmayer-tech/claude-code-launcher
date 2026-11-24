@@ -1,0 +1,37 @@
+# Decisions Index
+
+> Living document. Index of all ADRs across all features. Updated after every pipeline run.
+> Do not archive this file. Update it in place.
+
+Last updated: 0000024-install-doctor-guide
+
+## All Architecture Decision Records
+
+| ADR | Title | Feature | Status | Summary |
+|-----|-------|---------|--------|---------|
+| ADR-0000001 | Build ccl in Go with the standard library only | 0000002-scaffold-and-gates | active | No third-party module, so the audit surface stays small. |
+| ADR-0000002 | Register commands and checks from init functions | 0000002-scaffold-and-gates | active | A step adds a file and edits no shared list. |
+| ADR-0000003 | The registry component owns sessions.json | 0000006-session-registry | active | One owner and one API for the session file. |
+| ADR-0000004 | Write sessions.json through a temp file under an flock lock | 0000006-session-registry | active | A crash keeps the old file and writers lose no entry. |
+| ADR-0000005 | Run fixed AppleScript files and pass values through argv | 0000004-terminal-adapter | active | User text never enters AppleScript source. |
+| ADR-0000006 | Run Claude Code through a private launcher script | 0000004-terminal-adapter | active | Terminal runs only a `0700` script that quotes every value. |
+| ADR-0000007 | Read only the head and tail of a transcript | 0000014-resume-session | active | The reader takes the folder from the records and the title from the first and last 64 KiB. |
+| ADR-0000008 | Retry a failed resume once with --settings | 0000014-resume-session | active | A resume that exits within 10 seconds retries once, then fails. |
+| ADR-0000009 | The repos component owns the repo config | 0000008-repo-catalogue | active | One owner for the config, and `cli` calls it through a Go API. |
+| ADR-0000010 | Name resolution never guesses | 0000008-repo-catalogue | active | Exact name, then unique prefix, else a failure that names the candidates. |
+| ADR-0000011 | A close checks the tty before it types | 0000012-list-close-sessions | active | A matching claude process allows the close. Another program refuses it. |
+| ADR-0000012 | A job file makes the reopen run exactly once | 0000016-snapshot-restore | active | Each phase and state reaches `job.json` first, and `ErrSessionOpen` counts as reopened. |
+| ADR-0000013 | The hub runs under a fixed allowlist | 0000020-hub-session | active | The hub folder allows five subcommands, asks for three, and denies two. Every start rewrites it. |
+| ADR-0000014 | A one-shot launchd job runs the update and the restart | 0000018-update-restart | active | The job outlives the hub, closes every session, upgrades, and reopens the hub last. |
+| ADR-0000015 | The supervisor backs off and takes the job lock | 0000022-hub-supervisor | active | `ccl hub ensure` reopens a missing hub, stops after three starts in ten minutes, and skips while a job runs. |
+| ADR-0000016 | Install at a fixed path and sign ad hoc by default | 0000024-install-doctor-guide | active | `ccl install` copies the binary to `~/.local/bin/ccl` and signs it, using `CCL_SIGN_ID` when set. |
+| ADR-0000017 | Probe the Automation grant from three contexts | 0000024-install-doctor-guide | active | A hidden `ccl probe` command runs from a Terminal window, the hub's Bash tool, and a launchd job. |
+| ADR-0000018 | The doctor reports three levels with a fix | 0000024-install-doctor-guide | active | Each check reports `ok`, `warn`, or `fail`, and only a `fail` makes the doctor exit 1. |
+
+## Status Definitions
+
+| Status | Meaning |
+|--------|---------|
+| active | Decision stands. Implementation follows it. |
+| superseded | A later ADR replaced it. The ADR body names the later one. |
+| amended | The core decision stands but its conditions or scope changed. |

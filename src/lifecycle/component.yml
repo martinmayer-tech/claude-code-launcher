@@ -1,0 +1,112 @@
+# RAVINTIO Component Manifest
+id: "lifecycle"
+name: "Session lifecycle job"
+feature: "0000022-hub-supervisor"
+version: "0.11.0"
+status: "active"
+type: "component-pack"
+domain: "session-launching"
+summary: "Owns the job file, its lock, and the update status file. Closes and reopens the sessions exactly once, and runs the update and restart as a launchd job."
+systemContext: "The ccl snapshot, restore, update, restart, and job-run commands call this component. It closes sessions through the sessions component, reopens them through the resume component, and reads entries through the registry API. It runs brew, claude, and launchctl as processes. It calls no network service."
+
+responsibilities:
+  - "Own job.json and job.lock and keep the folder at 0700 and the files at 0600"
+  - "Write each phase and each session state through a temp file before the next action"
+  - "Hold an exclusive lock with the pid and start time, and take over a stale lock"
+  - "Record the running sessions except the hub, close them, and reopen each one by resume"
+  - "Skip and report a session whose repo folder is missing"
+  - "Start a one-shot launchd job for an update or a restart and return its id"
+  - "Upgrade the Claude Code cask with a timeout and write update.json"
+  - "Reopen the hub after every other session"
+  - "Export TakeLock and JobOpen for the hub supervisor"
+  - "Run a process in a working folder through Cmd.Dir, so the install probes can run claude in the hub folder"
+
+exceptions:
+  - "Must not write sessions.json"
+  - "Must not open or close a Terminal window except through sessions and resume"
+  - "Must not reopen a session that the job file marks reopened"
+  - "Must not link a third-party Go module"
+  - "Must not write a token or a Remote Control URL to update.json or the job log"
+
+stack:
+  language: "go"
+  runtime: "go"
+  frontend: "none"
+  styling: "none"
+  componentLibrary: "none"
+  database: "none"
+  orm: "none"
+  testing: "go-test"
+  iac: "none"
+  cloud: "none"
+  compute: "none"
+  ci: "github-actions"
+
+contract:
+  apiSpec: "none"
+  inputs:
+    - name: "lifecycle.Job.Snapshot, Restore, and Run"
+      type: "http"
+      description: "Go calls that start a job, finish an open job, or do both. Launcher.Start and Updater.Run start and run the update and restart jobs. The type field reads http because the schema has no library value."
+  outputs:
+    - name: "job.json"
+      type: "http"
+      description: "The JSON file at ~/Library/Application Support/ccl/job.json. Only this component writes it."
+    - name: "update.json"
+      type: "http"
+      description: "The JSON status file beside job.json. Only this component writes it."
+    - name: "Result and errors"
+      type: "http"
+      description: "A Report with the phase and each session state, or one of ErrJobOpen, ErrLocked, and ErrSchemaVersion."
+  consumedBy: []
+  consumes: []
+  breakingChangePolicy: "requires-adr"
+
+data:
+  ownsData: true
+  dataContract: "src/lifecycle/docs/data-contract.md"
+  tables: []
+  schemaVersion: "1.1.0"
+  migrationPath: "src/lifecycle/docs/migrations/"
+
+scope:
+  inScope:
+    - "The job file, the lock, the phases, and the snapshot, close, and reopen steps"
+    - "The launchd job, the cask upgrade, the status file, and the hub-last reopen"
+  outOfScope:
+    - "The hub session and its supervisor, which the hub component owns"
+    - "A retry of a close that failed"
+  deferred: []
+
+risk:
+  level: "medium"
+  items:
+    - "R-001: a stop between a reopen and its record opens a session twice"
+    - "R-002: two jobs run together"
+    - "R-003: a torn write loses the job file"
+    - "R-004: a timeout leaves a brew child running"
+    - "R-005: brew output with a Remote Control URL reaches the status file"
+
+quality:
+  testCoverage:
+    unit: 85
+    integration: 0
+    e2e: 0
+  techDebt: []
+  quirks:
+    - "Component schema has no library input type, so the manifest uses http."
+    - "A reused pid keeps a stale lock until the pid ends."
+
+pipeline:
+  templateVersion: "1.0.0"
+  featureMode: "standard-iterative"
+  domainKnowledgePath: "plan/_archive/0000018-update-restart-2026-11-24"
+
+metadata:
+  createdAt: "2026-11-24T01:53:00Z"
+  updatedAt: "2026-11-24T03:34:50Z"
+  createdBy: "agent"
+  lastModifiedBy: "agent"
+  skill: "ravintio-plan"
+  tool: "claude-code"
+  model: "claude-sonnet-5-5"
