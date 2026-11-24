@@ -2,7 +2,7 @@
 
 **Feature:** List and close sessions
 **Version:** set by the merge queue at merge
-**PR:** pending
+**PR:** #8
 
 ## What changed
 
