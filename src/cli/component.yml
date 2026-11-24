@@ -14,6 +14,7 @@ responsibilities:
   - "Hold the command registry and dispatch a command by name"
   - "Print text or JSON results and errors through one output helper"
   - "Run the registered doctor checks and report each result"
+  - "Print the repo list and one resolved repo for ccl repos, through the repos component"
 
 exceptions:
   - "Must not hold session, registry, or repo state"
@@ -45,7 +46,8 @@ contract:
       type: "http"
       description: "Text or one JSON object on stdout, errors on stderr, and an exit code of 0, 1, or 2."
   consumedBy: []
-  consumes: []
+  consumes:
+    - "repos"
   breakingChangePolicy: "requires-adr"
 
 data:
@@ -59,7 +61,7 @@ scope:
   inScope:
     - "The ccl entry point, the command registry, and the doctor skeleton"
   outOfScope:
-    - "Every command except resume, which step 7 adds"
+    - "Every command except repos and resume"
   deferred: []
 
 risk:
