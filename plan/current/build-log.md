@@ -74,8 +74,8 @@ Complete: P1 (2026-11-24T03:30:13Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-24T03:30:21Z` |
-| End | `pending` |
-| Wall clock | pending |
+| End | `2026-11-24T03:57:20Z` |
+| Wall clock | 27 |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | 0 |
@@ -102,3 +102,9 @@ Complete: P1 (2026-11-24T03:30:13Z)
 - Done: U6 living docs (content, inline, none, 2026-11-24T03:35:13Z)
 - Full suite on HEAD started in a clean clone, background (2026-11-24T03:35:17Z)
 - Baseline: 58 failing suites on the base commit, recorded in baseline-failures.md (2026-11-24T03:54:35Z)
+- Deviation: the units ran inline in one session with each test file written before its code. U3 and U4 ran no separate RED run, because the tests named symbols that did not exist yet. The agent dispatched no subagent. Parallel batches: 0.
+- Deviation: `hub unhealthy` goes to `hub-health.json` and not to the update status file, because `hub` must not write the update status and no component writes `update-status.json`. The design, the ADR, and the quirks record this.
+- Tests run: go gates: gofumpt clean, golangci-lint 0 issues, go test -race passes, coverage 89.8%, file gates pass (2026-11-24T03:57:20Z)
+- Tests run: full suite: 58 failed suites in a clean clone of HEAD, all inherited, 0 new (2026-11-24T03:57:20Z)
+
+Complete: P2 (2026-11-24T03:57:20Z)
