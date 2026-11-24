@@ -74,7 +74,7 @@ status: "active"
 | 7 | The transcript format has drifted | Skip unknown records and keep the rest | none |
 | 9 | Neither `claude-code@latest` nor `claude-code` is installed | Report it and reopen the sessions without upgrading | none |
 | 9 | launchd needs a GUI session that CI lacks | Test the plist with `plutil` and use a fake `launchctl` | none |
-| 12 | The Terminal permission test has no recorded result | Read the result from this row once the human records it. While it reads "pending", stop with `Blocked:`. Result: pending | none |
+| 12 | The Terminal permission test has no recorded result | Don't wait for the test. `ccl install` triggers the Automation prompt from each context. `ccl doctor` probes Terminal from a Terminal window, the hub's Bash tool, and a launchd job. It reports `ok` or `fail` for each, with a fix. The human runs `ccl doctor` at the MacBook after delivery. Result: not needed before the step | none |
 
 ## Baselines
 
