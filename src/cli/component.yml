@@ -59,7 +59,7 @@ scope:
   inScope:
     - "The ccl entry point, the command registry, and the doctor skeleton"
   outOfScope:
-    - "Every real command"
+    - "Every command except resume, which step 7 adds"
   deferred: []
 
 risk:
@@ -69,7 +69,7 @@ risk:
 
 quality:
   testCoverage:
-    unit: 97
+    unit: 94
     integration: 0
     e2e: 0
   techDebt: []

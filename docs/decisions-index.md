@@ -3,7 +3,7 @@
 > Living document. Index of all ADRs across all features. Updated after every pipeline run.
 > Do not archive this file. Update it in place.
 
-Last updated: 0000004-terminal-adapter
+Last updated: 0000014-resume-session
 
 ## All Architecture Decision Records
 
@@ -15,6 +15,8 @@ Last updated: 0000004-terminal-adapter
 | ADR-0000004 | Write sessions.json through a temp file under an flock lock | 0000006-session-registry | active | A crash keeps the old file and writers lose no entry. |
 | ADR-0000005 | Run fixed AppleScript files and pass values through argv | 0000004-terminal-adapter | active | User text never enters AppleScript source. |
 | ADR-0000006 | Run Claude Code through a private launcher script | 0000004-terminal-adapter | active | Terminal runs only a `0700` script that quotes every value. |
+| ADR-0000007 | Read only the head and tail of a transcript | 0000014-resume-session | active | The reader takes the folder from the records and the title from the first and last 64 KiB. |
+| ADR-0000008 | Retry a failed resume once with --settings | 0000014-resume-session | active | A resume that exits within 10 seconds retries once, then fails. |
 
 ## Status Definitions
 
