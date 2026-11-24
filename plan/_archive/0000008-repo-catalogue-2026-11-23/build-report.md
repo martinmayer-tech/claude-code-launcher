@@ -1,0 +1,53 @@
+# Build report - 0000008-repo-catalogue
+
+Run speed: standard.
+
+## Phases
+
+| Phase | Agents | Tier | Wall clock (minutes) | Parallel batches |
+|-------|--------|------|----------------------|------------------|
+| P0 Discovery | 0 | primary | 2 | 0 |
+| P1 Plan | 0 | primary | 3 | 0 |
+| P2 Implement | 0 | primary | 5 | 0 |
+| P3 Validate and Accept | 1 | primary | 23 | 0 |
+| P4 Ship | 0 | primary | 1 | 0 |
+
+## Parallelism
+
+Four code units ran in sequence, because each depends on the one before it. Two docs units shared batch 1 in the plan but the agent wrote them inline.
+
+## Self-corrections
+
+- One. An alias for a repo under a root lost its name. The agent could have avoided it with an acceptance criterion for overlapping sources. The postmortem is `plan/postmortems/2026-11-23-alias-lost-under-root.md`.
+
+Postmortems: `plan/postmortems/2026-11-23-alias-lost-under-root.md`
+
+## Suggestions
+
+- P1: add a prompt for overlap between two data sources that feed one list.
+- P3: start the baseline suite in P0 so it finishes before validation.
+
+## Inherited failures
+
+The base commit `37cb524` has 73 failing pack suites. The list is in `baseline-failures.md`. This run adds none. The agent files no backlog entry for them, because they predate the initiative.
+
+## Workflow governance
+
+| Metric | Value | Threshold | Result |
+|--------|-------|-----------|--------|
+| Rework loops per requirement (highest) | 1 (REQ-002) | 2 | ok |
+| `Blocked:` stops | 0 | 1 | ok |
+| Mid-pipeline design changes | 0 | 1 | ok |
+| Human corrections at gates | 0 | 2 | ok |
+| Longest CI run (seconds) | 33 (run 45098472310) | 420 | ok |
+
+Breaches: 0. The gate reports and does not block. Counts come from marker lines only.
+
+## Dispatch by class and tier
+
+| Class | Tier | Units | Rework |
+|-------|------|-------|--------|
+| code | inline | 4 | 0 |
+| unclassified | unclassified | 0 | 1 |
+
+Retrospective: plan/retrospectives/0000008-repo-catalogue-2026-11-23.md
