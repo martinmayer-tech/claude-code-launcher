@@ -1,10 +1,34 @@
 package cli
 
 import (
+	"errors"
 	"fmt"
 	"runtime"
 	"sort"
 )
+
+// Check levels. A check that returns no error is ok.
+const (
+	LevelOK   = "ok"
+	LevelWarn = "warn"
+	LevelFail = "fail"
+)
+
+// CheckError is the error that a check returns to report a level and a fix.
+// Any other error counts as a failure with no fix.
+type CheckError struct {
+	Level string
+	Msg   string
+	Fix   string
+}
+
+func (e *CheckError) Error() string { return e.Msg }
+
+// Warn builds a warning that the doctor shows with its fix.
+func Warn(msg, fix string) error { return &CheckError{Level: LevelWarn, Msg: msg, Fix: fix} }
+
+// Fail builds a failure that the doctor shows with its fix.
+func Fail(msg, fix string) error { return &CheckError{Level: LevelFail, Msg: msg, Fix: fix} }
 
 // Check is one doctor check. A check file registers it from init.
 type Check struct {
@@ -37,7 +61,21 @@ func checkPlatform() (string, error) {
 type checkResult struct {
 	Name   string `json:"name"`
 	Ok     bool   `json:"ok"`
+	Status string `json:"status"`
 	Detail string `json:"detail"`
+	Fix    string `json:"fix,omitempty"`
+}
+
+// grade turns a check's error into its level, detail, and fix.
+func grade(detail string, err error) (level, text, fix string) {
+	if err == nil {
+		return LevelOK, detail, ""
+	}
+	var ce *CheckError
+	if errors.As(err, &ce) {
+		return ce.Level, ce.Msg, ce.Fix
+	}
+	return LevelFail, err.Error(), ""
 }
 
 func init() {
@@ -58,18 +96,19 @@ func runDoctor(ctx *Context, _ []string) error {
 	results := make([]checkResult, 0, len(names))
 	failed := false
 	text := ""
+	labels := map[string]string{LevelOK: "ok  ", LevelWarn: "warn", LevelFail: "FAIL"}
 	for _, n := range names {
-		detail, err := checks[n].Run()
-		r := checkResult{Name: n, Ok: err == nil, Detail: detail}
-		status := "ok  "
-		if err != nil {
-			r.Detail, failed, status = err.Error(), true, "FAIL"
-		}
+		level, detail, fix := grade(checks[n].Run())
+		r := checkResult{Name: n, Ok: level != LevelFail, Status: level, Detail: detail, Fix: fix}
+		failed = failed || level == LevelFail
 		results = append(results, r)
 		if text != "" {
 			text += "\n"
 		}
-		text += fmt.Sprintf("%s %s: %s", status, r.Name, r.Detail)
+		text += fmt.Sprintf("%s %s: %s", labels[level], r.Name, r.Detail)
+		if fix != "" {
+			text += "\n     fix: " + fix
+		}
 	}
 	if err := ctx.Print(text, map[string]any{"checks": results}); err != nil {
 		return err
