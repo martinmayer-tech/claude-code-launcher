@@ -1,6 +1,6 @@
 # Interface contract: sessions
 
-The package path is `github.com/martinmayer-tech/claude-code-launcher/src/sessions`. The command lives in `src/cli/open.go`.
+The package path is `github.com/martinmayer-tech/claude-code-launcher/src/sessions`. The commands live in `src/cli/open.go`, `src/cli/list.go`, and `src/cli/close.go`.
 
 ## Command line
 
@@ -10,13 +10,20 @@ The package path is `github.com/martinmayer-tech/claude-code-launcher/src/sessio
 | `ccl open {repo} --name {name}` | Uses the name. |
 | `ccl open {repo} --json` | Prints `{"name","sessionId","windowId","awaitsTrust"}`. |
 
+| `ccl list` | Prints one row per entry with the name, reconciled status, hub marker, and repo. Prints `no sessions` for an empty registry. |
+| `ccl list --json` | Prints `{"sessions":[{"name","repoPath","sessionId","windowId","status","hub"}]}`. |
+| `ccl close {name}` | Closes the session. Prints the name, the method, and the kept session id. |
+| `ccl close {name} --json` | Prints `{"name","sessionId","method"}`. |
+| `ccl close --all` | Closes every entry in name order except the hub and an entry that reads `exited`. Exit 1 if any close failed. |
+| `ccl close --all --json` | Prints `{"results":[{"name","ok","skipped","method","error"}]}`. |
+
 `{repo}` is a short name or a folder path. An argument with a `/`, or one that starts with `~` or `.`, is a path. Any other argument resolves through `repos.Resolve`.
 
 | Exit code | Cause |
 |-----------|-------|
 | 0 | The session opened. |
 | 1 | The folder is missing or holds no `.git`, the name is unknown or ambiguous, an explicit name is in use, or a system call failed. |
-| 2 | A missing argument, an unknown flag, or a name outside the rule. |
+| 2 | A missing argument, an unknown flag, a name outside the rule, an argument to `ccl list`, or `ccl close` with a name and `--all` or with neither. |
 
 ## Go API
 
@@ -24,6 +31,12 @@ The package path is `github.com/martinmayer-tech/claude-code-launcher/src/sessio
 |------|-----|
 | `Opener{Terminal, Registry, NewID}` | The open logic. `NewID` defaults to `terminal.NewUUID`. |
 | `Open(ctx, Request{Repo, Name})` | Checks, opens, and records. Returns a `Result`. |
+| `Closer{Terminal, Registry, Procs, Signal, Clock}` | The close logic. `Terminal` is a `Console` that holds `Terminal`, `Lister`, and `Sender`. The other fields default to `ps`, a real `SIGTERM`, and the system clock. |
+| `Close(ctx, name) (CloseResult, error)` | Closes one session by registry name. `CloseResult` holds `Name`, `SessionID`, and `Method`. |
+| `CloseAll(ctx) ([]AllResult, error)` | Closes every entry except the hub and exited entries. `AllResult` holds `Name`, `Skipped`, `Result`, and `Err`. |
+| `AnyFailed(results)` | Reports whether any result holds an error. |
+| `WindowSource(lister)` | Returns the `registry.WindowLister` that reads windows from a terminal `Lister`. |
+| `NewProcesses()`, `OSSignaler{}` | The real `ps` reader and `SIGTERM` sender. |
 
 ## Launch rule
 
@@ -37,6 +50,19 @@ The package path is `github.com/martinmayer-tech/claude-code-launcher/src/sessio
 
 With no `--name`, the name is the base name of the repo folder. If a registry entry holds it, the name takes `-2`, then `-3`. An explicit name that an entry holds fails.
 
+## Close timeline
+
+| Step | Rule |
+|------|------|
+| 1. Find the entry | A registry name only. An unknown name fails with `registry.ErrNotFound`. |
+| 2. tty check | A `claude` process that names the session id passes. Other processes on the tty, such as MCP servers, do not count against it. If none names the session, any other non-shell process, or an entry with no tty, fails with `ErrWrongProcess`. A tty with only shells means the session ended. |
+| 3. Window list | `Terminal.List` finds the window by tty. A failure, such as a permission denial, stops the close before it acts. |
+| 4. `/exit` | `Send` types `/exit` into the window. The close polls every 500 milliseconds for up to 15 seconds. With no window, this step is skipped. |
+| 5. `SIGTERM` | Each pid that names the session gets `SIGTERM`. The close polls for up to 10 more seconds. A survivor fails with `ErrStillRunning`. The window stays open and the entry stays `running`. |
+| 6. Finish | The window closes. The entry becomes `exited` and keeps its session id, repo path, and name. |
+
+Tests inject the clock, so they wait for no real time.
+
 ## Errors
 
-`ErrNotGitRepo`, `ErrInvalidName`, and `ErrNameInUse`. Test them with `errors.Is`. Errors from the terminal and registry components pass through unchanged.
+`ErrNotGitRepo`, `ErrInvalidName`, `ErrNameInUse`, `ErrWrongProcess`, and `ErrStillRunning`. Test them with `errors.Is`. Errors from the terminal and registry components pass through unchanged.

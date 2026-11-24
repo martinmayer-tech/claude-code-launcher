@@ -5,8 +5,12 @@
 | Name | Use |
 |------|-----|
 | `Terminal` | The interface with `Open` and `Close`. |
+| `Lister` | The interface with `List(ctx) ([]Window, error)`. `AppleScript` and `Fake` implement it. |
+| `Sender` | The interface with `Send(ctx, Window, text) error`. `AppleScript` and `Fake` implement it. |
 | `Open(ctx, OpenRequest) (Window, error)` | Write a launcher, open a window, and return its id, tty, title, and launcher path. |
-| `Close(ctx, Window) error` | Close the window by id and remove its launcher. |
+| `Close(ctx, Window) error` | Close the window by id and remove its launcher. If `Window.Launcher` is empty and the title is `ccl:{name}:{uuid}` with a valid UUID, remove `launcher-{uuid}.sh`. |
+| `List(ctx)` | Return each Terminal window with its id, tty, and custom title. `Fake` returns its open windows, or `ListErr`. |
+| `Send(ctx, Window, text)` | Type one line into the window's tab. The text holds 1 to 255 characters and no control character. `Fake.Send` records it and runs `OnSend`. |
 | `AppleScript{Dir, Runner, Timeout, NewID}` | The real adapter. `Dir` is required. |
 | `Fake{Dir, NewID}` | An in-memory Terminal that writes real launchers and opens no window. |
 | `Title(name, uuid)` | Build `ccl:{name}:{uuid}`. |
@@ -38,8 +42,8 @@ A cancelled caller context returns `context.Canceled`. Any other failure returns
 |------|------|-------|
 | `{Dir}` | `0700` | The launcher folder |
 | `{Dir}/launcher-{uuid}.sh` | `0700` | One launcher per window. `Close` removes it. |
-| `{Dir}/open.applescript`, `{Dir}/close.applescript` | `0600` | Copies of the embedded scripts. |
+| `{Dir}/open.applescript`, `{Dir}/close.applescript`, `{Dir}/list.applescript`, `{Dir}/send.applescript` | `0600` | Copies of the embedded scripts. |
 
 ## Process call
 
-`/usr/bin/osascript {Dir}/open.applescript {launcher} {title}` and `/usr/bin/osascript {Dir}/close.applescript {window id}`. No shell runs. No script holds a caller value.
+`/usr/bin/osascript {Dir}/open.applescript {launcher} {title}`, `/usr/bin/osascript {Dir}/close.applescript {window id}`, `/usr/bin/osascript {Dir}/list.applescript`, and `/usr/bin/osascript {Dir}/send.applescript {window id} {text}`. No shell runs. No script holds a caller value.

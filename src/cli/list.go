@@ -1,0 +1,76 @@
+package cli
+
+import (
+	"fmt"
+	"path/filepath"
+	"strings"
+
+	"github.com/martinmayer-tech/claude-code-launcher/src/registry"
+	"github.com/martinmayer-tech/claude-code-launcher/src/sessions"
+	"github.com/martinmayer-tech/claude-code-launcher/src/terminal"
+)
+
+const listUsage = "usage: ccl list [--json]"
+
+// newLister is a variable so tests can swap it.
+var newLister = defaultLister
+
+func init() {
+	Register(Command{
+		Name:    "list",
+		Summary: "List the sessions that ccl opened, with their status",
+		Run:     runList,
+	})
+}
+
+// defaultLister wires the registry to the real window list.
+func defaultLister() (*registry.Registry, error) {
+	dir, err := registry.DefaultDir()
+	if err != nil {
+		return nil, err
+	}
+	term := &terminal.AppleScript{Dir: filepath.Join(dir, "launchers")}
+	return registry.Open(dir, registry.WithWindowLister(sessions.WindowSource(term))), nil
+}
+
+type sessionRow struct {
+	Name      string          `json:"name"`
+	RepoPath  string          `json:"repoPath"`
+	SessionID string          `json:"sessionId"`
+	WindowID  string          `json:"windowId"`
+	Status    registry.Status `json:"status"`
+	Hub       bool            `json:"hub"`
+}
+
+func runList(ctx *Context, args []string) error {
+	if len(args) > 0 {
+		return UsageErrorf("%s", listUsage)
+	}
+	reg, err := newLister()
+	if err != nil {
+		return err
+	}
+	entries, err := reg.Reconcile()
+	if err != nil {
+		return err
+	}
+	rows := make([]sessionRow, len(entries))
+	width := len("NAME")
+	for i, e := range entries {
+		rows[i] = sessionRow{e.Name, e.RepoPath, e.SessionID, e.WindowID, e.Status, e.Hub}
+		width = max(width, len(e.Name))
+	}
+	text := "no sessions"
+	if len(rows) > 0 {
+		lines := []string{fmt.Sprintf("%-*s  %-11s  %-3s  %s", width, "NAME", "STATUS", "HUB", "REPO")}
+		for _, r := range rows {
+			hub := ""
+			if r.Hub {
+				hub = "hub"
+			}
+			lines = append(lines, fmt.Sprintf("%-*s  %-11s  %-3s  %s", width, r.Name, r.Status, hub, r.RepoPath))
+		}
+		text = strings.Join(lines, "\n")
+	}
+	return ctx.Print(text, map[string]any{"sessions": rows})
+}

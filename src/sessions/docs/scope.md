@@ -5,10 +5,13 @@
 - The folder check, the name rule, the numbered suffix, and the open call.
 - The registry record with status `running`.
 - The `ccl open` command file in `src/cli/`.
+- The tty check, the close timeline, and `CloseAll`.
+- The `ccl list` and `ccl close` command files in `src/cli/`.
 
 ## Out of scope
 
-- `ccl list` and `ccl close`. Step 6 owns them.
+- A prefix or short name in `ccl close`. It takes a registry name only.
+- Snapshot and restore. Step 8 owns them.
 - A short name in `ccl resume`. Backlog entry 0000027 holds it.
 - A watch of the window after it opens.
 - The hub flag. Step 10 owns it.
