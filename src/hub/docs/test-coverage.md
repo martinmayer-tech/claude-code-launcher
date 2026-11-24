@@ -1,6 +1,6 @@
 # Test coverage: hub
 
-Statement coverage of the package is 86.7%. The module gate fails below 80%.
+Statement coverage of the package is 86.9%. The module gate fails below 80%.
 
 | Requirement | Tests |
 |-------------|-------|
@@ -8,6 +8,17 @@ Statement coverage of the package is 86.7%. The module gate fails below 80%.
 | REQ-002 | `TestReq002*` in `start_test.go`, and `TestReq002*` in `src/cli/hub_test.go` |
 | REQ-003 | `TestReq003*` in `start_test.go`, and `TestReq003*` in `src/cli/hub_test.go` |
 | REQ-004 | `TestReq004*` in `start_test.go` |
+
+## Supervisor (step 11)
+
+| Requirement | Tests |
+|-------------|-------|
+| Step 11 REQ-001 | `TestReq001*` in `supervisor_test.go`, and `TestReq001*` in `src/cli/hub_supervisor_test.go` |
+| Step 11 REQ-002 | `TestReq002*` in `supervisor_test.go`, and `TestReq002*` in `src/cli/hub_supervisor_test.go` |
+| Step 11 REQ-003 | `TestReq003*` in `supervisor_test.go`, and `TestReq003*` in `src/cli/hub_supervisor_test.go` |
+| Step 11 REQ-004 | `TestReq004*` in `agent_test.go`, and `TestReq004*` in `src/cli/hub_supervisor_test.go` |
+
+The lock calls have their own tests in `src/lifecycle/exports_test.go`. The agent plist test runs `plutil -lint` and skips when the program is absent. A fake `launchctl` stands in for the real one.
 
 No test calls `claude` or `osascript`. Tests use the terminal fake, a fake process list, and a temporary registry.
 

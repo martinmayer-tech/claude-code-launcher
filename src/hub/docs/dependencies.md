@@ -14,6 +14,7 @@ The component adds no tool.
 |-----------|-----|
 | terminal | `Terminal.Open`, `Terminal.Close`, and `NewUUID` |
 | registry | `List`, `Add`, and `Update` on `sessions.json` |
+| lifecycle | `TakeLock` and `JobOpen` for the supervisor, and `Runner`, `Cmd`, and `ErrLocked`. `lifecycle` never imports `hub`. |
 | resume | `src/cli/hub.go` passes `resume.NewProcesses` as the `Processes` value. The `hub` package imports no `resume` code. |
 | cli | The `ccl hub start` command file calls this component |
 
@@ -22,3 +23,6 @@ The component adds no tool.
 | File | Owner | Use |
 |------|-------|-----|
 | `update-status.json` in the ccl folder | Step 9 | `hub` reads it and never writes it. |
+| `hub-health.json` in the ccl folder | hub | The supervisor reads and writes it. |
+| `com.ccl.hub-supervisor.plist` in `~/Library/LaunchAgents` | hub | `Agent` writes and deletes it. |
+| `job.lock` and `job.json` in the ccl folder | lifecycle | `hub` takes the lock and reads the phase through `TakeLock` and `JobOpen`. |

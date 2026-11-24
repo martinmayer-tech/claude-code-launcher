@@ -18,6 +18,8 @@
 | `ccl snapshot`, `ccl restore` | Records and closes the running sessions, then reopens each one once. See `src/lifecycle/docs/interface-contract.md`. |
 | `ccl update`, `ccl restart` | Start a launchd job that closes every session, upgrades Claude Code for `update`, and reopens the sessions with the hub last. Print the job id. See `src/lifecycle/docs/interface-contract.md`. |
 | `ccl hub start` | Starts or resumes the hub session. See `src/hub/docs/interface-contract.md`. |
+| `ccl hub ensure` | Checks the hub once and reopens it when gone, within a limit of three starts in ten minutes. See `src/hub/docs/interface-contract.md`. |
+| `ccl hub agent install`, `ccl hub agent remove` | Write and load, or unload and delete, the login launch agent that runs `ccl hub ensure`. See `src/hub/docs/interface-contract.md`. |
 | `ccl repos [name]` | Lists the repos, or resolves one name. See the `repos` interface contract. |
 | `ccl nope` | Prints a usage error to stderr. Exit 2. |
 
