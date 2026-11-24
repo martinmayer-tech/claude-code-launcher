@@ -66,3 +66,19 @@ func readLock(path string) (lockInfo, bool) {
 	}
 	return l, true
 }
+
+// TakeLock takes job.lock in dir for the current process. A live holder gives
+// ErrLocked. A stale lock gives way. The returned function releases the lock.
+func TakeLock(dir string) (func(), error) {
+	return store{dir: dir, now: time.Now}.lock(os.Getpid(), defaultAlive)
+}
+
+// JobOpen reports whether job.json in dir holds a phase other than done. A
+// missing file reports false.
+func JobOpen(dir string) (bool, error) {
+	f, ok, err := store{dir: dir, now: time.Now}.load()
+	if err != nil || !ok {
+		return false, err
+	}
+	return f.Phase != PhaseDone, nil
+}

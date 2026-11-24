@@ -82,3 +82,7 @@ Complete: P1 (2026-11-24T03:30:13Z)
 | MCP calls | 0 |
 | Parallel task batches | 0 |
 | Notes | Units run inline. |
+- RED: U1 lifecycle lock exports (2026-11-24T03:30:42Z)
+- GREEN: U1 lifecycle lock exports (2026-11-24T03:30:42Z)
+- Done: U1 lifecycle lock exports (code, inline, none, 2026-11-24T03:30:42Z)
+- Tests run: REQ-003: src/lifecycle/exports_test.go (2026-11-24T03:30:42Z)
