@@ -2,7 +2,7 @@
 title: "Feature Brief - Update and restart as a launchd job"
 summary: "ccl update and ccl restart return a job id at once. A one-shot launchd job closes every session, upgrades Claude Code, and reopens each session."
 status: "approved"
-version: "0.9.0"
+version: "0.10.0"
 ---
 # Feature Brief - Update and restart as a launchd job
 

@@ -2,13 +2,13 @@
 title: "Scope - Update and restart as a launchd job"
 summary: "Defines explicit boundaries of what is in scope and out of scope."
 status: "active"
-version: "0.9.0"
+version: "0.10.0"
 ---
 # Scope - Update and restart as a launchd job
 
 **Skill:** [plan](../../ravintio-zero/skills/ravintio-plan/SKILL.md)
 **Feature:** 0000018-update-restart
-**Version:** 0.9.0
+**Version:** 0.10.0
 
 ## In Scope
 

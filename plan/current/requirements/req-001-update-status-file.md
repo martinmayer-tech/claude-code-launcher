@@ -2,7 +2,7 @@
 title: "Requirement: REQ-001 - Update status file"
 summary: "The job writes update.json with both versions and the outcome, and no secret or Remote Control URL."
 status: "active"
-version: "0.9.0"
+version: "0.10.0"
 ---
 # Requirement: REQ-001 - Update status file
 

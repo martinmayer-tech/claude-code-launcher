@@ -2,7 +2,7 @@
 title: "Requirement: REQ-003 - Hub last"
 summary: "The update job closes the hub with the other sessions and reopens it after them."
 status: "active"
-version: "0.9.0"
+version: "0.10.0"
 ---
 # Requirement: REQ-003 - Hub last
 

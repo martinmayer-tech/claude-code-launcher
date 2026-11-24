@@ -13,7 +13,7 @@
   - US-003: As an operator, I need the job to close the hub and to reopen it last, so that the caller returns after its peers
   - US-004: As an operator, I need `ccl update` and `ccl restart` to return a job id at once. The caller then exits before the job closes its window.
 - Acceptance criteria confirmed: 7
-- Constraints: Standard library only. Every command supports `--json`. Minor bump from 0.8.0.
+- Constraints: Standard library only. Every command supports `--json`. Minor bump from 0.9.0.
 - Integrations: Homebrew (`brew`), `claude --version`, and `launchctl`, each through a process call that tests replace with a fake.
 
 ## Architecture Layer

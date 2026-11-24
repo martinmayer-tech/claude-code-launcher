@@ -2,7 +2,7 @@
 title: "Requirement: REQ-002 - Upgrade and reopen"
 summary: "The job finds the cask, upgrades it with a timeout, and reopens every session whatever the result."
 status: "active"
-version: "0.9.0"
+version: "0.10.0"
 ---
 # Requirement: REQ-002 - Upgrade and reopen
 

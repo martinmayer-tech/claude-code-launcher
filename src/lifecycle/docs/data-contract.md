@@ -2,7 +2,7 @@
 title: "Data Contract: lifecycle"
 summary: "Defines the schema of job.json, job.lock, and update.json, the files that the lifecycle component owns."
 status: "active"
-version: "0.9.0"
+version: "0.10.0"
 ---
 # Data Contract - lifecycle
 

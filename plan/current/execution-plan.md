@@ -4,7 +4,7 @@
 
 **Skill:** [plan](../../ravintio-zero/skills/ravintio-plan/SKILL.md)
 **Feature:** 0000018-update-restart
-**Version:** 0.9.0
+**Version:** 0.10.0
 **Status:** active
 
 ## Active Skills

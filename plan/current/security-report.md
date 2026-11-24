@@ -2,7 +2,7 @@
 
 **Skill:** [validate-and-accept](../../ravintio-zero/skills/ravintio-validate-and-accept/SKILL.md)
 **Feature:** 0000018-update-restart
-**Version:** 0.9.0
+**Version:** 0.10.0
 
 > It is advisory. The review makes no code changes.
 

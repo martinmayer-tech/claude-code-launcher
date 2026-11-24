@@ -2,13 +2,13 @@
 title: "Risk Register - Update and restart as a launchd job"
 summary: "Technical, operational, and security risks with their mitigations."
 status: "active"
-version: "0.9.0"
+version: "0.10.0"
 ---
 # Risk Register - Update and restart as a launchd job
 
 **Skill:** [plan](../../ravintio-zero/skills/ravintio-plan/SKILL.md) (updated by any agent that identifies a new risk)
 **Feature:** 0000018-update-restart
-**Version:** 0.9.0
+**Version:** 0.10.0
 **Overall Risk Level:** medium
 
 ## Risks

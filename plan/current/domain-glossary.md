@@ -2,13 +2,13 @@
 title: "Domain Glossary - Update and restart as a launchd job"
 summary: "Definitions of domain terms used within this feature."
 status: "active"
-version: "0.9.0"
+version: "0.10.0"
 ---
 # Domain Glossary - Update and restart as a launchd job
 
 **Skill:** [plan](../../ravintio-zero/skills/ravintio-plan/SKILL.md) (updated by any agent that introduces a new domain term)
 **Feature:** 0000018-update-restart
-**Version:** 0.9.0
+**Version:** 0.10.0
 
 ## Terms
 

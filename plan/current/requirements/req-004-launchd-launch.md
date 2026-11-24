@@ -2,7 +2,7 @@
 title: "Requirement: REQ-004 - Launchd launch"
 summary: "ccl update and ccl restart write a plist, bootstrap it, and return a job id at once."
 status: "active"
-version: "0.9.0"
+version: "0.10.0"
 ---
 # Requirement: REQ-004 - Launchd launch
 
