@@ -52,11 +52,17 @@ Complete: P0 (2026-11-24T02:49:47Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-24T02:50:12Z` |
-| End | `PENDING_END` |
-| Wall clock | PENDING_WALL |
+| End | `2026-11-24T02:52:14Z` |
+| Wall clock | 2 |
 | Model tier | primary |
 | Skills loaded | ravintio-plan |
 | Agents spawned | 0 |
 | MCP calls | 0 |
 | Parallel task batches | 0 |
 | Notes | Artifacts written inline. One ADR for the launchd job and the hub-last reopen. |
+
+- Schema change approved (initiative chart): src/lifecycle/docs/migrations/proposed-update-status-file.md
+- Tests run: none (plan phase)
+- Consistency check: clean (2026-11-24T02:52:14Z)
+
+Complete: P1 (2026-11-24T02:52:14Z)
