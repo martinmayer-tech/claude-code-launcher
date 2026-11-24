@@ -13,6 +13,8 @@
 | `ccl doctor --json` | Prints `{"checks":[{"name","ok","detail"}]}`. |
 | `ccl resume {repo} [{id}]` | Lists past sessions, or resumes one. See `src/resume/docs/interface-contract.md`. |
 | `ccl open {repo} [--name {name}]` | Opens a session with Remote Control. See `src/sessions/docs/interface-contract.md`. |
+| `ccl list` | Lists the sessions with their reconciled status. See `src/sessions/docs/interface-contract.md`. |
+| `ccl close {name}`, `ccl close --all` | Closes one session, or every session except the hub. See `src/sessions/docs/interface-contract.md`. |
 | `ccl repos [name]` | Lists the repos, or resolves one name. See the `repos` interface contract. |
 | `ccl nope` | Prints a usage error to stderr. Exit 2. |
 

@@ -16,6 +16,7 @@ responsibilities:
   - "Run the registered doctor checks and report each result"
   - "Print the repo list and one resolved repo for ccl repos, through the repos component"
   - "Resolve the repo argument of ccl open and print the opened session, through the sessions component"
+  - "Print the reconciled session list for ccl list, and print the close result for ccl close, through the sessions component"
 
 exceptions:
   - "Must not hold session, registry, or repo state"
@@ -89,7 +90,7 @@ pipeline:
 
 metadata:
   createdAt: "2026-11-22T22:10:00Z"
-  updatedAt: "2026-11-22T22:14:00Z"
+  updatedAt: "2026-11-24T01:20:00Z"
   createdBy: "agent"
   lastModifiedBy: "agent"
   skill: "ravintio-implement"

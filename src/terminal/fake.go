@@ -16,9 +16,21 @@ type Fake struct {
 	// NewID returns the uuid of a window. It defaults to NewUUID.
 	NewID func() string
 
+	// ListErr makes List fail with this error. Tests use it to model a denial.
+	ListErr error
+	// OnSend runs after Send records a line. Tests use it to model a session that exits.
+	OnSend func(w Window, text string)
+
 	mu      sync.Mutex
 	next    int
 	windows map[string]Window
+	sent    []SentLine
+}
+
+// SentLine is one line that Send typed.
+type SentLine struct {
+	WindowID string
+	Text     string
 }
 
 // Open records a window and writes its launcher.
@@ -77,4 +89,39 @@ func (f *Fake) Windows() []Window {
 		return a < b
 	})
 	return out
+}
+
+// List returns the open windows, or ListErr.
+func (f *Fake) List(context.Context) ([]Window, error) {
+	if f.ListErr != nil {
+		return nil, f.ListErr
+	}
+	return f.Windows(), nil
+}
+
+// Send records the line for an open window and then runs OnSend.
+func (f *Fake) Send(_ context.Context, w Window, text string) error {
+	if err := validateLine(text); err != nil {
+		return err
+	}
+	f.mu.Lock()
+	known, ok := f.windows[w.ID]
+	if ok {
+		f.sent = append(f.sent, SentLine{WindowID: w.ID, Text: text})
+	}
+	f.mu.Unlock()
+	if !ok {
+		return fmt.Errorf("%w: window %s", ErrWindowNotFound, w.ID)
+	}
+	if f.OnSend != nil {
+		f.OnSend(known, text)
+	}
+	return nil
+}
+
+// Sent returns the lines that Send typed, in order.
+func (f *Fake) Sent() []SentLine {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	return append([]SentLine(nil), f.sent...)
 }
