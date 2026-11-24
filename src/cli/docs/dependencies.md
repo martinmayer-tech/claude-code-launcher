@@ -18,3 +18,5 @@ None. The component uses the Go standard library only (ADR-0000001).
 |-----------|-----|
 | `repos` | `src/cli/repos.go` calls `Load`, `ConfigPath`, `List`, and `Resolve` for `ccl repos`. `src/cli/open.go` calls `List` and `Resolve` to turn a short name into a folder. |
 | `sessions` | `src/cli/open.go` calls `Opener.Open` for `ccl open`. |
+| `hub` | `src/cli/hub.go` calls `Starter.Start` for `ccl hub start`. It also passes `resume.NewProcesses` as the process list. |
+| `resume` | `src/cli/hub.go` calls `NewProcesses`. |

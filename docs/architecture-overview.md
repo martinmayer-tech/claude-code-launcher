@@ -3,7 +3,7 @@
 > Living document. Reflects current system state. Updated after every pipeline run.
 > Do not archive this file. Update it in place.
 
-Last updated: 0000010-open-session
+Last updated: 0000020-hub-session
 
 ## System Summary
 
@@ -12,6 +12,7 @@ Last updated: 0000010-open-session
 - The entry point, the command registry, and the doctor skeleton.
 - The session registry and the terminal adapter.
 - The resume component, the repo catalogue, and the session opener.
+- The hub component, which starts the session that coordinates the others.
 
 ## Components
 
@@ -23,6 +24,7 @@ Last updated: 0000010-open-session
 | terminal | component-pack | Opens and closes Terminal windows, writes launcher scripts, and offers a fake | active |
 | resume | component-pack | Reads transcripts, lists past sessions, and reopens one with Remote Control | active |
 | sessions | component-pack | Opens a session in a window with Remote Control and records it | active |
+| hub | component-pack | Writes the hub folder, opens or resumes the hub session, and records it with the hub flag | active |
 
 ## Communication Patterns
 
@@ -46,6 +48,11 @@ flowchart LR
     C -->|ccl open| N[sessions]
     N --> T
     N --> S
+    C -->|ccl hub start| H[hub]
+    H --> T
+    H --> S
+    H -->|writes| HF[hub folder]
+    H -->|reads| US[update-status.json]
 ```
 
 ## Data Ownership
@@ -55,6 +62,7 @@ flowchart LR
 | `~/.ccl/repos.json` | repos | cli, through the `repos` API |
 | `~/Library/Application Support/ccl/sessions.json` | registry | none. Other components use the registry API. |
 | Launcher script files | terminal | none |
+| Hub folder files in `~/Library/Application Support/ccl/hub` | hub | none |
 | `~/.claude/projects/` transcripts | Claude Code (external) | resume reads only |
 
 ## External Dependencies
@@ -75,3 +83,4 @@ flowchart LR
 - ADR-0000006: Terminal runs only a private `0700` launcher script that quotes every value.
 - ADR-0000007: The resume reader takes the head and tail of each transcript and the folder from the records.
 - ADR-0000008: A resume that exits within 10 seconds retries once with `--settings`, then fails.
+- ADR-0000011: The hub rewrites its folder on every start, and the folder allows five subcommands, asks for three, and denies two.

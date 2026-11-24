@@ -16,3 +16,5 @@ components:
     path: "src/resume/component.yml"
   - id: "sessions"
     path: "src/sessions/component.yml"
+  - id: "hub"
+    path: "src/hub/component.yml"

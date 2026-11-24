@@ -2,7 +2,7 @@
 
 > Living document. Lists every component and links its purpose doc.
 
-Last updated: 0000010-open-session
+Last updated: 0000020-hub-session
 
 | Component | Purpose | Manifest | Docs |
 |-----------|---------|----------|------|
@@ -12,3 +12,4 @@ Last updated: 0000010-open-session
 | terminal | Opens and closes Terminal windows through fixed AppleScript files and a private launcher script | [component.yml](../src/terminal/component.yml) | [purpose](../src/terminal/docs/purpose.md) |
 | resume | Reads transcripts, lists past sessions, and reopens one with Remote Control | [component.yml](../src/resume/component.yml) | [purpose](../src/resume/docs/purpose.md) |
 | sessions | Opens a session in a window with Remote Control and records it | [component.yml](../src/sessions/component.yml) | [purpose](../src/sessions/docs/purpose.md) |
+| hub | Writes the hub folder, opens or resumes the hub session, and records it with the hub flag | [component.yml](../src/hub/component.yml) | [purpose](../src/hub/docs/purpose.md) |

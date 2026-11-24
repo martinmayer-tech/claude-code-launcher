@@ -23,4 +23,5 @@ The `cli` component provides the `ccl` entry point. It parses the global flags, 
 | `src/cli/resume.go` | The `ccl resume` command. It wires the real terminal, registry, and process list. |
 | `src/cli/repos.go` | `ccl repos`, which calls the `repos` component |
 | `src/cli/open.go` | `ccl open`, which resolves the repo argument and calls the `sessions` component |
+| `src/cli/hub.go` | `ccl hub start`, which wires the real terminal, registry, and process list and calls the `hub` component |
 | `src/cli/cmd/ccl/main.go` | The `main` function |
