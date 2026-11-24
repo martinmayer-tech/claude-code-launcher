@@ -1,7 +1,7 @@
 ---
 title: "ADR 0000015: The supervisor backs off and takes the job lock"
 summary: "ccl hub ensure reopens a missing hub, stops after three starts in ten minutes, and skips while an update job holds the lock."
-status: "proposed"
+status: "accepted"
 component: "hub"
 version: "0.11.0"
 ---
