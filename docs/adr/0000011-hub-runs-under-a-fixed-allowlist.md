@@ -1,7 +1,7 @@
 ---
 title: "ADR 0000011: The hub runs under a fixed allowlist"
 summary: "ccl hub start rewrites the hub folder on every start. The folder allows five subcommands, asks for three, and denies two."
-status: "proposed"
+status: "accepted"
 component: "hub"
 version: "0.7.0"
 ---
