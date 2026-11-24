@@ -27,7 +27,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 |-------|-------|
 | Start | `2026-11-24T00:32:42Z` |
 | End | `2026-11-24T00:33:30Z` |
-| Wall clock | 3 |
+| Wall clock | 1 |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | 0 |
@@ -73,13 +73,13 @@ Complete: P1 (2026-11-24T00:35:09Z)
 |-------|-------|
 | Start | `2026-11-24T00:35:13Z` |
 | End | `2026-11-24T00:37:44Z` |
-| Wall clock | 4 |
+| Wall clock | 3 |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | 0 |
 | MCP calls | 0 |
 | Parallel task batches | 0 |
-| Notes | Units run inline. |
+| Notes | Units run inline. Units U3 and U4 are docs with no test, so they carry no Done line. |
 
 - Deviation: the units ran inline in one session with each test file written before its code. The agent dispatched no subagent, as in step 4. Parallel batches: 0.
 - Deviation: the agent moved the repo-catalogue load from `runRepos` into a shared `catalogue` helper in `src/cli/repos.go`, so `ccl open` reuses it. No behaviour changed.
@@ -92,8 +92,6 @@ Complete: P1 (2026-11-24T00:35:09Z)
 - GREEN: U2 ccl open command (2026-11-24T00:37:44Z)
 - Done: U1 sessions open (code, inline, none, 2026-11-24T00:37:44Z)
 - Done: U2 ccl open command (code, inline, none, 2026-11-24T00:37:44Z)
-- Done: U3 sessions docs (docs, inline, none, 2026-11-24T00:37:44Z)
-- Done: U4 living docs (docs, inline, none, 2026-11-24T00:37:44Z)
 - Tests run: go gates: gofumpt clean, golangci-lint 0 issues, go test -race passes, coverage 93.3%, file gates pass (2026-11-24T00:37:44Z)
 
 Complete: P2 (2026-11-24T00:37:44Z)
@@ -119,3 +117,38 @@ Complete: P2 (2026-11-24T00:37:44Z)
 - Execution verification: every criterion verified except the real-window run and the macOS CI job (2026-11-24T01:00:26Z)
 
 Complete: P3 (2026-11-24T01:00:26Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-24T01:00:31Z` |
+| End | `2026-11-24T01:00:41Z` |
+| Wall clock | 1 |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | Initiative step. The merge queue sets the version and merges. |
+
+- Queue item resume-uses-repo-names: committed to plan/backlog/0000027-resume-uses-repo-names/entry.md in commit 764fc62
+- Decisions: the agent applied the three chart rows for step 5. The folder-trust row sets awaitsTrust.
+
+Complete: P4 (2026-11-24T01:00:41Z)
+
+---
+
+## Summary (filled at ship, P4)
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | 5 |
+| Total wall clock | 28 |
+| Total agents spawned | 0 |
+| Total MCP calls | 0 |
+| Phases using parallelism | 0 |
+| Primary tier agent calls | 0 |
+| Cheaper tier agent calls | 0 |
+| Self-corrections | 0 |
+| Phases skipped | none |
