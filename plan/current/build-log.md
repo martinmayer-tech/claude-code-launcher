@@ -80,3 +80,18 @@ Complete: P1 (2026-11-24T09:26:24Z)
 | Notes | Initiative 0000001 step 12. |
 
 - Departure: the units run the TDD loop in the main context with no subagent. The units are small and share one Go package set, so a subagent hand-off costs more than it saves.
+- RED: U5 doctor levels (2026-11-24T09:35:07Z)
+- GREEN: U5 doctor levels (2026-11-24T09:35:07Z)
+- Done: U5 doctor levels (code, primary, none, 2026-11-24T09:35:07Z)
+- RED: U1 to U4 install, uninstall, probes (2026-11-24T09:35:07Z)
+- GREEN: U1 to U4 install, uninstall, probes (2026-11-24T09:35:07Z)
+- Done: U1 to U4 install, uninstall, probes (code, primary, none, 2026-11-24T09:35:07Z)
+- Done: U6 commands and doctor checks (code, primary, none, 2026-11-24T09:35:07Z)
+- Done: U7 user guide (content, inline, none, 2026-11-24T09:35:07Z)
+- Done: U8 component docs and living docs (content, inline, none, 2026-11-24T09:35:07Z)
+- Tests run: REQ-001 to REQ-005: src/install/*_test.go, src/cli/install_test.go, src/cli/doctor_levels_test.go, src/cli/doctor_checks_test.go, src/cli/guide_test.go (2026-11-24T09:35:07Z)
+- Tests run: full suite: go test -race ./... passed, 0 failed, 90.3% coverage (2026-11-24T09:35:07Z)
+- Deviation: the lifecycle component gained the field Cmd.Dir. The hub probe runs claude in the hub folder. design.md, the brief, and the plan list src/lifecycle/.
+- Deviation: the hub Bash probe waits up to 120 seconds, not 30, because a model runs the command. REQ-004 and ADR-0000017 say so.
+- Deviation: the units ran the TDD loop in the main context and dispatched no subagent.
+- Real check: pmset and defaults output on this Mac match the parsers. `claude --help` lists `--remote-control`. The three probes need the human's Mac and stay pending.
