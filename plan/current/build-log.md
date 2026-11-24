@@ -72,14 +72,14 @@ Complete: P1 (2026-11-24T01:52:14Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-24T01:52:47Z` |
-| End | `pending` |
-| Wall clock | pending |
+| End | `2026-11-24T01:56:29Z` |
+| Wall clock | 5 |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | 0 |
 | MCP calls | 0 |
 | Parallel task batches | 0 |
-| Notes | Units run inline, each test file before its code. |
+| Notes | Units run inline, each test file before its code. Units U4 and U5 are docs with no test, so they carry no Done line. |
 
 - In progress: U1 job state and lock (2026-11-24T01:53:02Z)
 - RED: U1 job state and lock (2026-11-24T01:53:18Z)
@@ -97,3 +97,8 @@ Complete: P1 (2026-11-24T01:52:14Z)
 - Done: U3 snapshot and restore commands (code, inline, none, 2026-11-24T01:55:21Z)
 - Tests run: REQ-002, REQ-003: src/cli/snapshot_test.go, src/cli/restore_test.go (2026-11-24T01:55:21Z)
 - In progress: U4 and U5 documentation (2026-11-24T01:56:12Z)
+- Deviation: the units ran inline in one session with each test file written before its code. The agent dispatched no subagent. Parallel batches: 0.
+- Tests run: go gates: gofumpt clean, golangci-lint 0 issues, go test -race passes, coverage 90.7%, file gates pass (2026-11-24T01:56:29Z)
+- Tests run: pack suite: runs in a clean clone at P3 (2026-11-24T01:56:29Z)
+
+Complete: P2 (2026-11-24T01:56:29Z)
