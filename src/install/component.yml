@@ -99,7 +99,7 @@ quality:
 pipeline:
   templateVersion: "1.0.0"
   featureMode: "standard-iterative"
-  domainKnowledgePath: "plan/current"
+  domainKnowledgePath: "plan/_archive/0000024-install-doctor-guide-2026-11-24"
 
 metadata:
   createdAt: "2026-11-24T09:26:00Z"

@@ -1,7 +1,7 @@
 ---
 title: "ADR 0000018: The doctor reports three levels with a fix"
 summary: "Each doctor check reports ok, warn, or fail, and a fix when it is not ok. Only a fail makes the doctor exit 1."
-status: "proposed"
+status: "accepted"
 component: "cli"
 version: "0.12.0"
 ---

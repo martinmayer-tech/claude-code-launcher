@@ -1,7 +1,7 @@
 ---
 title: "ADR 0000016: Install at a fixed path and sign ad hoc by default"
 summary: "ccl install copies the binary to ~/.local/bin/ccl and signs it with codesign, using CCL_SIGN_ID when set."
-status: "proposed"
+status: "accepted"
 component: "install"
 version: "0.12.0"
 ---

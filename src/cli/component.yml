@@ -93,7 +93,7 @@ quality:
 pipeline:
   templateVersion: "1.0.0"
   featureMode: "greenfield"
-  domainKnowledgePath: "plan/current"
+  domainKnowledgePath: "plan/_archive/0000024-install-doctor-guide-2026-11-24"
 
 metadata:
   createdAt: "2026-11-22T22:10:00Z"

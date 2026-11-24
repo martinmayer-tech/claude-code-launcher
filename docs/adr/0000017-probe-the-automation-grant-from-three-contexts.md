@@ -1,7 +1,7 @@
 ---
 title: "ADR 0000017: Probe the Automation grant from three contexts"
 summary: "A hidden ccl probe command runs from a Terminal window, the hub's Bash tool, and a launchd job, and each writes its result to a file."
-status: "proposed"
+status: "accepted"
 component: "install"
 version: "0.12.0"
 ---

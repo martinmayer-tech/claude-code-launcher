@@ -24,9 +24,9 @@ Last updated: 0000024-install-doctor-guide
 | ADR-0000013 | The hub runs under a fixed allowlist | 0000020-hub-session | active | The hub folder allows five subcommands, asks for three, and denies two. Every start rewrites it. |
 | ADR-0000014 | A one-shot launchd job runs the update and the restart | 0000018-update-restart | active | The job outlives the hub, closes every session, upgrades, and reopens the hub last. |
 | ADR-0000015 | The supervisor backs off and takes the job lock | 0000022-hub-supervisor | active | `ccl hub ensure` reopens a missing hub, stops after three starts in ten minutes, and skips while a job runs. |
-| ADR-0000016 | Install at a fixed path and sign ad hoc by default | 0000024-install-doctor-guide | proposed | `ccl install` copies the binary to `~/.local/bin/ccl` and signs it, using `CCL_SIGN_ID` when set. |
-| ADR-0000017 | Probe the Automation grant from three contexts | 0000024-install-doctor-guide | proposed | A hidden `ccl probe` command runs from a Terminal window, the hub's Bash tool, and a launchd job. |
-| ADR-0000018 | The doctor reports three levels with a fix | 0000024-install-doctor-guide | proposed | Each check reports `ok`, `warn`, or `fail`, and only a `fail` makes the doctor exit 1. |
+| ADR-0000016 | Install at a fixed path and sign ad hoc by default | 0000024-install-doctor-guide | active | `ccl install` copies the binary to `~/.local/bin/ccl` and signs it, using `CCL_SIGN_ID` when set. |
+| ADR-0000017 | Probe the Automation grant from three contexts | 0000024-install-doctor-guide | active | A hidden `ccl probe` command runs from a Terminal window, the hub's Bash tool, and a launchd job. |
+| ADR-0000018 | The doctor reports three levels with a fix | 0000024-install-doctor-guide | active | Each check reports `ok`, `warn`, or `fail`, and only a `fail` makes the doctor exit 1. |
 
 ## Status Definitions
 
