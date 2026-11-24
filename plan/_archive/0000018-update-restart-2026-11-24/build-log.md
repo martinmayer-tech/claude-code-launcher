@@ -38,6 +38,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Run mode: autonomous (2026-11-24T02:47:58Z)
 - Run speed: standard (2026-11-24T02:47:58Z)
 - Decision applied (initiative chart): Two steps conflict on the same file => Keep both changes
+- Decision applied (initiative chart): Neither `claude-code@latest` nor `claude-code` is installed => Report it and reopen the sessions without upgrading
 - Decision applied (initiative chart): launchd needs a GUI session that CI lacks => Test the plist with plutil and use a fake launchctl
 - Queue: the initiative queue holds no item that names step 9.
 - Baseline: the pack suite runs in a clean clone in the background. The agent records it before P3.
@@ -164,3 +165,4 @@ Complete: P4 (2026-11-24T03:20:17Z)
 | Cheaper tier agent calls | 0 |
 | Self-corrections | 0 |
 | Phases skipped | none |
+CI duration: 37s (run 45318980380, 2026-11-24T03:22:46Z)

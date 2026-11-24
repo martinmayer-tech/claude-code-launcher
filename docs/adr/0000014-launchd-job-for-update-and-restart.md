@@ -1,7 +1,7 @@
 ---
 title: "ADR 0000014: A one-shot launchd job runs the update and the restart"
 summary: "ccl update and ccl restart start a launchd job that outlives the hub, closes every session, upgrades, and reopens the hub last."
-status: "proposed"
+status: "accepted"
 component: "lifecycle"
 version: "0.10.0"
 ---
