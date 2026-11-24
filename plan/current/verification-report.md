@@ -14,7 +14,7 @@ The agent built `ccl` with `go build ./src/cli/cmd/ccl` and ran it on macOS with
 | REQ-002 AC-3 | `TestReq002OpenJobRefusesNewSnapshot`, and ran `ccl snapshot` over a job in the phase `closed` | verified | Exit 1 with `a job is still open. Run ccl restore`, and the job file stayed in `closed`. |
 | REQ-002 usage | Ran `ccl snapshot extra` | verified | Prints the usage line and exits 2. |
 | REQ-002 empty | Ran `ccl snapshot` and `ccl snapshot --json` with no registry | verified | Exit 0. The text reads `no running sessions`, and the JSON holds an empty `sessions` list. |
-| REQ-003 AC-1 | `TestReq003StopAfterAnyPointReopensEachSessionOnce` | verified | The test stops a run at each of its 11 write and call points in turn. After a restore, each of 2 sessions opened once and reads `reopened`. |
+| REQ-003 AC-1 | `TestReq003StopAfterAnyPointReopensEachSessionOnce` | verified | The test stops a run at each of its 8 write and call points in turn. After a restore, each of 2 sessions opened once and reads `reopened`. |
 | REQ-003 AC-2 | The same test, at the points `reopen:a` and `reopen:b` | verified | A stop after a successful reopen and before the write ends with one open and the state `reopened`. |
 | REQ-003 AC-3 | `TestReq003MissingRepoSkippedAndFailedReopenRetries` and `TestReq003RestoreFailureExits1AndRetries` | verified | `skipped` and `reopen-failed` appear, the job stays in `reopening`, and the exit code is 1. A second restore reopens the failed session and the job reads `done`. |
 | REQ-003 no job | Ran `ccl restore` and `ccl restore --json` with no job file | verified | Exit 0. The text reads `No job is waiting.` and the JSON holds `"idle":true`. |
