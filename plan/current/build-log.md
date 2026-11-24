@@ -26,8 +26,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-24T02:47:58Z` |
-| End | `PENDING_END` |
-| Wall clock | PENDING_WALL |
+| End | `2026-11-24T02:49:47Z` |
+| Wall clock | 3 |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | 0 |
@@ -41,3 +41,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Decision applied (initiative chart): launchd needs a GUI session that CI lacks => Test the plist with plutil and use a fake launchctl
 - Queue: the initiative queue holds no item that names step 9.
 - Baseline: the pack suite runs in a clean clone in the background. The agent records it before P3.
+- Backlog entry 0000019 pulled in, and its folder deleted with the brief.
+- Scope Lock Challenge: happy, first-run, sad, and continuity paths are in the brief. [source: draft-accepted (initiative)]
+- Design confirmed: draft-accepted (initiative)
+
+Complete: P0 (2026-11-24T02:49:47Z)
