@@ -26,8 +26,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-24T01:06:02Z` |
-| End | `pending` |
-| Wall clock | pending |
+| End | `2026-11-24T01:07:46Z` |
+| Wall clock | 3 |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | 0 |
@@ -42,3 +42,21 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Backlog entry 0000013 pulled in, and its folder deleted with the brief.
 - Scope Lock Challenge: happy, first-run, sad, and continuity paths are in the brief. [source: draft-accepted (initiative)]
 - Design confirmed: draft-accepted (initiative)
+
+Complete: P0 (2026-11-24T01:07:46Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-24T01:07:46Z` |
+| End | `pending` |
+| Wall clock | pending |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | Artifacts written inline. |
+
+- Decision applied (initiative chart): schema row for step 6 reads none. No migration.
