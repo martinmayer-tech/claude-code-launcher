@@ -46,3 +46,17 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Design confirmed: draft-accepted (initiative)
 
 Complete: P0 (2026-11-24T02:49:47Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-24T02:50:12Z` |
+| End | `PENDING_END` |
+| Wall clock | PENDING_WALL |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | Artifacts written inline. One ADR for the launchd job and the hub-last reopen. |
