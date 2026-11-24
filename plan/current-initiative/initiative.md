@@ -142,7 +142,7 @@ status: "active"
 | 7 | 0000014-resume-session | Resume a past session | 0000015 | minor | 0.4.0 | merged | resume | 2, 3 |
 | 8 | 0000016-snapshot-restore | Snapshot, close all, and restore | 0000017 | minor | 0.8.0 | merged | lifecycle | 6, 7 |
 | 9 | 0000018-update-restart | Update and restart as a launchd job | 0000019 | minor |  | pending | lifecycle | 8 |
-| 10 | 0000020-hub-session | Hub session | 0000021 | minor |  | pending | hub | 5 |
+| 10 | 0000020-hub-session | Hub session | 0000021 | minor | 0.9.0 | merged | hub | 5 |
 | 11 | 0000022-hub-supervisor | Hub supervisor | 0000023 | minor |  | pending | hub | 9, 10 |
 | 12 | 0000024-install-doctor-guide | Install, doctor, and user guide | 0000025 | minor |  | pending | core | 11 |
 
@@ -160,3 +160,4 @@ The merge queue adds one row for each step it merges. See the merge queue sectio
 | 5 | #7 | tag v0.6.0 | 0.6.0 | 2026-11-24T01:03:47Z |
 | 6 | #8 | tag v0.7.0 | 0.7.0 | 2026-11-24T01:46:41Z |
 | 8 | #10 | tag v0.8.0 | 0.8.0 | 2026-11-24T02:43:38Z |
+| 10 | #9 | tag v0.9.0 | 0.9.0 | 2026-11-24T02:46:28Z |

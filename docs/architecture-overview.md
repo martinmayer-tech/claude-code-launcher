@@ -3,7 +3,7 @@
 > Living document. Reflects current system state. Updated after every pipeline run.
 > Do not archive this file. Update it in place.
 
-Last updated: 0000016-snapshot-restore
+Last updated: 0000020-hub-session
 
 ## System Summary
 
@@ -14,6 +14,7 @@ Last updated: 0000016-snapshot-restore
 - The resume component, the repo catalogue, and the session opener.
 - The session list and the checked close.
 - The snapshot job that closes every session and reopens each one once.
+- The hub component, which starts the session that coordinates the others.
 
 ## Components
 
@@ -26,6 +27,7 @@ Last updated: 0000016-snapshot-restore
 | resume | component-pack | Reads transcripts, lists past sessions, and reopens one with Remote Control | active |
 | sessions | component-pack | Opens a session in a window with Remote Control, records it, and closes sessions with a checked timeline | active |
 | lifecycle | component-pack | Owns the job file and lock, closes the running sessions, and reopens each one exactly once | active |
+| hub | component-pack | Writes the hub folder, opens or resumes the hub session, and records it with the hub flag | active |
 
 ## Communication Patterns
 
@@ -56,6 +58,11 @@ flowchart LR
     B -->|Resume| Q
     B -->|writes| K[job.json and job.lock]
     N -->|ps, SIGTERM| O[processes on the tty]
+    C -->|ccl hub start| H[hub]
+    H --> T
+    H --> S
+    H -->|writes| HF[hub folder]
+    H -->|reads| US[update-status.json]
 ```
 
 ## Data Ownership
@@ -66,6 +73,7 @@ flowchart LR
 | `~/Library/Application Support/ccl/sessions.json` | registry | none. Other components use the registry API. |
 | `~/Library/Application Support/ccl/job.json` and `job.lock` | lifecycle | none |
 | Launcher script files | terminal | none |
+| Hub folder files in `~/Library/Application Support/ccl/hub` | hub | none |
 | `~/.claude/projects/` transcripts | Claude Code (external) | resume reads only |
 
 ## External Dependencies
@@ -89,3 +97,4 @@ flowchart LR
 - ADR-0000008: A resume that exits within 10 seconds retries once with `--settings`, then fails.
 - ADR-0000011: A close checks the tty for the session before it types, then runs `/exit`, `SIGTERM`, and the window close on an injected clock.
 - ADR-0000012: The `lifecycle` job writes each phase and session state before the next action, and treats `ErrSessionOpen` as a reopen that already happened.
+- ADR-0000013: The hub rewrites its folder on every start, and the folder allows five subcommands, asks for three, and denies two.
