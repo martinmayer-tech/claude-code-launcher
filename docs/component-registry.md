@@ -13,3 +13,4 @@ Last updated: 0000018-update-restart
 | resume | Reads transcripts, lists past sessions, and reopens one with Remote Control | [component.yml](../src/resume/component.yml) | [purpose](../src/resume/docs/purpose.md) |
 | sessions | Opens a session in a window with Remote Control, records it, and closes sessions with a checked timeline | [component.yml](../src/sessions/component.yml) | [purpose](../src/sessions/docs/purpose.md) |
 | lifecycle | Owns the job file, its lock, and the update status file. Closes and reopens the sessions exactly once, and runs the update and restart as a launchd job | [component.yml](../src/lifecycle/component.yml) | [purpose](../src/lifecycle/docs/purpose.md) |
+| hub | Writes the hub folder, opens or resumes the hub session, and records it with the hub flag | [component.yml](../src/hub/component.yml) | [purpose](../src/hub/docs/purpose.md) |

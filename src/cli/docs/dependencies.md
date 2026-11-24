@@ -22,3 +22,5 @@ None. The component uses the Go standard library only (ADR-0000001).
 | `lifecycle` | `src/cli/snapshot.go` calls `Job.Snapshot`, and `src/cli/restore.go` calls `Job.Restore`. `src/cli/update.go` calls `Launcher.Start`, `Updater.Run`, and `Bootout`. |
 | `resume` (also) | `src/cli/snapshot.go` builds the real `Resumer` for the job. |
 | `terminal` | `src/cli/list.go` and `src/cli/close.go` build the real `AppleScript` adapter. |
+| `hub` | `src/cli/hub.go` calls `Starter.Start` for `ccl hub start`. It also passes `resume.NewProcesses` as the process list. |
+| `resume` | `src/cli/hub.go` calls `NewProcesses`. |

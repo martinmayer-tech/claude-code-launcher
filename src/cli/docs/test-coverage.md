@@ -15,5 +15,6 @@ Statement coverage of the package is 91.1%. The gate fails below 80%.
 | `ccl snapshot` | `TestReq002Snapshot*` in `snapshot_test.go` |
 | `ccl restore` | `TestReq003Restore*` in `restore_test.go` |
 | `ccl update`, `ccl restart`, `ccl job-run` | `TestReq004*` in `update_test.go` |
+| `ccl hub start` | `TestReq002Hub*` and `TestReq003Hub*` in `hub_test.go` |
 
 The `main` function has no test. It holds one statement that calls `cli.Run`.

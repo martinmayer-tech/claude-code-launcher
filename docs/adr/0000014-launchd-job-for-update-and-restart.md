@@ -1,16 +1,16 @@
 ---
-title: "ADR 0000013: A one-shot launchd job runs the update and the restart"
+title: "ADR 0000014: A one-shot launchd job runs the update and the restart"
 summary: "ccl update and ccl restart start a launchd job that outlives the hub, closes every session, upgrades, and reopens the hub last."
 status: "proposed"
 component: "lifecycle"
 version: "0.9.0"
 ---
-# ADR-0000013 - A one-shot launchd job runs the update and the restart
+# ADR-0000014 - A one-shot launchd job runs the update and the restart
 
 **Skill:** [plan](../../ravintio-zero/skills/ravintio-plan/SKILL.md)
 **Feature:** 0000018-update-restart
 **Component:** lifecycle
-**File:** `docs/adr/0000013-launchd-job-for-update-and-restart.md`
+**File:** `docs/adr/0000014-launchd-job-for-update-and-restart.md`
 **Date:** 2026-11-24
 
 ## Context
