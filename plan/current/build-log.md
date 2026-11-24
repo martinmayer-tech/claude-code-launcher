@@ -46,3 +46,17 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Baseline: the pack suite runs in a clean clone in the background. The agent records it before P3.
 
 Complete: P0 (2026-11-24T01:50:35Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-24T01:51:15Z` |
+| End | `pending` |
+| Wall clock | pending |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | Artifacts written inline. One ADR, 0000012, for the job file and the exactly-once reopen. |
