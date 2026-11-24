@@ -51,7 +51,7 @@ contract:
   outputs:
     - name: "Result and errors"
       type: "http"
-      description: "An InstallResult or UninstallResult that lists each step, and ErrJobOpen or ErrBadIdentity."
+      description: "An install.Result or UninstallResult that lists each step, and ErrJobOpen or ErrBadIdentity."
     - name: "probe result file"
       type: "http"
       description: "A JSON file in the ccl probe folder with status, detail, and fix. Only this component writes it."

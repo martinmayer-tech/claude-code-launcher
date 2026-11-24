@@ -159,7 +159,7 @@ func (f failingTerminal) Close(context.Context, terminal.Window) error { return 
 
 func TestReq004HubBashProbeRunsClaudeInTheHubFolder(t *testing.T) {
 	env, path := envFor(t, nil)
-	run := &fakeRunner{fn: func(c lifecycle.Cmd) (string, error) {
+	run := &fakeRunner{fn: func(lifecycle.Cmd) (string, error) {
 		_ = WriteResult(path, ProbeResult{Status: StatusOK, Detail: "listed"})
 		return "done", nil
 	}}

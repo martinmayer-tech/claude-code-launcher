@@ -100,7 +100,7 @@ func ReadResult(path string) (ProbeResult, error) {
 	if err != nil {
 		return ProbeResult{}, err
 	}
-	defer f.Close()
+	defer func() { _ = f.Close() }()
 	body, err := io.ReadAll(io.LimitReader(f, maxResultBytes+1))
 	if err != nil {
 		return ProbeResult{}, err

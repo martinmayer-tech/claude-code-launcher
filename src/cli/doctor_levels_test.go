@@ -71,7 +71,7 @@ func TestReq003TextShowsLevelAndFix(t *testing.T) {
 }
 
 func TestReq003CheckErrorMessage(t *testing.T) {
-	var err error = Warn("m", "f")
+	err := Warn("m", "f")
 	var ce *CheckError
 	if !errors.As(err, &ce) || ce.Error() != "m" || ce.Level != LevelWarn || ce.Fix != "f" {
 		t.Fatalf("got %+v", ce)

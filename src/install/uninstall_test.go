@@ -134,7 +134,7 @@ func TestReq002UninstallIgnoresABootoutFailure(t *testing.T) {
 	if _, err := r.inst.Install(context.Background()); err != nil {
 		t.Fatal(err)
 	}
-	r.runner.fn = func(c lifecycle.Cmd) (string, error) { return "not loaded", errors.New("exit 3") }
+	r.runner.fn = func(lifecycle.Cmd) (string, error) { return "not loaded", errors.New("exit 3") }
 	if _, err := r.inst.Uninstall(context.Background(), false); err != nil {
 		t.Fatal(err)
 	}

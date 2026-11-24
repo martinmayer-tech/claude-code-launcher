@@ -30,7 +30,7 @@ func (*TerminalWindowProbe) Name() string { return "automation-terminal-window" 
 // Probe opens a window that runs the probe command, waits, and closes the window.
 func (p *TerminalWindowProbe) Probe(ctx context.Context) ProbeResult {
 	out := p.resultPath()
-	defer os.Remove(out)
+	defer func() { _ = os.Remove(out) }()
 	w, err := p.Term.Open(ctx, terminal.OpenRequest{
 		Name: "ccl-probe", Dir: ProbeDir(p.DataDir), Command: p.Exe, Args: []string{"probe", "terminal", "--out", out},
 	})
@@ -60,7 +60,7 @@ func (*HubBashProbe) Name() string { return "automation-hub-bash" }
 // Probe runs claude -p with one allowed Bash command and reads the result file.
 func (p *HubBashProbe) Probe(ctx context.Context) ProbeResult {
 	out := p.resultPath()
-	defer os.Remove(out)
+	defer func() { _ = os.Remove(out) }()
 	claude := p.Claude
 	if claude == "" {
 		claude = "claude"
@@ -100,14 +100,14 @@ func (p *LaunchdProbe) Probe(ctx context.Context) ProbeResult {
 	out := filepath.Join(ProbeDir(p.DataDir), id+".json")
 	plist := filepath.Join(ProbeDir(p.DataDir), id+".plist")
 	label := "com.ccl.probe." + id
-	defer os.Remove(out)
+	defer func() { _ = os.Remove(out) }()
 	if err := os.MkdirAll(ProbeDir(p.DataDir), 0o700); err != nil {
 		return ProbeResult{Status: StatusFail, Detail: clip(err.Error()), Fix: "Check the permissions of the ccl data folder"}
 	}
 	if err := os.WriteFile(plist, probePlist(label, p.Exe, out, p.Home, p.Path), 0o600); err != nil {
 		return ProbeResult{Status: StatusFail, Detail: clip(err.Error()), Fix: "Check the permissions of the ccl data folder"}
 	}
-	defer os.Remove(plist)
+	defer func() { _ = os.Remove(plist) }()
 	domain := fmt.Sprintf("gui/%d", p.UID)
 	if output, err := p.Runner.Run(ctx, lifecycle.Cmd{Path: launchctl, Args: []string{"bootstrap", domain, plist}}); err != nil {
 		return ProbeResult{Status: StatusFail, Detail: clip("launchctl bootstrap failed: " + output), Fix: "Log in to the Mac desktop, then run ccl doctor again"}

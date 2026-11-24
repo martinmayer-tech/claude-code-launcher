@@ -206,7 +206,9 @@ func TestReq004ProbeCommandRejectsBadInput(t *testing.T) {
 	t.Cleanup(func() { probeLister = savedL })
 	probeLister = func() (terminal.Lister, error) { return &terminal.Fake{}, nil }
 	for _, args := range [][]string{
-		{"probe"}, {"probe", "terminal"}, {"probe", "other", "--out", "x"},
+		{"probe"},
+		{"probe", "terminal"},
+		{"probe", "other", "--out", "x"},
 		{"probe", "terminal", "--out", filepath.Join(e.home, "elsewhere.json")},
 	} {
 		if _, _, code := run(args...); code != 2 {

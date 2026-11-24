@@ -60,8 +60,8 @@ type Installer struct {
 	HubInstall func(dir string) error
 }
 
-// InstallResult lists what Install placed.
-type InstallResult struct {
+// Result lists what Install placed.
+type Result struct {
 	Binary   string `json:"binary"`
 	Identity string `json:"identity"`
 	HubDir   string `json:"hubDir"`
@@ -91,24 +91,24 @@ func (i *Installer) refuseOpenJob() error {
 
 // Install checks the identity and the job state, copies and signs the binary,
 // writes the hub folder, and loads the supervisor agent. It runs twice safely.
-func (i *Installer) Install(ctx context.Context) (InstallResult, error) {
+func (i *Installer) Install(ctx context.Context) (Result, error) {
 	id, err := i.identity()
 	if err != nil {
-		return InstallResult{}, err
+		return Result{}, err
 	}
 	if err := i.refuseOpenJob(); err != nil {
-		return InstallResult{}, err
+		return Result{}, err
 	}
 	if !filepath.IsAbs(i.Exe) {
-		return InstallResult{}, fmt.Errorf("install: the source binary needs an absolute path, got %q", i.Exe)
+		return Result{}, fmt.Errorf("install: the source binary needs an absolute path, got %q", i.Exe)
 	}
 	bin := BinaryPath(i.Home)
 	if err := copyBinary(i.Exe, bin); err != nil {
-		return InstallResult{}, err
+		return Result{}, err
 	}
 	if out, err := i.Runner.Run(ctx, lifecycle.Cmd{Path: codesign, Args: []string{"--force", "--sign", id, bin}}); err != nil {
 		_ = os.Remove(bin)
-		return InstallResult{}, fmt.Errorf("install: codesign failed: %w: %s", err, strings.TrimSpace(out))
+		return Result{}, fmt.Errorf("install: codesign failed: %w: %s", err, strings.TrimSpace(out))
 	}
 	hubDir := filepath.Join(i.DataDir, "hub")
 	hubInstall := i.HubInstall
@@ -116,12 +116,12 @@ func (i *Installer) Install(ctx context.Context) (InstallResult, error) {
 		hubInstall = hub.Install
 	}
 	if err := hubInstall(hubDir); err != nil {
-		return InstallResult{}, err
+		return Result{}, err
 	}
 	if err := i.Agent.Install(ctx); err != nil {
-		return InstallResult{}, err
+		return Result{}, err
 	}
-	return InstallResult{Binary: bin, Identity: id, HubDir: hubDir, Agent: i.Agent.PlistPath()}, nil
+	return Result{Binary: bin, Identity: id, HubDir: hubDir, Agent: i.Agent.PlistPath()}, nil
 }
 
 // copyBinary copies src to dst through a temp file and a rename, with mode 0755.
@@ -130,7 +130,7 @@ func copyBinary(src, dst string) error {
 	if err != nil {
 		return fmt.Errorf("install: %w", err)
 	}
-	defer in.Close()
+	defer func() { _ = in.Close() }()
 	dir := filepath.Dir(dst)
 	if err := os.MkdirAll(dir, 0o755); err != nil { //nolint:gosec // a bin folder is a shared 0755 folder
 		return err
