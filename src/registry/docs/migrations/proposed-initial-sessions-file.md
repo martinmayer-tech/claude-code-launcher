@@ -11,7 +11,7 @@ Create the file `sessions.json` at schema version 1. It holds `schemaVersion` an
 
 ## Approval
 
-Row 3 of `## Schema changes` in `plan/current-initiative/initiative.md` lists this change: step 3, component `registry`, "New `sessions.json` with a schema version", kind `additive`. The human's confirmation of the chart approved it.
+Row 3 of `## Schema changes` in `plan/_archive/0000001-initial-build-initiative-2026-11-24/initiative.md` lists this change: step 3, component `registry`, "New `sessions.json` with a schema version", kind `additive`. The human's confirmation of the chart approved it.
 
 The agent logged `Schema change approved (initiative chart): src/registry/docs/migrations/proposed-initial-sessions-file.md` in the build log.
 
