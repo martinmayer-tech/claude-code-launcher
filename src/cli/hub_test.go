@@ -17,6 +17,7 @@ type noProcs struct{}
 func (noProcs) OnTTY(string) ([]string, error) { return nil, nil }
 
 type hubEnv struct {
+	root string
 	dir  string
 	reg  *registry.Registry
 	term *terminal.Fake
@@ -27,6 +28,7 @@ func newHubEnv(t *testing.T) *hubEnv {
 	t.Helper()
 	root := t.TempDir()
 	e := &hubEnv{
+		root: root,
 		dir:  filepath.Join(root, "hub"),
 		reg:  registry.Open(filepath.Join(root, "reg")),
 		term: &terminal.Fake{Dir: filepath.Join(root, "launchers")},
