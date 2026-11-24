@@ -64,3 +64,19 @@ Complete: P0 (2026-11-24T09:23:31Z)
 - Gate: autonomous run, plan gate self-confirmed. consistency-check clean.
 
 Complete: P1 (2026-11-24T09:26:24Z)
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-24T09:27:16Z` |
+| End | `` |
+| Wall clock | |
+| Model tier | primary |
+| Skills loaded | ravintio-implement |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | Initiative 0000001 step 12. |
+
+- Departure: the units run the TDD loop in the main context with no subagent. The units are small and share one Go package set, so a subagent hand-off costs more than it saves.
