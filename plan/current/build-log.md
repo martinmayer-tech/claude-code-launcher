@@ -46,3 +46,23 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Design confirmed: draft-accepted (initiative)
 
 Complete: P0 (2026-11-24T00:33:30Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-24T00:33:55Z` |
+| End | `2026-11-24T00:35:09Z` |
+| Wall clock | 2 |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | Artifacts written inline. No ADR: the decisions sit inside one component and the design records them. |
+
+- Tests run: none (plan phase)
+- Decision applied (initiative chart): schema row for step 5 reads none. No migration.
+- Consistency check: clean (2026-11-24T00:35:09Z)
+
+Complete: P1 (2026-11-24T00:35:09Z)
