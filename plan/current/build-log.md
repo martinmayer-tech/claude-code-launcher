@@ -71,7 +71,7 @@ Complete: P1 (2026-11-24T09:26:24Z)
 |-------|-------|
 | Start | `2026-11-24T09:27:16Z` |
 | End | `2026-11-24T09:35:31Z` |
-| Wall clock | 12 |
+| Wall clock | 8 |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | 0 |
@@ -87,8 +87,8 @@ Complete: P1 (2026-11-24T09:26:24Z)
 - GREEN: U1 to U4 install, uninstall, probes (2026-11-24T09:35:07Z)
 - Done: U1 to U4 install, uninstall, probes (code, primary, none, 2026-11-24T09:35:07Z)
 - Done: U6 commands and doctor checks (code, primary, none, 2026-11-24T09:35:07Z)
-- Done: U7 user guide (content, inline, none, 2026-11-24T09:35:07Z)
-- Done: U8 component docs and living docs (content, inline, none, 2026-11-24T09:35:07Z)
+- Done: U7 user guide (content, primary, none, 2026-11-24T09:35:07Z)
+- Done: U8 component docs and living docs (content, primary, none, 2026-11-24T09:35:07Z)
 - Tests run: REQ-001 to REQ-005: src/install/*_test.go, src/cli/install_test.go, src/cli/doctor_levels_test.go, src/cli/doctor_checks_test.go, src/cli/guide_test.go (2026-11-24T09:35:07Z)
 - Tests run: full suite: go test -race ./... passed, 0 failed, 90.3% coverage (2026-11-24T09:35:07Z)
 - Deviation: the lifecycle component gained the field Cmd.Dir. The hub probe runs claude in the hub folder. design.md, the brief, and the plan list src/lifecycle/.
@@ -104,7 +104,7 @@ Complete: P2 (2026-11-24T09:35:31Z)
 |-------|-------|
 | Start | `2026-11-24T09:35:31Z` |
 | End | `2026-11-24T09:58:28Z` |
-| Wall clock | 35 |
+| Wall clock | 23 |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
 | Agents spawned | 0 |
@@ -125,11 +125,31 @@ Complete: P3 (2026-11-24T09:58:28Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-24T09:58:28Z` |
-| End | `` |
-| Wall clock | |
+| End | `2026-11-24T09:58:37Z` |
+| Wall clock | 1 |
 | Model tier | primary |
 | Skills loaded | ravintio-ship |
 | Agents spawned | 0 |
 | MCP calls | 0 |
 | Parallel task batches | 0 |
 | Notes | Initiative 0000001 step 12. |
+- Decision applied (initiative chart): Two steps conflict on the same file => Keep both changes. No conflict arose.
+- Version: set by the merge queue at merge. Step 6 skipped.
+
+Complete: P4 (2026-11-24T09:58:37Z)
+
+---
+
+## Summary (filled at ship, P4)
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | 5 |
+| Total wall clock | 37 |
+| Total agents spawned | 0 |
+| Total MCP calls | 0 |
+| Phases using parallelism | 0 |
+| Primary tier agent calls | 0 |
+| Cheaper tier agent calls | 0 |
+| Self-corrections | 0 |
+| Phases skipped | none |
