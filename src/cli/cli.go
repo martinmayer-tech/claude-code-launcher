@@ -39,6 +39,8 @@ type Command struct {
 	Name    string
 	Summary string
 	Run     func(ctx *Context, args []string) error
+	// Hidden keeps the command out of the help. A launchd job calls it.
+	Hidden bool
 }
 
 var commands = map[string]Command{}
@@ -118,8 +120,10 @@ type commandInfo struct {
 
 func printHelp(ctx *Context) error {
 	names := make([]string, 0, len(commands))
-	for n := range commands {
-		names = append(names, n)
+	for n, c := range commands {
+		if !c.Hidden {
+			names = append(names, n)
+		}
 	}
 	sort.Strings(names)
 	infos := make([]commandInfo, 0, len(names))

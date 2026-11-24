@@ -69,8 +69,10 @@ func TestReq004StartWritesPlistAndBootstraps(t *testing.T) {
 	}
 	b, _ := os.ReadFile(plist)
 	body := string(b)
-	for _, want := range []string{"com.ccl.job." + id, "<string>/usr/local/bin/ccl</string>", "<string>job-run</string>", "<string>update</string>", "<string>" + id + "</string>",
-		"<key>PATH</key>", "<string>/opt/homebrew/bin:/usr/bin:/bin</string>", "<key>HOME</key>", "<string>/Users/tester</string>", "<key>RunAtLoad</key>", filepath.Join(l.Dir, "logs", id+".log")} {
+	for _, want := range []string{
+		"com.ccl.job." + id, "<string>/usr/local/bin/ccl</string>", "<string>job-run</string>", "<string>update</string>", "<string>" + id + "</string>",
+		"<key>PATH</key>", "<string>/opt/homebrew/bin:/usr/bin:/bin</string>", "<key>HOME</key>", "<string>/Users/tester</string>", "<key>RunAtLoad</key>", filepath.Join(l.Dir, "logs", id+".log"),
+	} {
 		if !strings.Contains(body, want) {
 			t.Errorf("plist lacks %q", want)
 		}

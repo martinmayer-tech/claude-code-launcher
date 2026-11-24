@@ -21,7 +21,6 @@ type updRig struct {
 	rec      *orderReopener
 	upd      *Updater
 	versions []string
-	brewOut  string
 	upgrade  func(ctx context.Context) (string, error)
 	list     string
 }
