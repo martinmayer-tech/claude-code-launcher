@@ -1,7 +1,7 @@
 ---
 title: "ADR 0000012: A job file makes the reopen run exactly once"
 summary: "The lifecycle job writes each phase and each session state to job.json before the next action, and it treats ErrSessionOpen as a reopen that already happened."
-status: "proposed"
+status: "accepted"
 component: "lifecycle"
 version: "0.8.0"
 ---
