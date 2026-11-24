@@ -3,7 +3,7 @@
 > Living document. Index of all ADRs across all features. Updated after every pipeline run.
 > Do not archive this file. Update it in place.
 
-Last updated: 0000002-scaffold-and-gates
+Last updated: 0000006-session-registry
 
 ## All Architecture Decision Records
 
@@ -11,6 +11,8 @@ Last updated: 0000002-scaffold-and-gates
 |-----|-------|---------|--------|---------|
 | ADR-0000001 | Build ccl in Go with the standard library only | 0000002-scaffold-and-gates | active | No third-party module, so the audit surface stays small. |
 | ADR-0000002 | Register commands and checks from init functions | 0000002-scaffold-and-gates | active | A step adds a file and edits no shared list. |
+| ADR-0000003 | The registry component owns sessions.json | 0000006-session-registry | active | One owner and one API for the session file. |
+| ADR-0000004 | Write sessions.json through a temp file under an flock lock | 0000006-session-registry | active | A crash keeps the old file and writers lose no entry. |
 
 ## Status Definitions
 
