@@ -23,7 +23,7 @@ As an operator, I need `ccl update` and `ccl restart` to return a job id at once
 - The plist sets `PATH` and `HOME` and names the stdout and stderr files in `logs/`.
 - The launcher runs `launchctl bootstrap gui/{uid} {plist}` and returns after it exits 0. A failure exits 1 with the `launchctl` output.
 - The launcher refuses with `ErrJobOpen` while `job.json` holds a job that is not `done`.
-- `ccl --help` omits `job-run`. After the final status write, it runs `launchctl bootout gui/{uid}/{label}` and ignores a failure.
+- `ccl --help` omits `job-run`. After the final status write, the `job-run` command runs `launchctl bootout gui/{uid}/{label}` and ignores a failure.
 
 ## Acceptance Criteria
 - [ ] AC-1: The command returns after the bootstrap
