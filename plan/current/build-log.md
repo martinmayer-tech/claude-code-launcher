@@ -48,3 +48,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Version: last known 0.12.0, step bump patch, planned 0.12.1
 
 ---
+
+- Scope Lock (happy path): ccl open parses id and tty from real Terminal and doctor reports ok [source: draft-accepted (initiative)]
+- Scope Lock (first-run path): the first call may prompt for the Automation grant and maps to ErrPermission [source: draft-accepted (initiative)]
+- Scope Lock (error path): each failure gets its own fix text and the launcher stays on disk [source: draft-accepted (initiative)]
+- Scope Lock (cross-session continuity): Close removes a left launcher through the title uuid [source: draft-accepted (initiative)]
+- Scope Lock complete. All four scenario paths captured.
