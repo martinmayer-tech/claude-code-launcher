@@ -22,6 +22,7 @@
 | [req-003-launcher-kept.md](requirements/req-003-launcher-kept.md) | `Open` keeps the launcher after a parse failure or timeout |
 | [req-004-named-doctor-fix.md](requirements/req-004-named-doctor-fix.md) | Each doctor fix names its failure |
 | [req-005-ignore-binary.md](requirements/req-005-ignore-binary.md) | `.gitignore` holds `/ccl` |
+| [req-006-close-busy-window.md](requirements/req-006-close-busy-window.md) | `Close` closes a window that runs a program |
 
 ## Non-Functional Requirements
 

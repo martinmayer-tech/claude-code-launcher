@@ -17,6 +17,7 @@ version: "0.1.0"
 - Keep the launcher after a parse failure or a timeout in `Open`.
 - Name the failure in each doctor fix: parse error, timeout, or denied grant.
 - Add `/ccl` to `.gitignore`.
+- Hang up the programs on a window's tty before `close.applescript` closes it, and map error -1719 to `ErrWindowNotFound`. The real-Terminal run found this fault in P2.
 - Add a unit test that feeds the parser the word `tab`.
 
 ## Out of Scope

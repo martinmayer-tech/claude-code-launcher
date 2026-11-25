@@ -3,7 +3,7 @@
 > Living document. Index of all ADRs across all features. Updated after every pipeline run.
 > Do not archive this file. Update it in place.
 
-Last updated: 0000024-install-doctor-guide
+Last updated: 0000032-terminal-adapter-real-terminal
 
 ## All Architecture Decision Records
 
@@ -27,6 +27,8 @@ Last updated: 0000024-install-doctor-guide
 | ADR-0000016 | Install at a fixed path and sign ad hoc by default | 0000024-install-doctor-guide | active | `ccl install` copies the binary to `~/.local/bin/ccl` and signs it, using `CCL_SIGN_ID` when set. |
 | ADR-0000017 | Probe the Automation grant from three contexts | 0000024-install-doctor-guide | active | A hidden `ccl probe` command runs from a Terminal window, the hub's Bash tool, and a launchd job. |
 | ADR-0000018 | The doctor reports three levels with a fix | 0000024-install-doctor-guide | active | Each check reports `ok`, `warn`, or `fail`, and only a `fail` makes the doctor exit 1. |
+| ADR-0000019 | Keep the launcher after an unconfirmed open | 0000032-terminal-adapter-real-terminal | active | Open removes the launcher only when osascript failed before a window opened. |
+| ADR-0000020 | Hang up the window programs before close | 0000032-terminal-adapter-real-terminal | active | Close sends a hangup to the tty programs, because a running program blocks the close. |
 
 ## Status Definitions
 

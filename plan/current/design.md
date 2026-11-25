@@ -13,7 +13,8 @@
   - US-003: As a ccl user, I run a failed probe, so that Terminal can still start the launcher script.
   - US-004: As a ccl user, I read a `FAIL` line, so that the fix matches the failure.
   - US-005: As a ccl developer, I build `ccl` in the repo root, so that git ignores the binary.
-- Acceptance criteria confirmed: 6
+  - US-006: As a ccl user, I close a session that still runs a program, so that its Terminal window closes. The real-Terminal run found this fault in P2.
+- Acceptance criteria confirmed: 7
 - Constraints: no new Go module, no caller text in AppleScript source, Go `Terminal` interface unchanged
 - Integrations: none
 
@@ -68,6 +69,7 @@ None
 | REQ-003 - launcher kept | ravintio-implement | Go change with fake adapter tests |
 | REQ-004 - named doctor fix | ravintio-implement | Go change in `install` |
 | REQ-005 - ignore the binary | ravintio-implement | One-line change with a test |
+| REQ-006 - close a busy window | ravintio-implement | Script and error-map change with tests |
 
 ## Repo Instructions
 - Agent permissions: standing grants and limits for commit, push, PR, squash merge, and branch deletion.

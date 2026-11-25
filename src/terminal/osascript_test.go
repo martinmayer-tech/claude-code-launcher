@@ -125,8 +125,8 @@ func TestReq003RejectsBadOutput(t *testing.T) {
 		if _, err := a.Open(t.Context(), openReq(t, "api")); err == nil {
 			t.Fatalf("output %q: want an error", out)
 		}
-		if _, err := os.Stat(filepath.Join(dir, "launcher-uuid-1.sh")); err == nil {
-			t.Fatalf("output %q: launcher left behind", out)
+		if _, err := os.Stat(filepath.Join(dir, "launcher-uuid-1.sh")); err != nil {
+			t.Fatalf("output %q: launcher removed after a parse failure: %v", out, err)
 		}
 	}
 }
@@ -192,8 +192,8 @@ func TestReq004Timeout(t *testing.T) {
 	if !errors.Is(err, ErrTimeout) || time.Since(start) > time.Second {
 		t.Fatalf("err %v after %v", err, time.Since(start))
 	}
-	if _, statErr := os.Stat(filepath.Join(dir, "launcher-uuid-1.sh")); statErr == nil {
-		t.Fatal("launcher left behind after a timeout")
+	if _, statErr := os.Stat(filepath.Join(dir, "launcher-uuid-1.sh")); statErr != nil {
+		t.Fatalf("launcher removed after a timeout: %v", statErr)
 	}
 	if err := a.Close(t.Context(), Window{ID: "1"}); !errors.Is(err, ErrTimeout) {
 		t.Fatalf("close err %v, want ErrTimeout", err)
@@ -287,5 +287,59 @@ func TestReq004DefaultsAndUnreachableDir(t *testing.T) {
 	b := &AppleScript{Dir: file, Runner: &stubRunner{}}
 	if err := b.Close(t.Context(), Window{ID: "1"}); err == nil {
 		t.Fatal("want an error when the folder is a file")
+	}
+}
+
+func TestStep32Req001RejectsTheWordTab(t *testing.T) {
+	r := &stubRunner{answer: func(context.Context, call) ([]byte, []byte, error) {
+		return []byte("999tab/dev/ttys001\n"), nil, nil
+	}}
+	a, _ := newAdapter(t, r)
+	_, err := a.Open(t.Context(), openReq(t, "api"))
+	if err == nil || !strings.Contains(err.Error(), "unexpected osascript output") {
+		t.Fatalf("err %v, want unexpected osascript output", err)
+	}
+}
+
+func TestStep32Req001ScriptsJoinWithCharacterID9(t *testing.T) {
+	for name, src := range map[string]string{"open": openScript, "list": listScript} {
+		if !strings.Contains(src, "character id 9") {
+			t.Fatalf("%s.applescript does not join with character id 9", name)
+		}
+		if strings.Contains(src, "& tab &") {
+			t.Fatalf("%s.applescript joins with the word tab", name)
+		}
+	}
+}
+
+func TestStep32Req002ListReadsInBulk(t *testing.T) {
+	if strings.Contains(listScript, "repeat with w in windows") {
+		t.Fatal("list.applescript reads each window in its own Apple event")
+	}
+	if !strings.Contains(listScript, "of every window") {
+		t.Fatal("list.applescript does not read ids, ttys, and titles in bulk")
+	}
+}
+
+func TestStep32Req003OsascriptErrorRemovesTheLauncher(t *testing.T) {
+	a, dir := newAdapter(t, &stubRunner{answer: failWith("boom")})
+	if _, err := a.Open(t.Context(), openReq(t, "api")); err == nil {
+		t.Fatal("want an error")
+	}
+	if _, err := os.Stat(filepath.Join(dir, "launcher-uuid-1.sh")); err == nil {
+		t.Fatal("launcher left behind when no window opened")
+	}
+}
+
+func TestStep32Req006InvalidIndexMeansWindowNotFound(t *testing.T) {
+	a, _ := newAdapter(t, &stubRunner{answer: failWith("execution error: Terminal got an error: Can't get id. Invalid index. (-1719)")})
+	if err := a.Close(t.Context(), Window{ID: "7"}); !errors.Is(err, ErrWindowNotFound) {
+		t.Fatalf("err %v, want ErrWindowNotFound", err)
+	}
+}
+
+func TestStep32Req006CloseEndsTheProgramsOnTheTTY(t *testing.T) {
+	if !strings.Contains(closeScript, "kill -HUP") {
+		t.Fatal("close.applescript leaves a running program to block the close")
 	}
 }

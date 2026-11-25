@@ -14,6 +14,7 @@ summary: "The backbone of activities and steps, with the requirement that covers
 | List sessions | Read all windows within the timeout | US-002 | REQ-002 |
 | Probe the grant | Keep the launcher after a failed probe | US-003 | REQ-003 |
 | Read doctor output | Read a fix that names the failure | US-004 | REQ-004 |
+| Close a session | Close a window that runs a program | US-006 | REQ-006 |
 | Build the binary | Keep the binary out of git | US-005 | REQ-005 |
 
 ## Gaps
