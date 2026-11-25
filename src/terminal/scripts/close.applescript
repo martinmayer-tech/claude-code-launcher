@@ -17,8 +17,8 @@ on run argv
 		delay 0.3
 	end if
 	tell application "Terminal"
-		try
-			close (first window whose id is windowId) saving no
-		end try
+		close (first window whose id is windowId) saving no
+		delay 0.3
+		if exists (window id windowId) then error "close.applescript: the window stayed open" number 4
 	end tell
 end run

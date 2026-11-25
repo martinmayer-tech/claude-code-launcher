@@ -343,3 +343,9 @@ func TestStep32Req006CloseEndsTheProgramsOnTheTTY(t *testing.T) {
 		t.Fatal("close.applescript leaves a running program to block the close")
 	}
 }
+
+func TestStep32Req006CloseChecksTheWindowIsGone(t *testing.T) {
+	if !strings.Contains(closeScript, "the window stayed open") {
+		t.Fatal("close.applescript reports success for a window that stayed open")
+	}
+}
