@@ -11,7 +11,7 @@ status: "active"
 
 **Status:** active
 
-**Position:** 1
+**Position:** 2
 
 **Speed:** standard
 
@@ -76,7 +76,7 @@ status: "active"
 
 | Step | Feature id | Title | Backlog entries | Bump | Version | Status | Lane | After |
 |------|------------|-------|-----------------|------|---------|--------|------|-------|
-| 1 | 0000032-terminal-adapter-real-terminal | Terminal adapter works on real Terminal | 0000033 | patch | | pending | terminal | |
+| 1 | 0000032-terminal-adapter-real-terminal | Terminal adapter works on real Terminal | 0000033 | patch | 0.12.1 | merged | terminal | |
 
 ## Merges
 
@@ -84,3 +84,4 @@ The merge queue adds one row for each step it merges. See the merge queue sectio
 
 | Step | PR | Merge commit | Version | Merged at |
 |------|----|--------------|---------|-----------|
+| 1 | #20 | tag v0.12.1 | 0.12.1 | 2026-11-25T07:47:46Z |

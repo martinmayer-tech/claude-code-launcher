@@ -8,3 +8,6 @@ plan/.prefix-misses.log
 
 # The coordinator's initiative ack. Local to each session and never committed.
 plan/.initiative-ack
+
+# The user guide builds the ccl binary in the repo root.
+/ccl
