@@ -88,3 +88,10 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Departure: units U1 to U3 run inline in batch order, not as parallel subagents. Each unit touches one or two files.
 - Deviation: the real-Terminal run found that a window with a running program ignores `close`. The agent added REQ-006, ADR 0000020, and a hangup in `close.applescript`. Design, scope, execution plan, and story map now list it.
 - Decision applied (initiative chart): the session holds the Automation grant, so the agent ran the real-Terminal suite with `CCL_E2E=1`. It passed with no window left open. The human repeat run stays after the step.
+- Tests run: REQ-001: src/terminal/osascript_test.go (2026-11-25T07:38:20Z)
+- Tests run: REQ-002: src/terminal/osascript_test.go (2026-11-25T07:38:20Z)
+- Tests run: REQ-003: src/terminal/osascript_test.go (2026-11-25T07:38:20Z)
+- Tests run: REQ-004: src/install/probe_test.go (2026-11-25T07:38:20Z)
+- Tests run: REQ-006: src/terminal/osascript_test.go (2026-11-25T07:38:20Z)
+- Tests run: full suite: 10 passed, 0 failed (2026-11-25T07:38:20Z)
+- Complete: P2 (2026-11-25T07:38:20Z)
