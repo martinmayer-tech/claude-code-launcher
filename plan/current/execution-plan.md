@@ -74,10 +74,10 @@ flowchart LR
 
 | Unit | Depends on | Writes | Batch | Sequential reason | Shared resources |
 |------|-----------|--------|-------|-------------------|------------------|
-| U1 terminal scripts, parser, launcher | none | `src/terminal/` | 1 | none | none |
-| U2 install fix text | none | `src/install/probe.go`, its tests | 1 | none | none |
-| U3 ignore the binary | none | `.gitignore`, a test | 1 | none | none |
-| U4 living docs | U1, U2, U3 | `src/terminal/docs/`, `src/install/docs/`, both `component.yml`, `docs/` | 2 | The docs describe the final code. | none |
+| U1 | none | `src/terminal/` | 1 | none | none |
+| U2 | none | `src/install/probe.go`, its tests | 1 | none | none |
+| U3 | none | `.gitignore`, a test | 1 | none | none |
+| U4 | U1, U2, U3 | `src/terminal/docs/`, `src/install/docs/`, both `component.yml`, `docs/` | 2 | The docs describe the final code. | none |
 
 ## Assumptions
 

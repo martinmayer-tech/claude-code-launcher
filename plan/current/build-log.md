@@ -26,8 +26,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-25T07:20:00Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-11-25T07:22:11Z` |
+| Wall clock | `3` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -54,3 +54,19 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Scope Lock (error path): each failure gets its own fix text and the launcher stays on disk [source: draft-accepted (initiative)]
 - Scope Lock (cross-session continuity): Close removes a left launcher through the title uuid [source: draft-accepted (initiative)]
 - Scope Lock complete. All four scenario paths captured.
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-25T07:22:11Z` |
+| End | `2026-11-25T07:22:11Z` |
+| Wall clock | `1` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | autonomous, no gate |
+
+- Complete: P1 (2026-11-25T07:22:11Z)
