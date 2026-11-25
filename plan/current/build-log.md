@@ -46,6 +46,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Decision applied (initiative chart): The fix changes the terminal contract that `sessions`, `resume`, `lifecycle`, or `install` call
 - Decision applied (initiative chart): `doctor` can't tell a denied grant from a timeout
 - Version: last known 0.12.0, step bump patch, planned 0.12.1
+- Complete: P0 (2026-11-25T07:22:11Z)
 
 ---
 
@@ -102,13 +103,45 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 |-------|-------|
 | Start | `2026-11-25T07:42:10Z` |
 | End | `2026-11-25T07:42:10Z` |
-| Wall clock | `4` |
+| Wall clock | `0` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
-| Notes | autonomous, no gate. The docs edit pass ran as prose-check only. |
+| Notes | autonomous, no gate. The agent logged this block after the checks ran, so Start is the logging time. The checks began about 07:38. |
 
 - Skipped: docs edit subagent (prose-check exited 0 on every changed doc)
 - Complete: P3 (2026-11-25T07:42:10Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-25T07:42:24Z` |
+| End | `2026-11-25T07:42:24Z` |
+| Wall clock | `1` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | initiative step: the PR comes first, then archive after CI |
+
+- Complete: P4 (2026-11-25T07:42:24Z)
+
+---
+
+## Summary (filled at ship, P4)
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | `5` |
+| Total wall clock | `22` |
+| Total agents spawned | `0` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `0` |
+| Primary tier agent calls | `0` |
+| Cheaper tier agent calls | `0` |
+| Self-corrections | `0` |
+| Phases skipped | none |

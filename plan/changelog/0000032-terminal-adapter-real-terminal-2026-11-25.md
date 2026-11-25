@@ -2,6 +2,7 @@
 
 **Feature:** Terminal adapter works on real Terminal
 **Version:** set by the merge queue at merge
+**PR:** pending
 
 ## What changed
 
@@ -21,8 +22,15 @@
 ## Deviations
 
 - The real-Terminal run found that a window with a running program ignores `close`. The agent added REQ-006 and ADR-0000020. The design, scope, and plan list them.
+- `close.applescript` now fails with `window stayed open` when a confirm sheet blocks the close.
 - The contract test's cleanup used a cancelled context and leaked windows. It now uses `context.WithoutCancel`.
 
-## Validation
+## Validation results
 
 - `CCL_E2E=1 go test ./src/terminal` passed on the MacBook on 2026-11-25. No window stayed open.
+- `go test -race ./...` passes with 90.4% coverage. Lint, format, and file gates pass.
+- The built `ccl probe terminal` returns `ok` in 0.13 seconds. `ccl doctor` needs the new binary installed, so the human runs it.
+
+## Skipped phases
+
+None.
