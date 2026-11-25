@@ -2,7 +2,7 @@
 
 **Feature:** Terminal adapter works on real Terminal
 **Version:** set by the merge queue at merge
-**PR:** pending
+**PR:** 20
 
 ## What changed
 
