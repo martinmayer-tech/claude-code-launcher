@@ -1,0 +1,50 @@
+---
+title: "Build Log - 0000032-terminal-adapter-real-terminal"
+summary: "Working record of the pipeline run, maintained by the orchestrator."
+---
+# Build Log - 0000032-terminal-adapter-real-terminal
+
+> Created at discovery (P0). Appended by the orchestrator at each phase boundary. Survives session changes.
+
+## Header
+
+| Field | Value |
+|-------|-------|
+| Feature ID | `0000032-terminal-adapter-real-terminal` |
+| Pipeline start | `2026-11-25T07:20:00Z` |
+| Tool | `claude-code` |
+| Primary model | `claude-sonnet-5-5` |
+| Cheaper model | `claude-haiku-5-5` |
+| Run speed | `standard` |
+
+---
+
+## Phase Log
+
+### P0: Discovery
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-25T07:20:00Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | initiative 0000031 step 1 |
+
+- Run mode: autonomous (2026-11-25T07:20:00Z)
+- Adoption mode: standard-iterative (signal: source in src/ beside plan/_archive/)
+- Backlog entry 0000033 pulled in from the step row. The brief commit deletes its folder.
+- Queue: no items name step 1.
+- Decision applied (initiative chart): The real-Terminal suite needs `CCL_E2E=1` and opens real windows
+- Decision applied (initiative chart): The step session lacks the Terminal Automation grant, and `osascript` returns error -1743
+- Decision applied (initiative chart): A window closes while `list.applescript` reads it
+- Decision applied (initiative chart): A bulk read can't return the custom title of every window
+- Decision applied (initiative chart): The fix changes the terminal contract that `sessions`, `resume`, `lifecycle`, or `install` call
+- Decision applied (initiative chart): `doctor` can't tell a denied grant from a timeout
+- Version: last known 0.12.0, step bump patch, planned 0.12.1
+
+---
