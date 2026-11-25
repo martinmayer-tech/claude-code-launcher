@@ -70,3 +70,19 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Notes | autonomous, no gate |
 
 - Complete: P1 (2026-11-25T07:22:11Z)
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-25T07:22:26Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-implement |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | Each unit is a small edit. The agent ran the TDD loop inline instead of dispatching subagents. |
+
+- Departure: units U1 to U3 run inline in batch order, not as parallel subagents. Each unit touches one or two files.
