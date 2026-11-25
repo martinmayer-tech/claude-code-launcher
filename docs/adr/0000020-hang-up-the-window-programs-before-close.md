@@ -1,7 +1,7 @@
 ---
 title: "ADR 0000020: Hang up the window programs before close"
 summary: "close.applescript sends a hangup to every process on the window's tty before it closes the window, because a running program blocks the close on real Terminal."
-status: "proposed"
+status: "accepted"
 component: "terminal"
 version: "0.1.0"
 ---

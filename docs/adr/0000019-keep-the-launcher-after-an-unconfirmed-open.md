@@ -1,7 +1,7 @@
 ---
 title: "ADR 0000019: Keep the launcher after an unconfirmed open"
 summary: "Open removes the launcher only when osascript failed before it opened a window. After a parse failure or a timeout the launcher stays."
-status: "proposed"
+status: "accepted"
 component: "terminal"
 version: "0.1.0"
 ---
