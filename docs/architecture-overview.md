@@ -3,7 +3,7 @@
 > Living document. Reflects current system state. Updated after every pipeline run.
 > Do not archive this file. Update it in place.
 
-Last updated: 0000024-install-doctor-guide
+Last updated: 0000032-terminal-adapter-real-terminal
 
 ## System Summary
 

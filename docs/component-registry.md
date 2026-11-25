@@ -2,7 +2,7 @@
 
 > Living document. Lists every component and links its purpose doc.
 
-Last updated: 0000024-install-doctor-guide
+Last updated: 0000032-terminal-adapter-real-terminal
 
 | Component | Purpose | Manifest | Docs |
 |-----------|---------|----------|------|

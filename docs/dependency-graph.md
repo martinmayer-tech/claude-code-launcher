@@ -2,7 +2,7 @@
 
 > Living document. Shows which component calls which.
 
-Last updated: 0000024-install-doctor-guide
+Last updated: 0000032-terminal-adapter-real-terminal
 
 ```mermaid
 flowchart LR
