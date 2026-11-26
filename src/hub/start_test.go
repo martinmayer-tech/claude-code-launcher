@@ -49,7 +49,7 @@ func newEnv(t *testing.T) *env {
 	}
 	e.st = &Starter{
 		Terminal: e.term, Registry: e.reg, Procs: e.proc, Dir: e.dir,
-		StatusFile: filepath.Join(root, "update-status.json"),
+		StatusFile: filepath.Join(root, "update.json"),
 		NewID:      func() string { return fixedID },
 	}
 	return e

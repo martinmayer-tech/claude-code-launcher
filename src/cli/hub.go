@@ -42,7 +42,7 @@ func defaultHubStarter() (*hub.Starter, error) {
 		Registry:   registry.Open(dir),
 		Procs:      resume.NewProcesses(),
 		Dir:        filepath.Join(dir, "hub"),
-		StatusFile: filepath.Join(dir, "update-status.json"),
+		StatusFile: lifecycle.StatusPath(dir),
 	}, nil
 }
 

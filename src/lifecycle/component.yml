@@ -19,6 +19,7 @@ responsibilities:
   - "Upgrade the Claude Code cask with a timeout and write update.json"
   - "Reopen the hub after every other session"
   - "Export TakeLock and JobOpen for the hub supervisor"
+  - "Export StatusPath so the hub reads the file that this component writes"
   - "Run a process in a working folder through Cmd.Dir, so the install probes can run claude in the hub folder"
 
 exceptions:
@@ -104,7 +105,7 @@ pipeline:
 
 metadata:
   createdAt: "2026-11-24T01:53:00Z"
-  updatedAt: "2026-11-24T03:34:50Z"
+  updatedAt: "2026-11-26T06:53:42Z"
   createdBy: "agent"
   lastModifiedBy: "agent"
   skill: "ravintio-plan"
