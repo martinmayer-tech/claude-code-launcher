@@ -3,6 +3,7 @@ package install
 import (
 	"context"
 	"errors"
+	"fmt"
 	"os"
 	"path/filepath"
 	"strings"
@@ -259,5 +260,23 @@ func TestReq004ProbeNamesAndDefaults(t *testing.T) {
 	}
 	if (Env{}).timeout() != 30*time.Second || (Env{}).interval() != time.Second {
 		t.Error("default timing")
+	}
+}
+
+func TestStep32Req004FixNamesTheFailure(t *testing.T) {
+	timeout := fixFor(fmt.Errorf("list.applescript: %w", terminal.ErrTimeout))
+	if !strings.Contains(timeout, "timed out") || !strings.Contains(timeout, "Automation") {
+		t.Fatalf("timeout fix %q", timeout)
+	}
+	parse := fixFor(errors.New(`open: unexpected osascript output "999tab/dev/ttys001"`))
+	if !strings.Contains(parse, "output") || strings.Contains(parse, "by hand") {
+		t.Fatalf("parse fix %q", parse)
+	}
+	other := fixFor(errors.New("boom"))
+	if strings.Contains(other, "by hand") || other == "" {
+		t.Fatalf("other fix %q", other)
+	}
+	if fixFor(terminal.ErrPermission) != FixAutomation {
+		t.Fatal("a denied grant lost its fix")
 	}
 }
