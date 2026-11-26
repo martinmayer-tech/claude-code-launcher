@@ -49,3 +49,21 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Scope Lock (error path): an unreadable status path fails the start before any window opens [source: draft-accepted (initiative)]
 - Scope Lock (cross-session continuity): lifecycle writes the file atomically, so the hub reads a whole file or none [source: draft-accepted (initiative)]
 - Scope Lock complete. All four scenario paths captured.
+- Complete: P0 (2026-11-26T06:51:55Z)
+
+---
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-26T06:51:55Z` |
+| End | `PENDING` |
+| Wall clock | `PENDING` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | autonomous, no gate. Units are small, so the agent writes the artifacts inline. |
+
