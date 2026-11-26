@@ -1,7 +1,7 @@
 ---
 title: "ADR 0000021: Lifecycle exports the status file path"
 summary: "lifecycle exports StatusPath so that the hub wiring reads the file that the update job writes."
-status: "proposed"
+status: "accepted"
 component: "lifecycle"
 version: "0.1.0"
 ---
