@@ -20,8 +20,8 @@ const resumeUsage = "usage: ccl resume {repo} [{id}] [--name {name}]"
 var (
 	resumeRoot = resume.DefaultRoot
 	newResumer = defaultResumer
-	// resolveRepo turns the repo argument into a folder. Step 4 swaps in aliases.
-	resolveRepo = repoFromPath
+	// resolveRepo turns the repo argument into a folder.
+	resolveRepo = resumeRepoFolder
 )
 
 func init() {
@@ -43,6 +43,16 @@ func defaultResumer() (*resume.Resumer, error) {
 		Registry: registry.Open(dir),
 		Procs:    resume.NewProcesses(),
 	}, nil
+}
+
+// resumeRepoFolder resolves a short repo name, or a folder path, to the folder.
+// A transcript holds the real path, so the result follows symbolic links.
+func resumeRepoFolder(arg string) (string, error) {
+	folder, err := openRepoFolder(arg)
+	if err != nil {
+		return "", err
+	}
+	return repoFromPath(folder)
 }
 
 // repoFromPath expands ~, makes the path absolute, and follows symbolic links.

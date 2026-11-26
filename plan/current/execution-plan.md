@@ -60,7 +60,7 @@ flowchart LR
 | `src/resume/docs/scope.md` | 6d42d35 | U2 |
 | `src/resume/docs/interface-contract.md` | 6d42d35 | U2 |
 | `src/cli/docs/test-coverage.md` | 6d42d35 | U2 |
-| `docs/user-guide.md` | 6d42d35 | U3 |
+| `docs/architecture-overview.md` | 6d42d35 | U3 |
 
 ## Concurrency plan
 
@@ -68,7 +68,7 @@ flowchart LR
 |------|-----------|--------|-------|-------------------|------------------|
 | U1 | none | `src/cli/resume.go`, `src/cli/resume_test.go` | 1 | The code and tests come first. The docs describe them. | none |
 | U2 | U1 | `src/resume/docs/scope.md`, `src/resume/docs/interface-contract.md`, `src/cli/docs/test-coverage.md`, `src/cli/component.yml`, `src/resume/component.yml` | 2 | none | none |
-| U3 | U1 | `docs/user-guide.md`, `docs/architecture-overview.md` | 2 | none | none |
+| U3 | U1 | `docs/architecture-overview.md` | 2 | none | none |
 
 ## Assumptions
 
