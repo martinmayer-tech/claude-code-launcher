@@ -8,6 +8,7 @@ Statement coverage of the package is 86.9%. The module gate fails below 80%.
 | REQ-002 | `TestReq002*` in `start_test.go`, and `TestReq002*` in `src/cli/hub_test.go` |
 | REQ-003 | `TestReq003*` in `start_test.go`, and `TestReq003*` in `src/cli/hub_test.go` |
 | REQ-004 | `TestReq004*` in `start_test.go` |
+| Step 37 REQ-002 | `TestReq002HubStart*Status*` in `src/cli/hub_test.go` |
 
 ## Supervisor (step 11)
 
