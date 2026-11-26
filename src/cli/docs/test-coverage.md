@@ -1,6 +1,6 @@
 # Test coverage: cli
 
-Statement coverage of the package is 91.1%. The gate fails below 80%.
+Statement coverage of the package is 89.2%. The gate fails below 80%.
 
 | Requirement | Tests |
 |-------------|-------|
@@ -12,6 +12,7 @@ Statement coverage of the package is 91.1%. The gate fails below 80%.
 | Step 12 REQ-005 | `TestReq005*` in `guide_test.go` |
 | REQ-004 | `TestReq004*` in `gates_test.go` |
 | `ccl repos` | `TestReq001Repos*`, `TestReq002Repos*`, and `TestReq003Repos*` in `repos_test.go` |
+| `ccl resume {short name}` | `TestReq001ResumeName*`, `TestReq002ResumeName*`, and `TestReq003Resume*` in `resume_test.go` |
 | `ccl open` | `TestReq001Open*` and `TestReq002Open*` in `open_test.go` |
 | `ccl list` | `TestReq001List*` in `list_test.go` |
 | `ccl close` | `TestReq002Close*` and `TestReq003Close*` in `close_test.go` |
