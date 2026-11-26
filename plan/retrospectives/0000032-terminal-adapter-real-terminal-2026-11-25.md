@@ -16,7 +16,7 @@ The step fixed the tab separator, the list speed, the launcher cleanup, and the 
 ## What helped
 
 - The Automation grant was present, so the `CCL_E2E=1` suite ran in the session and found the close fault that CI could not (`plan/_archive/0000032-terminal-adapter-real-terminal-2026-11-25/build-log.md`, P2 block).
-- Chart baselines and decision rows named the 29-second target and the grant fork, so the step needed no stop (`plan/current-initiative/initiative.md`).
+- Chart baselines and decision rows named the 29-second target and the grant fork, so the step needed no stop (`plan/_archive/0000031-terminal-fixes-initiative-2026-11-26/initiative.md`).
 
 ## What slowed the work
 
