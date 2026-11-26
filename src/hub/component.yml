@@ -98,7 +98,8 @@ quality:
   quirks:
     - "Component schema has no library input type, so the manifest uses http."
     - "The real-window check needs a Terminal Automation grant and stays human-verified."
-    - "The text hub unhealthy goes to hub-health.json, because no component writes update-status.json."
+    - "The text hub unhealthy goes to hub-health.json, because update.json holds only the update job status."
+    - "The hub prints the raw JSON text of update.json. A summary line is deferred."
 
 pipeline:
   templateVersion: "1.0.0"
@@ -107,7 +108,7 @@ pipeline:
 
 metadata:
   createdAt: "2026-11-24T01:15:00Z"
-  updatedAt: "2026-11-24T03:34:43Z"
+  updatedAt: "2026-11-26T06:53:42Z"
   createdBy: "agent"
   lastModifiedBy: "agent"
   skill: "ravintio-plan"
