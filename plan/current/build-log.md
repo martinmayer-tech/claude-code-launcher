@@ -26,8 +26,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-26T06:49:28Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-11-26T06:50:55Z` |
+| Wall clock | `3` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | 0 |
@@ -47,3 +47,18 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Scope Lock (cross-session continuity): Resolution writes no state, so an interruption leaves nothing to recover. [source: draft-accepted (initiative)]
 - Scope Lock complete. All four scenario paths captured.
 - Version: last known 0.12.1, step bump patch, merge queue sets 0.12.2.
+- Complete: P0 (2026-11-26T06:50:55Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-26T06:50:55Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | no ADR, the step reuses the rule of ccl open |
