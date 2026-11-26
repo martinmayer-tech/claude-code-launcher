@@ -19,12 +19,14 @@ const (
 
 // The two states of the hub.
 const (
-	StateOK        = "ok"
-	StateUnhealthy = "unhealthy"
+	StateOK = "ok"
+	// StateStopped means the supervisor gave up after maxStarts failed starts.
+	// Only ClearStopped ends it.
+	StateStopped = "stopped"
 )
 
-// unhealthyDetail is the text that the file holds in the unhealthy state.
-const unhealthyDetail = "hub unhealthy"
+// stoppedDetail is the text that the file holds in the stopped state.
+const stoppedDetail = "hub supervisor stopped after 3 failed starts: run ccl hub start"
 
 // Health is the JSON shape of hub-health.json. It holds no token and no URL.
 type Health struct {
@@ -96,4 +98,15 @@ func recent(starts []time.Time, now time.Time, window time.Duration) []time.Time
 		}
 	}
 	return out
+}
+
+// ClearStopped resets a stopped state in dir to ok and drops the start
+// history. It leaves any other state alone. A missing file counts as no state.
+func ClearStopped(dir string) error {
+	h := readHealth(dir)
+	if h.State != StateStopped {
+		return nil
+	}
+	h.State, h.Detail, h.Starts = StateOK, "", nil
+	return writeHealth(dir, &h, time.Now())
 }

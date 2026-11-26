@@ -149,7 +149,7 @@ If an Automation prompt never appeared, run `ccl install` again. If you clicked 
 
 ### The hub window is gone
 
-The hub agent reopens it within about a minute. To reopen it now, run `ccl hub start`. After three starts in ten minutes, the agent stops and `ccl hub ensure` reports `hub unhealthy`. Fix the cause, then run `ccl hub start`.
+The hub agent reopens it within about a minute. To reopen it now, run `ccl hub start`. After three starts in ten minutes, the agent stops and opens no more windows. `ccl hub ensure` then reports that the supervisor stopped. Fix the cause, then run `ccl hub start`, which also restarts the supervisor.
 
 To stop the agent from reopening a hub you closed on purpose, run `ccl hub agent remove`.
 

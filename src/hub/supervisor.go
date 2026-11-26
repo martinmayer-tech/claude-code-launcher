@@ -16,10 +16,6 @@ const (
 	backoffWindow = 10 * time.Minute
 )
 
-// ErrUnhealthy marks a check that found the hub gone after maxStarts starts
-// inside the backoff window. The check opened nothing.
-var ErrUnhealthy = errors.New("hub unhealthy")
-
 // Hub is the hub that the supervisor checks. *Starter fits.
 type Hub interface {
 	Running() (bool, error)
@@ -31,16 +27,17 @@ type Action string
 
 // The four actions.
 const (
-	ActionRunning   Action = "running"
-	ActionStarted   Action = "started"
-	ActionSkipped   Action = "skipped"
-	ActionUnhealthy Action = "unhealthy"
+	ActionRunning Action = "running"
+	ActionStarted Action = "started"
+	ActionSkipped Action = "skipped"
+	// ActionStopped means the supervisor opened nothing because it stopped.
+	ActionStopped Action = "stopped"
 )
 
 // EnsureResult describes one Ensure call.
 type EnsureResult struct {
 	Action Action
-	// Reason explains a skip.
+	// Reason explains a skip or a stop.
 	Reason    string
 	SessionID string
 	WindowID  string
@@ -64,7 +61,8 @@ type Supervisor struct {
 // Ensure checks the hub once. It takes the lifecycle lock first, and it skips
 // while a job holds the lock or stays open. It opens a missing hub unless
 // maxStarts starts already fall inside the backoff window. In that case it
-// writes the unhealthy state, opens nothing, and returns ErrUnhealthy.
+// writes the stopped state and opens nothing. The stopped state holds until
+// ClearStopped runs, whatever the clock says.
 func (s *Supervisor) Ensure(ctx context.Context) (EnsureResult, error) {
 	release, err := s.Lock()
 	if errors.Is(err, lifecycle.ErrLocked) {
@@ -96,12 +94,15 @@ func (s *Supervisor) Ensure(ctx context.Context) (EnsureResult, error) {
 		h.State, h.Detail = StateOK, ""
 		return EnsureResult{Action: ActionRunning}, writeHealth(s.Dir, &h, t)
 	}
+	if h.State == StateStopped {
+		return EnsureResult{Action: ActionStopped, Reason: h.Detail}, nil
+	}
 	if len(h.Starts) >= maxStarts {
-		h.State, h.Detail = StateUnhealthy, unhealthyDetail
+		h.State, h.Detail = StateStopped, stoppedDetail
 		if err := writeHealth(s.Dir, &h, t); err != nil {
 			return EnsureResult{}, err
 		}
-		return EnsureResult{Action: ActionUnhealthy}, ErrUnhealthy
+		return EnsureResult{Action: ActionStopped, Reason: stoppedDetail}, nil
 	}
 	h.Starts = append(h.Starts, t.UTC())
 	h.State, h.Detail = StateOK, ""
