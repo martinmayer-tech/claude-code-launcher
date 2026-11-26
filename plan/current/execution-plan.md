@@ -69,7 +69,7 @@ flowchart LR
 
 | Unit | Depends on | Writes | Batch | Sequential reason | Shared resources |
 |------|-----------|--------|-------|-------------------|------------------|
-| U1 | none | `src/lifecycle/status.go`, `src/cli/hub.go`, the cli, hub, and lifecycle tests | 1 | none | none |
+| U1 | none | `src/lifecycle/status.go`, `src/cli/hub.go`, the cli, hub, and lifecycle tests | 1 | One change set. The wiring and the tests share the export. | none |
 | U2 | U1 | `src/hub/docs/`, `src/lifecycle/docs/`, both `component.yml`, `docs/` | 2 | The docs describe the final code. | none |
 
 ## Assumptions
