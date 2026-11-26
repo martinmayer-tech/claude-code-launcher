@@ -32,7 +32,7 @@
 | `ErrInvalid` | A bad request, a bad window id, or a launcher folder that others can access. |
 | `ErrTimeout` | A call outlived its timeout. The default is 15 seconds. |
 | `ErrPermission` | AppleScript error -1743. The message names the Automation setting. |
-| `ErrWindowNotFound` | The window does not exist. Close returns it for AppleScript error -1728. |
+| `ErrWindowNotFound` | The window does not exist. Close returns it for AppleScript error -1728 or -1719. |
 
 A cancelled caller context returns `context.Canceled`. Any other failure returns the script name, the exit status, and the osascript message.
 
@@ -41,9 +41,9 @@ A cancelled caller context returns `context.Canceled`. Any other failure returns
 | Path | Mode | Holds |
 |------|------|-------|
 | `{Dir}` | `0700` | The launcher folder |
-| `{Dir}/launcher-{uuid}.sh` | `0700` | One launcher per window. `Close` removes it. |
+| `{Dir}/launcher-{uuid}.sh` | `0700` | One launcher per window. `Close` removes it. `Open` keeps it after a parse failure or a timeout. |
 | `{Dir}/open.applescript`, `{Dir}/close.applescript`, `{Dir}/list.applescript`, `{Dir}/send.applescript` | `0600` | Copies of the embedded scripts. |
 
 ## Process call
 
-`/usr/bin/osascript {Dir}/open.applescript {launcher} {title}`, `/usr/bin/osascript {Dir}/close.applescript {window id}`, `/usr/bin/osascript {Dir}/list.applescript`, and `/usr/bin/osascript {Dir}/send.applescript {window id} {text}`. No shell runs. No script holds a caller value.
+`/usr/bin/osascript {Dir}/open.applescript {launcher} {title}`, `/usr/bin/osascript {Dir}/close.applescript {window id}`, `/usr/bin/osascript {Dir}/list.applescript`, and `/usr/bin/osascript {Dir}/send.applescript {window id} {text}`. The Go code runs no shell. `close.applescript` runs one fixed `ps` and `kill` command and holds no caller value.

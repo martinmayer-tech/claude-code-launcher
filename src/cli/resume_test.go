@@ -245,3 +245,91 @@ func TestReq002ResumeExpandsHome(t *testing.T) {
 		t.Fatalf("code %d, out %q (root %s)", code, out, env.root)
 	}
 }
+
+// resumeNameEnv adds a root of fake repos to a resume test environment.
+func resumeNameEnv(t *testing.T, names ...string) (*resumeEnv, string) {
+	t.Helper()
+	env := newResumeEnv(t)
+	root, err := filepath.EvalSymlinks(t.TempDir())
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, n := range names {
+		gitRepo(t, root, n)
+	}
+	withRepoEnv(t, map[string]string{"CCL_ROOTS": root})
+	return env, root
+}
+
+// nameTranscript writes a transcript whose folder is repo.
+func nameTranscript(t *testing.T, env *resumeEnv, repo, id, title string) {
+	t.Helper()
+	env.repo = repo
+	env.transcript(t, id, title, time.Minute)
+}
+
+func TestReq001ResumeNameListsSessions(t *testing.T) {
+	env, root := resumeNameEnv(t, "alpha", "beta")
+	nameTranscript(t, env, filepath.Join(root, "alpha"), "a-1", "Alpha work")
+	nameTranscript(t, env, filepath.Join(root, "beta"), "b-1", "Beta work")
+	out, errOut, code := run("resume", "alpha")
+	if code != 0 || errOut != "" {
+		t.Fatalf("code %d, stderr %q", code, errOut)
+	}
+	if !strings.Contains(out, "a-1") || strings.Contains(out, "b-1") {
+		t.Fatalf("output %q", out)
+	}
+}
+
+func TestReq001ResumeNamePrefixAndJSON(t *testing.T) {
+	env, root := resumeNameEnv(t, "alpha")
+	nameTranscript(t, env, filepath.Join(root, "alpha"), "a-1", "Alpha work")
+	out, _, code := run("--json", "resume", "alp")
+	if code != 0 || !strings.Contains(out, `"repo":"`+filepath.Join(root, "alpha")+`"`) {
+		t.Fatalf("code %d, out %q", code, out)
+	}
+}
+
+func TestReq002ResumeNameAmbiguous(t *testing.T) {
+	_, _ = resumeNameEnv(t, "alpha", "alto")
+	out, errOut, code := run("resume", "al")
+	if code == 0 || out != "" {
+		t.Fatalf("code %d, stdout %q", code, out)
+	}
+	if !strings.Contains(errOut, "alpha") || !strings.Contains(errOut, "alto") {
+		t.Fatalf("stderr %q must name both candidates", errOut)
+	}
+}
+
+func TestReq003ResumeNameNoMatch(t *testing.T) {
+	_, _ = resumeNameEnv(t, "alpha")
+	_, errOut, code := run("resume", "nope")
+	if code == 0 || !strings.Contains(errOut, "no repo matches") {
+		t.Fatalf("code %d, stderr %q", code, errOut)
+	}
+}
+
+func TestReq003ResumeNameWithNoRepos(t *testing.T) {
+	_, _ = resumeNameEnv(t)
+	_, errOut, code := run("resume", "alpha")
+	if code == 0 || !strings.Contains(errOut, "no repo matches") {
+		t.Fatalf("code %d, stderr %q", code, errOut)
+	}
+}
+
+func TestReq003ResumeInvalidNameIsUsageError(t *testing.T) {
+	_, _ = resumeNameEnv(t, "alpha")
+	_, errOut, code := run("resume", "bad name")
+	if code != 2 || !strings.Contains(errOut, "invalid repo name") {
+		t.Fatalf("code %d, stderr %q", code, errOut)
+	}
+}
+
+func TestReq003ResumePathFormStillWorks(t *testing.T) {
+	env, _ := resumeNameEnv(t, "alpha")
+	env.transcript(t, "p-1", "Path work", time.Minute)
+	out, errOut, code := run("resume", env.repo)
+	if code != 0 || errOut != "" || !strings.Contains(out, "p-1") {
+		t.Fatalf("code %d, stdout %q, stderr %q", code, out, errOut)
+	}
+}

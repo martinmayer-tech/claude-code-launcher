@@ -92,12 +92,18 @@ func (a *AppleScript) Open(ctx context.Context, req OpenRequest) (Window, error)
 	title := Title(req.Name, uuid)
 	out, err := a.run(ctx, "open.applescript", openScript, launcher, title)
 	if err != nil {
-		_ = removeLauncher(launcher)
+		// A timeout or a cancel may follow a window that already exists, and
+		// Terminal may not have started the launcher. Only a plain osascript
+		// failure proves that no window opened (ADR 0000019).
+		if !errors.Is(err, ErrTimeout) && ctx.Err() == nil {
+			_ = removeLauncher(launcher)
+		}
 		return Window{}, err
 	}
 	id, tty, ok := strings.Cut(strings.TrimSpace(string(out)), "\t")
 	if _, numErr := strconv.Atoi(id); !ok || numErr != nil || tty == "" {
-		_ = removeLauncher(launcher)
+		// The window exists and Terminal may not have started the launcher yet.
+		// Close removes the launcher by the title uuid (ADR 0000019).
 		return Window{}, fmt.Errorf("open: unexpected osascript output %q", out)
 	}
 	return Window{ID: id, TTY: tty, Title: title, Launcher: launcher}, nil
@@ -195,7 +201,7 @@ func mapError(ctx, callCtx context.Context, file string, err error, stderr []byt
 	switch {
 	case strings.Contains(msg, "(-1743)"):
 		return fmt.Errorf("%w: allow ccl to control Terminal in System Settings > Privacy & Security > Automation", ErrPermission)
-	case strings.Contains(msg, "(-1728)") && (file == "close.applescript" || file == "send.applescript"):
+	case (strings.Contains(msg, "(-1728)") || strings.Contains(msg, "(-1719)")) && (file == "close.applescript" || file == "send.applescript"):
 		return fmt.Errorf("%w: %s", ErrWindowNotFound, msg)
 	}
 	return fmt.Errorf("%s: %w: %s", file, err, msg)

@@ -141,7 +141,7 @@ func TestReq001EnsureReturnsAHubCheckError(t *testing.T) {
 	}
 }
 
-func TestReq002FourthFailureWritesUnhealthyAndOpensNothing(t *testing.T) {
+func TestReq001FourthCheckWritesStoppedAndOpensNothing(t *testing.T) {
 	s := newSupEnv(t)
 	for i := 0; i < 3; i++ {
 		if _, err := s.sup.Ensure(context.Background()); err != nil {
@@ -150,14 +150,14 @@ func TestReq002FourthFailureWritesUnhealthyAndOpensNothing(t *testing.T) {
 		s.clk.t = s.clk.t.Add(time.Minute)
 	}
 	res, err := s.sup.Ensure(context.Background())
-	if !errors.Is(err, ErrUnhealthy) || res.Action != ActionUnhealthy {
+	if err != nil || res.Action != ActionStopped {
 		t.Fatalf("result %+v, err %v", res, err)
 	}
 	if n := len(s.term.Windows()); n != 3 {
 		t.Fatalf("%d windows, want 3", n)
 	}
 	h := s.readHealth(t)
-	if h.State != StateUnhealthy || h.Detail != "hub unhealthy" || len(h.Starts) != 3 {
+	if h.State != StateStopped || !strings.Contains(h.Detail, "ccl hub start") || len(h.Starts) != 3 {
 		t.Fatalf("health %+v", h)
 	}
 }
@@ -167,12 +167,12 @@ func TestReq002FailedStartsCount(t *testing.T) {
 	stub := &stubHub{startErr: errors.New("no window")}
 	s.sup.Hub = stub
 	for i := 0; i < 3; i++ {
-		if _, err := s.sup.Ensure(context.Background()); err == nil || errors.Is(err, ErrUnhealthy) {
-			t.Fatalf("start %d error = %v, want the start error", i+1, err)
+		if _, err := s.sup.Ensure(context.Background()); err == nil {
+			t.Fatalf("start %d error = nil, want the start error", i+1)
 		}
 	}
-	if _, err := s.sup.Ensure(context.Background()); !errors.Is(err, ErrUnhealthy) {
-		t.Fatalf("fourth error = %v, want ErrUnhealthy", err)
+	if res, err := s.sup.Ensure(context.Background()); err != nil || res.Action != ActionStopped {
+		t.Fatalf("fourth result %+v, err %v, want ActionStopped", res, err)
 	}
 	if stub.starts != 3 {
 		t.Fatalf("%d starts, want 3", stub.starts)
@@ -207,8 +207,8 @@ func TestReq002RunningHubWritesOKAndKeepsStarts(t *testing.T) {
 		lastTTY = res.TTY
 	}
 	_, _ = s.sup.Ensure(context.Background())
-	if h := s.readHealth(t); h.State != StateUnhealthy {
-		t.Fatalf("health %+v, want unhealthy", h)
+	if h := s.readHealth(t); h.State != StateStopped {
+		t.Fatalf("health %+v, want stopped", h)
 	}
 	s.proc.running[lastTTY] = true
 	res, err := s.sup.Ensure(context.Background())
@@ -326,5 +326,72 @@ func TestReq001RunningMatchesStart(t *testing.T) {
 	}
 	if _, err := s.st.Running(); !errors.Is(err, ErrNameInUse) {
 		t.Fatalf("plain session named hub: err = %v, want ErrNameInUse", err)
+	}
+}
+
+func TestReq001TwoHoursOpenAtMostThreeWindows(t *testing.T) {
+	s := newSupEnv(t)
+	for i := 0; i < 120; i++ {
+		if _, err := s.sup.Ensure(context.Background()); err != nil {
+			t.Fatalf("minute %d: %v", i, err)
+		}
+		s.clk.t = s.clk.t.Add(time.Minute)
+	}
+	if n := len(s.term.Windows()); n != 3 {
+		t.Fatalf("%d windows over 2 hours, want 3", n)
+	}
+}
+
+func TestReq001TimeDoesNotClearTheStoppedState(t *testing.T) {
+	s := newSupEnv(t)
+	stub := &stubHub{}
+	s.sup.Hub = stub
+	for i := 0; i < 4; i++ {
+		if _, err := s.sup.Ensure(context.Background()); err != nil {
+			t.Fatal(err)
+		}
+	}
+	s.clk.t = s.clk.t.Add(11 * time.Minute)
+	res, err := s.sup.Ensure(context.Background())
+	if err != nil || res.Action != ActionStopped || stub.starts != 3 {
+		t.Fatalf("result %+v, err %v, %d starts", res, err, stub.starts)
+	}
+	if h := s.readHealth(t); h.State != StateStopped {
+		t.Fatalf("health %+v", h)
+	}
+}
+
+func TestReq002ClearStoppedResetsTheStateAndTheStarts(t *testing.T) {
+	s := newSupEnv(t)
+	for i := 0; i < 4; i++ {
+		if _, err := s.sup.Ensure(context.Background()); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if err := ClearStopped(s.sup.Dir); err != nil {
+		t.Fatal(err)
+	}
+	if h := s.readHealth(t); h.State != StateOK || h.Detail != "" || len(h.Starts) != 0 {
+		t.Fatalf("health %+v", h)
+	}
+	res, err := s.sup.Ensure(context.Background())
+	if err != nil || res.Action != ActionStarted {
+		t.Fatalf("result %+v, err %v", res, err)
+	}
+}
+
+func TestReq002ClearStoppedLeavesAnOKFileAlone(t *testing.T) {
+	s := newSupEnv(t)
+	if _, err := s.sup.Ensure(context.Background()); err != nil {
+		t.Fatal(err)
+	}
+	if err := ClearStopped(s.sup.Dir); err != nil {
+		t.Fatal(err)
+	}
+	if h := s.readHealth(t); len(h.Starts) != 1 {
+		t.Fatalf("health %+v", h)
+	}
+	if err := ClearStopped(filepath.Join(t.TempDir(), "none")); err != nil {
+		t.Fatalf("missing file: %v", err)
 	}
 }

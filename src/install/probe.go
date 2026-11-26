@@ -132,7 +132,13 @@ func fixFor(err error) string {
 	if errors.Is(err, terminal.ErrPermission) {
 		return FixAutomation
 	}
-	return "Open Terminal once by hand, then run ccl doctor again"
+	if errors.Is(err, terminal.ErrTimeout) {
+		return "Terminal timed out. Either the Automation grant is denied or Terminal is busy. " + FixAutomation + ", close extra Terminal windows, then run ccl doctor again"
+	}
+	if strings.Contains(err.Error(), "unexpected osascript output") {
+		return "Terminal returned output that ccl can't read. Read the detail above for the raw output, then run ccl doctor again"
+	}
+	return "Read the detail above for the cause, then run ccl doctor again"
 }
 
 // Env holds what every probe shares.

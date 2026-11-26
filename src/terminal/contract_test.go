@@ -1,6 +1,7 @@
 package terminal
 
 import (
+	"context"
 	"errors"
 	"os"
 	"path/filepath"
@@ -23,7 +24,7 @@ func runContract(t *testing.T, newTerminal func(t *testing.T, dir string) Termin
 		if err != nil {
 			t.Fatalf("Open: %v", err)
 		}
-		t.Cleanup(func() { _ = term.Close(t.Context(), w) })
+		t.Cleanup(func() { _ = term.Close(context.WithoutCancel(t.Context()), w) })
 		return w
 	}
 

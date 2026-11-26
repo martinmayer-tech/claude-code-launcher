@@ -12,7 +12,7 @@ The package path is `github.com/martinmayer-tech/claude-code-launcher/src/instal
 | `ccl uninstall` | Removes the agent, the binary, the data folder, and the empty folders. |
 | `ccl uninstall --keep-data` | Leaves the data folder. |
 | `ccl uninstall --json` | Prints `{"removed":[...]}`. |
-| `ccl probe terminal --out {file}` | Hidden. Lists the Terminal windows and writes `{"status","detail","fix"}` to the file. |
+| `ccl probe terminal --out {file}` | Hidden. Lists the Terminal windows and writes `{"status","detail","fix"}` to the file. The fix names the failure: a denied grant, a timeout, or unreadable output. |
 
 | Exit code | Cause |
 |-----------|-------|

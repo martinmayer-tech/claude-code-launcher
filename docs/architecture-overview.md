@@ -3,7 +3,7 @@
 > Living document. Reflects current system state. Updated after every pipeline run.
 > Do not archive this file. Update it in place.
 
-Last updated: 0000024-install-doctor-guide
+Last updated: 0000035-resume-by-repo-name
 
 ## System Summary
 
@@ -71,7 +71,7 @@ flowchart LR
     H --> T
     H --> S
     H -->|writes| HF[hub folder]
-    H -->|reads| US[update-status.json]
+    H -->|reads| US[update.json]
     C -->|ccl install, uninstall, probe| I[install]
     I -->|Install, Remove| H
     I -->|codesign| CS[codesign]

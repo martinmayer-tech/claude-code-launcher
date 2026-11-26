@@ -22,7 +22,7 @@ The component adds no tool.
 
 | File | Owner | Use |
 |------|-------|-----|
-| `update-status.json` in the ccl folder | Step 9 | `hub` reads it and never writes it. |
+| `update.json` in the ccl folder | lifecycle | `hub` reads it and never writes it. `cli` passes the path from `lifecycle.StatusPath`. |
 | `hub-health.json` in the ccl folder | hub | The supervisor reads and writes it. |
 | `com.ccl.hub-supervisor.plist` in `~/Library/LaunchAgents` | hub | `Agent` writes and deletes it. |
 | `job.lock` and `job.json` in the ccl folder | lifecycle | `hub` takes the lock and reads the phase through `TakeLock` and `JobOpen`. |
