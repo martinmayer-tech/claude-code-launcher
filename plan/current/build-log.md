@@ -99,3 +99,17 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Notes | none |
 - Skipped: docs edit pass subagent (prose-check exits 0 on the 6 changed docs)
 - Complete: P3 (2026-11-26T08:00:25Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-26T08:00:30Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | none |
