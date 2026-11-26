@@ -2,7 +2,7 @@
 
 **Feature:** Hub reads the update status file
 **Version:** set by the merge queue at merge
-**PR:** pending
+**PR:** 22
 
 ## What changed
 
