@@ -26,8 +26,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-26T07:09:37Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-11-26T07:11:20Z` |
+| Wall clock | `2` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -51,3 +51,18 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Scope Lock (error path): a start that opens a window and fails closes it, returns the error, and counts as a start [source: draft-accepted (initiative)]
 - Scope Lock (cross-session continuity): the stopped state lives in hub-health.json, so each launchd run reads it [source: draft-accepted (initiative)]
 - Scope Lock complete. All four scenario paths captured.
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-26T07:11:30Z` |
+| End | `2026-11-26T07:12:09Z` |
+| Wall clock | `1` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | autonomous, no gate. Units are small, so the agent writes the artifacts inline. |
+- Complete: P1 (2026-11-26T07:12:09Z)
