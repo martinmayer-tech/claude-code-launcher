@@ -9,7 +9,7 @@ summary: "Checks, security findings, and execution evidence for the PR."
 - `go vet`, `gofumpt`, and `golangci-lint`: clean.
 - `go test -race ./...`: all packages pass. Coverage: lifecycle 89.4%, hub 86.9%, cli 89.4%, against a gate of 80%.
 - `scripts/file-gates.sh`, `backlog-index.mjs --check`, `pack-facts.mjs --check`, `prose-check.mjs check`, and `consistency-check.mjs`: pass.
-- `govulncheck`: see the CI run.
+- `govulncheck`: no vulnerabilities found.
 - The pack suite (`ravintio-zero/tests/run-tests.sh`): stopped after 44 suite files, because it takes about 2 hours and CI does not run it. See `plan/current/baseline-failures.md`.
 - Self-correction cycles: 0.
 

@@ -98,12 +98,29 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-26T07:04:01Z` |
-| End | `PENDING` |
-| Wall clock | `PENDING` |
+| End | `2026-11-26T07:04:33Z` |
+| Wall clock | `1` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | autonomous, no gate |
+
+- Skipped: docs edit subagent (prose-check exited 0 on every changed doc)
+- Complete: P3 (2026-11-26T07:04:33Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-26T07:04:33Z` |
+| End | `PENDING` |
+| Wall clock | `PENDING` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | initiative step: the PR comes first, then archive after CI |
 
