@@ -123,6 +123,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | initiative step: the PR comes first, then archive after CI |
+- CI duration: 36s (run 45772767234, 2026-11-26T07:06:21Z)
 - Complete: P4 (2026-11-26T07:04:43Z)
 
 ---
