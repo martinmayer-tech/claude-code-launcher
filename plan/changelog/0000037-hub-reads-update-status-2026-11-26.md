@@ -19,3 +19,13 @@ The hub read `update-status.json`. `lifecycle` wrote `update.json`. No component
 ## Deviations
 
 None. The hub prints the raw JSON text. The summary line stays out of scope and blocks nothing.
+
+## Validation results
+
+- `go test -race ./...`, `golangci-lint`, `gofumpt`, `govulncheck`, and `scripts/file-gates.sh` pass.
+- 0 critical or high security findings.
+- The human checks a real `ccl hub start` after `ccl install`, because it opens a real window.
+
+## Skipped phases
+
+None.
