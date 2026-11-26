@@ -1,7 +1,7 @@
 ---
 title: "Initiative: 0000031 - Terminal fixes"
 summary: "Makes ccl work against real Terminal, then fixes resume by repo name and the hub's update status file."
-status: "active"
+status: "delivered"
 ---
 # Initiative: 0000031 - Terminal fixes
 
@@ -9,7 +9,7 @@ status: "active"
 
 **Branch:** initiative/0000031-terminal-fixes
 
-**Status:** active
+**Status:** delivered
 
 **Position:** 5
 
