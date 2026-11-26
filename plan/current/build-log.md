@@ -81,3 +81,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: REQ-001 (2026-11-26T06:52:30Z)
 - Done: REQ-001 (inline, inline, none, 2026-11-26T06:52:30Z)
 - Tests run: REQ-001: src/cli/resume_test.go (2026-11-26T06:52:30Z)
+- Tests run: full suite: 0 new failures, 57 inherited from the baseline (2026-11-26T07:59:56Z)
+- Complete: P2 (2026-11-26T07:59:56Z)
