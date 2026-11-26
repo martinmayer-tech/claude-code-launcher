@@ -9,7 +9,7 @@ The `hub` component runs the hub, the one Claude Code session that coordinates t
 - Open one window that runs `claude --remote-control Launcher`, with `--session-id` for a new hub and `--resume` for an existing one.
 - Record an entry named `hub` with the hub flag, and open no second hub while the first runs.
 - Read the update status file at start.
-- Check the hub on each `ccl hub ensure` run. Reopen a missing hub, within a limit of three starts in ten minutes.
+- Check the hub on each `ccl hub ensure` run. Reopen a missing hub, within a limit of three starts in ten minutes. After the third start, stop until `ccl hub start` clears the stopped state.
 - Take the lifecycle lock for each check, and skip while a job runs or stays open.
 - Write `hub-health.json` with the state and the recent start times.
 - Write and load the login launch agent that runs `ccl hub ensure` at load and each minute.

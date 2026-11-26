@@ -42,7 +42,8 @@ func defaultHubStarter() (*hub.Starter, error) {
 		Registry:   registry.Open(dir),
 		Procs:      resume.NewProcesses(),
 		Dir:        filepath.Join(dir, "hub"),
-		StatusFile: filepath.Join(dir, "update-status.json"),
+		StatusFile: lifecycle.StatusPath(dir),
+		HealthDir:  dir,
 	}, nil
 }
 
@@ -117,6 +118,8 @@ func runHubEnsure(ctx *Context) error {
 		text = "The hub runs. No window opened."
 	case hub.ActionSkipped:
 		text = fmt.Sprintf("Skipped: %s. No window opened.", res.Reason)
+	case hub.ActionStopped:
+		text = "The supervisor stopped after 3 failed hub starts. No window opened. Run `ccl hub start` to restart it."
 	default:
 		text = fmt.Sprintf("Started the hub session %s in window %s.", res.SessionID, res.WindowID)
 	}
@@ -153,6 +156,9 @@ func runHubStart(ctx *Context) error {
 	}
 	runCtx, stop := signal.NotifyContext(context.Background(), os.Interrupt)
 	defer stop()
+	if err := s.ClearStopped(); err != nil {
+		return err
+	}
 	res, err := s.Start(runCtx)
 	if err != nil {
 		return err

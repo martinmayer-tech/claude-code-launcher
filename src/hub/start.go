@@ -40,6 +40,8 @@ type Starter struct {
 	Dir string
 	// StatusFile is the update status file. A missing file means no status.
 	StatusFile string
+	// HealthDir is the folder that holds hub-health.json. ClearStopped needs it.
+	HealthDir string
 	// NewID makes the session id of a new hub. It defaults to terminal.NewUUID.
 	NewID func() string
 
@@ -87,8 +89,10 @@ func (s *Starter) Start(ctx context.Context) (Result, error) {
 		return Result{}, err
 	}
 	id, args := s.launchArgs(hub, found)
+	before := s.hubWindows(ctx)
 	win, err := s.Terminal.Open(ctx, terminal.OpenRequest{Name: Name, Dir: s.Dir, Command: "claude", Args: args})
 	if err != nil {
+		s.closeStrays(ctx, before)
 		return Result{}, err
 	}
 	if s.beforeAdd != nil {
@@ -102,6 +106,53 @@ func (s *Starter) Start(ctx context.Context) (Result, error) {
 		return Result{}, err
 	}
 	return Result{Name: Name, SessionID: id, Window: win, Resumed: found, UpdateStatus: status}, nil
+}
+
+// ClearStopped ends the supervisor's stopped state. It does nothing without a
+// HealthDir.
+func (s *Starter) ClearStopped() error {
+	if s.HealthDir == "" {
+		return nil
+	}
+	return ClearStopped(s.HealthDir)
+}
+
+// hubWindows returns the ids of the open hub windows, or nil when the
+// terminal cannot list them.
+func (s *Starter) hubWindows(ctx context.Context) map[string]bool {
+	l, ok := s.Terminal.(terminal.Lister)
+	if !ok {
+		return nil
+	}
+	ws, err := l.List(ctx)
+	if err != nil {
+		return nil
+	}
+	ids := map[string]bool{}
+	for _, w := range ws {
+		ids[w.ID] = true
+	}
+	return ids
+}
+
+// closeStrays closes each hub window that opened after the snapshot. A failed
+// Open can leave one, and the failed start returns no handle for it. With no
+// snapshot it closes nothing.
+func (s *Starter) closeStrays(ctx context.Context, before map[string]bool) {
+	l, ok := s.Terminal.(terminal.Lister)
+	if !ok || before == nil {
+		return
+	}
+	ctx = context.WithoutCancel(ctx)
+	ws, err := l.List(ctx)
+	if err != nil {
+		return
+	}
+	for _, w := range ws {
+		if !before[w.ID] && strings.HasPrefix(w.Title, "ccl:"+Name+":") {
+			_ = s.Terminal.Close(ctx, w)
+		}
+	}
 }
 
 // Running reports whether the hub runs. It holds true only when an entry

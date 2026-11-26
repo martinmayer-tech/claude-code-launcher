@@ -105,8 +105,8 @@ status: "active"
 |------|------------|-------|-----------------|------|---------|--------|------|-------|
 | 1 | 0000032-terminal-adapter-real-terminal | Terminal adapter works on real Terminal | 0000033 | patch | 0.12.1 | merged | terminal | |
 | 2 | 0000035-resume-by-repo-name | Resume by short repo name | 0000027 | patch |  | pending | resume |  |
-| 3 | 0000037-hub-reads-update-status | Hub reads the update status file | 0000030 | patch |  | pending | hub |  |
-| 4 | 0000039-hub-supervisor-stops | Hub supervisor stops after failed starts | 0000040 | patch |  | pending | hub |  |
+| 3 | 0000037-hub-reads-update-status | Hub reads the update status file | 0000030 | patch | 0.12.2 | merged | hub | |
+| 4 | 0000039-hub-supervisor-stops | Hub supervisor stops after failed starts | 0000040 | patch | 0.12.3 | merged | hub | |
 
 ## Merges
 
@@ -115,3 +115,5 @@ The merge queue adds one row for each step it merges. See the merge queue sectio
 | Step | PR | Merge commit | Version | Merged at |
 |------|----|--------------|---------|-----------|
 | 1 | #20 | tag v0.12.1 | 0.12.1 | 2026-11-25T07:47:46Z |
+| 3 | #22 | tag v0.12.2 | 0.12.2 | 2026-11-26T07:07:58Z |
+| 4 | #23 | tag v0.12.3 | 0.12.3 | 2026-11-26T07:17:14Z |

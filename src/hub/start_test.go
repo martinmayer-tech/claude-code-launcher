@@ -49,7 +49,7 @@ func newEnv(t *testing.T) *env {
 	}
 	e.st = &Starter{
 		Terminal: e.term, Registry: e.reg, Procs: e.proc, Dir: e.dir,
-		StatusFile: filepath.Join(root, "update-status.json"),
+		StatusFile: filepath.Join(root, "update.json"),
 		NewID:      func() string { return fixedID },
 	}
 	return e
@@ -278,3 +278,47 @@ func TestRunsClaude(t *testing.T) {
 		}
 	}
 }
+
+// failOpen opens a window and then fails, as Terminal does when its reply
+// cannot be parsed.
+type failOpen struct{ *terminal.Fake }
+
+func (f failOpen) Open(ctx context.Context, req terminal.OpenRequest) (terminal.Window, error) {
+	if _, err := f.Fake.Open(ctx, req); err != nil {
+		return terminal.Window{}, err
+	}
+	return terminal.Window{}, errors.New("open: unexpected osascript output")
+}
+
+func TestReq003FailedOpenClosesTheWindowItOpened(t *testing.T) {
+	e := newEnv(t)
+	other, err := e.term.Open(context.Background(), terminal.OpenRequest{Name: "web", Dir: e.dir, Command: "claude"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	e.st.Terminal = failOpen{e.term}
+	_, err = e.st.Start(context.Background())
+	if err == nil || !strings.Contains(err.Error(), "unexpected osascript output") {
+		t.Fatalf("error = %v", err)
+	}
+	ws := e.term.Windows()
+	if len(ws) != 1 || ws[0].ID != other.ID {
+		t.Fatalf("windows %+v, want only the unrelated one", ws)
+	}
+}
+
+func TestReq003FailedOpenWithNoListerStillFails(t *testing.T) {
+	e := newEnv(t)
+	e.st.Terminal = openOnly{failOpen{e.term}}
+	if _, err := e.st.Start(context.Background()); err == nil {
+		t.Fatal("want the open error")
+	}
+}
+
+// openOnly hides List, so the starter cannot look for stray windows.
+type openOnly struct{ t terminal.Terminal }
+
+func (o openOnly) Open(ctx context.Context, r terminal.OpenRequest) (terminal.Window, error) {
+	return o.t.Open(ctx, r)
+}
+func (o openOnly) Close(ctx context.Context, w terminal.Window) error { return o.t.Close(ctx, w) }
