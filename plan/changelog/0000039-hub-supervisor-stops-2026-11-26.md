@@ -2,7 +2,7 @@
 
 **Feature:** Hub supervisor stops after failed starts
 **Version:** set by the merge queue at merge
-**PR:** pending
+**PR:** 23
 
 ## What changed
 
