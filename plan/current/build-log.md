@@ -41,3 +41,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Decision applied (initiative chart): The repo config has no roots.
 - Decision applied (initiative chart): A name matches no repo and holds no `/`.
 - Queue: no items name step 2.
+- Scope Lock (happy path): `ccl resume {short name}` lists the sessions of the matching repo. [source: draft-accepted (initiative)]
+- Scope Lock (first-run path): With no repo config, the default root applies and an unknown name exits non-zero. [source: draft-accepted (initiative)]
+- Scope Lock (error path): An ambiguous name names each candidate, and an unknown name says that no repo matches. [source: draft-accepted (initiative)]
+- Scope Lock (cross-session continuity): Resolution writes no state, so an interruption leaves nothing to recover. [source: draft-accepted (initiative)]
+- Scope Lock complete. All four scenario paths captured.
+- Version: last known 0.12.1, step bump patch, merge queue sets 0.12.2.
