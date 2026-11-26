@@ -83,3 +83,17 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Tests run: REQ-001: src/cli/resume_test.go (2026-11-26T06:52:30Z)
 - Tests run: full suite: 0 new failures, 57 inherited from the baseline (2026-11-26T07:59:56Z)
 - Complete: P2 (2026-11-26T07:59:56Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-26T08:00:02Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | none |
