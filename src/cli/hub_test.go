@@ -188,8 +188,10 @@ func TestReq001HubStarterUsesTheLifecycleStatusPath(t *testing.T) {
 
 func TestReq002HubStartShowsTheStatusThatLifecycleWrote(t *testing.T) {
 	_, dir := homeEnv(t)
-	st := lifecycle.Status{SchemaVersion: lifecycle.SchemaVersion, ID: "0123456789abcdef", Kind: lifecycle.KindUpdate,
-		State: lifecycle.StatusDone, Outcome: lifecycle.OutcomeUpgraded, VersionAfter: "9.8.7"}
+	st := lifecycle.Status{
+		SchemaVersion: lifecycle.SchemaVersion, ID: "0123456789abcdef", Kind: lifecycle.KindUpdate,
+		State: lifecycle.StatusDone, Outcome: lifecycle.OutcomeUpgraded, VersionAfter: "9.8.7",
+	}
 	b, err := json.Marshal(st)
 	if err != nil {
 		t.Fatal(err)
