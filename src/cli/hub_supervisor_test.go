@@ -85,7 +85,7 @@ func TestReq001HubEnsureRunningText(t *testing.T) {
 	}
 }
 
-func TestReq002HubEnsureFourthFailureExitsOne(t *testing.T) {
+func TestReq001HubEnsureFourthFailureStopsTheSupervisor(t *testing.T) {
 	e := newHubEnv(t)
 	swapSupervisor(t, e, false, nil)
 	for i := 0; i < 3; i++ {
@@ -93,15 +93,15 @@ func TestReq002HubEnsureFourthFailureExitsOne(t *testing.T) {
 			t.Fatalf("start %d: code %d, stderr %q", i+1, code, errOut)
 		}
 	}
-	_, errOut, code := run("hub", "ensure")
-	if code != 1 || !strings.Contains(errOut, "hub unhealthy") {
-		t.Fatalf("code %d, stderr %q", code, errOut)
+	out, errOut, code := run("hub", "ensure")
+	if code != 0 || !strings.Contains(out, "stopped") || !strings.Contains(out, "ccl hub start") {
+		t.Fatalf("code %d, stdout %q, stderr %q", code, out, errOut)
 	}
 	if n := len(e.term.Windows()); n != 3 {
 		t.Fatalf("%d windows, want 3", n)
 	}
 	b, err := os.ReadFile(filepath.Join(e.root, "ccl", "hub-health.json"))
-	if err != nil || !strings.Contains(string(b), "hub unhealthy") {
+	if err != nil || !strings.Contains(string(b), `"state": "stopped"`) {
 		t.Fatalf("health file %q, err %v", b, err)
 	}
 }

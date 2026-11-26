@@ -1,7 +1,9 @@
 package cli
 
 import (
+	"context"
 	"encoding/json"
+	"errors"
 	"os"
 	"path/filepath"
 	"strings"
@@ -213,5 +215,79 @@ func TestReq002HubStartWithNoStatusFileShowsNoStatus(t *testing.T) {
 	out, errOut, code := run("hub", "start")
 	if code != 0 || strings.Contains(out, "Update status:") {
 		t.Fatalf("code %d, stdout %q, stderr %q", code, out, errOut)
+	}
+}
+
+func writeStoppedHealth(t *testing.T, dir string) string {
+	t.Helper()
+	if err := os.MkdirAll(dir, 0o700); err != nil {
+		t.Fatal(err)
+	}
+	path := filepath.Join(dir, "hub-health.json")
+	body := `{"schemaVersion":1,"state":"stopped","detail":"x","updatedAt":"2026-11-26T07:00:00Z","starts":["2026-11-26T07:00:00Z"]}`
+	if err := os.WriteFile(path, []byte(body), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	return path
+}
+
+func stoppedSupervisor(t *testing.T) string {
+	t.Helper()
+	dir := t.TempDir()
+	path := writeStoppedHealth(t, dir)
+	saved := newHubSupervisor
+	newHubSupervisor = func() (*hub.Supervisor, error) {
+		return &hub.Supervisor{
+			Hub: stoppedHub{}, Dir: dir,
+			Lock:    func() (func(), error) { return func() {}, nil },
+			JobOpen: func() (bool, error) { return false, nil },
+		}, nil
+	}
+	t.Cleanup(func() { newHubSupervisor = saved })
+	return path
+}
+
+type stoppedHub struct{}
+
+func (stoppedHub) Running() (bool, error) { return false, nil }
+func (stoppedHub) Start(context.Context) (hub.Result, error) {
+	return hub.Result{}, errors.New("a stopped supervisor must not start the hub")
+}
+
+func TestReq004HubEnsureNamesTheStoppedStateAndTheFix(t *testing.T) {
+	stoppedSupervisor(t)
+	out, errOut, code := run("hub", "ensure")
+	if code != 0 || !strings.Contains(out, "stopped") || !strings.Contains(out, "ccl hub start") {
+		t.Fatalf("code %d, stdout %q, stderr %q", code, out, errOut)
+	}
+}
+
+func TestReq004HubEnsureJSONNamesTheStoppedAction(t *testing.T) {
+	stoppedSupervisor(t)
+	out, _, code := run("hub", "ensure", "--json")
+	var got struct{ Action string }
+	if err := json.Unmarshal([]byte(out), &got); err != nil || code != 0 || got.Action != "stopped" {
+		t.Fatalf("code %d, stdout %q, err %v", code, out, err)
+	}
+}
+
+func TestReq002HubStartClearsTheStoppedState(t *testing.T) {
+	e := newHubEnv(t)
+	path := writeStoppedHealth(t, e.root)
+	saved := newHubStarter
+	newHubStarter = func() (*hub.Starter, error) {
+		st, err := saved()
+		if st != nil {
+			st.HealthDir = e.root
+		}
+		return st, err
+	}
+	t.Cleanup(func() { newHubStarter = saved })
+	if _, errOut, code := run("hub", "start"); code != 0 {
+		t.Fatalf("code %d, stderr %q", code, errOut)
+	}
+	b, err := os.ReadFile(path)
+	if err != nil || !strings.Contains(string(b), `"state": "ok"`) {
+		t.Fatalf("health %q, err %v", b, err)
 	}
 }
