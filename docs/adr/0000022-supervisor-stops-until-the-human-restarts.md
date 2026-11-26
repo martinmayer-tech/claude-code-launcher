@@ -1,7 +1,7 @@
 ---
 title: "ADR 0000022: The supervisor stops until the human restarts the hub"
 summary: "After 3 failed starts the supervisor writes a stopped state that only ccl hub start clears."
-status: "proposed"
+status: "accepted"
 component: "hub"
 version: "0.1.0"
 ---
