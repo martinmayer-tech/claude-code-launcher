@@ -18,6 +18,10 @@ const (
 	maxVersion = 64
 )
 
+// StatusPath returns the path of the status file in dir. The hub wiring calls
+// it, so the reader and the writer share one name.
+func StatusPath(dir string) string { return filepath.Join(dir, updateFile) }
+
 // Kind names the job: an update runs the upgrade, a restart does not.
 type Kind string
 
@@ -83,8 +87,7 @@ func writeStatus(dir string, now func() time.Time, st *Status) error {
 
 // ReadStatus reads update.json. It reports false when no file exists.
 func ReadStatus(dir string) (Status, bool, error) {
-	path := filepath.Join(dir, updateFile)
-	b, err := os.ReadFile(path)
+	b, err := os.ReadFile(StatusPath(dir))
 	if errors.Is(err, os.ErrNotExist) {
 		return Status{}, false, nil
 	}

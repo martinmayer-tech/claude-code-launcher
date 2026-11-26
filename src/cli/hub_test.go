@@ -8,6 +8,7 @@ import (
 	"testing"
 
 	"github.com/martinmayer-tech/claude-code-launcher/src/hub"
+	"github.com/martinmayer-tech/claude-code-launcher/src/lifecycle"
 	"github.com/martinmayer-tech/claude-code-launcher/src/registry"
 	"github.com/martinmayer-tech/claude-code-launcher/src/terminal"
 )
@@ -37,7 +38,7 @@ func newHubEnv(t *testing.T) *hubEnv {
 	newHubStarter = func() (*hub.Starter, error) {
 		return &hub.Starter{
 			Terminal: e.term, Registry: e.reg, Procs: noProcs{}, Dir: e.dir,
-			StatusFile: filepath.Join(root, "update-status.json"),
+			StatusFile: filepath.Join(root, "update.json"),
 		}, nil
 	}
 	t.Cleanup(func() { newHubStarter = saved })
@@ -85,7 +86,7 @@ func TestReq002HubStartJSON(t *testing.T) {
 
 func TestReq002HubStartText(t *testing.T) {
 	e := newHubEnv(t)
-	if err := os.WriteFile(filepath.Join(filepath.Dir(e.dir), "update-status.json"), []byte("updated to 1.2"), 0o600); err != nil {
+	if err := os.WriteFile(filepath.Join(filepath.Dir(e.dir), "update.json"), []byte("updated to 1.2"), 0o600); err != nil {
 		t.Fatal(err)
 	}
 	out, _, code := run("hub", "start")
@@ -148,5 +149,67 @@ func TestReq002HubNameClash(t *testing.T) {
 	_, errOut, code := run("hub", "start")
 	if code != 1 || !strings.Contains(errOut, "not the hub") {
 		t.Fatalf("code %d, stderr %q", code, errOut)
+	}
+}
+
+// homeEnv points the real hub wiring at a temporary home, with fake windows.
+func homeEnv(t *testing.T) (*terminal.Fake, string) {
+	t.Helper()
+	home := t.TempDir()
+	t.Setenv("HOME", home)
+	dir, err := registry.DefaultDir()
+	if err != nil {
+		t.Fatal(err)
+	}
+	term := &terminal.Fake{Dir: filepath.Join(home, "launchers")}
+	saved := newHubStarter
+	newHubStarter = func() (*hub.Starter, error) {
+		s, err := defaultHubStarter()
+		if err != nil {
+			return nil, err
+		}
+		s.Terminal, s.Procs = term, noProcs{}
+		return s, nil
+	}
+	t.Cleanup(func() { newHubStarter = saved })
+	return term, dir
+}
+
+func TestReq001HubStarterUsesTheLifecycleStatusPath(t *testing.T) {
+	_, dir := homeEnv(t)
+	s, err := defaultHubStarter()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if want := lifecycle.StatusPath(dir); s.StatusFile != want {
+		t.Fatalf("StatusFile = %q, want %q", s.StatusFile, want)
+	}
+}
+
+func TestReq002HubStartShowsTheStatusThatLifecycleWrote(t *testing.T) {
+	_, dir := homeEnv(t)
+	st := lifecycle.Status{SchemaVersion: lifecycle.SchemaVersion, ID: "0123456789abcdef", Kind: lifecycle.KindUpdate,
+		State: lifecycle.StatusDone, Outcome: lifecycle.OutcomeUpgraded, VersionAfter: "9.8.7"}
+	b, err := json.Marshal(st)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := os.MkdirAll(dir, 0o700); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(lifecycle.StatusPath(dir), b, 0o600); err != nil {
+		t.Fatal(err)
+	}
+	out, errOut, code := run("hub", "start")
+	if code != 0 || !strings.Contains(out, "Update status: ") || !strings.Contains(out, "9.8.7") {
+		t.Fatalf("code %d, stdout %q, stderr %q", code, out, errOut)
+	}
+}
+
+func TestReq002HubStartWithNoStatusFileShowsNoStatus(t *testing.T) {
+	homeEnv(t)
+	out, errOut, code := run("hub", "start")
+	if code != 0 || strings.Contains(out, "Update status:") {
+		t.Fatalf("code %d, stdout %q, stderr %q", code, out, errOut)
 	}
 }

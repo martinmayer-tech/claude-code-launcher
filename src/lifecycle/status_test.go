@@ -76,3 +76,18 @@ func TestReq001VersionKeepsFirstLineUpTo64(t *testing.T) {
 		t.Fatalf("a URL leaked: %q", got)
 	}
 }
+
+func TestReq001StatusPathMatchesTheWrittenFile(t *testing.T) {
+	dir := filepath.Join(t.TempDir(), "ccl")
+	st := Status{ID: "0123456789abcdef", Kind: KindUpdate, State: StatusRunning, StartedAt: fixedNow()}
+	if err := writeStatus(dir, fixedNow, &st); err != nil {
+		t.Fatal(err)
+	}
+	path := StatusPath(dir)
+	if path != filepath.Join(dir, "update.json") {
+		t.Fatalf("StatusPath = %q", path)
+	}
+	if _, err := os.Stat(path); err != nil {
+		t.Fatalf("the status file is not at StatusPath: %v", err)
+	}
+}
