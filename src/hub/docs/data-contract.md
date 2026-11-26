@@ -23,8 +23,8 @@ Path: `~/Library/Application Support/ccl/hub-health.json`. The folder has mode `
 | Field | Type | Nullable | Default | Constraints |
 |-------|------|----------|---------|------------|
 | schemaVersion | integer | no | 1 | Must equal 1. Any other value counts as an empty history. |
-| state | string | no | `ok` | `ok` or `unhealthy`. |
-| detail | string | no | `""` | `hub unhealthy` when the state reads `unhealthy`. Empty otherwise. |
+| state | string | no | `ok` | `ok` or `stopped`. The supervisor writes `stopped` after 3 starts inside the backoff window with no hub running. Only `ccl hub start` clears it. |
+| detail | string | no | `""` | The fix text, `ccl hub start`, when the state reads `stopped`. Empty otherwise. |
 | updatedAt | string | no | set by each write | RFC 3339 UTC. |
 | starts | array of string | no | `[]` | RFC 3339 UTC times of recent starts, oldest first. The writer drops times older than 10 minutes. |
 
