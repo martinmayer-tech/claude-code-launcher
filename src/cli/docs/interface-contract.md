@@ -13,7 +13,7 @@
 | `ccl doctor --json` | Prints `{"checks":[{"name","ok","status","detail","fix"}]}`. The `status` field reads `ok`, `warn`, or `fail`. The `ok` field is false only for `fail`. |
 | `ccl install`, `ccl uninstall` | Place and sign the binary and set up the hub, or remove them. See `src/install/docs/interface-contract.md`. |
 | `ccl probe terminal --out {file}` | Hidden. Writes the Automation probe result. See `src/install/docs/interface-contract.md`. |
-| `ccl resume {repo} [{id}]` | Lists past sessions, or resumes one. See `src/resume/docs/interface-contract.md`. |
+| `ccl resume {repo} [{id}]` | Lists past sessions, or resumes one. `{repo}` is a short repo name or a folder path. See `src/resume/docs/interface-contract.md`. |
 | `ccl open {repo} [--name {name}]` | Opens a session with Remote Control. See `src/sessions/docs/interface-contract.md`. |
 | `ccl list` | Lists the sessions with their reconciled status. See `src/sessions/docs/interface-contract.md`. |
 | `ccl close {name}`, `ccl close --all` | Closes one session, or every session except the hub. See `src/sessions/docs/interface-contract.md`. |
