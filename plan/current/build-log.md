@@ -39,3 +39,13 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Run speed: standard (2026-11-26T06:49:35Z)
 - Adoption mode: standard-iterative (signal: source in src/ beside plan/_archive/)
 - Backlog entry 0000030 pulled in from the step row. The brief commit deletes its folder.
+- Queue: no items name step 3.
+- Decision applied (initiative chart): Two steps conflict on the same file
+- Decision applied (initiative chart): The hub docs name `update-status.json`
+- Decision applied (initiative chart): `hub` must import the file name from `lifecycle`
+- Version: last known 0.12.1, step bump patch, planned 0.12.2
+- Scope Lock (happy path): the hub prints the status that lifecycle wrote [source: draft-accepted (initiative)]
+- Scope Lock (first-run path): no file exists, so no status line prints [source: draft-accepted (initiative)]
+- Scope Lock (error path): an unreadable status path fails the start before any window opens [source: draft-accepted (initiative)]
+- Scope Lock (cross-session continuity): lifecycle writes the file atomically, so the hub reads a whole file or none [source: draft-accepted (initiative)]
+- Scope Lock complete. All four scenario paths captured.
