@@ -67,7 +67,7 @@ flowchart LR
 | Unit | Depends on | Writes | Batch | Sequential reason | Shared resources |
 |------|-----------|--------|-------|-------------------|------------------|
 | U1 | none | `src/cli/resume.go`, `src/cli/resume_test.go` | 1 | The code and tests come first. The docs describe them. | none |
-| U2 | U1 | `src/resume/docs/scope.md`, `src/resume/docs/interface-contract.md`, `src/cli/docs/test-coverage.md`, `src/cli/component.yml`, `src/resume/component.yml` | 2 | none | none |
+| U2 | U1 | `src/resume/docs/scope.md`, `src/resume/docs/interface-contract.md`, `src/resume/docs/purpose.md`, `src/cli/docs/test-coverage.md`, `src/cli/docs/interface-contract.md`, `src/cli/component.yml` | 2 | none | none |
 | U3 | U1 | `docs/architecture-overview.md` | 2 | none | none |
 
 ## Assumptions
