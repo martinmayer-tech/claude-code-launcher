@@ -26,8 +26,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-27T02:35:06Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-11-27T02:36:18Z` |
+| Wall clock | `2` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -54,3 +54,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Scope Lock (error path): an unknown name, an invalid name, or a path argument fails and opens nothing [source: draft-accepted (initiative)]
 - Scope Lock (cross-session continuity): the project list is files on disk, and the old `~/.ccl/repos.json` stays untouched [source: draft-accepted (initiative)]
 - Scope Lock complete. All four scenario paths captured.
+- Complete: P0 (2026-11-27T02:36:18Z)
