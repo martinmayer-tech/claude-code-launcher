@@ -2,7 +2,7 @@
 
 > Living document. Describes how to install, check, and recover `ccl`.
 
-Last updated: 0000050-remote-control-setting
+Last updated: 0000051-remove-repo-search
 
 `ccl` opens Claude Code sessions in visible Terminal windows. Remote Control is off until you turn it on for a project. You then drive that project's sessions from the Claude phone app. A hub session coordinates the others. This guide covers setup, health checks, the security model, and recovery.
 
@@ -67,11 +67,17 @@ A `ccl` project is a local folder that Claude Code trusts. It differs from Proje
 
 If the first session fails to open, the project stays and the command exits 1. Each project lives in `~/Library/Application Support/ccl/projects/{name}/`.
 
+### Open a project
+
+Run `ccl open {name}` or `ccl resume {name}` with the name of a project. Run `ccl project list` to see the names. A name must match a project exactly. A path, a short form, or a folder that you did not add fails. If no project has the name, the error names `ccl project add`.
+
+Before version 0.15.0, `ccl` searched the roots in `~/.ccl/repos.json`, or `~/d`, and `ccl repos` listed the result. Both are gone. `ccl project list` replaces `ccl repos`. If the old file still exists, `ccl doctor` reports it as unused. Nothing deletes it.
+
 ### Remote Control for a project
 
 Remote Control is off for every project until you turn it on. Run `ccl project set {name} remote-control on`. The next `ccl open`, `ccl resume`, or `ccl restore` for that folder passes `--remote-control`. A session that already runs keeps the setting it started with.
 
-A resume follows the project's current setting, not the setting of the old session. A folder that is not a project always opens with Remote Control off. `ccl project list` shows the setting. `ccl list` shows an `RC` column for each session.
+A resume follows the project's current setting, not the setting of the old session. A folder that is not a project opens with Remote Control off. `ccl project list` shows the setting. `ccl list` shows an `RC` column for each session.
 
 ## Check health
 
@@ -97,6 +103,7 @@ Each check that is not `ok` prints a fix. Run `ccl doctor --json` to read the sa
 | `sleep-assertion` | Something keeps the Mac awake. |
 | `window-restore` | Terminal does not restore old windows beside the ones `ccl` reopens. |
 | `install` | The binary and the hub agent exist, and `~/.local/bin` is on the `PATH`. |
+| `old-repo-config` | The old file `~/.ccl/repos.json` is absent. This check shows only when the file exists. |
 
 The `remote-control` and `window-restore` checks rest on behaviour that Anthropic and Apple do not document. They report `warn` and never `fail`.
 
@@ -104,7 +111,7 @@ The `remote-control` and `window-restore` checks rest on behaviour that Anthropi
 
 Run `ccl uninstall`. It removes the hub agent, the binary, and the data folder at `~/Library/Application Support/ccl`. It then removes each empty folder that install made.
 
-The data folder holds your session registry and repo config. To keep them, run `ccl uninstall --keep-data`.
+The data folder holds your session registry and your projects. To keep them, run `ccl uninstall --keep-data`.
 
 Uninstall refuses while an update or restart job is open. Wait for the job to end, or see the recovery section.
 
@@ -124,7 +131,7 @@ The hub is the one session that you use to manage the others. Its folder limits 
 
 | List | Commands |
 |------|----------|
-| Allowed | `ccl list`, `open`, `resume`, `close`, and `repos` |
+| Allowed | `ccl list`, `open`, `resume`, and `close` |
 | Asks first | `ccl update`, `ccl restart`, and `ccl close --all` |
 | Denied | `ccl install` and `ccl uninstall` |
 
@@ -165,6 +172,7 @@ Read the `fix` line. Then run `ccl doctor` again.
 | `sleep-assertion` | `caffeinate -s` |
 | `window-restore` | `defaults write com.apple.Terminal NSQuitAlwaysKeepsWindows -bool false` |
 | `install` | `ccl install` |
+| `old-repo-config` | Delete `~/.ccl/repos.json`. Then run `ccl project add` for each folder you open. |
 
 If an Automation prompt never appeared, run `ccl install` again. If you clicked **Don't Allow**, change it in the Automation list.
 

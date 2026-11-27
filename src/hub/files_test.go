@@ -40,7 +40,7 @@ func TestReq001AllowlistExact(t *testing.T) {
 	sort.Strings(got)
 	want := []string{
 		"Bash(ccl close:*)", "Bash(ccl list:*)", "Bash(ccl open:*)",
-		"Bash(ccl repos:*)", "Bash(ccl resume:*)",
+		"Bash(ccl resume:*)",
 	}
 	if !reflect.DeepEqual(got, want) {
 		t.Fatalf("allow = %v, want %v", got, want)
@@ -109,7 +109,7 @@ func TestReq001InstallRewrites(t *testing.T) {
 	if err := Install(dir); err != nil {
 		t.Fatal(err)
 	}
-	if got := readSettings(t, dir).Permissions.Allow; len(got) != 5 {
+	if got := readSettings(t, dir).Permissions.Allow; len(got) != 4 {
 		t.Fatalf("allow after rewrite = %v", got)
 	}
 }

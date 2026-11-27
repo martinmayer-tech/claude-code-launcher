@@ -89,3 +89,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 
 - Departure: units run inline in the step session, with no test-writer, implementer, or refactor subagents. The units share one package tree.
 - In progress: U-cli (2026-11-27T02:38:05Z)
+- Departure: the agent wrote the doctor check and the name lookup before their tests, then wrote the tests. U-cli has no RED line.
+- Departure: U-cli also changes `src/hub/files.go`, its test, and its interface contract. The hub allowlist named `ccl repos`, a removed command. The hub now lists no `repos` rule and the hub help names `ccl project list`. The change narrows the allowlist.
+- Tests run: REQ-001, REQ-002, REQ-004: open_test.go, resume_test.go, repos_removed_test.go, doctor_checks_test.go (2026-11-27T02:42:26Z)
+- Done: U-cli (content, inline, none, 2026-11-27T02:42:26Z)

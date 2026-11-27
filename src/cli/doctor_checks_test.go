@@ -184,3 +184,27 @@ func TestReq003DoctorRegistersTheSystemChecks(t *testing.T) {
 		}
 	}
 }
+
+func TestReq004OldRepoConfigWarns(t *testing.T) {
+	s := sys(&sysRunner{})
+	want := "/home/t/.ccl/repos.json"
+	s.Exists = func(p string) bool { return p == want }
+	detail, err := s.oldRepoConfig()
+	level, fix := levelOf(err)
+	if detail != "" || level != LevelWarn || !strings.Contains(err.Error(), want) || !strings.Contains(err.Error(), "no longer reads it") || !strings.Contains(fix, "ccl project add") {
+		t.Fatalf("detail %q, level %s, err %v, fix %q", detail, level, err, fix)
+	}
+}
+
+func TestReq004NoOldRepoConfigLeavesTheCheckOut(t *testing.T) {
+	s := sys(&sysRunner{})
+	s.Exists = func(string) bool { return false }
+	if _, err := s.oldRepoConfig(); !errors.Is(err, ErrSkipCheck) {
+		t.Fatalf("err %v, want ErrSkipCheck", err)
+	}
+	withChecks(t, Check{Name: "kept", Run: pass("fine")}, Check{Name: "quiet", Run: func() (string, error) { return "", ErrSkipCheck }})
+	out, _, code := run("doctor")
+	if code != 0 || strings.Contains(out, "quiet") || !strings.Contains(out, "kept") {
+		t.Fatalf("code %d, stdout %q", code, out)
+	}
+}

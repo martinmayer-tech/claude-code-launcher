@@ -13,9 +13,10 @@ Statement coverage of the package is 90.0%. The gate fails below 80%.
 | REQ-004 | `TestReq004*` in `gates_test.go` |
 | `ccl project` | `TestReq001*`, `TestReq002*`, `TestReq003*`, and `TestReq004*` in `project_test.go` |
 | `ccl project set`, and the setting in `open`, `resume`, `restore`, and `list` | `TestReq002*`, `TestReq003*`, and `TestReq004*` in `remote_test.go` |
-| `ccl repos` | `TestReq001Repos*`, `TestReq002Repos*`, and `TestReq003Repos*` in `repos_test.go` |
-| `ccl resume {short name}` | `TestReq001ResumeName*`, `TestReq002ResumeName*`, and `TestReq003Resume*` in `resume_test.go` |
-| `ccl open` | `TestReq001Open*` and `TestReq002Open*` in `open_test.go` |
+| `ccl repos` removed, `ccl project list` instead | `TestReq002*` in `repos_removed_test.go` |
+| `ccl resume {project}` | `TestReq001Resume*` and `TestReq002Resume*` in `resume_test.go` |
+| `ccl open {project}` | `TestReq001Open*` and `TestReq002Open*` in `open_test.go` |
+| The old repo config check | `TestReq004*` in `doctor_checks_test.go` |
 | `ccl list` | `TestReq001List*` in `list_test.go` |
 | `ccl close` | `TestReq002Close*` and `TestReq003Close*` in `close_test.go` |
 | `ccl snapshot` | `TestReq002Snapshot*` in `snapshot_test.go` |
