@@ -77,10 +77,45 @@ Schema change approved (initiative chart): src/registry/docs/migrations/proposed
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-27T02:24:06Z` |
+| End | `2026-11-27T02:27:55Z` |
+| Wall clock | `3` |
+| Model tier | primary |
+| Skills loaded | ravintio-implement |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | initiative 0000041 step 2 |
+
+- Departure: units run inline in the step session, with no test-writer, implementer, or refactor subagents. The units share one tree. The agent wrote tests before code for U-projects and U-cli. U-launch changed code and tests together.
+- Departure: U-launch also covers `src/lifecycle/job.go`. A restore reopens the hub through the same resume call, so the job now passes `RemoteControl: sess.Hub`. Without it the hub would lose Remote Control after `ccl restore`.
+- RED: U-projects (2026-11-27T02:27:55Z)
+- GREEN: U-projects (2026-11-27T02:27:55Z)
+- Tests run: REQ-001: src/projects/remote_test.go (2026-11-27T02:27:55Z)
+- Done: U-projects (code, primary, medium, 2026-11-27T02:27:55Z)
+- GREEN: U-launch (2026-11-27T02:27:55Z)
+- Tests run: REQ-003: src/sessions/open_test.go (2026-11-27T02:27:55Z)
+- Tests run: REQ-003: src/resume/resume_test.go (2026-11-27T02:27:55Z)
+- Tests run: REQ-003: src/registry/registry_test.go (2026-11-27T02:27:55Z)
+- Done: U-launch (code, primary, medium, 2026-11-27T02:27:55Z)
+- RED: U-cli (2026-11-27T02:27:55Z)
+- GREEN: U-cli (2026-11-27T02:27:55Z)
+- Tests run: REQ-002: src/cli/remote_test.go (2026-11-27T02:27:55Z)
+- Tests run: REQ-003: src/cli/remote_test.go (2026-11-27T02:27:55Z)
+- Tests run: REQ-004: src/cli/remote_test.go (2026-11-27T02:27:55Z)
+- Done: U-cli (code, primary, medium, 2026-11-27T02:27:55Z)
+- Tests run: full suite: all packages passed, 0 failed (2026-11-27T02:27:55Z)
+- Done: U-docs (content, primary, medium, 2026-11-27T02:27:55Z)
+- Complete: P2 (2026-11-27T02:27:55Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-27T02:27:55Z` |
 | End | `pending` |
 | Wall clock | `pending` |
 | Model tier | primary |
-| Skills loaded | ravintio-implement |
+| Skills loaded | ravintio-validate-and-accept |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
