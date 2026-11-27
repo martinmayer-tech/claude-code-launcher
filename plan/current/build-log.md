@@ -80,8 +80,8 @@ Schema change approved (initiative chart): src/projects/docs/migrations/proposed
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-27T02:12:25Z` |
-| End | `pending` |
-| Wall clock | `pending` |
+| End | `2026-11-27T02:14:57Z` |
+| Wall clock | `3` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -103,3 +103,6 @@ Schema change approved (initiative chart): src/projects/docs/migrations/proposed
 - Tests run: REQ-003: src/cli/project_test.go (2026-11-27T02:13:52Z)
 - Tests run: REQ-004: src/cli/project_test.go (2026-11-27T02:13:52Z)
 - Done: U-cli (code, primary, medium, 2026-11-27T02:13:52Z)
+- Tests run: full suite: all packages passed, 0 failed (2026-11-27T02:14:57Z)
+- Done: U-docs (content, primary, medium, 2026-11-27T02:14:57Z)
+- Complete: P2 (2026-11-27T02:14:57Z)
