@@ -105,11 +105,13 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-27T02:15:49Z` |
-| End | |
-| Wall clock | |
-| Model tier | primary |
+| End | `2026-11-27T02:16:41Z` ||
+| Wall clock | 1 || Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
 | Agents spawned | 0 |
 | MCP calls | 0 |
 | Parallel task batches | 0 |
 | Notes | autonomous |
+- Tests run: full suite: all Go packages passed in a clean clone, 0 failed (2026-11-27T02:16:41Z)
+- Skipped: docs edit subagent. The agent reviewed the one-line docs change inline, and prose-check exits 0 (deviation)
+- Complete: P3 (2026-11-27T02:16:41Z)
