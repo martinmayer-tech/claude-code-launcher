@@ -74,3 +74,19 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 
 Schema change approved (initiative chart): src/projects/docs/migrations/proposed-initial-project-folders.md
 - Complete: P1 (2026-11-27T02:12:13Z)
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-27T02:12:25Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-implement |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `3` |
+| Notes | initiative 0000041 step 1 |
+
+- Departure: units run inline in the step session, with no test-writer, implementer, or refactor subagents. Each unit is small, and the units share one tree. Tests still go RED before code.
