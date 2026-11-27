@@ -10,7 +10,7 @@
 
 ## Product Layer
 - User stories:
-  - US-001: As a ccl user, I run `ccl list` or `ccl close`, so that the launcher scripts of ended sessions disappear and the folder holds only live ones.
+  - US-001: As a ccl user, I run `ccl list` or `ccl close`, so that the launchers of ended sessions disappear and live ones stay.
   - US-002: As a ccl user, I run `ccl doctor`, so that the `claude-auth` line reads `logged in with claude.ai`.
 - Acceptance criteria confirmed: 3
   - With the fake adapter, a launcher whose session has ended is gone after the next `ccl list`, and a running session's launcher stays.
