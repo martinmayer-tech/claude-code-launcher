@@ -63,8 +63,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-27T02:10:21Z` |
-| End | `pending` |
-| Wall clock | `pending` |
+| End | `2026-11-27T02:12:13Z` |
+| Wall clock | `2` |
 | Model tier | primary |
 | Skills loaded | ravintio-plan |
 | Agents spawned | `0` |
@@ -73,3 +73,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Notes | initiative 0000041 step 1 |
 
 Schema change approved (initiative chart): src/projects/docs/migrations/proposed-initial-project-folders.md
+- Complete: P1 (2026-11-27T02:12:13Z)
