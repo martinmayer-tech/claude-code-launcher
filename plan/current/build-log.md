@@ -55,3 +55,18 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Scope Lock (cross-session continuity): the project list is files on disk, and the old `~/.ccl/repos.json` stays untouched [source: draft-accepted (initiative)]
 - Scope Lock complete. All four scenario paths captured.
 - Complete: P0 (2026-11-27T02:36:18Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-27T02:36:22Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | initiative 0000041 step 3 |
+
