@@ -26,8 +26,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-27T02:09:02Z` |
-| End | `pending` |
-| Wall clock | `pending` |
+| End | `2026-11-27T02:10:15Z` |
+| Wall clock | `2` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -56,3 +56,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Scope Lock (error path): an untrusted folder, a missing file or key, or a taken name fails and writes nothing. An open failure keeps the project and exits non-zero [source: draft-accepted (initiative)]
 - Scope Lock (cross-session continuity): each project is one folder on disk, so each process reads it [source: draft-accepted (initiative)]
 - Scope Lock complete. All four scenario paths captured.
+- Complete: P0 (2026-11-27T02:10:15Z)
