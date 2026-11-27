@@ -1,7 +1,7 @@
 ---
 title: "Initiative: 0000041 - Projects and TUI"
 summary: "Replaces the repo search and the hub with trusted projects, a per-project Remote Control setting, and an animated TUI."
-status: "charted"
+status: "active"
 ---
 # Initiative: 0000041 - Projects and TUI
 
@@ -9,7 +9,7 @@ status: "charted"
 
 **Branch:** initiative/0000041-projects-and-tui
 
-**Status:** charted
+**Status:** active
 
 **Position:** 1
 
