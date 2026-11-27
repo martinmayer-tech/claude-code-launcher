@@ -72,3 +72,20 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 
 - Schema change proposed (destructive, initiative chart row 3): src/repos/docs/migrations/proposed-remove-repo-config.md
 - Complete: P1 (2026-11-27T02:37:56Z)
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-27T02:38:05Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-implement |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | initiative 0000041 step 3 |
+
+- Departure: units run inline in the step session, with no test-writer, implementer, or refactor subagents. The units share one package tree.
+- In progress: U-cli (2026-11-27T02:38:05Z)
