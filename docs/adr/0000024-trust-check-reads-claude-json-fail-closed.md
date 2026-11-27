@@ -1,7 +1,7 @@
 ---
 title: "ADR 0000024: The trust check reads claude.json and fails closed"
 summary: "ccl project add passes only when the folder's own entry in ~/.claude.json has hasTrustDialogAccepted true."
-status: "proposed"
+status: "accepted"
 component: "projects"
 version: "0.1.0"
 ---

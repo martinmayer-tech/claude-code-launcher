@@ -1,7 +1,7 @@
 ---
 title: "ADR 0000023: The projects component owns the project config"
 summary: "A new projects component owns one folder per project and no file holds config for more than one project."
-status: "proposed"
+status: "accepted"
 component: "projects"
 version: "0.1.0"
 ---
