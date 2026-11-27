@@ -57,3 +57,18 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Scope Lock (cross-session continuity): each project is one folder on disk, so each process reads it [source: draft-accepted (initiative)]
 - Scope Lock complete. All four scenario paths captured.
 - Complete: P0 (2026-11-27T02:10:15Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-27T02:10:21Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | initiative 0000041 step 1 |
+
