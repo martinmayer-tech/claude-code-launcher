@@ -47,3 +47,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Decision applied (initiative chart): How the setting changes
 - Decision applied (initiative chart): `ccl resume` of a session that ran with Remote Control
 - Version: last known 0.13.0, step bump minor, planned 0.14.0
+- Scope Lock (happy path): the human turns the setting on and the next open passes `--remote-control` [source: draft-accepted (initiative)]
+- Scope Lock (first-run path): a project with no `remote-control` file opens with Remote Control off [source: draft-accepted (initiative)]
+- Scope Lock (error path): an unknown project or value fails and writes nothing. An unknown word in the file counts as off [source: draft-accepted (initiative)]
+- Scope Lock (cross-session continuity): the setting is one file on disk, so each process reads it [source: draft-accepted (initiative)]
+- Scope Lock complete. All four scenario paths captured.
