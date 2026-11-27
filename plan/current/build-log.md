@@ -90,3 +90,10 @@ Schema change approved (initiative chart): src/projects/docs/migrations/proposed
 | Notes | initiative 0000041 step 1 |
 
 - Departure: units run inline in the step session, with no test-writer, implementer, or refactor subagents. Each unit is small, and the units share one tree. Tests still go RED before code.
+- RED: U-projects (2026-11-27T02:13:00Z)
+- GREEN: U-projects (2026-11-27T02:13:07Z)
+- Tests run: REQ-001: src/projects/trust_test.go (2026-11-27T02:13:07Z)
+- Tests run: REQ-002: src/projects/store_test.go (2026-11-27T02:13:07Z)
+- Tests run: REQ-003: src/projects/store_test.go (2026-11-27T02:13:07Z)
+- Tests run: REQ-004: src/projects/store_test.go (2026-11-27T02:13:07Z)
+- Done: U-projects (code, primary, medium, 2026-11-27T02:13:07Z)
