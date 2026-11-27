@@ -1,7 +1,7 @@
 ---
 title: "ADR 0000025: Remote Control defaults to off and follows the project setting"
 summary: "A missing or unknown setting means off, and each launch reads the project's current setting."
-status: "proposed"
+status: "accepted"
 component: "projects"
 version: "0.1.0"
 ---

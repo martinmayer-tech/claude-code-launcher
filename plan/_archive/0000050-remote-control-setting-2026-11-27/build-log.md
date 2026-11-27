@@ -156,3 +156,4 @@ Schema change approved (initiative chart): src/registry/docs/migrations/proposed
 | Cheaper tier agent calls | `0` |
 | Self-corrections | `0` |
 | Phases skipped | none |
+- CI duration: 32s (run 45928695034, 2026-11-27T02:31:16Z)
