@@ -131,8 +131,8 @@ Schema change approved (initiative chart): src/registry/docs/migrations/proposed
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-27T02:29:00Z` |
-| End | `pending` |
-| Wall clock | `pending` |
+| End | `2026-11-27T02:29:14Z` |
+| Wall clock | `1` |
 | Model tier | primary |
 | Skills loaded | ravintio-ship |
 | Agents spawned | `0` |
@@ -140,3 +140,20 @@ Schema change approved (initiative chart): src/registry/docs/migrations/proposed
 | Parallel task batches | `0` |
 | Notes | initiative 0000041 step 2 |
 
+- Complete: P4 (2026-11-27T02:29:14Z)
+
+---
+
+## Summary (filled at ship, P4)
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | `5` |
+| Total wall clock | `8` |
+| Total agents spawned | `0` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `0` |
+| Primary tier agent calls | `0` |
+| Cheaper tier agent calls | `0` |
+| Self-corrections | `0` |
+| Phases skipped | none |
