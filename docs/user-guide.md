@@ -2,9 +2,9 @@
 
 > Living document. Describes how to install, check, and recover `ccl`.
 
-Last updated: 0000049-project-config
+Last updated: 0000050-remote-control-setting
 
-`ccl` opens Claude Code sessions in visible Terminal windows with Remote Control on. You drive them from the Claude phone app. A hub session coordinates the others. This guide covers setup, health checks, the security model, and recovery.
+`ccl` opens Claude Code sessions in visible Terminal windows. Remote Control is off until you turn it on for a project. You then drive that project's sessions from the Claude phone app. A hub session coordinates the others. This guide covers setup, health checks, the security model, and recovery.
 
 ## Install
 
@@ -61,10 +61,17 @@ A `ccl` project is a local folder that Claude Code trusts. It differs from Proje
 | `ccl project add {path}` | Adds the folder and opens the first session. `--name {name}` sets another name. |
 | `ccl project list` | Lists each project and its folder. |
 | `ccl project remove {name}` | Forgets the project and leaves the folder alone. |
+| `ccl project set {name} remote-control on` | Turns Remote Control on for the project. Use `off` to turn it off again. |
 
 `ccl project add` reads `~/.claude.json`. It refuses a folder whose own entry lacks `hasTrustDialogAccepted: true`. A trusted parent folder does not count. If the file or the `projects` key is missing, the command fails and names both.
 
 If the first session fails to open, the project stays and the command exits 1. Each project lives in `~/Library/Application Support/ccl/projects/{name}/`.
+
+### Remote Control for a project
+
+Remote Control is off for every project until you turn it on. Run `ccl project set {name} remote-control on`. The next `ccl open`, `ccl resume`, or `ccl restore` for that folder passes `--remote-control`. A session that already runs keeps the setting it started with.
+
+A resume follows the project's current setting, not the setting of the old session. A folder that is not a project always opens with Remote Control off. `ccl project list` shows the setting. `ccl list` shows an `RC` column for each session.
 
 ## Check health
 
@@ -103,7 +110,7 @@ Uninstall refuses while an update or restart job is open. Wait for the job to en
 
 ## Security model
 
-Remote Control lets the Claude phone app drive a session that runs on your Mac. Read Anthropic's current Remote Control documentation for the full details. These points matter most for `ccl`.
+Remote Control lets the Claude phone app drive a session that runs on your Mac. `ccl` leaves it off until you turn it on for a project. Read Anthropic's current Remote Control documentation for the full details. These points matter most for `ccl`.
 
 - The session runs on your Mac. Your files and tools stay there.
 - Your Mac connects outward to Anthropic. Remote Control needs no inbound port.

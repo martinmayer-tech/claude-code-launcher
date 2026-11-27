@@ -1,5 +1,5 @@
-// Package sessions opens a Claude Code session in a Terminal window with
-// Remote Control on, and records it in the registry.
+// Package sessions opens a Claude Code session in a Terminal window, with
+// Remote Control when the request asks for it, and records it in the registry.
 package sessions
 
 import (
@@ -38,6 +38,8 @@ type Request struct {
 	Repo string
 	// Name is an explicit session name. It defaults to the base name of Repo.
 	Name string
+	// RemoteControl turns Remote Control on for the session. It defaults to off.
+	RemoteControl bool
 }
 
 // Result describes an opened session.
@@ -60,8 +62,9 @@ type Opener struct {
 	beforeAdd func()
 }
 
-// Open checks the folder, picks a name, opens a window that runs claude with
-// Remote Control, and records a running entry. If the registry write fails, it
+// Open checks the folder, picks a name, opens a window that runs claude, and
+// records a running entry. It passes --remote-control only when the request
+// asks for it. If the registry write fails, it
 // closes the window.
 func (o *Opener) Open(ctx context.Context, req Request) (Result, error) {
 	if err := checkRepo(req.Repo); err != nil {
@@ -92,11 +95,15 @@ func (o *Opener) Open(ctx context.Context, req Request) (Result, error) {
 			return Result{}, err
 		}
 		id := newID()
+		args := []string{"--session-id", id, "--name", name}
+		if req.RemoteControl {
+			args = append(args, "--remote-control", name)
+		}
 		win, err := o.Terminal.Open(ctx, terminal.OpenRequest{
 			Name:    name,
 			Dir:     req.Repo,
 			Command: "claude",
-			Args:    []string{"--session-id", id, "--name", name, "--remote-control", name},
+			Args:    args,
 		})
 		if err != nil {
 			return Result{}, err
@@ -107,6 +114,7 @@ func (o *Opener) Open(ctx context.Context, req Request) (Result, error) {
 		err = o.Registry.Add(registry.Entry{
 			Name: name, RepoPath: req.Repo, SessionID: id,
 			WindowID: win.ID, TTY: win.TTY, Status: registry.StatusRunning,
+			RemoteControl: req.RemoteControl,
 		})
 		if err == nil {
 			return Result{Name: name, SessionID: id, Window: win, AwaitsTrust: true}, nil

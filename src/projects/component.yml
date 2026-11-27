@@ -12,6 +12,8 @@ systemContext: "The cli component calls it for ccl project. Later steps read the
 responsibilities:
   - "Read ~/.claude.json and pass a folder only when its own projects entry has hasTrustDialogAccepted true"
   - "Add, get, list, and remove a project as one folder with a path file"
+  - "Read and set the Remote Control setting in the remote-control file, with off as the default"
+  - "Find a project by its folder path"
   - "Enforce the name rule ^[A-Za-z0-9._-]+$ before any path join"
 
 exceptions:
@@ -37,13 +39,13 @@ stack:
 contract:
   apiSpec: "none"
   inputs:
-    - name: "projects.CheckTrusted, Store.Add, Get, List, Remove"
+    - name: "projects.CheckTrusted, Store.Add, Get, List, Remove, SetRemoteControl, ByPath"
       type: "http"
       description: "Go package calls. The type field reads http because the schema has no library value."
   outputs:
     - name: "Project list and one Project"
       type: "http"
-      description: "A sorted list of name and path pairs, one pair, or a typed error."
+      description: "A sorted list of projects with their setting, one project, or a typed error."
   consumedBy: []
   consumes: []
   breakingChangePolicy: "requires-adr"
@@ -57,10 +59,10 @@ data:
 
 scope:
   inScope:
-    - "The trust check and the project folders"
+    - "The trust check, the project folders, and the Remote Control setting"
   outOfScope:
     - "Opening a session"
-    - "Any setting other than the path (step 2 adds Remote Control)"
+    - "Any setting except Remote Control"
     - "Any write to ~/.claude.json"
   deferred: []
 

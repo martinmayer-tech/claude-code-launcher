@@ -13,7 +13,7 @@ responsibilities:
   - "Pick the launchers to keep from the live windows and the reconciled entries, and prune the rest"
   - "Refuse a folder that is missing or holds no .git"
   - "Pick the session name from the repo folder, add a numbered suffix when an entry holds it, and apply the name rule"
-  - "Open a window that runs claude with --session-id, --name, and --remote-control"
+  - "Open a window that runs claude with --session-id and --name, and with --remote-control only when the request asks"
   - "Record a running entry in the registry and close the window if the write fails"
   - "Check that a claude process on the entry tty names the session id before it types or signals"
   - "Close a session with /exit, SIGTERM after 15 seconds, and the window, then mark the entry exited and keep its session id"

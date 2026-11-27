@@ -34,6 +34,7 @@ Last updated: 0000049-project-config
 | ADR-0000024 | The trust check reads claude.json and fails closed | 0000049-project-config | active | Only the folder's own entry with `hasTrustDialogAccepted: true` passes. A missing file, key, or flag fails. |
 | ADR-0000022 | The supervisor stops until the human restarts the hub | 0000039-hub-supervisor-stops | active | After 3 failed starts the supervisor writes `stopped` and opens nothing until `ccl hub start`. |
 | ADR-0000023 | Prune launchers by the uuid in the window title | 0000054-launcher-cleanup | active | `ccl list` and `ccl close` remove launchers of ended sessions and keep the launchers of live windows. |
+| ADR-0000025 | Remote Control defaults to off and follows the project setting | 0000050-remote-control-setting | active | Only the text `on` in a project's `remote-control` file turns it on. Open, resume, and restore read the setting at launch. |
 
 ## Status Definitions
 

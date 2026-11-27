@@ -21,7 +21,7 @@ var newOpener = defaultOpener
 func init() {
 	Register(Command{
 		Name:    "open",
-		Summary: "Open a Claude Code session in a repo with Remote Control",
+		Summary: "Open a Claude Code session in a repo, with Remote Control when the project setting is on",
 		Run:     runOpen,
 	})
 }
@@ -101,7 +101,7 @@ func runOpen(ctx *Context, args []string) error {
 	if err != nil {
 		return err
 	}
-	res, err := o.Open(context.Background(), sessions.Request{Repo: repo, Name: name})
+	res, err := o.Open(context.Background(), sessions.Request{Repo: repo, Name: name, RemoteControl: remoteControlFor(repo)})
 	if errors.Is(err, sessions.ErrInvalidName) {
 		return UsageErrorf("%s", err.Error())
 	}

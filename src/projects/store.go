@@ -19,12 +19,17 @@ var (
 	ErrNotFound = errors.New("no such project")
 )
 
-const pathFile = "path"
+const (
+	pathFile          = "path"
+	remoteControlFile = "remote-control"
+)
 
 // Project is one project: its name and its folder.
 type Project struct {
 	Name string `json:"name"`
 	Path string `json:"path"`
+	// RemoteControl is true only when the remote-control file holds "on".
+	RemoteControl bool `json:"remoteControl"`
 }
 
 // Store reads and writes the project folders under Dir.
@@ -83,7 +88,74 @@ func (s *Store) Get(name string) (Project, error) {
 	if !filepath.IsAbs(p) {
 		return Project{}, fmt.Errorf("project folder %s: the %s file must hold an absolute path", dir, pathFile)
 	}
-	return Project{Name: name, Path: p}, nil
+	return Project{Name: name, Path: p, RemoteControl: readRemoteControl(dir)}, nil
+}
+
+// readRemoteControl reads the setting. A missing or unreadable file, or any
+// text but "on", means off, so a fault never turns Remote Control on.
+func readRemoteControl(dir string) bool {
+	data, err := os.ReadFile(filepath.Join(dir, remoteControlFile))
+	return err == nil && strings.TrimSpace(string(data)) == "on"
+}
+
+// SetRemoteControl writes "on" or "off" to the project's remote-control file.
+// It fails with ErrNotFound for a project that does not exist.
+func (s *Store) SetRemoteControl(name string, on bool) error {
+	if _, err := s.Get(name); err != nil {
+		return err
+	}
+	dir := filepath.Join(s.Dir, name)
+	text := "off\n"
+	if on {
+		text = "on\n"
+	}
+	tmp, err := os.CreateTemp(dir, ".remote-control-*")
+	if err != nil {
+		return err
+	}
+	_, werr := tmp.WriteString(text)
+	if cerr := tmp.Close(); werr == nil {
+		werr = cerr
+	}
+	if werr == nil {
+		werr = os.Chmod(tmp.Name(), 0o600)
+	}
+	if werr == nil {
+		werr = os.Rename(tmp.Name(), filepath.Join(dir, remoteControlFile))
+	}
+	if werr != nil {
+		_ = os.Remove(tmp.Name())
+	}
+	return werr
+}
+
+// ByPath returns the project whose folder is path. It compares the given and
+// the resolved form of both paths. The bool is false when no project matches.
+func (s *Store) ByPath(path string) (Project, bool, error) {
+	list, err := s.List()
+	if err != nil {
+		return Project{}, false, err
+	}
+	want := pathForms(path)
+	for _, p := range list {
+		for _, f := range pathForms(p.Path) {
+			for _, w := range want {
+				if f == w {
+					return p, true, nil
+				}
+			}
+		}
+	}
+	return Project{}, false, nil
+}
+
+// pathForms returns the cleaned path and, when it resolves, its real path.
+func pathForms(path string) []string {
+	forms := []string{filepath.Clean(path)}
+	if resolved, err := filepath.EvalSymlinks(path); err == nil {
+		forms = append(forms, resolved)
+	}
+	return forms
 }
 
 // List returns every project, sorted by name. A missing folder gives an empty list.

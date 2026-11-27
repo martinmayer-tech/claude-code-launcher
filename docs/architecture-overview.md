@@ -3,7 +3,7 @@
 > Living document. Reflects current system state. Updated after every pipeline run.
 > Do not archive this file. Update it in place.
 
-Last updated: 0000049-project-config
+Last updated: 0000050-remote-control-setting
 
 ## System Summary
 
@@ -15,7 +15,7 @@ Last updated: 0000049-project-config
 - The session list and the checked close.
 - The snapshot job that closes every session and reopens each one once.
 - The update and restart job that runs in launchd, upgrades Claude Code, and reopens the hub last.
-- The projects component, which adds, lists, and removes the folders that `ccl` opens.
+- The projects component, which adds, lists, and removes the folders that `ccl` opens, and stores the Remote Control setting of each.
 - The hub component, which starts the session that coordinates the others and reopens it when it goes missing.
 
 ## Components
@@ -24,11 +24,11 @@ Last updated: 0000049-project-config
 |-----------|------|---------|--------|
 | cli | component-pack | The `ccl` entry point, command registry, output helpers, and doctor check registry | active |
 | repos | component-pack | The repo config, the root scan, and name resolution | active |
-| projects | component-pack | The trust check against `~/.claude.json` and the project folders | active |
+| projects | component-pack | The trust check against `~/.claude.json`, the project folders, and their Remote Control setting | active |
 | registry | component-pack | The owner of `sessions.json`, with safe writes and reconciliation | active |
 | terminal | component-pack | Opens, lists, and closes Terminal windows, types one line, writes launcher scripts, and offers a fake | active |
-| resume | component-pack | Reads transcripts, lists past sessions, and reopens one with Remote Control | active |
-| sessions | component-pack | Opens a session in a window with Remote Control, records it, and closes sessions with a checked timeline | active |
+| resume | component-pack | Reads transcripts, lists past sessions, and reopens one | active |
+| sessions | component-pack | Opens a session in a window, with Remote Control only on request, records it, and closes sessions with a checked timeline | active |
 | lifecycle | component-pack | Owns the job file, lock, and update status file. Closes and reopens the sessions exactly once, and runs the update and restart as a launchd job | active |
 | hub | component-pack | Writes the hub folder, opens or resumes the hub session, records it with the hub flag, and supervises it with a launch agent | active |
 | install | component-pack | Copies and signs the binary at a fixed path, sets up and removes the hub folder and agent, and probes the Terminal Automation grant | active |

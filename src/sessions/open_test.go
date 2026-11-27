@@ -42,7 +42,7 @@ func (e *env) repo(t *testing.T, name string) string {
 func TestReq001ArgvInLauncher(t *testing.T) {
 	e := newEnv(t)
 	repo := e.repo(t, "catalogue")
-	res, err := e.op.Open(context.Background(), Request{Repo: repo})
+	res, err := e.op.Open(context.Background(), Request{Repo: repo, RemoteControl: true})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -196,5 +196,40 @@ func TestReq002RaceExplicitName(t *testing.T) {
 	}
 	if n := len(e.term.Windows()); n != 0 {
 		t.Fatalf("%d windows", n)
+	}
+}
+
+func TestReq003OffPassesNoRemoteControl(t *testing.T) {
+	e := newEnv(t)
+	res, err := e.op.Open(context.Background(), Request{Repo: e.repo(t, "app")})
+	if err != nil {
+		t.Fatal(err)
+	}
+	body, err := os.ReadFile(res.Window.Launcher)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if strings.Contains(string(body), "--remote-control") {
+		t.Fatalf("launcher holds the flag:\n%s", body)
+	}
+	for _, want := range []string{"--session-id", "--name"} {
+		if !strings.Contains(string(body), want) {
+			t.Errorf("launcher lacks %q:\n%s", want, body)
+		}
+	}
+	entries, _ := e.reg.List()
+	if len(entries) != 1 || entries[0].RemoteControl {
+		t.Fatalf("entries %+v", entries)
+	}
+}
+
+func TestReq003OnRecordsRemoteControl(t *testing.T) {
+	e := newEnv(t)
+	if _, err := e.op.Open(context.Background(), Request{Repo: e.repo(t, "app"), RemoteControl: true}); err != nil {
+		t.Fatal(err)
+	}
+	entries, _ := e.reg.List()
+	if len(entries) != 1 || !entries[0].RemoteControl {
+		t.Fatalf("entries %+v", entries)
 	}
 }
