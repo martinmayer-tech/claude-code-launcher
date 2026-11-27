@@ -246,11 +246,12 @@ func runProjectSet(ctx *Context, args []string) error {
 	return ctx.Print(text, map[string]any{"name": name, "remoteControl": on})
 }
 
-// settingReopener fills each reopen request with the project's current
-// Remote Control setting. It never copies the old session's choice.
+// settingReopener adds the project's current Remote Control setting to each
+// reopen request. It never copies the old session's choice. A request that
+// already asks for Remote Control, such as the hub's, keeps it.
 type settingReopener struct{ inner lifecycle.Reopener }
 
 func (r settingReopener) Resume(ctx context.Context, req resume.Request) (resume.Result, error) {
-	req.RemoteControl = remoteControlFor(req.Repo)
+	req.RemoteControl = req.RemoteControl || remoteControlFor(req.Repo)
 	return r.inner.Resume(ctx, req)
 }

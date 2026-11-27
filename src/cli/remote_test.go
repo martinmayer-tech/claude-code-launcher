@@ -137,12 +137,12 @@ func TestReq003RestoreFollowsTheProjectSetting(t *testing.T) {
 	seedProject(t, data, "off", "/work/off", false)
 	inner := &recordingReopener{}
 	r := settingReopener{inner: inner}
-	for _, repo := range []string{"/work/on", "/work/off", "/work/none"} {
-		if _, err := r.Resume(context.Background(), resume.Request{Repo: repo, RemoteControl: repo == "/work/off"}); err != nil {
+	for _, repo := range []string{"/work/on", "/work/off", "/work/none", "/work/hub"} {
+		if _, err := r.Resume(context.Background(), resume.Request{Repo: repo, RemoteControl: repo == "/work/hub"}); err != nil {
 			t.Fatal(err)
 		}
 	}
-	want := []bool{true, false, false}
+	want := []bool{true, false, false, true}
 	for i, req := range inner.got {
 		if req.RemoteControl != want[i] {
 			t.Errorf("repo %s: RemoteControl %v, want %v", req.Repo, req.RemoteControl, want[i])
