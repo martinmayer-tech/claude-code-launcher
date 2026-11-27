@@ -68,17 +68,26 @@ func runClose(ctx *Context, args []string) error {
 		return err
 	}
 	if all {
+		defer pruneAfterClose(c)
 		return closeAll(ctx, c)
 	}
 	res, err := c.Close(context.Background(), name)
 	if err != nil {
 		return err
 	}
+	pruneAfterClose(c)
 	return ctx.Print(closedText(res), map[string]any{
 		"name":      res.Name,
 		"sessionId": res.SessionID,
 		"method":    res.Method,
 	})
+}
+
+// pruneAfterClose removes the launchers of ended sessions once a close ends.
+func pruneAfterClose(c *sessions.Closer) {
+	if entries, err := c.Registry.List(); err == nil {
+		pruneLaunchers(entries)
+	}
 }
 
 func closedText(res sessions.CloseResult) string {

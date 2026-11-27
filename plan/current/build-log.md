@@ -93,3 +93,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: REQ-002 (code, haiku, low, 2026-11-27T02:13:57Z)
 - Tests run: REQ-002: src/cli/doctor_checks_test.go (2026-11-27T02:13:57Z)
 - Deviation: refactor and improvement subagents skipped for REQ-002, a 9-line change with no refactor target
+- RED: REQ-001 not observed: the agent wrote tests and code in the same cycle (2026-11-27T02:15:14Z)
+- GREEN: REQ-001 (2026-11-27T02:15:14Z)
+- Done: REQ-001 (code, primary, inline, 2026-11-27T02:15:14Z)
+- Tests run: REQ-001: src/terminal/prune_test.go, src/sessions/prune_test.go, src/cli/list_test.go, src/cli/close_test.go (2026-11-27T02:15:14Z)
+- Deviation: REQ-001 ran the TDD loop in the main context with no subagents. The agent skipped the test-writer RED run for the terminal and sessions units. The tests still pass and cover the criteria.
