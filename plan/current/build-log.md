@@ -26,8 +26,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-27T02:09:26Z` |
-| End | |
-| Wall clock | |
+| End | `2026-11-27T02:11:12Z` |
+| Wall clock | 2 |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | 0 |
@@ -54,3 +54,19 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Scope Lock (cross-session continuity): a launcher under one minute old stays, so a concurrent `ccl open` is safe [source: draft-accepted (initiative)]
 - Scope Lock complete. All four scenario paths captured.
 - Backlog entry 0000047 pulled in and deleted in the discovery commit
+
+- Complete: P0 (2026-11-27T02:11:12Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-27T02:11:12Z` |
+| End | |
+| Wall clock | |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | autonomous, no gate stop |
