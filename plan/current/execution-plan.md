@@ -92,7 +92,7 @@ flowchart LR
 
 | Unit | Depends on | Writes | Batch | Sequential reason | Shared resources |
 |------|-----------|--------|-------|-------------------|------------------|
-| U-cli | none | `src/cli/open.go`, `src/cli/resume.go`, `src/cli/repos.go`, `src/cli/doctor.go`, `src/cli/doctor_checks.go`, `src/cli/*_test.go` | 1 | none | none |
+| U-cli | none | `src/cli/open.go`, `src/cli/resume.go`, `src/cli/repos.go`, `src/cli/doctor.go`, `src/cli/doctor_checks.go`, `src/cli/*_test.go` | 1 | Every file sits in the `cli` package, so one writer avoids conflicts | none |
 | U-remove | U-cli | `src/repos/`, `product.yml`, one guard test in `src/cli/` | 2 | Needs the human to approve the destructive change | none |
 | U-docs | U-cli, U-remove | `src/*/docs/*`, `src/*/component.yml`, `docs/*`, `plan/changelog/*` | 3 | Describes the finished code | none |
 

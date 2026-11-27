@@ -61,8 +61,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-27T02:36:22Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-11-27T02:37:56Z` |
+| Wall clock | `1` |
 | Model tier | primary |
 | Skills loaded | ravintio-plan |
 | Agents spawned | `0` |
@@ -70,3 +70,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | `0` |
 | Notes | initiative 0000041 step 3 |
 
+- Schema change proposed (destructive, initiative chart row 3): src/repos/docs/migrations/proposed-remove-repo-config.md
+- Complete: P1 (2026-11-27T02:37:56Z)
