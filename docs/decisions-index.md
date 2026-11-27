@@ -3,7 +3,7 @@
 > Living document. Index of all ADRs across all features. Updated after every pipeline run.
 > Do not archive this file. Update it in place.
 
-Last updated: 0000037-hub-reads-update-status
+Last updated: 0000049-project-config
 
 ## All Architecture Decision Records
 
@@ -30,6 +30,8 @@ Last updated: 0000037-hub-reads-update-status
 | ADR-0000019 | Keep the launcher after an unconfirmed open | 0000032-terminal-adapter-real-terminal | active | Open removes the launcher only when osascript failed before a window opened. |
 | ADR-0000020 | Hang up the window programs before close | 0000032-terminal-adapter-real-terminal | active | Close sends a hangup to the tty programs, because a running program blocks the close. |
 | ADR-0000021 | Lifecycle exports the status file path | 0000037-hub-reads-update-status | active | `lifecycle.StatusPath` names the update status file. The hub wiring in `cli` calls it. |
+| ADR-0000023 | The projects component owns the project config | 0000049-project-config | active | One folder for each project with a `path` file. No file holds config for more than one project. |
+| ADR-0000024 | The trust check reads claude.json and fails closed | 0000049-project-config | active | Only the folder's own entry with `hasTrustDialogAccepted: true` passes. A missing file, key, or flag fails. |
 | ADR-0000022 | The supervisor stops until the human restarts the hub | 0000039-hub-supervisor-stops | active | After 3 failed starts the supervisor writes `stopped` and opens nothing until `ccl hub start`. |
 
 ## Status Definitions
