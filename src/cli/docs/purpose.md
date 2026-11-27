@@ -8,6 +8,7 @@ The `cli` component provides the `ccl` entry point. It parses the global flags, 
 - Hold the command registry and the doctor check registry.
 - Report each doctor check as `ok`, `warn`, or `fail`, with a fix (ADR-0000018).
 - Run the doctor checks for Claude Code, auth, Remote Control, sleep, window restore, and the install.
+- Run `ccl project add`, `list`, and `remove` through the `projects` component.
 - Run `ccl install`, `ccl uninstall`, and the hidden `ccl probe` through the `install` component.
 - Print results through `Context.Print`.
 - Keep a hidden command out of the help.

@@ -3,7 +3,7 @@
 > Living document. Reflects current system state. Updated after every pipeline run.
 > Do not archive this file. Update it in place.
 
-Last updated: 0000035-resume-by-repo-name
+Last updated: 0000049-project-config
 
 ## System Summary
 
@@ -15,6 +15,7 @@ Last updated: 0000035-resume-by-repo-name
 - The session list and the checked close.
 - The snapshot job that closes every session and reopens each one once.
 - The update and restart job that runs in launchd, upgrades Claude Code, and reopens the hub last.
+- The projects component, which adds, lists, and removes the folders that `ccl` opens.
 - The hub component, which starts the session that coordinates the others and reopens it when it goes missing.
 
 ## Components
@@ -23,6 +24,7 @@ Last updated: 0000035-resume-by-repo-name
 |-----------|------|---------|--------|
 | cli | component-pack | The `ccl` entry point, command registry, output helpers, and doctor check registry | active |
 | repos | component-pack | The repo config, the root scan, and name resolution | active |
+| projects | component-pack | The trust check against `~/.claude.json` and the project folders | active |
 | registry | component-pack | The owner of `sessions.json`, with safe writes and reconciliation | active |
 | terminal | component-pack | Opens, lists, and closes Terminal windows, types one line, writes launcher scripts, and offers a fake | active |
 | resume | component-pack | Reads transcripts, lists past sessions, and reopens one with Remote Control | active |
@@ -84,6 +86,8 @@ flowchart LR
 | Data Store | Owner | Consumers |
 |------------|-------|-----------|
 | `~/.ccl/repos.json` | repos | cli, through the `repos` API |
+| `~/Library/Application Support/ccl/projects/` | projects | cli, through the `projects` API |
+| `~/.claude.json` | Claude Code (external) | projects reads only |
 | `~/Library/Application Support/ccl/sessions.json` | registry | none. Other components use the registry API. |
 | `~/Library/Application Support/ccl/job.json`, `job.lock`, and `update.json` | lifecycle | none |
 | `~/Library/Application Support/ccl/jobs/` and `logs/` | lifecycle | none |
@@ -111,6 +115,8 @@ flowchart LR
 - ADR-0000001: Go with the standard library only, so `go.mod` holds no `require` line.
 - ADR-0000002: Commands and checks register from `init`, so a step adds a file and edits no shared list.
 - ADR-0000009: The `repos` component owns the repo config, and `cli` calls it through a Go API.
+- ADR-0000023: The `projects` component owns one folder for each project, and no file holds config for more than one project.
+- ADR-0000024: The trust check reads `~/.claude.json`, accepts only the folder's own entry, and fails closed.
 - ADR-0000010: Name resolution takes an exact name, then a unique prefix, and never guesses.
 - ADR-0000003: The `registry` component owns `sessions.json`, and every other component uses its API.
 - ADR-0000004: The registry writes through a temp file under an `flock` lock, so a crash keeps the old file.

@@ -2,7 +2,7 @@
 
 > Living document. Describes how to install, check, and recover `ccl`.
 
-Last updated: 0000024-install-doctor-guide
+Last updated: 0000049-project-config
 
 `ccl` opens Claude Code sessions in visible Terminal windows with Remote Control on. You drive them from the Claude phone app. A hub session coordinates the others. This guide covers setup, health checks, the security model, and recovery.
 
@@ -51,6 +51,20 @@ macOS asks once for each place that controls Terminal. Install triggers all thre
 | A launchd job | A one-off job with `RunAtLoad` |
 
 If you want install to skip the probes, pass `--no-probe`.
+
+## Projects
+
+A `ccl` project is a local folder that Claude Code trusts. It differs from Projects in the Claude apps. Open the folder in Claude Code once and accept the trust prompt. Then add it to `ccl`.
+
+| Command | What it does |
+|---------|--------------|
+| `ccl project add {path}` | Adds the folder and opens the first session. `--name {name}` sets another name. |
+| `ccl project list` | Lists each project and its folder. |
+| `ccl project remove {name}` | Forgets the project and leaves the folder alone. |
+
+`ccl project add` reads `~/.claude.json`. It refuses a folder whose own entry lacks `hasTrustDialogAccepted: true`. A trusted parent folder does not count. If the file or the `projects` key is missing, the command fails and names both.
+
+If the first session fails to open, the project stays and the command exits 1. Each project lives in `~/Library/Application Support/ccl/projects/{name}/`.
 
 ## Check health
 
