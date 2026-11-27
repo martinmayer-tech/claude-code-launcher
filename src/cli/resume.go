@@ -27,7 +27,7 @@ var (
 func init() {
 	Register(Command{
 		Name:    "resume",
-		Summary: "List past sessions of a repo, or resume one with Remote Control",
+		Summary: "List past sessions of a repo, or resume one",
 		Run:     runResume,
 	})
 }
@@ -134,7 +134,7 @@ func runResume(ctx *Context, args []string) error {
 	_, _ = fmt.Fprintln(ctx.Stderr, "Opening the session. Waiting 10 seconds to confirm that it stays up.")
 	runCtx, stop := signal.NotifyContext(context.Background(), os.Interrupt)
 	defer stop()
-	res, err := r.Resume(runCtx, resume.Request{Repo: repo, Session: found, Name: name})
+	res, err := r.Resume(runCtx, resume.Request{Repo: repo, Session: found, Name: name, RemoteControl: remoteControlFor(repo)})
 	if err != nil {
 		return err
 	}

@@ -15,6 +15,7 @@ import (
 type openEnv struct {
 	reg  *registry.Registry
 	term *terminal.Fake
+	data string
 }
 
 // newOpenEnv points the open command at fakes and a temporary registry.
@@ -23,7 +24,11 @@ func newOpenEnv(t *testing.T) *openEnv {
 	e := &openEnv{
 		reg:  registry.Open(t.TempDir()),
 		term: &terminal.Fake{Dir: filepath.Join(t.TempDir(), "launchers")},
+		data: t.TempDir(),
 	}
+	savedData := projectDataDir
+	projectDataDir = func() (string, error) { return e.data, nil }
+	t.Cleanup(func() { projectDataDir = savedData })
 	saved := newOpener
 	newOpener = func() (*sessions.Opener, error) {
 		return &sessions.Opener{Terminal: e.term, Registry: e.reg}, nil
@@ -59,10 +64,13 @@ func TestReq001OpenJSONAndArgv(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	for _, want := range []string{"--session-id", got.SessionID, "--name", "--remote-control", "catalogue"} {
+	for _, want := range []string{"--session-id", got.SessionID, "--name", "catalogue"} {
 		if !strings.Contains(string(body), want) {
 			t.Errorf("launcher lacks %q", want)
 		}
+	}
+	if strings.Contains(string(body), "--remote-control") {
+		t.Errorf("launcher holds --remote-control for a folder with no project:\n%s", body)
 	}
 	entries, _ := e.reg.List()
 	if len(entries) != 1 || entries[0].Status != registry.StatusRunning {
