@@ -2,6 +2,13 @@
 
 The package path is `github.com/martinmayer-tech/claude-code-launcher/src/sessions`. The commands live in `src/cli/open.go`, `src/cli/list.go`, and `src/cli/close.go`.
 
+## Go API additions
+
+| Name | Use |
+|------|-----|
+| `PruneLaunchers(ctx, dir, lister, entries, now)` | List the live windows, keep the launcher of every window except one that belongs to an `exited` entry, and remove other launchers older than `LauncherGrace`. If the list fails, remove nothing and return the error. |
+| `LauncherGrace` | One minute. A younger launcher stays. |
+
 ## Command line
 
 | Call | Result |

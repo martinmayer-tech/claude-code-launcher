@@ -1,9 +1,11 @@
 package cli
 
 import (
+	"context"
 	"fmt"
 	"path/filepath"
 	"strings"
+	"time"
 
 	"github.com/martinmayer-tech/claude-code-launcher/src/registry"
 	"github.com/martinmayer-tech/claude-code-launcher/src/sessions"
@@ -33,6 +35,21 @@ func defaultLister() (*registry.Registry, error) {
 	return registry.Open(dir, registry.WithWindowLister(sessions.WindowSource(term))), nil
 }
 
+// pruneLaunchers removes the launchers of ended sessions. Tests swap it. It
+// reports no error, because a failed prune must never fail the command.
+var pruneLaunchers = defaultPruneLaunchers
+
+func defaultPruneLaunchers(entries []registry.Entry) {
+	dir, err := registry.DefaultDir()
+	if err != nil {
+		return
+	}
+	dir = filepath.Join(dir, "launchers")
+	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+	defer cancel()
+	_ = sessions.PruneLaunchers(ctx, dir, &terminal.AppleScript{Dir: dir}, entries, time.Now())
+}
+
 type sessionRow struct {
 	Name      string          `json:"name"`
 	RepoPath  string          `json:"repoPath"`
@@ -56,6 +73,7 @@ func runList(ctx *Context, args []string) error {
 	if err != nil {
 		return err
 	}
+	pruneLaunchers(entries)
 	rows := make([]sessionRow, len(entries))
 	width := len("NAME")
 	for i, e := range entries {

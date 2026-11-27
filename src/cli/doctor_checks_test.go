@@ -88,6 +88,19 @@ func TestReq003ClaudeAuthCheck(t *testing.T) {
 	}
 }
 
+// TestReq002ClaudeAuthDetailFromJSON checks that the detail reads the JSON fields and never prints the email.
+func TestReq002ClaudeAuthDetailFromJSON(t *testing.T) {
+	out := "{\n  \"loggedIn\": true,\n  \"authMethod\": \"claude.ai\",\n  \"apiProvider\": \"firstParty\",\n  \"email\": \"a@b.c\",\n  \"orgName\": \"Org\"\n}\n"
+	r := &sysRunner{out: map[string]string{"claude auth status": out}}
+	detail, err := sys(r).claudeAuth()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if detail != "logged in with claude.ai" {
+		t.Fatalf("detail: %q", detail)
+	}
+}
+
 func TestReq003RemoteControlCheck(t *testing.T) {
 	ok := &sysRunner{out: map[string]string{"claude --help": "Commands:\n  remote-control  Serve this session\n"}}
 	if _, err := sys(ok).remoteControl(); err != nil {

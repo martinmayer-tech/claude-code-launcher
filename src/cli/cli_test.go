@@ -6,6 +6,8 @@ import (
 	"errors"
 	"strings"
 	"testing"
+
+	"github.com/martinmayer-tech/claude-code-launcher/src/registry"
 )
 
 // run executes the CLI and returns stdout, stderr, and the exit code.
@@ -152,3 +154,6 @@ func TestReq002CommandErrors(t *testing.T) {
 		}
 	}
 }
+
+// Tests never run the real launcher prune, which would call osascript.
+func init() { pruneLaunchers = func([]registry.Entry) {} }

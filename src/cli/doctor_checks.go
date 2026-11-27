@@ -2,6 +2,7 @@ package cli
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
 	"os"
 	"path/filepath"
@@ -100,6 +101,14 @@ func (s system) claudeAuth() (string, error) {
 	out, err := s.run("claude", "auth", "status")
 	if err != nil {
 		return "", Fail("Claude Code is not logged in: "+clipDetail(out), "claude auth login")
+	}
+	// Read only the login state and method, never the email or organisation.
+	var status struct {
+		LoggedIn   bool   `json:"loggedIn"`
+		AuthMethod string `json:"authMethod"`
+	}
+	if json.Unmarshal([]byte(out), &status) == nil && status.LoggedIn && status.AuthMethod != "" {
+		return "logged in with " + status.AuthMethod, nil
 	}
 	return firstLine(out), nil
 }

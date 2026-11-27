@@ -3,9 +3,11 @@ package cli
 import (
 	"encoding/json"
 	"errors"
+	"os"
 	"path/filepath"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/martinmayer-tech/claude-code-launcher/src/registry"
 	"github.com/martinmayer-tech/claude-code-launcher/src/sessions"
@@ -131,4 +133,51 @@ func TestReq001ListWiringError(t *testing.T) {
 	if _, errOut, code := run("list"); code != 1 || !strings.Contains(errOut, "no home") {
 		t.Fatalf("code %d, stderr %q", code, errOut)
 	}
+}
+
+func TestReq001ListRemovesTheLauncherOfAnEndedSession(t *testing.T) {
+	e := newListEnv(t)
+	e.add(t, "live", false, true)
+	e.add(t, "ended", false, true)
+	ended := e.term.Windows()[1]
+	if err := registry.Open(e.dir).Update("ended", func(en *registry.Entry) { en.TTY = ended.TTY }); err != nil {
+		t.Fatal(err)
+	}
+	old := time.Now().Add(-time.Hour)
+	for _, w := range e.term.Windows() {
+		if err := os.Chtimes(w.Launcher, old, old); err != nil {
+			t.Fatal(err)
+		}
+	}
+	saved := pruneLaunchers
+	pruneLaunchers = func(entries []registry.Entry) {
+		_ = sessions.PruneLaunchers(t.Context(), e.term.Dir, e.term, entries, time.Now())
+	}
+	t.Cleanup(func() { pruneLaunchers = saved })
+	// The fake process lister reports claude on every tty, so mark the entry exited by hand.
+	reg := registry.Open(e.dir, registry.WithWindowLister(sessions.WindowSource(e.term)), registry.WithProcessLister(exitedOn{ended.TTY}))
+	newLister = func() (*registry.Registry, error) { return reg, nil }
+	if _, errOut, code := run("list", "--json"); code != 0 {
+		t.Fatalf("code %d, %s", code, errOut)
+	}
+	if _, err := os.Stat(ended.Launcher); !os.IsNotExist(err) {
+		t.Fatalf("ended launcher stays: %v", err)
+	}
+	for _, w := range e.term.Windows() {
+		if w.ID != ended.ID {
+			if _, err := os.Stat(w.Launcher); err != nil {
+				t.Fatalf("running launcher gone: %v", err)
+			}
+		}
+	}
+}
+
+// exitedOn reports claude on every tty except one.
+type exitedOn struct{ tty string }
+
+func (x exitedOn) Commands(tty string) ([]string, error) {
+	if tty == x.tty {
+		return []string{"-zsh"}, nil
+	}
+	return []string{"claude"}, nil
 }

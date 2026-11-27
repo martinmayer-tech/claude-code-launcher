@@ -10,6 +10,7 @@
 | `ccl --version --json` | Prints `{"version":"{version}"}`. Exit 0. |
 | `ccl`, `ccl --help`, `ccl -h`, `ccl help` | Prints the sorted command list. Exit 0. |
 | `ccl doctor` | Prints one line per check with its level and a fix. Exit 0, or exit 1 if a check fails. A warning exits 0. |
+| `ccl list`, `ccl close` | After the command, remove the launchers of ended sessions. A prune failure never fails the command. |
 | `ccl doctor --json` | Prints `{"checks":[{"name","ok","status","detail","fix"}]}`. The `status` field reads `ok`, `warn`, or `fail`. The `ok` field is false only for `fail`. |
 | `ccl install`, `ccl uninstall` | Place and sign the binary and set up the hub, or remove them. See `src/install/docs/interface-contract.md`. |
 | `ccl probe terminal --out {file}` | Hidden. Writes the Automation probe result. See `src/install/docs/interface-contract.md`. |
