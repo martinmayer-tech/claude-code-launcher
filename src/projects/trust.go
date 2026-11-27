@@ -29,13 +29,13 @@ func ClaudeJSONPath(home string) string {
 func CheckTrusted(claudeJSON, folder string) error {
 	data, err := os.ReadFile(claudeJSON)
 	if err != nil {
-		return fmt.Errorf("%w: cannot read %s (looked for the key %q): %v", ErrNotTrusted, claudeJSON, projectsKey, err)
+		return fmt.Errorf("%w: cannot read %s (looked for the key %q): %w", ErrNotTrusted, claudeJSON, projectsKey, err)
 	}
 	var doc struct {
 		Projects map[string]json.RawMessage `json:"projects"`
 	}
 	if err := json.Unmarshal(data, &doc); err != nil {
-		return fmt.Errorf("%w: cannot parse %s (looked for the key %q): %v", ErrNotTrusted, claudeJSON, projectsKey, err)
+		return fmt.Errorf("%w: cannot parse %s (looked for the key %q): %w", ErrNotTrusted, claudeJSON, projectsKey, err)
 	}
 	if doc.Projects == nil {
 		return fmt.Errorf("%w: %s has no %q key", ErrNotTrusted, claudeJSON, projectsKey)

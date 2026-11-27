@@ -88,16 +88,15 @@ func TestReq001TrustedEntryPasses(t *testing.T) {
 }
 
 func TestReq001SymlinkResolvedPathPasses(t *testing.T) {
-	real := t.TempDir()
-	real, err := filepath.EvalSymlinks(real)
+	target, err := filepath.EvalSymlinks(t.TempDir())
 	if err != nil {
 		t.Fatal(err)
 	}
 	link := filepath.Join(t.TempDir(), "link")
-	if err := os.Symlink(real, link); err != nil {
+	if err := os.Symlink(target, link); err != nil {
 		t.Fatal(err)
 	}
-	cfg := writeClaudeJSON(t, `{"projects":{"`+real+`":{"hasTrustDialogAccepted":true}}}`)
+	cfg := writeClaudeJSON(t, `{"projects":{"`+target+`":{"hasTrustDialogAccepted":true}}}`)
 	if err := CheckTrusted(cfg, link); err != nil {
 		t.Fatal(err)
 	}
