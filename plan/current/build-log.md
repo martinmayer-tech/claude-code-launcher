@@ -72,3 +72,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | `0` |
 | Notes | initiative 0000041 step 1 |
 
+Schema change approved (initiative chart): src/projects/docs/migrations/proposed-initial-project-folders.md

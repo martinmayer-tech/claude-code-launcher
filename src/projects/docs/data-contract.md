@@ -1,0 +1,44 @@
+---
+title: "Data Contract: projects"
+summary: "The layout of the project folders that the projects component owns."
+status: "active"
+version: "0.1.0"
+---
+# Data Contract - projects
+
+**Skill:** [implement](../../../ravintio-zero/skills/ravintio-implement/SKILL.md) (updated via migration proposals)
+**Component:** projects
+**Feature:** 0000049-project-config
+**Owner:** projects
+**Schema Version:** 1
+
+> This is the authoritative layout of the project folders.
+
+## Tables
+
+### `~/Library/Application Support/ccl/projects/{name}/`
+
+One folder for each project. The folder name is the project name.
+
+| File | Type | Nullable | Default | Constraints |
+|------|------|----------|---------|------------|
+| `path` | text, one line | no | none | An absolute folder path. A trailing newline is allowed. |
+
+**Indexes:**
+- none
+
+**Relationships:**
+- none
+
+## Invariants
+
+- The folder name matches `^[A-Za-z0-9._-]+$`, holds 255 characters or fewer, and is neither `.` nor `..`.
+- No file holds config for more than one project.
+- A missing `projects/` folder means no projects.
+- The component alone writes the folders. It never writes `~/.claude.json`.
+
+## Migration History
+
+| ID | Version | Description | Status | Destructive |
+|----|---------|------------|--------|------------|
+| M-001 | 1 | Initial layout with the path file | approved (initiative chart) | no |
