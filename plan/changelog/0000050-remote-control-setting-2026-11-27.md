@@ -2,7 +2,7 @@
 
 **Feature:** Remote Control as a per-project setting
 **Version:** set by the merge queue at merge
-**PR:** pending
+**PR:** 33
 
 ## What changed
 
