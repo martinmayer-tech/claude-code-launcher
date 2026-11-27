@@ -86,13 +86,12 @@ Schema change approved (initiative chart): src/registry/docs/migrations/proposed
 | Parallel task batches | `0` |
 | Notes | initiative 0000041 step 2 |
 
-- Departure: units run inline in the step session, with no test-writer, implementer, or refactor subagents. The units share one tree. The agent wrote tests before code for U-projects and U-cli. U-launch changed code and tests together.
+- Departure: units run inline in the step session, with no test-writer, implementer, or refactor subagents. The units share one tree. The agent wrote tests before code for U-projects and U-cli. U-launch changed code and tests together, so it has no RED line.
 - Departure: U-launch also covers `src/lifecycle/job.go`. A restore reopens the hub through the same resume call, so the job now passes `RemoteControl: sess.Hub`. Without it the hub would lose Remote Control after `ccl restore`.
 - RED: U-projects (2026-11-27T02:27:55Z)
 - GREEN: U-projects (2026-11-27T02:27:55Z)
 - Tests run: REQ-001: src/projects/remote_test.go (2026-11-27T02:27:55Z)
 - Done: U-projects (code, primary, medium, 2026-11-27T02:27:55Z)
-- GREEN: U-launch (2026-11-27T02:27:55Z)
 - Tests run: REQ-003: src/sessions/open_test.go (2026-11-27T02:27:55Z)
 - Tests run: REQ-003: src/resume/resume_test.go (2026-11-27T02:27:55Z)
 - Tests run: REQ-003: src/registry/registry_test.go (2026-11-27T02:27:55Z)
