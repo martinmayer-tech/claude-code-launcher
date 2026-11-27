@@ -22,4 +22,7 @@ Statement coverage of the package is 89.2%. The gate fails below 80%.
 | `ccl hub start` | `TestReq002Hub*` and `TestReq003Hub*` in `hub_test.go` |
 | `ccl hub ensure`, `ccl hub agent` | `TestReq001Hub*`, `TestReq002Hub*`, `TestReq003Hub*`, and `TestReq004Hub*` in `hub_supervisor_test.go` |
 
+| 0000054 REQ-001 | `TestReq001ListRemoves*` in `list_test.go` and `TestReq001ClosePrunes*` in `close_test.go` |
+| 0000054 REQ-002 | `TestReq002ClaudeAuthDetailFromJSON` in `doctor_checks_test.go` |
+
 The `main` function has no test. It holds one statement that calls `cli.Run`.

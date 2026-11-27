@@ -31,6 +31,7 @@ Last updated: 0000037-hub-reads-update-status
 | ADR-0000020 | Hang up the window programs before close | 0000032-terminal-adapter-real-terminal | active | Close sends a hangup to the tty programs, because a running program blocks the close. |
 | ADR-0000021 | Lifecycle exports the status file path | 0000037-hub-reads-update-status | active | `lifecycle.StatusPath` names the update status file. The hub wiring in `cli` calls it. |
 | ADR-0000022 | The supervisor stops until the human restarts the hub | 0000039-hub-supervisor-stops | active | After 3 failed starts the supervisor writes `stopped` and opens nothing until `ccl hub start`. |
+| ADR-0000023 | Prune launchers by the uuid in the window title | 0000054-launcher-cleanup | active | `ccl list` and `ccl close` remove launchers of ended sessions and keep the launchers of live windows. |
 
 ## Status Definitions
 

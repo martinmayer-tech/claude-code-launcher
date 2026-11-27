@@ -1,7 +1,7 @@
 ---
 title: "ADR 0000023: Prune launchers by the uuid in the window title"
 summary: "The prune keeps a launcher when a live window of a non-exited session carries its uuid, and skips files younger than one minute."
-status: "proposed"
+status: "accepted"
 component: "terminal"
 version: "0.1.0"
 ---
