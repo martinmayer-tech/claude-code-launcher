@@ -49,3 +49,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Decision applied (initiative chart): An old `~/.ccl/repos.json` exists
 - Version: last known 0.14.0, step bump minor, planned 0.15.0
 - Note: the chart row for step 3 lists a destructive schema change (the `repos` data contract). Hard Limit 4 stops the step for human approval at P1.
+- Scope Lock (happy path): the human adds a project, then `ccl open {name}` opens its folder [source: draft-accepted (initiative)]
+- Scope Lock (first-run path): with no project, `ccl open {name}` fails and names `ccl project add` [source: draft-accepted (initiative)]
+- Scope Lock (error path): an unknown name, an invalid name, or a path argument fails and opens nothing [source: draft-accepted (initiative)]
+- Scope Lock (cross-session continuity): the project list is files on disk, and the old `~/.ccl/repos.json` stays untouched [source: draft-accepted (initiative)]
+- Scope Lock complete. All four scenario paths captured.
