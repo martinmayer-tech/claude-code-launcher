@@ -40,3 +40,19 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Adoption mode: standard-iterative (signal: source in src/ beside plan/_archive/)
 - Backlog entry 0000042 pulled in from the step row. The brief commit deletes its folder.
 - Queue: no items name step 1.
+- Decisions: applied each row that names step 1 (see lines below).
+- Decision applied (initiative chart): The P0 baseline would run the pack suite, which CI doesn't run
+- Decision applied (initiative chart): Two steps conflict on the same file
+- Decision applied (initiative chart): A step breaks a command that someone may use
+- Decision applied (initiative chart): Where the project config lives
+- Decision applied (initiative chart): The trust check
+- Decision applied (initiative chart): `~/.claude.json` is missing, or has no `projects` key or flag
+- Decision applied (initiative chart): The project name
+- Decision applied (initiative chart): `ccl project add` opens the first session, but the open fails
+- Decision applied (initiative chart): Docs and help text use the word "project"
+- Version: last known 0.12.4, step bump minor, planned 0.13.0
+- Scope Lock (happy path): a trusted folder gets a project folder with a `path` file and the first session opens [source: draft-accepted (initiative)]
+- Scope Lock (first-run path): no `projects/` folder counts as an empty list, and add creates it [source: draft-accepted (initiative)]
+- Scope Lock (error path): an untrusted folder, a missing file or key, or a taken name fails and writes nothing. An open failure keeps the project and exits non-zero [source: draft-accepted (initiative)]
+- Scope Lock (cross-session continuity): each project is one folder on disk, so each process reads it [source: draft-accepted (initiative)]
+- Scope Lock complete. All four scenario paths captured.
