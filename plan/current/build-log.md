@@ -112,10 +112,29 @@ Schema change approved (initiative chart): src/registry/docs/migrations/proposed
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-27T02:27:55Z` |
+| End | `2026-11-27T02:29:00Z` |
+| Wall clock | `1` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | initiative 0000041 step 2 |
+
+- OS gap: local macos, CI macos
+- Docs edit pass: the agent reviewed the changed docs inline with no subagent. prose-check exit 0 after 1 cycle.
+- Acceptance evidence written to plan/current/acceptance-evidence.md (autonomous run, no stop)
+- Complete: P3 (2026-11-27T02:29:00Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-27T02:29:00Z` |
 | End | `pending` |
 | Wall clock | `pending` |
 | Model tier | primary |
-| Skills loaded | ravintio-validate-and-accept |
+| Skills loaded | ravintio-ship |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
