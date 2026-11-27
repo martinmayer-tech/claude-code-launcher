@@ -17,6 +17,7 @@ None. The component uses the Go standard library only (ADR-0000001).
 | Component | Use |
 |-----------|-----|
 | `repos` | `src/cli/repos.go` calls `Load`, `ConfigPath`, `List`, and `Resolve` for `ccl repos`. `src/cli/open.go` calls `List` and `Resolve` to turn a short name into a folder. |
+| `projects` | `src/cli/project.go` calls `CheckTrusted`, `ClaudeJSONPath`, `ValidName`, and the `Store` methods for `ccl project`. |
 | `sessions` | `src/cli/open.go` calls `Opener.Open` for `ccl open`. `src/cli/close.go` calls `Closer.Close` and `CloseAll`. `src/cli/list.go` calls `WindowSource`. |
 | `registry` | `src/cli/list.go` calls `Reconcile`. |
 | `lifecycle` | `src/cli/snapshot.go` calls `Job.Snapshot`, and `src/cli/restore.go` calls `Job.Restore`. `src/cli/update.go` calls `Launcher.Start`, `Updater.Run`, and `Bootout`. |

@@ -23,6 +23,7 @@
 | `ccl hub start` | Starts or resumes the hub session. See `src/hub/docs/interface-contract.md`. |
 | `ccl hub ensure` | Checks the hub once and reopens it when gone, within a limit of three starts in ten minutes. See `src/hub/docs/interface-contract.md`. |
 | `ccl hub agent install`, `ccl hub agent remove` | Write and load, or unload and delete, the login launch agent that runs `ccl hub ensure`. See `src/hub/docs/interface-contract.md`. |
+| `ccl project add {path} [--name {name}]`, `ccl project list`, `ccl project remove {name}` | Adds, lists, or removes a project: a local folder that Claude Code trusts. See `src/projects/docs/interface-contract.md`. |
 | `ccl repos [name]` | Lists the repos, or resolves one name. See the `repos` interface contract. |
 | `ccl nope` | Prints a usage error to stderr. Exit 2. |
 
