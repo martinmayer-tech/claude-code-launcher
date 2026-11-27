@@ -1,0 +1,56 @@
+---
+title: "Build Log - 0000054-launcher-cleanup"
+summary: "Working record of the pipeline run, maintained by the orchestrator."
+---
+# Build Log - 0000054-launcher-cleanup
+
+> Created at discovery (P0). Appended by the orchestrator at each phase boundary. Survives session changes.
+
+## Header
+
+| Field | Value |
+|-------|-------|
+| Feature ID | `0000054-launcher-cleanup` |
+| Pipeline start | `2026-11-27T02:09:26Z` |
+| Tool | `Claude Code` |
+| Primary model | `claude-sonnet-5-5` |
+| Cheaper model | `claude-haiku-5-5` |
+| Run speed | `standard` |
+
+---
+
+## Phase Log
+
+### P0: Discovery
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-27T02:09:26Z` |
+| End | |
+| Wall clock | |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | initiative 0000041 step 6 |
+
+- Run mode: autonomous (2026-11-27T02:09:26Z, initiative step)
+- Run speed: standard (2026-11-27T02:09:26Z, initiative step)
+- Adoption mode: standard-iterative (signal: `docs/about.md` beside `plan/_archive/`)
+- Track: light (the chart accepts it)
+- Version: last known 0.12.4, step bump patch, planned 0.12.5. The merge queue sets the released version.
+- Migration pending: none found
+- Queue: `plan/.initiative-queue/` is absent, so no item names step 6
+- Pre-flight: branch `feat/0000054-launcher-cleanup`, cut by the driver from the initiative branch
+- Decision applied (initiative chart): The P0 baseline would run the pack suite, which CI doesn't run
+- Decision applied (initiative chart): Two steps conflict on the same file
+- Decision applied (initiative chart): A step breaks a command that someone may use
+- Decision applied (initiative chart): When to remove an old launcher
+- Decision applied (initiative chart): The `claude auth status` JSON lacks the expected field
+- Scope Lock (happy path): `ccl list` reconciles, then removes the launcher of each ended session and keeps running ones [source: draft-accepted (initiative)]
+- Scope Lock (first-run path): no `launchers/` folder, so the prune does nothing and returns no error [source: draft-accepted (initiative)]
+- Scope Lock (error path): a failed window list or a stuck file removes nothing and never fails the command [source: draft-accepted (initiative)]
+- Scope Lock (cross-session continuity): a launcher under one minute old stays, so a concurrent `ccl open` is safe [source: draft-accepted (initiative)]
+- Scope Lock complete. All four scenario paths captured.
+- Backlog entry 0000047 pulled in and deleted in the discovery commit
