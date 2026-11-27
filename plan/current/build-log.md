@@ -59,10 +59,28 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-27T02:22:50Z` |
+| End | `2026-11-27T02:24:06Z` |
+| Wall clock | `1` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | initiative 0000041 step 2 |
+
+Schema change approved (initiative chart): src/projects/docs/migrations/proposed-remote-control-file.md
+Schema change approved (initiative chart): src/registry/docs/migrations/proposed-remote-control-field.md
+- Complete: P1 (2026-11-27T02:24:06Z)
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-27T02:24:06Z` |
 | End | `pending` |
 | Wall clock | `pending` |
 | Model tier | primary |
-| Skills loaded | ravintio-plan |
+| Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
