@@ -23,6 +23,7 @@ One folder for each project. The folder name is the project name.
 | File | Type | Nullable | Default | Constraints |
 |------|------|----------|---------|------------|
 | `path` | text, one line | no | none | An absolute folder path. A trailing newline is allowed. |
+| `remote-control` | text, one line | yes | missing means off | `on` means on. Any other text means off. |
 
 **Indexes:**
 - none
@@ -42,3 +43,4 @@ One folder for each project. The folder name is the project name.
 | ID | Version | Description | Status | Destructive |
 |----|---------|------------|--------|------------|
 | M-001 | 1 | Initial layout with the path file | approved (initiative chart) | no |
+| M-002 | 1 | Optional `remote-control` file | approved (initiative chart) | no |

@@ -21,7 +21,8 @@ responsibilities:
   - "Run ccl update, ccl restart, and the hidden ccl job-run through the lifecycle component"
   - "Report each doctor check as ok, warn, or fail with a fix, and run the checks for Claude Code, auth, Remote Control, sleep, window restore, and the install"
   - "Run ccl install, ccl uninstall, and the hidden ccl probe through the install component"
-  - "Run ccl project add, list, and remove through the projects component, and open the first session after an add"
+  - "Run ccl project add, list, remove, and set through the projects component, and open the first session after an add"
+  - "Look up the project setting for ccl open, resume, and restore, and pass Remote Control down only when it is on"
   - "Print the started hub session for ccl hub start, the check result for ccl hub ensure, and the agent result for ccl hub agent, through the hub component"
 
 exceptions:

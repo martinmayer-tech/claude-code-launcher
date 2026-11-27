@@ -10,8 +10,8 @@ The package path is `github.com/martinmayer-tech/claude-code-launcher/src/sessio
 | `ccl open {repo} --name {name}` | Uses the name. |
 | `ccl open {repo} --json` | Prints `{"name","sessionId","windowId","awaitsTrust"}`. |
 
-| `ccl list` | Prints one row per entry with the name, reconciled status, hub marker, and repo. Prints `no sessions` for an empty registry. |
-| `ccl list --json` | Prints `{"sessions":[{"name","repoPath","sessionId","windowId","status","hub"}]}`. |
+| `ccl list` | Prints one row per entry with the name, reconciled status, hub marker, Remote Control marker (`RC`), and repo. Prints `no sessions` for an empty registry. |
+| `ccl list --json` | Prints `{"sessions":[{"name","repoPath","sessionId","windowId","status","hub","remoteControl"}]}`. |
 | `ccl close {name}` | Closes the session. Prints the name, the method, and the kept session id. |
 | `ccl close {name} --json` | Prints `{"name","sessionId","method"}`. |
 | `ccl close --all` | Closes every entry in name order except the hub and an entry that reads `exited`. Exit 1 if any close failed. |
@@ -30,7 +30,7 @@ The package path is `github.com/martinmayer-tech/claude-code-launcher/src/sessio
 | Name | Use |
 |------|-----|
 | `Opener{Terminal, Registry, NewID}` | The open logic. `NewID` defaults to `terminal.NewUUID`. |
-| `Open(ctx, Request{Repo, Name})` | Checks, opens, and records. Returns a `Result`. |
+| `Open(ctx, Request{Repo, Name, RemoteControl})` | Checks, opens, and records. Returns a `Result`. |
 | `Closer{Terminal, Registry, Procs, Signal, Clock}` | The close logic. `Terminal` is a `Console` that holds `Terminal`, `Lister`, and `Sender`. The other fields default to `ps`, a real `SIGTERM`, and the system clock. |
 | `Close(ctx, name) (CloseResult, error)` | Closes one session by registry name. `CloseResult` holds `Name`, `SessionID`, and `Method`. |
 | `CloseAll(ctx) ([]AllResult, error)` | Closes every entry except the hub and exited entries. `AllResult` holds `Name`, `Skipped`, `Result`, and `Err`. |
@@ -44,7 +44,7 @@ The package path is `github.com/martinmayer-tech/claude-code-launcher/src/sessio
 |----------------------|-------|
 | `--session-id` | A new UUID |
 | `--name` | The session name |
-| `--remote-control` | The session name |
+| `--remote-control` | The session name. Passed only when `Request.RemoteControl` is true. The default is off. |
 
 ## Names
 

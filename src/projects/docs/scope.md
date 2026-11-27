@@ -2,12 +2,12 @@
 
 ## In scope
 
-- The trust check and the project folders.
+- The trust check, the project folders, and the Remote Control setting.
 
 ## Out of scope
 
 - Opening a session.
-- Any setting other than the path. Step 2 of initiative 0000041 adds Remote Control.
+- Any setting except Remote Control.
 - Any write to `~/.claude.json`.
 
 ## Deferred

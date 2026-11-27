@@ -35,8 +35,11 @@ The package path is `github.com/martinmayer-tech/claude-code-launcher/src/resume
 
 | Attempt | Arguments to `claude` |
 |---------|----------------------|
-| First | `--resume {id} --name {n} --remote-control {n}` |
-| Second, only after an early exit | The first set plus `--settings {"remoteControlAtStartup":true}` |
+| First, Remote Control off | `--resume {id} --name {n}` |
+| First, Remote Control on | `--resume {id} --name {n} --remote-control {n}` |
+| Second, only with Remote Control on and after an early exit | The first set plus `--settings {"remoteControlAtStartup":true}` |
+
+`Request.RemoteControl` defaults to false. With it off, the second attempt repeats the first and `Result.Fallback` stays false.
 
 ## Errors
 
