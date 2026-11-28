@@ -37,7 +37,7 @@ Last updated: 0000055-tui-animated-characters
 | ADR-0000025 | Remote Control defaults to off and follows the project setting | 0000050-remote-control-setting | active | Only the text `on` in a project's `remote-control` file turns it on. Open, resume, and restore read the setting at launch. |
 | ADR-0000027 | The TUI talks to a backend interface | 0000052-session-tui | active | The `tui` component calls a `Backend` that the `cli` component implements, so `tui` imports no other component. |
 | ADR-0000028 | Link the three charmbracelet modules for the TUI | 0000052-session-tui | active | Amends ADR-0000001. The build links `bubbletea`, `lipgloss`, and `bubbles`, and the licence file lists every linked module. |
-| ADR-0000029 | Animate with frame lists and on-demand timers | 0000055-tui-animated-characters | active | The `tui` component draws characters from frame lists, links no `harmonica`, and runs a timer only while a character animates. |
+| ADR-0000029 | Animate with frame lists and on-demand timers | 0000055-tui-animated-characters | active | The `tui` component draws characters from frame lists and links no `harmonica`. It runs a timer only while a character animates. |
 | ADR-0000030 | The projects component owns the motion setting | 0000055-tui-animated-characters | active | The `motion` file sits beside `projects/`. `off` means off and anything else means on. |
 
 ## Status Definitions
