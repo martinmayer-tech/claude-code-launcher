@@ -96,3 +96,11 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Blocked: schema change proposed at src/repos/docs/migrations/proposed-remove-repo-config.md (2026-11-27T02:42:37Z)
 - Resolved: the human approved src/repos/docs/migrations/proposed-remove-repo-config.md on 2026-11-28. Set its status to `approved (human, 2026-11-28)` and continue P2 with the `repos` removal. PR #34 records the approval as a step 3 row in `## Decisions`. The initiative session wrote this line with the human's permission. (2026-11-28T10:53:00Z)
 - Scope change: the human dropped the `ccl doctor` warning for an old `~/.ccl/repos.json` on 2026-11-28. Remove the warning and its test. PR #35 records it in `## Decisions`. The initiative session set the proposal status and committed both lines on the human's direct instruction. (2026-11-28T11:01:00Z)
+- In progress: U-remove (2026-11-28T11:02:58Z)
+- RED: U-remove (2026-11-28T11:02:58Z)
+- Departure: the doctor warning of REQ-004 is gone, so no non-test file names `.ccl`. The REQ-003 guard test now allows no file, not one. The agent deleted the doctor check, its two tests, and the `old-repo-config` registration. The skip test stays as `TestDoctorLeavesASkippedCheckOut`.
+- Departure: `plan/current/design.md` lists `./product.yml` in place of `product.yml`. The write gate reads only entries that hold a `/`, so it blocked the edit. The entry names the same file.
+- GREEN: U-remove (2026-11-28T11:03:35Z)
+- Tests run: REQ-002, REQ-003: repos_removed_test.go, ccl_folder_guard_test.go (2026-11-28T11:03:35Z)
+- Tests run: full suite: go test ./... all packages ok (2026-11-28T11:03:35Z)
+- Done: U-remove (content, inline, none, 2026-11-28T11:03:35Z)

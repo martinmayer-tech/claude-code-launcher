@@ -37,7 +37,7 @@
 - src/cli/
 - src/projects/
 - docs/
-- product.yml
+- ./product.yml
 - plan/current/
 - plan/backlog/
 - plan/changelog/

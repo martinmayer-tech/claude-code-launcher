@@ -162,16 +162,6 @@ func (s system) installed() (string, error) {
 	return "", Warn(binDir+" is not on the PATH", `Add export PATH="$HOME/.local/bin:$PATH" to ~/.zshrc`)
 }
 
-// oldRepoConfig reports the repo config of ccl before 0.15.0. It checks that
-// the file exists and never opens it. A missing file leaves the check out.
-func (s system) oldRepoConfig() (string, error) {
-	path := filepath.Join(s.Home, ".ccl", "repos.json")
-	if !s.Exists(path) {
-		return "", ErrSkipCheck
-	}
-	return "", Warn(path+" is unused. ccl no longer reads it", "Delete the file, then run ccl project add for each folder you open")
-}
-
 func clipDetail(s string) string {
 	s = strings.TrimSpace(s)
 	if r := []rune(s); len(r) > 200 {
@@ -219,7 +209,6 @@ func init() {
 	RegisterCheck(Check{Name: "sleep-assertion", Run: systemCheck(system.sleepAssertion)})
 	RegisterCheck(Check{Name: "window-restore", Run: systemCheck(system.windowRestore)})
 	RegisterCheck(Check{Name: "install", Run: systemCheck(system.installed)})
-	RegisterCheck(Check{Name: "old-repo-config", Run: systemCheck(system.oldRepoConfig)})
 	for _, name := range []string{"automation-terminal-window", "automation-hub-bash", "automation-launchd"} {
 		RegisterCheck(Check{Name: name, Run: probeCheck(name)})
 	}
