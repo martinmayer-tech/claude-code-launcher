@@ -93,16 +93,70 @@ Complete: P1 (2026-11-28T13:26:42Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-28T13:26:42Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-11-28T14:39:06Z` |
+| Wall clock | `72` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
-| Agents spawned | `0` |
+| Agents spawned | `1` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
-| Notes | Stopped at the start for the destructive schema approvals. |
+| Notes | The agent wrote the code and tests inline, then sent the doc updates to one subagent. The agent skipped the per-requirement RED check and the refactor subagent, because the change deletes code and rewrites tests. |
 
 Blocked: schema change proposed at src/hub/docs/migrations/proposed-remove-hub-component.md, src/registry/docs/migrations/proposed-remove-hub-field.md, and src/lifecycle/docs/migrations/proposed-remove-hub-state-field.md (2026-11-28T13:26:42Z)
 - Resolved: the human approved all three proposals on 2026-11-28, in the initiative session: "Approved all". The initiative session set each proposal's status to `approved (human, 2026-11-28)` and committed it with this line. Continue P2 with the removals. (2026-11-28T14:13:02Z)
 
 Queue item resume-uses-repo-names: not filed. Feature 0000035 already wired `resolveRepo` to the project-name lookup in `src/cli/resume.go`, and `src/resume/docs/scope.md` holds no stale line. The agent filed backlog entry 0000061 by mistake and removed it. The id stays spent. (2026-11-28T14:14:13Z)
+
+Complete: P2 (2026-11-28T14:39:06Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-28T14:39:06Z` |
+| End | `2026-11-28T14:39:06Z` |
+| Wall clock | `0` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | One self-correction: `golangci-lint` flagged QF1002 in `CloseAll`, and the agent fixed it. The pack suite `ravintio-zero/tests/run-tests.sh` is not this repo's test command, so the agent ran `go test -race ./...` and a clean-clone run instead. The docs edit pass ran `prose-check.mjs` over the repo (exit 0) and sent no subagent. |
+
+OS gap: local macos, CI ubuntu
+
+Complete: P3 (2026-11-28T14:39:06Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-28T14:39:06Z` |
+| End | `2026-11-28T14:39:19Z` |
+| Wall clock | `1` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | Initiative step. The merge queue sets the version. |
+
+Complete: P4 (2026-11-28T14:39:19Z)
+
+---
+
+## Summary (filled at ship, P4)
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | `5` |
+| Total wall clock | `76` |
+| Total agents spawned | `1` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `0` |
+| Primary tier agent calls | `0` |
+| Cheaper tier agent calls | `1` |
+| Self-corrections | `1` |
+| Phases skipped | `none` |
+
+- Postmortem: plan/postmortems/2026-11-28-destructive-schema-stop-in-step-5.md (2026-11-28T14:39:36Z)
