@@ -113,7 +113,7 @@ func TestReq001BackendListsProjects(t *testing.T) {
 
 func TestReq001BackendListsSessions(t *testing.T) {
 	e := newListEnv(t)
-	e.add(t, "api", false, true)
+	e.add(t, "api", true)
 	got, err := tuiBackend{}.Sessions()
 	if err != nil || len(got) != 1 || got[0].Name != "api" || got[0].Status != "running" || got[0].Repo != "/work/api" {
 		t.Fatalf("sessions %+v, err %v", got, err)
@@ -166,7 +166,7 @@ func TestReq002BackendResumeRejectsAnUnknownSession(t *testing.T) {
 
 func TestReq003BackendClosesASession(t *testing.T) {
 	e := newCloseCLIEnv(t)
-	e.add(t, "api", false)
+	e.add(t, "api")
 	text, err := tuiBackend{}.Close("api")
 	if err != nil || !strings.Contains(text, "Closed session api") || len(e.term.Windows()) != 0 {
 		t.Fatalf("text %q, err %v, windows %d", text, err, len(e.term.Windows()))

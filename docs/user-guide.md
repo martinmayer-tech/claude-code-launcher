@@ -4,7 +4,7 @@
 
 Last updated: 0000052-session-tui
 
-`ccl` opens Claude Code sessions in visible Terminal windows. Remote Control is off until you turn it on for a project. You then drive that project's sessions from the Claude phone app. A hub session coordinates the others. This guide covers setup, health checks, the security model, and recovery.
+`ccl` opens Claude Code sessions in visible Terminal windows. Remote Control is off until you turn it on for a project. You then drive that project's sessions from the Claude phone app. This guide covers setup, health checks, the security model, and recovery.
 
 ## Install
 
@@ -19,8 +19,8 @@ Install does these steps:
 
 1. Copies the binary to `~/.local/bin/ccl`.
 2. Signs the copy with `codesign`.
-3. Writes the hub folder and loads the hub supervisor launch agent.
-4. Tests the Terminal Automation grant from three places.
+3. Removes files from an earlier hub install, if any exist.
+4. Tests the Terminal Automation grant from two places.
 
 Add `~/.local/bin` to your `PATH` if it is not there. Add this line to `~/.zshrc`:
 
@@ -42,12 +42,11 @@ Install accepts letters, digits, spaces, and `. _ ( ) @ : -` in the identity. It
 
 ### The Automation prompts
 
-macOS asks once for each place that controls Terminal. Install triggers all three prompts so that you answer them in one sitting. Click **OK** or **Allow** on each.
+macOS asks once for each place that controls Terminal. Install triggers both prompts so that you answer them in one sitting. Click **OK** or **Allow** on each.
 
 | Place | What runs there |
 |-------|-----------------|
 | A Terminal window | `ccl probe terminal` in a window that `ccl` opens |
-| The hub's Bash tool | `claude -p` in the hub folder, with one allowed command |
 | A launchd job | A one-off job with `RunAtLoad` |
 
 If you want install to skip the probes, pass `--no-probe`.
@@ -128,17 +127,16 @@ Each check that is not `ok` prints a fix. Run `ccl doctor --json` to read the sa
 | `claude-auth` | `claude auth status` reports a login. The detail reads `logged in with claude.ai`, or the first output line if the JSON lacks the field. |
 | `remote-control` | `claude --help` lists `remote-control`. |
 | `automation-terminal-window` | A Terminal window can control Terminal. |
-| `automation-hub-bash` | The hub's Bash tool can control Terminal. |
 | `automation-launchd` | A launchd job can control Terminal. |
 | `sleep-assertion` | Something keeps the Mac awake. |
 | `window-restore` | Terminal does not restore old windows beside the ones `ccl` reopens. |
-| `install` | The binary and the hub agent exist, and `~/.local/bin` is on the `PATH`. |
+| `install` | The binary exists, and `~/.local/bin` is on the `PATH`. |
 
 The `remote-control` and `window-restore` checks rest on behaviour that Anthropic and Apple do not document. They report `warn` and never `fail`.
 
 ## Uninstall
 
-Run `ccl uninstall`. It removes the hub agent, the binary, and the data folder at `~/Library/Application Support/ccl`. It then removes each empty folder that install made.
+Run `ccl uninstall`. It removes any hub files from an earlier install, the binary, and the data folder at `~/Library/Application Support/ccl`. It then removes each empty folder that install made.
 
 The data folder holds your session registry and your projects. To keep them, run `ccl uninstall --keep-data`.
 
@@ -153,18 +151,6 @@ Remote Control lets the Claude phone app drive a session that runs on your Mac. 
 - Anyone who signs in to your claude.ai account can drive your sessions. Protect that account with a strong password and two-factor sign-in.
 - A session has your user rights. It can read and change any file you can.
 - Claude Code still asks before it runs a tool outside the allowlist. You answer on the phone.
-
-### The hub allowlist
-
-The hub is the one session that you use to manage the others. Its folder limits what it can run.
-
-| List | Commands |
-|------|----------|
-| Allowed | `ccl list`, `open`, `resume`, and `close` |
-| Asks first | `ccl update`, `ccl restart`, and `ccl close --all` |
-| Denied | `ccl install` and `ccl uninstall` |
-
-`ccl` rewrites these files on every hub start, so a hand edit does not last.
 
 ### What `ccl` stores
 
@@ -204,11 +190,9 @@ Read the `fix` line. Then run `ccl doctor` again.
 
 If an Automation prompt never appeared, run `ccl install` again. If you clicked **Don't Allow**, change it in the Automation list.
 
-### The hub window is gone
+### An old hub window or agent remains
 
-The hub agent reopens it within about a minute. To reopen it now, run `ccl hub start`. After three starts in ten minutes, the agent stops and opens no more windows. `ccl hub ensure` then reports that the supervisor stopped. Fix the cause, then run `ccl hub start`, which also restarts the supervisor.
-
-To stop the agent from reopening a hub you closed on purpose, run `ccl hub agent remove`.
+The hub no longer exists. Run `ccl install` or `ccl uninstall` to stop the old supervisor and delete its files. A hub window that stays open appears in the next snapshot as an ordinary session.
 
 ### Sessions did not come back after an update
 

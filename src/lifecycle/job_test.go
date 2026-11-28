@@ -58,8 +58,8 @@ func (f *fakeResumer) Resume(_ context.Context, req resume.Request) (resume.Resu
 	return resume.Result{Name: req.Name, SessionID: id}, nil
 }
 
-func entry(name string, status registry.Status, hub bool) registry.Entry {
-	return registry.Entry{Name: name, RepoPath: "/repos/" + name, SessionID: "id-" + name, Status: status, Hub: hub}
+func entry(name string, status registry.Status) registry.Entry {
+	return registry.Entry{Name: name, RepoPath: "/repos/" + name, SessionID: "id-" + name, Status: status}
 }
 
 type rig struct {
@@ -111,22 +111,22 @@ func states(rep Report) map[string]State {
 	return out
 }
 
-func TestReq002SnapshotRecordsRunningNonHubOnly(t *testing.T) {
+func TestReq002SnapshotRecordsEveryRunningSession(t *testing.T) {
 	r := newRig(t,
-		entry("api", registry.StatusRunning, false),
-		entry("hub", registry.StatusRunning, true),
-		entry("old", registry.StatusExited, false),
-		entry("lost", registry.StatusWindowLost, false),
+		entry("api", registry.StatusRunning),
+		entry("web", registry.StatusRunning),
+		entry("old", registry.StatusExited),
+		entry("lost", registry.StatusWindowLost),
 	)
 	rep, err := r.job.Snapshot(context.Background())
 	if err != nil {
 		t.Fatal(err)
 	}
-	if rep.Phase != PhaseClosed || len(rep.Sessions) != 1 || rep.Sessions[0].Name != "api" || rep.Sessions[0].State != StateClosed {
-		t.Fatalf("report = %+v, want only api, closed", rep)
+	if rep.Phase != PhaseClosed || len(rep.Sessions) != 2 || rep.Sessions[0].Name != "api" || rep.Sessions[1].Name != "web" || rep.Count(StateClosed) != 2 {
+		t.Fatalf("report = %+v, want api and web, closed", rep)
 	}
-	if len(r.cl.calls) != 1 || r.cl.calls[0] != "api" {
-		t.Fatalf("close calls = %v, want only api", r.cl.calls)
+	if len(r.cl.calls) != 2 || r.cl.calls[0] != "api" || r.cl.calls[1] != "web" {
+		t.Fatalf("close calls = %v, want api and web", r.cl.calls)
 	}
 	f, ok, err := r.job.store().load()
 	if err != nil || !ok || f.Phase != PhaseClosed || f.Sessions[0].SessionID != "id-api" || f.Sessions[0].RepoPath != "/repos/api" {
@@ -135,7 +135,7 @@ func TestReq002SnapshotRecordsRunningNonHubOnly(t *testing.T) {
 }
 
 func TestReq002CloseFailureContinues(t *testing.T) {
-	r := newRig(t, entry("a", registry.StatusRunning, false), entry("b", registry.StatusRunning, false), entry("c", registry.StatusRunning, false))
+	r := newRig(t, entry("a", registry.StatusRunning), entry("b", registry.StatusRunning), entry("c", registry.StatusRunning))
 	r.cl.fail["a"] = errors.New("wrong process")
 	rep, err := r.job.Snapshot(context.Background())
 	if err != nil {
@@ -151,7 +151,7 @@ func TestReq002CloseFailureContinues(t *testing.T) {
 }
 
 func TestReq002OpenJobRefusesNewSnapshot(t *testing.T) {
-	r := newRig(t, entry("a", registry.StatusRunning, false))
+	r := newRig(t, entry("a", registry.StatusRunning))
 	if _, err := r.job.Snapshot(context.Background()); err != nil {
 		t.Fatal(err)
 	}
@@ -165,11 +165,11 @@ func TestReq002OpenJobRefusesNewSnapshot(t *testing.T) {
 }
 
 func TestReq002DoneJobGivesWayToNewSnapshot(t *testing.T) {
-	r := newRig(t, entry("a", registry.StatusRunning, false))
+	r := newRig(t, entry("a", registry.StatusRunning))
 	if _, err := r.job.Run(context.Background()); err != nil {
 		t.Fatal(err)
 	}
-	r.reg.entries = []registry.Entry{entry("b", registry.StatusRunning, false)}
+	r.reg.entries = []registry.Entry{entry("b", registry.StatusRunning)}
 	rep, err := r.job.Snapshot(context.Background())
 	if err != nil || len(rep.Sessions) != 1 || rep.Sessions[0].Name != "b" {
 		t.Fatalf("report = %+v, err %v", rep, err)
@@ -208,7 +208,7 @@ func TestReq003NoJobIsIdle(t *testing.T) {
 }
 
 func TestReq003DoneJobIsIdleAndOpensNothing(t *testing.T) {
-	r := newRig(t, entry("a", registry.StatusRunning, false))
+	r := newRig(t, entry("a", registry.StatusRunning))
 	if _, err := r.job.Run(context.Background()); err != nil {
 		t.Fatal(err)
 	}
@@ -223,7 +223,7 @@ var errStop = errors.New("stopped")
 // TestReq003StopAfterAnyPointReopensEachSessionOnce stops Run at every write
 // and every call in turn, then runs Restore and counts the opens.
 func TestReq003StopAfterAnyPointReopensEachSessionOnce(t *testing.T) {
-	entries := []registry.Entry{entry("a", registry.StatusRunning, false), entry("b", registry.StatusRunning, false)}
+	entries := []registry.Entry{entry("a", registry.StatusRunning), entry("b", registry.StatusRunning)}
 	var points []string
 	probe := newRig(t, entries...)
 	probe.job.fault = func(p string) error { points = append(points, p); return nil }
@@ -267,7 +267,7 @@ func TestReq003StopAfterAnyPointReopensEachSessionOnce(t *testing.T) {
 }
 
 func TestReq003MissingRepoSkippedAndFailedReopenRetries(t *testing.T) {
-	r := newRig(t, entry("gone", registry.StatusRunning, false), entry("flaky", registry.StatusRunning, false), entry("ok", registry.StatusRunning, false))
+	r := newRig(t, entry("gone", registry.StatusRunning), entry("flaky", registry.StatusRunning), entry("ok", registry.StatusRunning))
 	r.job.RepoExists = func(p string) bool { return p != "/repos/gone" }
 	r.rs.fail["flaky"] = errors.New("exited within 10 seconds")
 	if _, err := r.job.Snapshot(context.Background()); err != nil {
@@ -295,7 +295,7 @@ func TestReq003MissingRepoSkippedAndFailedReopenRetries(t *testing.T) {
 }
 
 func TestReq003CloseFailedSessionIsNeverReopened(t *testing.T) {
-	r := newRig(t, entry("stuck", registry.StatusRunning, false), entry("ok", registry.StatusRunning, false))
+	r := newRig(t, entry("stuck", registry.StatusRunning), entry("ok", registry.StatusRunning))
 	r.cl.fail["stuck"] = errors.New("still running")
 	if _, err := r.job.Snapshot(context.Background()); err != nil {
 		t.Fatal(err)
@@ -310,7 +310,7 @@ func TestReq003CloseFailedSessionIsNeverReopened(t *testing.T) {
 }
 
 func TestReq003RestoreFinishesAnInterruptedClose(t *testing.T) {
-	r := newRig(t, entry("a", registry.StatusRunning, false), entry("b", registry.StatusRunning, false))
+	r := newRig(t, entry("a", registry.StatusRunning), entry("b", registry.StatusRunning))
 	f := File{Phase: PhaseSnapshotted, Sessions: []Session{
 		{Name: "a", RepoPath: "/repos/a", SessionID: "id-a", State: StateClosed},
 		{Name: "b", RepoPath: "/repos/b", SessionID: "id-b", State: StatePending},
@@ -329,7 +329,7 @@ func TestReq003RestoreFinishesAnInterruptedClose(t *testing.T) {
 }
 
 func TestReq001LiveLockStopsTheJob(t *testing.T) {
-	r := newRig(t, entry("a", registry.StatusRunning, false))
+	r := newRig(t, entry("a", registry.StatusRunning))
 	if _, err := r.job.store().lock(999, func(int) bool { return true }); err != nil {
 		t.Fatal(err)
 	}
@@ -346,7 +346,7 @@ func TestReq001LiveLockStopsTheJob(t *testing.T) {
 }
 
 func TestReq001JobReleasesTheLock(t *testing.T) {
-	r := newRig(t, entry("a", registry.StatusRunning, false))
+	r := newRig(t, entry("a", registry.StatusRunning))
 	if _, err := r.job.Run(context.Background()); err != nil {
 		t.Fatal(err)
 	}
@@ -356,7 +356,7 @@ func TestReq001JobReleasesTheLock(t *testing.T) {
 }
 
 func TestReq003CancelledContextStops(t *testing.T) {
-	r := newRig(t, entry("a", registry.StatusRunning, false))
+	r := newRig(t, entry("a", registry.StatusRunning))
 	if _, err := r.job.Snapshot(context.Background()); err != nil {
 		t.Fatal(err)
 	}

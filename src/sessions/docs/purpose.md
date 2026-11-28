@@ -11,7 +11,7 @@ The `sessions` component opens one Claude Code session in a Terminal window. It 
 - Close the window if the registry write fails.
 - Check the tty of an entry before a close, so that the close types nothing into another program.
 - Close a session with `/exit`, then `SIGTERM` after 15 seconds, then the window, and mark the entry `exited`.
-- Close every session except the hub and any entry that already reads `exited`.
+- Close every entry except one that already reads `exited`.
 - Adapt the terminal's window list to the registry's `WindowLister`.
 
 ## Not responsible for

@@ -56,7 +56,6 @@ type sessionRow struct {
 	SessionID string          `json:"sessionId"`
 	WindowID  string          `json:"windowId"`
 	Status    registry.Status `json:"status"`
-	Hub       bool            `json:"hub"`
 	// RemoteControl is true for a session that started with Remote Control on.
 	RemoteControl bool `json:"remoteControl"`
 }
@@ -77,22 +76,18 @@ func runList(ctx *Context, args []string) error {
 	rows := make([]sessionRow, len(entries))
 	width := len("NAME")
 	for i, e := range entries {
-		rows[i] = sessionRow{e.Name, e.RepoPath, e.SessionID, e.WindowID, e.Status, e.Hub, e.RemoteControl}
+		rows[i] = sessionRow{e.Name, e.RepoPath, e.SessionID, e.WindowID, e.Status, e.RemoteControl}
 		width = max(width, len(e.Name))
 	}
 	text := "no sessions"
 	if len(rows) > 0 {
-		lines := []string{fmt.Sprintf("%-*s  %-11s  %-3s  %-3s  %s", width, "NAME", "STATUS", "HUB", "RC", "REPO")}
+		lines := []string{fmt.Sprintf("%-*s  %-11s  %-3s  %s", width, "NAME", "STATUS", "RC", "REPO")}
 		for _, r := range rows {
-			hub := ""
-			if r.Hub {
-				hub = "hub"
-			}
 			rc := ""
 			if r.RemoteControl {
 				rc = "on"
 			}
-			lines = append(lines, fmt.Sprintf("%-*s  %-11s  %-3s  %-3s  %s", width, r.Name, r.Status, hub, rc, r.RepoPath))
+			lines = append(lines, fmt.Sprintf("%-*s  %-11s  %-3s  %s", width, r.Name, r.Status, rc, r.RepoPath))
 		}
 		text = strings.Join(lines, "\n")
 	}

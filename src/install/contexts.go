@@ -7,16 +7,12 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
-	"time"
 
 	"github.com/martinmayer-tech/claude-code-launcher/src/lifecycle"
 	"github.com/martinmayer-tech/claude-code-launcher/src/terminal"
 )
 
 const launchctl = "/bin/launchctl"
-
-// claudeTimeout bounds the hub probe. A model runs the command, so it takes longer than a window.
-const claudeTimeout = 120 * time.Second
 
 // TerminalWindowProbe runs the probe command in a Terminal window.
 type TerminalWindowProbe struct {
@@ -42,44 +38,6 @@ func (p *TerminalWindowProbe) Probe(ctx context.Context) ProbeResult {
 		return r
 	}
 	return timedOut("a Terminal window", promptFix)
-}
-
-// HubBashProbe runs the probe command through the Bash tool of Claude Code in the hub folder.
-type HubBashProbe struct {
-	Env
-	Runner lifecycle.Runner
-	// HubDir is the hub folder. Claude Code runs there.
-	HubDir string
-	// Claude is the claude binary. It defaults to claude on the PATH.
-	Claude string
-}
-
-// Name returns the doctor check name.
-func (*HubBashProbe) Name() string { return "automation-hub-bash" }
-
-// Probe runs claude -p with one allowed Bash command and reads the result file.
-func (p *HubBashProbe) Probe(ctx context.Context) ProbeResult {
-	out := p.resultPath()
-	defer func() { _ = os.Remove(out) }()
-	claude := p.Claude
-	if claude == "" {
-		claude = "claude"
-	}
-	prompt := fmt.Sprintf("Run this command with the Bash tool and print nothing else: %q probe terminal --out %q", p.Exe, out)
-	runCtx, cancel := context.WithTimeout(ctx, claudeTimeout)
-	defer cancel()
-	output, runErr := p.Runner.Run(runCtx, lifecycle.Cmd{
-		Path: claude, Dir: p.HubDir,
-		Args: []string{"-p", prompt, "--allowedTools", "Bash(" + p.Exe + " probe terminal:*)"},
-	})
-	if r, err := ReadResult(out); err == nil {
-		return r
-	}
-	detail := "claude ran no probe"
-	if runErr != nil {
-		detail = "claude failed: " + output
-	}
-	return ProbeResult{Status: StatusFail, Detail: clip(detail), Fix: "Run claude auth login, then run ccl doctor again"}
 }
 
 // LaunchdProbe runs the probe command in a one-off launchd job.

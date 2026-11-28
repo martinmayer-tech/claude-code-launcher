@@ -16,8 +16,8 @@ var ErrSessionsOpen = errors.New("lifecycle: some sessions did not reopen. Run c
 // upgradeTimeout is the limit for brew upgrade.
 const upgradeTimeout = 10 * time.Minute
 
-// Updater runs an update or a restart: it snapshots every session including
-// the hub, upgrades Claude Code for an update, and restores every session.
+// Updater runs an update or a restart: it snapshots every session,
+// upgrades Claude Code for an update, and restores every session.
 type Updater struct {
 	Job    *Job
 	Runner Runner
@@ -97,7 +97,6 @@ func (u *Updater) Run(ctx context.Context, kind Kind, id string) (Status, error)
 	}
 	u.logf("start %s job %s", kind, id)
 	st.VersionBefore = u.version(ctx)
-	u.Job.IncludeHub = true
 	rep, err := u.Job.Snapshot(ctx)
 	u.logf("snapshot: %d sessions", len(rep.Sessions))
 	if errors.Is(err, ErrJobOpen) || errors.Is(err, ErrLocked) {

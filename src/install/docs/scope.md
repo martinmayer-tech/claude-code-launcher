@@ -4,7 +4,7 @@
 
 - The binary at `~/.local/bin/ccl`, and its signature.
 - `Install` and `Uninstall`, and the empty-folder cleanup.
-- The three Automation probes and the probe result file.
+- The two Automation probes and the probe result file.
 
 ## Out of scope
 
@@ -15,4 +15,4 @@
 
 ## Deferred
 
-- The result of the three probes on a real Mac. The human runs `ccl doctor` after delivery.
+- The result of the two probes on a real Mac. The human runs `ccl doctor` after delivery.

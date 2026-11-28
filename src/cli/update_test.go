@@ -36,7 +36,7 @@ func newUpdateEnv(t *testing.T, names ...string) *updateEnv {
 	e := &updateEnv{dir: filepath.Join(t.TempDir(), "ccl"), launch: &callRunner{}, bootouts: &callRunner{}}
 	var entries []registry.Entry
 	for _, n := range names {
-		entries = append(entries, registry.Entry{Name: n, RepoPath: "/work/" + n, SessionID: "id-" + n, Status: registry.StatusRunning, Hub: n == "hub"})
+		entries = append(entries, registry.Entry{Name: n, RepoPath: "/work/" + n, SessionID: "id-" + n, Status: registry.StatusRunning})
 	}
 	opener := fakeJobOpener{opens: map[string]int{}, fail: map[string]error{}}
 	savedL, savedU, savedR := newLauncher, newUpdater, bootoutRunner
@@ -106,7 +106,7 @@ func TestReq004HelpOmitsTheHiddenCommand(t *testing.T) {
 }
 
 func TestReq004JobRunRunsTheUpdaterAndBootsOut(t *testing.T) {
-	e := newUpdateEnv(t, "api", "hub")
+	e := newUpdateEnv(t, "api", "web")
 	id := "0123456789abcdef"
 	out, errOut, code := run("job-run", "restart", id)
 	if code != 0 {

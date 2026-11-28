@@ -1,6 +1,6 @@
-// Package install copies and signs the ccl binary at a fixed path, sets up
-// the hub folder and the launch agent, removes them again, and probes the
-// Terminal Automation grant from three contexts.
+// Package install copies and signs the ccl binary at a fixed path, removes
+// the files of an old hub install, and probes the Terminal Automation grant
+// from two contexts.
 package install
 
 import (
@@ -13,7 +13,6 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/martinmayer-tech/claude-code-launcher/src/hub"
 	"github.com/martinmayer-tech/claude-code-launcher/src/lifecycle"
 )
 
@@ -35,14 +34,7 @@ var identityRule = regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9 ._()@:-]{0,127}$`)
 // BinaryPath returns the fixed path of the installed binary under home.
 func BinaryPath(home string) string { return filepath.Join(home, ".local", "bin", "ccl") }
 
-// AgentManager installs and removes the hub supervisor agent. *hub.Agent fits it.
-type AgentManager interface {
-	Install(ctx context.Context) error
-	Remove(ctx context.Context) error
-	PlistPath() string
-}
-
-// Installer places the binary, the hub folder, and the launch agent.
+// Installer places the binary and removes the files of an old hub install.
 type Installer struct {
 	// Home is the user's home folder.
 	Home string
@@ -52,20 +44,17 @@ type Installer struct {
 	Exe string
 	// SignID is the codesign identity. An empty value signs ad hoc.
 	SignID string
+	// UID is the user id for the gui/{uid} launchd domain.
+	UID    int
 	Runner lifecycle.Runner
-	Agent  AgentManager
 	// JobOpen reports an open update or restart job.
 	JobOpen func() (bool, error)
-	// HubInstall writes the hub folder. It defaults to hub.Install.
-	HubInstall func(dir string) error
 }
 
 // Result lists what Install placed.
 type Result struct {
 	Binary   string `json:"binary"`
 	Identity string `json:"identity"`
-	HubDir   string `json:"hubDir"`
-	Agent    string `json:"agent"`
 }
 
 func (i *Installer) identity() (string, error) {
@@ -90,7 +79,7 @@ func (i *Installer) refuseOpenJob() error {
 }
 
 // Install checks the identity and the job state, copies and signs the binary,
-// writes the hub folder, and loads the supervisor agent. It runs twice safely.
+// and removes the files of an old hub install. It runs twice safely.
 func (i *Installer) Install(ctx context.Context) (Result, error) {
 	id, err := i.identity()
 	if err != nil {
@@ -110,18 +99,10 @@ func (i *Installer) Install(ctx context.Context) (Result, error) {
 		_ = os.Remove(bin)
 		return Result{}, fmt.Errorf("install: codesign failed: %w: %s", err, strings.TrimSpace(out))
 	}
-	hubDir := filepath.Join(i.DataDir, "hub")
-	hubInstall := i.HubInstall
-	if hubInstall == nil {
-		hubInstall = hub.Install
-	}
-	if err := hubInstall(hubDir); err != nil {
+	if _, err := i.removeLegacy(ctx); err != nil {
 		return Result{}, err
 	}
-	if err := i.Agent.Install(ctx); err != nil {
-		return Result{}, err
-	}
-	return Result{Binary: bin, Identity: id, HubDir: hubDir, Agent: i.Agent.PlistPath()}, nil
+	return Result{Binary: bin, Identity: id}, nil
 }
 
 // copyBinary copies src to dst through a temp file and a rename, with mode 0755.

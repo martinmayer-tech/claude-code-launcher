@@ -12,7 +12,6 @@ The component adds no tool.
 
 | Component | Use |
 |-----------|-----|
-| hub | `hub.Install` and `hub.Agent`. `hub` never imports `install`. |
 | lifecycle | `Runner`, `Cmd`, and `ExecRunner`. The `JobOpen` call arrives as a function from the `cli` wiring. |
 | terminal | `Terminal`, `Lister`, `OpenRequest`, `ErrPermission`, and `Fake` in tests |
 | cli | The `install`, `uninstall`, `probe`, and doctor code call this component |
@@ -21,6 +20,6 @@ The component adds no tool.
 
 | File | Owner | Use |
 |------|-------|-----|
-| `~/.local/bin/ccl` | install | `Install` writes it and `Uninstall` removes it. The hub agent runs it. |
+| `~/.local/bin/ccl` | install | `Install` writes it and `Uninstall` removes it. |
 | `probe/{id}.json` in the ccl folder | install | A probe writes it and reads it. Each probe deletes its file. |
-| The hub folder and the agent plist | hub | `install` calls the `hub` API. |
+| The old hub plist, hub folder, health file, and supervisor log | none | `Install` and `Uninstall` delete them. |

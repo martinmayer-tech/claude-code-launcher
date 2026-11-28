@@ -158,41 +158,6 @@ func (f failingTerminal) Open(context.Context, terminal.OpenRequest) (terminal.W
 }
 func (f failingTerminal) Close(context.Context, terminal.Window) error { return f.err }
 
-func TestReq004HubBashProbeRunsClaudeInTheHubFolder(t *testing.T) {
-	env, path := envFor(t, nil)
-	run := &fakeRunner{fn: func(lifecycle.Cmd) (string, error) {
-		_ = WriteResult(path, ProbeResult{Status: StatusOK, Detail: "listed"})
-		return "done", nil
-	}}
-	p := &HubBashProbe{Env: env, Runner: run, HubDir: "/data/hub"}
-	got := p.Probe(context.Background())
-	if got.Status != StatusOK {
-		t.Fatalf("got %+v", got)
-	}
-	c := run.calls[0]
-	if c.Path != "claude" || c.Dir != "/data/hub" || c.Args[0] != "-p" || c.Args[2] != "--allowedTools" {
-		t.Fatalf("call %+v", c)
-	}
-	if c.Args[3] != "Bash(/home/x/.local/bin/ccl probe terminal:*)" {
-		t.Fatalf("allowed tools %q", c.Args[3])
-	}
-	if !strings.Contains(c.Args[1], path) {
-		t.Fatalf("prompt %q lacks the path", c.Args[1])
-	}
-	if _, err := os.Stat(path); !errors.Is(err, os.ErrNotExist) {
-		t.Fatalf("probe file remains: %v", err)
-	}
-}
-
-func TestReq004HubBashProbeFailsWithoutAFile(t *testing.T) {
-	env, _ := envFor(t, nil)
-	run := &fakeRunner{fn: func(lifecycle.Cmd) (string, error) { return "Not logged in", errors.New("exit 1") }}
-	got := (&HubBashProbe{Env: env, Runner: run, HubDir: "/data/hub"}).Probe(context.Background())
-	if got.Status != StatusFail || !strings.Contains(got.Detail, "Not logged in") || got.Fix == "" {
-		t.Fatalf("got %+v", got)
-	}
-}
-
 func TestReq004LaunchdProbeLoadsAndUnloadsTheJob(t *testing.T) {
 	env, path := envFor(t, nil)
 	var plist string
@@ -246,7 +211,6 @@ func TestReq004LaunchdProbeReportsFailures(t *testing.T) {
 func TestReq004ProbeNamesAndDefaults(t *testing.T) {
 	names := map[string]Prober{
 		"automation-terminal-window": &TerminalWindowProbe{},
-		"automation-hub-bash":        &HubBashProbe{},
 		"automation-launchd":         &LaunchdProbe{},
 	}
 	for want, p := range names {

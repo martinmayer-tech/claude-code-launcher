@@ -64,7 +64,6 @@ scope:
     - "Changing the Remote Control setting"
     - "Any data store"
   deferred:
-    - "Hub handling waits for step 5, which removes the hub"
     - "Piyo the chick waits for a TUI update key. A waiting-for-input state waits for a registry status."
 
 risk:

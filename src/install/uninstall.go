@@ -14,7 +14,7 @@ type UninstallResult struct {
 	Removed []string `json:"removed"`
 }
 
-// Uninstall unloads the agent, removes the binary and, unless keepData is set,
+// Uninstall removes the old hub job and files, removes the binary and, unless keepData is set,
 // the data folder. It then removes each empty folder that install may have made.
 // It refuses while a job is open.
 func (i *Installer) Uninstall(ctx context.Context, keepData bool) (UninstallResult, error) {
@@ -34,13 +34,11 @@ func (i *Installer) Uninstall(ctx context.Context, keepData bool) (UninstallResu
 		}
 		return err
 	}
-	plist := i.Agent.PlistPath()
-	_, plistErr := os.Stat(plist)
-	if err := i.Agent.Remove(ctx); err != nil {
+	plist := LegacyPlist(i.Home)
+	legacy, err := i.removeLegacy(ctx)
+	res.Removed = append(res.Removed, legacy...)
+	if err != nil {
 		return res, err
-	}
-	if plistErr == nil {
-		res.Removed = append(res.Removed, plist)
 	}
 	bin := BinaryPath(i.Home)
 	if _, err := os.Lstat(bin); err == nil {

@@ -15,6 +15,5 @@
 
 ## Deferred
 
-- Hub handling waits for step 5, which removes the hub.
 - Piyo the chick waits for a TUI key that runs `ccl update`.
 - A waiting-for-input state waits for a registry status that reports it. Sleepy Mochi shows an exited session until then.

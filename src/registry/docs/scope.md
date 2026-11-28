@@ -9,7 +9,6 @@
 
 - Every `ccl` command that opens, lists, or closes a session.
 - The real Terminal window lister.
-- Setting the hub flag from a command.
 
 ## Deferred
 

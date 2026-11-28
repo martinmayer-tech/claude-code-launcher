@@ -54,7 +54,7 @@ func newUpdRig(t *testing.T, entries ...registry.Entry) *updRig {
 }
 
 func three() []registry.Entry {
-	return []registry.Entry{entry("a", registry.StatusRunning, true), entry("b", registry.StatusRunning, false), entry("c", registry.StatusRunning, false)}
+	return []registry.Entry{entry("a", registry.StatusRunning), entry("b", registry.StatusRunning), entry("c", registry.StatusRunning)}
 }
 
 func (u *updRig) status(t *testing.T) Status {
@@ -76,7 +76,7 @@ func (u *updRig) upgradeCalls() []Cmd {
 	return out
 }
 
-func TestReq002SuccessUpgradesAndReopensEverySessionHubLast(t *testing.T) {
+func TestReq002SuccessUpgradesAndReopensEverySession(t *testing.T) {
 	u := newUpdRig(t, three()...)
 	st, err := u.upd.Run(context.Background(), KindUpdate, testID)
 	if err != nil {
@@ -89,8 +89,8 @@ func TestReq002SuccessUpgradesAndReopensEverySessionHubLast(t *testing.T) {
 	if got.State != StatusDone || got.FinishedAt == nil || got.Outcome != OutcomeUpgraded || got.ID != testID || got.Kind != KindUpdate {
 		t.Fatalf("file status = %+v", got)
 	}
-	if strings.Join(u.rec.order, ",") != "b,c,a" {
-		t.Fatalf("reopen order = %v, want b,c,a", u.rec.order)
+	if strings.Join(u.rec.order, ",") != "a,b,c" {
+		t.Fatalf("reopen order = %v, want a,b,c", u.rec.order)
 	}
 	calls := u.upgradeCalls()
 	if len(calls) != 1 || strings.Join(calls[0].Args, " ") != "upgrade --cask claude-code@latest" || strings.Join(calls[0].Env, " ") != "HOMEBREW_NO_AUTO_UPDATE=1" {
