@@ -105,4 +105,4 @@ Complete: P1 (2026-11-28T13:26:42Z)
 Blocked: schema change proposed at src/hub/docs/migrations/proposed-remove-hub-component.md, src/registry/docs/migrations/proposed-remove-hub-field.md, and src/lifecycle/docs/migrations/proposed-remove-hub-state-field.md (2026-11-28T13:26:42Z)
 - Resolved: the human approved all three proposals on 2026-11-28, in the initiative session: "Approved all". The initiative session set each proposal's status to `approved (human, 2026-11-28)` and committed it with this line. Continue P2 with the removals. (2026-11-28T14:13:02Z)
 
-Queue item resume-uses-repo-names: filed as plan/backlog/0000061-resume-uses-repo-names/entry.md. Step 5 did not do the work, which is outside feature 0000053. (2026-11-28T14:13:57Z)
+Queue item resume-uses-repo-names: not filed. Feature 0000035 already wired `resolveRepo` to the project-name lookup in `src/cli/resume.go`, and `src/resume/docs/scope.md` holds no stale line. The agent filed backlog entry 0000061 by mistake and removed it. The id stays spent. (2026-11-28T14:14:13Z)
