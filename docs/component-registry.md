@@ -2,7 +2,7 @@
 
 > Living document. Lists every component and links its purpose doc.
 
-Last updated: 0000051-remove-repo-search
+Last updated: 0000052-session-tui
 
 | Component | Purpose | Manifest | Docs |
 |-----------|---------|----------|------|
@@ -15,3 +15,4 @@ Last updated: 0000051-remove-repo-search
 | hub | Writes the hub folder, opens or resumes the hub session, records it with the hub flag, and supervises it with a launch agent | [component.yml](../src/hub/component.yml) | [purpose](../src/hub/docs/purpose.md) |
 | install | Copies and signs the binary at a fixed path, sets up and removes the hub folder and agent, and probes the Terminal Automation grant | [component.yml](../src/install/component.yml) | [purpose](../src/install/docs/purpose.md) |
 | projects | The trust check against `~/.claude.json`, the project folders under the ccl data folder, and their Remote Control setting | [component.yml](../src/projects/component.yml) | [purpose](../src/projects/docs/purpose.md) |
+| tui | The terminal screen that lists projects and sessions and opens, resumes, and closes them through a backend | [component.yml](../src/tui/component.yml) | [purpose](../src/tui/docs/purpose.md) |

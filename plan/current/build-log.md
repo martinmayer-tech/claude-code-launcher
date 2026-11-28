@@ -94,8 +94,8 @@ Complete: P1 (2026-11-28T13:06:20Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-28T13:06:50Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-11-28T13:15:15Z` |
+| Wall clock | `9` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -114,3 +114,8 @@ Complete: P1 (2026-11-28T13:06:20Z)
 Deviation: `src/cli/gates_test.go` held `TestReq004GoModHasNoRequireLine`. ADR-0000028 allows three direct modules, so the test now allows only those direct requires.
 
 Finding: bubbletea v1.3.10 queries the terminal background at start-up, in every ccl command on a terminal. A terminal that doesn't answer delays the start by up to 5 seconds. Terminal.app answers at once. The quirks file records it.
+
+- Done: U-docs (inline, primary, none, 2026-11-28T13:15:15Z)
+- Tests run: full suite: all packages pass with the race detector (2026-11-28T13:15:15Z)
+
+Complete: P2 (2026-11-28T13:15:15Z)

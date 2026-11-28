@@ -3,7 +3,7 @@
 > Living document. Reflects current system state. Updated after every pipeline run.
 > Do not archive this file. Update it in place.
 
-Last updated: 0000051-remove-repo-search
+Last updated: 0000052-session-tui
 
 ## System Summary
 
@@ -17,6 +17,7 @@ Last updated: 0000051-remove-repo-search
 - The update and restart job that runs in launchd, upgrades Claude Code, and reopens the hub last.
 - The projects component, which adds, lists, and removes the folders that `ccl` opens, and stores the Remote Control setting of each.
 - The hub component, which starts the session that coordinates the others and reopens it when it goes missing.
+- The tui component, which shows the projects and sessions in one terminal screen and opens, resumes, and closes sessions.
 
 ## Components
 
@@ -30,6 +31,7 @@ Last updated: 0000051-remove-repo-search
 | sessions | component-pack | Opens a session in a window, with Remote Control only on request, records it, and closes sessions with a checked timeline | active |
 | lifecycle | component-pack | Owns the job file, lock, and update status file. Closes and reopens the sessions exactly once, and runs the update and restart as a launchd job | active |
 | hub | component-pack | Writes the hub folder, opens or resumes the hub session, records it with the hub flag, and supervises it with a launch agent | active |
+| tui | component-pack | The terminal screen that lists projects and sessions and calls a backend to open, resume, and close them | active |
 | install | component-pack | Copies and signs the binary at a fixed path, sets up and removes the hub folder and agent, and probes the Terminal Automation grant | active |
 
 ## Communication Patterns
@@ -71,6 +73,8 @@ flowchart LR
     H --> S
     H -->|writes| HF[hub folder]
     H -->|reads| US[update.json]
+    C -->|ccl, ccl tui| U[tui]
+    U -->|Backend| C
     C -->|ccl install, uninstall, probe| I[install]
     I -->|Install, Remove| H
     I -->|codesign| CS[codesign]
@@ -105,10 +109,13 @@ flowchart LR
 | `brew` and `claude --version` | Homebrew and Claude Code programs | lifecycle, cli |
 | `codesign` | macOS system program | install |
 | `pmset` and `defaults` | macOS system programs, read only | cli |
+| `bubbletea`, `lipgloss`, and `bubbles` | Go modules, linked into the binary. `THIRD_PARTY_LICENSES.md` lists them and their requirements. | tui |
 
 ## Key Architectural Decisions
 
-- ADR-0000001: Go with the standard library only, so `go.mod` holds no `require` line.
+- ADR-0000001: Go with the standard library only. ADR-0000028 amends it for the three charmbracelet modules of the TUI.
+- ADR-0000027: The `tui` component calls a `Backend` interface and imports no other component. The `cli` component implements it.
+- ADR-0000028: The build links `bubbletea`, `lipgloss`, and `bubbles`, and `THIRD_PARTY_LICENSES.md` lists every linked module.
 - ADR-0000002: Commands and checks register from `init`, so a step adds a file and edits no shared list.
 - ADR-0000026: The project list is the only source of folders, and `ccl` reads no `~/.ccl/` file.
 - ADR-0000023: The `projects` component owns one folder for each project, and no file holds config for more than one project.

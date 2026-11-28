@@ -57,4 +57,4 @@ Write `ccl` in Go and use only the standard library at runtime. Use `flag` for a
 
 ## Superseded By
 
-- none
+- Amended by ADR-0000028 for `bubbletea`, `lipgloss`, and `bubbles`. This ADR stays in force for every other use.

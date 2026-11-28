@@ -1,6 +1,6 @@
 # Test coverage: cli
 
-Statement coverage of the package is 90.0%. The gate fails below 80%.
+Statement coverage of the package is 87.9%. The gate fails below 80%.
 
 | Requirement | Tests |
 |-------------|-------|
@@ -17,6 +17,8 @@ Statement coverage of the package is 90.0%. The gate fails below 80%.
 | `ccl resume {project}` | `TestReq001Resume*` and `TestReq002Resume*` in `resume_test.go` |
 | `ccl open {project}` | `TestReq001Open*` and `TestReq002Open*` in `open_test.go` |
 | No shipped code names the `.ccl` folder | `TestReq003NoShippedCodeNamesTheCclFolder` in `ccl_folder_guard_test.go` |
+| `ccl tui`, the no-argument start, and the backend | `TestReq001*`, `TestReq002*`, `TestReq003*`, `TestReq004*`, and `TestReq005*` in `tui_test.go` |
+| Licence file | `TestReq007*` in `licence_test.go` |
 | `ccl list` | `TestReq001List*` in `list_test.go` |
 | `ccl close` | `TestReq002Close*` and `TestReq003Close*` in `close_test.go` |
 | `ccl snapshot` | `TestReq002Snapshot*` in `snapshot_test.go` |

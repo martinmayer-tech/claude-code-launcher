@@ -1,6 +1,6 @@
 # Test coverage: tui
 
-The gate fails below 80% statement coverage.
+Statement coverage of the package is 91.7%. The gate fails below 80%.
 
 | Requirement | Tests |
 |-------------|-------|
@@ -8,4 +8,6 @@ The gate fails below 80% statement coverage.
 | REQ-002 | `TestReq002*` in `model_test.go` |
 | REQ-003 | `TestReq003*` in `model_test.go` |
 | REQ-004 | `TestReq004*` in `model_test.go` |
+| REQ-005 | `TestReq005*` in `src/cli/tui_test.go` |
 | REQ-006 | `TestReq006*` in `model_test.go` |
+| REQ-007 | `TestReq007*` in `src/cli/licence_test.go` |

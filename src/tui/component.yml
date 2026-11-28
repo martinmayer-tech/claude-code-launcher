@@ -73,11 +73,12 @@ risk:
 
 quality:
   testCoverage:
-    unit: 80
+    unit: 91
     integration: 0
     e2e: 0
   techDebt: []
   quirks:
+    - "Bubble Tea queries the terminal background at start-up. A silent terminal delays the start by up to 5 seconds. See docs/quirks.md."
     - "Component schema has no library input type, so the manifest uses http. See docs/quirks.md."
 
 pipeline:
@@ -87,9 +88,9 @@ pipeline:
 
 metadata:
   createdAt: "2026-11-28T13:06:00Z"
-  updatedAt: "2026-11-28T13:06:00Z"
+  updatedAt: "2026-11-28T13:15:00Z"
   createdBy: "agent"
   lastModifiedBy: "agent"
-  skill: "ravintio-plan"
+  skill: "ravintio-implement"
   tool: "claude-code"
   model: "claude-sonnet-5-5"

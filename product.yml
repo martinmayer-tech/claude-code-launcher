@@ -22,3 +22,5 @@ components:
     path: "src/hub/component.yml"
   - id: "install"
     path: "src/install/component.yml"
+  - id: "tui"
+    path: "src/tui/component.yml"
