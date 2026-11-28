@@ -125,11 +125,30 @@ Complete: P2 (2026-11-28T13:31:33Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-28T13:31:33Z` |
-| End | `pending` |
-| Wall clock | `pending` |
+| End | `2026-11-28T13:35:23Z` |
+| Wall clock | `4` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
-| Agents spawned | `0` |
+| Agents spawned | `1` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | The agent runs each check inline. |
+
+- Done: docs edit pass (subagent, primary, none, 2026-11-28T13:35:23Z). Cycles: 1. Two edits. prose-check exit 0.
+- Self-correction: lint flagged three ineffectual assignments in `src/tui/characters_test.go`. The agent fixed them.
+
+Complete: P3 (2026-11-28T13:35:23Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-28T13:35:23Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | Initiative step. The merge queue sets the version. |
