@@ -56,3 +56,15 @@ Decisions: Decision applied (initiative chart): The TUI needs live status
 Decisions: Decision applied (initiative chart): Distribution notices
 
 Queue: no items name step 4.
+
+Scope Lock (happy path): The human runs `ccl`, picks a project, opens a session, and sees it running. [source: draft-accepted (initiative)]
+
+Scope Lock (first-run path): With no project or session, both lists show an empty-state line that names `ccl project add`. [source: draft-accepted (initiative)]
+
+Scope Lock (error path): A failed backend call shows in the status line and the program stays open. [source: draft-accepted (initiative)]
+
+Scope Lock (cross-session continuity): The TUI holds no state, so quitting leaves sessions running and a new TUI reads the registry again. [source: draft-accepted (initiative)]
+
+Scope Lock complete. All four scenario paths captured.
+
+Design confirmed: draft-accepted (initiative) (2026-11-28T13:05:00Z)
