@@ -8,7 +8,7 @@ version: "0.1.0"
 
 **Skill:** [plan](../../../ravintio-zero/skills/ravintio-plan/SKILL.md)
 **Feature:** 0000052-session-tui
-**Source:** none (acceptance criterion 4)
+**Source:** US-007
 **Priority:** must-have
 
 ## User Story

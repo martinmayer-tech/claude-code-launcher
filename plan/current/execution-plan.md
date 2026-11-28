@@ -106,7 +106,7 @@ flowchart LR
 | U-tui | none | `src/tui/*.go`, `go.mod`, `go.sum` | 1 | Adds the modules that later units import | `go.mod` |
 | U-cli | U-tui | `src/cli/tui.go`, `src/cli/cli.go`, `src/cli/tui_test.go`, `src/cli/cli_test.go` | 2 | Calls the `tui` API | none |
 | U-licence | U-cli | `THIRD_PARTY_LICENSES.md`, `src/cli/licence_test.go` | 3 | Needs the final linked module list | none |
-| U-docs | U-tui, U-cli, U-licence | `src/*/docs/*`, `src/*/component.yml`, `docs/*`, `product.yml` | 3 | Describes the finished code | none |
+| U-docs | U-tui, U-cli, U-licence | `src/*/docs/*`, `src/*/component.yml`, `docs/*`, `product.yml` | 4 | Describes the finished code | none |
 
 ## Assumptions
 

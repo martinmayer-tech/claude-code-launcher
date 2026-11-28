@@ -26,8 +26,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-28T13:02:26Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-11-28T13:06:14Z` |
+| Wall clock | `4` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -68,3 +68,21 @@ Scope Lock (cross-session continuity): The TUI holds no state, so quitting leave
 Scope Lock complete. All four scenario paths captured.
 
 Design confirmed: draft-accepted (initiative) (2026-11-28T13:05:00Z)
+
+Deviation: P1 added US-007 (licence file) to the brief and the design, because acceptance criterion 4 had no story. No requirement changed in scope.
+
+Complete: P0 (2026-11-28T13:06:14Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-28T13:06:14Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | The agent wrote the artifacts inline. Autonomous run, so no gate stop. |

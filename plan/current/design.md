@@ -14,6 +14,7 @@
   - US-004: As a launcher user, I snapshot and restore sessions from the screen, so that I survive a restart.
   - US-005: As a launcher user, I see each project's Remote Control setting, so that I know how a session starts.
   - US-006: As a launcher user, I run `ccl` or `ccl tui` to open the screen, so that I need no new habit.
+  - US-007: As a maintainer, I read each linked module and its licence in one file, so that I meet the licence notice terms.
 - Acceptance criteria confirmed: 4
 - Constraints: The TUI owns no data and writes no file. `ccl --help` still prints help. The `--json` flag keeps its meaning.
 - Integrations: none

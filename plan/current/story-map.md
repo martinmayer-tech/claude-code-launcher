@@ -19,7 +19,7 @@ summary: "The backbone of activities and steps, with the requirement that covers
 | Run a session | Resume a past session of a project | US-002 | REQ-002 |
 | Run a session | Close a session | US-003 | REQ-003 |
 | Keep sessions | Snapshot and restore sessions | US-004 | REQ-004 |
-| Ship the build | List each linked module and its licence | none | REQ-007 |
+| Ship the build | List each linked module and its licence | US-007 | REQ-007 |
 | See the state | Change the Remote Control setting | none | gap: out of scope |
 
 ## Gaps

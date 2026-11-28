@@ -24,10 +24,11 @@ The hub runs as an empty Claude Code session in its own Terminal window, and the
 | Snapshot and restore | As a launcher user, I snapshot and restore sessions from the screen, so that I survive a restart. | should-have | 1 |
 | Remote Control column | As a launcher user, I see each project's Remote Control setting, so that I know how a session starts. | should-have | 1 |
 | Start from `ccl` | As a launcher user, I run `ccl` or `ccl tui` to open the screen, so that I need no new habit. | must-have | 1 |
+| Licence file | As a maintainer, I read each linked module and its licence in one file, so that I meet the licence notice terms. | must-have | 1 |
 
 ## Waves
 
-One wave. The feature has six rows that share one component.
+One wave. The feature has seven rows that share one component.
 
 ## Target Architecture
 
