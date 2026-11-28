@@ -62,8 +62,7 @@ scope:
     - "Animated characters, which step 7 of initiative 0000041 adds"
     - "Changing the Remote Control setting"
     - "Any data store"
-  deferred:
-    - "Hub handling waits for step 5, which removes the hub"
+  deferred: []
 
 risk:
   level: "medium"

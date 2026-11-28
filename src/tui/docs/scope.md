@@ -13,4 +13,4 @@
 
 ## Deferred
 
-- Hub handling waits for step 5, which removes the hub.
+- Nothing deferred.

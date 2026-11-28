@@ -37,10 +37,11 @@ Entry:
 | windowId | string | no | `""` | The Terminal window id. |
 | tty | string | no | `""` | Such as `/dev/ttys003`. |
 | status | string | no | `unknown` | One of `running`, `window-lost`, `exited`, `unknown`. |
-| hub | boolean | no | `false` | True for the hub session. |
 | remoteControl | boolean | no | `false` | True when the session started with Remote Control on. A missing field reads as false. |
 | createdAt | string | no | set by `Add` | RFC 3339 UTC. |
 | updatedAt | string | no | set by each change | RFC 3339 UTC. |
+
+The `hub` field no longer exists. A reader ignores a `hub` key in an old file, and the next write drops it. An old entry with `"hub": true` loads as an ordinary session.
 
 **Indexes:**
 - The registry sorts entries by `name` when it lists them.
@@ -60,3 +61,4 @@ Entry:
 |----|---------|------------|--------|------------|
 | M-001 | 1.0.0 | Initial schema (approved by the initiative chart, step 3) | applied | no |
 | M-002 | 1.0.0 | Optional `remoteControl` field | approved (initiative chart) | no |
+| M-003 | 1.0.0 | Remove the `hub` field. See `migrations/proposed-remove-hub-field.md` (approved by the human, 2026-11-28, step 5 of initiative 0000041) | applied | yes |

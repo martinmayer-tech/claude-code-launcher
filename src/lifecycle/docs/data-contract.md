@@ -39,7 +39,8 @@ Session:
 | sessionId | string | no | none | The Claude Code session id. |
 | state | string | no | `pending` | One of `pending`, `closed`, `close-failed`, `reopened`, `reopen-failed`, `skipped`. |
 | detail | string | no | `""` | The error text or the skip reason. |
-| hub | boolean | yes | omitted | True for the hub session. The writer omits it when false. The reopen runs hub sessions last. |
+
+The `hub` field no longer exists. A reader ignores a `hub` key in an old file, and the next write drops it. The reopen runs one pass in list order.
 
 ### update.json
 
@@ -88,3 +89,4 @@ Path: `~/Library/Application Support/ccl/job.lock`. The file has mode `0600`. It
 |----|---------|------------|--------|------------|
 | M-001 | 1.0.0 | Initial schema (approved by the initiative chart, step 8) | applied | no |
 | M-002 | 1.1.0 | New `update.json` and the optional `hub` field in `job.json` (approved by the initiative chart, step 9) | applied | no |
+| M-003 | 1.1.0 | Remove the `hub` field from each session. See `migrations/proposed-remove-hub-state-field.md` (approved by the human, 2026-11-28, step 5 of initiative 0000041) | applied | yes |

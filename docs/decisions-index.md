@@ -21,9 +21,9 @@ Last updated: 0000052-session-tui
 | ADR-0000010 | Name resolution never guesses | 0000008-repo-catalogue | active | Exact name, then unique prefix, else a failure that names the candidates. |
 | ADR-0000011 | A close checks the tty before it types | 0000012-list-close-sessions | active | A matching claude process allows the close. Another program refuses it. |
 | ADR-0000012 | A job file makes the reopen run exactly once | 0000016-snapshot-restore | active | Each phase and state reaches `job.json` first, and `ErrSessionOpen` counts as reopened. |
-| ADR-0000013 | The hub runs under a fixed allowlist | 0000020-hub-session | active | The hub folder allows five subcommands, asks for three, and denies two. Every start rewrites it. |
+| ADR-0000013 | The hub runs under a fixed allowlist | 0000020-hub-session | superseded by ADR-0000029 | The hub folder allows five subcommands, asks for three, and denies two. Every start rewrites it. |
 | ADR-0000014 | A one-shot launchd job runs the update and the restart | 0000018-update-restart | active | The job outlives the hub, closes every session, upgrades, and reopens the hub last. |
-| ADR-0000015 | The supervisor backs off and takes the job lock | 0000022-hub-supervisor | active | `ccl hub ensure` reopens a missing hub, stops after three starts in ten minutes, and skips while a job runs. |
+| ADR-0000015 | The supervisor backs off and takes the job lock | 0000022-hub-supervisor | superseded by ADR-0000029 | `ccl hub ensure` reopens a missing hub, stops after three starts in ten minutes, and skips while a job runs. |
 | ADR-0000016 | Install at a fixed path and sign ad hoc by default | 0000024-install-doctor-guide | active | `ccl install` copies the binary to `~/.local/bin/ccl` and signs it, using `CCL_SIGN_ID` when set. |
 | ADR-0000017 | Probe the Automation grant from three contexts | 0000024-install-doctor-guide | active | A hidden `ccl probe` command runs from a Terminal window, the hub's Bash tool, and a launchd job. |
 | ADR-0000018 | The doctor reports three levels with a fix | 0000024-install-doctor-guide | active | Each check reports `ok`, `warn`, or `fail`, and only a `fail` makes the doctor exit 1. |
@@ -32,7 +32,7 @@ Last updated: 0000052-session-tui
 | ADR-0000021 | Lifecycle exports the status file path | 0000037-hub-reads-update-status | active | `lifecycle.StatusPath` names the update status file. The hub wiring in `cli` calls it. |
 | ADR-0000023 | The projects component owns the project config | 0000049-project-config | active | One folder for each project with a `path` file. No file holds config for more than one project. |
 | ADR-0000024 | The trust check reads claude.json and fails closed | 0000049-project-config | active | Only the folder's own entry with `hasTrustDialogAccepted: true` passes. A missing file, key, or flag fails. |
-| ADR-0000022 | The supervisor stops until the human restarts the hub | 0000039-hub-supervisor-stops | active | After 3 failed starts the supervisor writes `stopped` and opens nothing until `ccl hub start`. |
+| ADR-0000022 | The supervisor stops until the human restarts the hub | 0000039-hub-supervisor-stops | superseded by ADR-0000029 | After 3 failed starts the supervisor writes `stopped` and opens nothing until `ccl hub start`. |
 | ADR-0000023 | Prune launchers by the uuid in the window title | 0000054-launcher-cleanup | active | `ccl list` and `ccl close` remove launchers of ended sessions and keep the launchers of live windows. |
 | ADR-0000025 | Remote Control defaults to off and follows the project setting | 0000050-remote-control-setting | active | Only the text `on` in a project's `remote-control` file turns it on. Open, resume, and restore read the setting at launch. |
 | ADR-0000027 | The TUI talks to a backend interface | 0000052-session-tui | active | The `tui` component calls a `Backend` that the `cli` component implements, so `tui` imports no other component. |

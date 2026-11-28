@@ -14,9 +14,8 @@ Last updated: 0000052-session-tui
 - The resume component, the repo catalogue, and the session opener.
 - The session list and the checked close.
 - The snapshot job that closes every session and reopens each one once.
-- The update and restart job that runs in launchd, upgrades Claude Code, and reopens the hub last.
+- The update and restart job that runs in launchd, upgrades Claude Code, and reopens every session.
 - The projects component, which adds, lists, and removes the folders that `ccl` opens, and stores the Remote Control setting of each.
-- The hub component, which starts the session that coordinates the others and reopens it when it goes missing.
 - The tui component, which shows the projects and sessions in one terminal screen and opens, resumes, and closes sessions.
 
 ## Components
@@ -30,9 +29,8 @@ Last updated: 0000052-session-tui
 | resume | component-pack | Reads transcripts, lists past sessions, and reopens one | active |
 | sessions | component-pack | Opens a session in a window, with Remote Control only on request, records it, and closes sessions with a checked timeline | active |
 | lifecycle | component-pack | Owns the job file, lock, and update status file. Closes and reopens the sessions exactly once, and runs the update and restart as a launchd job | active |
-| hub | component-pack | Writes the hub folder, opens or resumes the hub session, records it with the hub flag, and supervises it with a launch agent | active |
 | tui | component-pack | The terminal screen that lists projects and sessions and calls a backend to open, resume, and close them | active |
-| install | component-pack | Copies and signs the binary at a fixed path, sets up and removes the hub folder and agent, and probes the Terminal Automation grant | active |
+| install | component-pack | Copies and signs the binary at a fixed path, removes files left by an earlier hub install, and probes the Terminal Automation grant | active |
 
 ## Communication Patterns
 
@@ -65,18 +63,10 @@ flowchart LR
     LD -->|runs ccl job-run| C
     B -->|upgrade| BR[brew]
     N -->|ps, SIGTERM| O[processes on the tty]
-    C -->|ccl hub start, ensure, agent| H[hub]
-    H -->|TakeLock, JobOpen| B
-    H -->|writes| HH[hub-health.json]
-    H -->|bootstrap| LD
-    H --> T
-    H --> S
-    H -->|writes| HF[hub folder]
-    H -->|reads| US[update.json]
     C -->|ccl, ccl tui| U[tui]
     U -->|Backend| C
     C -->|ccl install, uninstall, probe| I[install]
-    I -->|Install, Remove| H
+    I -->|bootout, delete| OLD[old hub files]
     I -->|codesign| CS[codesign]
     I -->|writes| BIN[~/.local/bin/ccl]
     I -->|writes| PF[probe files]
@@ -92,10 +82,7 @@ flowchart LR
 | `~/Library/Application Support/ccl/job.json`, `job.lock`, and `update.json` | lifecycle | none |
 | `~/Library/Application Support/ccl/jobs/` and `logs/` | lifecycle | none |
 | Launcher script files | terminal | none |
-| Hub folder files in `~/Library/Application Support/ccl/hub` | hub | none |
-| `~/Library/Application Support/ccl/hub-health.json` | hub | none |
-| `~/Library/LaunchAgents/com.ccl.hub-supervisor.plist` | hub | none |
-| `~/.local/bin/ccl` | install | none. The hub agent runs it. |
+| `~/.local/bin/ccl` | install | none |
 | `~/Library/Application Support/ccl/probe/` | install | none |
 | `~/.claude/projects/` transcripts | Claude Code (external) | resume reads only |
 
@@ -129,9 +116,9 @@ flowchart LR
 - ADR-0000008: A resume that exits within 10 seconds retries once with `--settings`, then fails.
 - ADR-0000011: A close checks the tty for the session before it types, then runs `/exit`, `SIGTERM`, and the window close on an injected clock.
 - ADR-0000012: The `lifecycle` job writes each phase and session state before the next action, and treats `ErrSessionOpen` as a reopen that already happened.
-- ADR-0000013: The hub rewrites its folder on every start, and the folder allows five subcommands, asks for three, and denies two.
-- ADR-0000014: `ccl update` and `ccl restart` start a one-shot launchd job that outlives the hub, upgrades Claude Code, and reopens the hub last.
-- ADR-0000015: A launch agent runs `ccl hub ensure` at load and each minute. It takes the job lock, and it stops after three starts in ten minutes.
+- ADR-0000013 (superseded by ADR-0000029): The hub rewrites its folder on every start, and the folder allows five subcommands, asks for three, and denies two.
+- ADR-0000014: `ccl update` and `ccl restart` start a one-shot launchd job that outlives the session, upgrades Claude Code, and reopens every session.
+- ADR-0000015 (superseded by ADR-0000029): A launch agent runs `ccl hub ensure` at load and each minute. It takes the job lock, and it stops after three starts in ten minutes.
 - ADR-0000016: `ccl install` copies the binary to `~/.local/bin/ccl` and signs it ad hoc, or with the identity in `CCL_SIGN_ID`.
-- ADR-0000017: Three probes test the Automation grant, from a Terminal window, the hub's Bash tool, and a launchd job. Each runs `ccl probe terminal`.
+- ADR-0000017: Two probes test the Automation grant, from a Terminal window and a launchd job. Each runs `ccl probe terminal`.
 - ADR-0000018: Each doctor check reports `ok`, `warn`, or `fail` with a fix, and only a `fail` exits 1.
