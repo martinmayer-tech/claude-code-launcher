@@ -170,3 +170,4 @@ Complete: P4 (pending CI)
 | Cheaper tier agent calls | `0` |
 | Self-corrections | `1` |
 | Phases skipped | none |
+CI duration: 75s (run 46150434602, 2026-11-28T13:37:53Z)
