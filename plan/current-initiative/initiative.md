@@ -74,6 +74,7 @@ status: "active"
 | 3 | `ccl repos` has no source left | Remove the command. `ccl project list` replaces it. | none |
 | 3 | `ccl open` and `ccl resume` get a name that no project has | Fail and name `ccl project add` | none |
 | 3 | An old `~/.ccl/repos.json` exists | `ccl doctor` reports it as unused. Nothing deletes it. | none |
+| 3 | Destructive schema change: `src/repos/docs/migrations/proposed-remove-repo-config.md` removes the `repos` component and its data contract | The human approved it on 2026-11-28. Set the proposal status to `approved (human, 2026-11-28)`, log a `Resolved:` line, and carry on. | none |
 | 4 | Where the TUI code lives | A new `tui` component. It calls the same packages as the commands and owns no data. | none |
 | 4 | How the TUI starts | `ccl` with no arguments, or `ccl tui`. `ccl --help` still prints help. | none |
 | 4 | The TUI needs live status | Refresh the session list on a timer of 2 seconds | none |
