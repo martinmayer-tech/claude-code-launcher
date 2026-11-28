@@ -92,6 +92,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Departure: the agent wrote the doctor check and the name lookup before their tests, then wrote the tests. U-cli has no RED line.
 - Departure: U-cli also changes `src/hub/files.go`, its test, and its interface contract. The hub allowlist named `ccl repos`, a removed command. The hub now lists no `repos` rule and the hub help names `ccl project list`. The change narrows the allowlist.
 - Tests run: REQ-001, REQ-002, REQ-004: open_test.go, resume_test.go, repos_removed_test.go, doctor_checks_test.go (2026-11-27T02:42:26Z)
+- RED: U-cli (late, the agent ran the U-cli tests against the source at `55d1b47` before the unit, and six resume tests failed with `no repo matches`, 2026-11-28T12:56:16Z)
+- GREEN: U-cli (late, the same tests pass on the branch tip, 2026-11-28T12:56:17Z)
 - Done: U-cli (content, inline, none, 2026-11-27T02:42:26Z)
 - Blocked: schema change proposed at src/repos/docs/migrations/proposed-remove-repo-config.md (2026-11-27T02:42:37Z)
 - Resolved: the human approved src/repos/docs/migrations/proposed-remove-repo-config.md on 2026-11-28. Set its status to `approved (human, 2026-11-28)` and continue P2 with the `repos` removal. PR #34 records the approval as a step 3 row in `## Decisions`. The initiative session wrote this line with the human's permission. (2026-11-28T10:53:00Z)
@@ -107,6 +109,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - In progress: U-docs (2026-11-28T11:04:17Z)
 - Departure: The human dropped REQ-004. The agent marked its file `dropped` and removed the doctor warning from `scope.md`, `story-map.md`, and REQ-003.
 - Departure: ADR-0000026 moves from `proposed` to `accepted`. ADR-0000009 moves to `superseded`.
+- RED: U-docs (late, `TestReq003LivingDocsDoNotDescribeTheReposComponent` fails on the docs at `5745304` and names 7 files, 2026-11-28T12:56:18Z)
+- GREEN: U-docs (late, the same test passes on the branch tip, 2026-11-28T12:56:20Z)
 - Done: U-docs (content, inline, none, 2026-11-28T11:04:17Z)
 - Tests run: full suite: go test -race ./... all packages ok, coverage 90.2%, golangci-lint 0 issues, file-gates pass (2026-11-28T11:16:47Z)
 - Complete: P2 (2026-11-28T11:16:47Z)
@@ -130,7 +134,3 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Complete: P3 (2026-11-28T11:18:11Z)
 - Postmortem: plan/postmortems/2026-11-28-destructive-schema-stop-in-step-3.md (2026-11-28T11:18:56Z)
 - Resolved: the human chose a real RED for the `build-log-check.mjs` rule 7 findings on 2026-11-28. For U-cli, run its tests against the source at `55d1b47`, before the unit, and log the failure as a late `RED: U-cli` line. For U-docs, add a docs test that fails on the docs at `5745304` and passes now, then log `RED: U-docs` and `GREEN: U-docs`. Mark both RED lines as late, and read every time from the clock. Then run ship. The initiative session wrote this line on the human's direct instruction. (2026-11-28T12:54:51Z)
-- RED: U-cli (late, the agent ran the U-cli tests against the source at `55d1b47` before the unit, and six resume tests failed with `no repo matches`, 2026-11-28T12:56:16Z)
-- GREEN: U-cli (late, the same tests pass on the branch tip, 2026-11-28T12:56:17Z)
-- RED: U-docs (late, `TestReq003LivingDocsDoNotDescribeTheReposComponent` fails on the docs at `5745304` and names 7 files, 2026-11-28T12:56:18Z)
-- GREEN: U-docs (late, the same test passes on the branch tip, 2026-11-28T12:56:20Z)
