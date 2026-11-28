@@ -125,11 +125,16 @@ Complete: P2 (2026-11-28T13:15:15Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-28T13:15:33Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-11-28T13:17:10Z` |
+| Wall clock | `4` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
-| Agents spawned | `0` |
+| Agents spawned | `1` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | The agent ran each check inline. |
+
+- Done: docs edit pass (subagent, primary, none, 2026-11-28T13:17:10Z). Cycles: 1. No change worth making. prose-check exit 0.
+- Self-correction: the first frame showed an empty state. The agent added a loading line and a test.
+
+Complete: P3 (2026-11-28T13:17:10Z)
