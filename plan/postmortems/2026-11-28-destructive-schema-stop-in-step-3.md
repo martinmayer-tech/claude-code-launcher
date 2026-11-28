@@ -25,7 +25,7 @@ Step 3 stopped at P2 for the human to approve the removal of the `repos` compone
 | 2026-11-28T10:53:00Z | The human approved the proposal | build log line `Resolved: the human approved` |
 | 2026-11-28T11:02:05Z | The approval landed in the proposal file | commit `d5bf435` |
 
-First missed chance to catch it: none. The chart listed the stop in `plan/current-initiative/initiative.md` line 27, and the stop worked as designed.
+First missed chance to catch it: none. The chart listed the stop in `plan/_archive/0000041-projects-and-tui-initiative-2026-11-28/initiative.md` line 27, and the stop worked as designed.
 
 ## 5 whys
 

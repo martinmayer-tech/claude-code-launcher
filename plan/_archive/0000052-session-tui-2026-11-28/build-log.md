@@ -169,3 +169,5 @@ Complete: P4 (2026-11-28T13:17:29Z)
 | Self-corrections | `1` |
 | Phases skipped | none |
 CI duration: 68s (run 46148917707, 2026-11-28T13:19:27Z)
+
+- Deviation (found at initiative delivery, 2026-11-28): no inline unit has a `RED:` or `GREEN:` line. Each `Done:` line lists the tier second, as `(inline, primary, ...)`, so `build-log-check.mjs` rule 7 skipped the check. No record shows a failing test before each unit. Delivery records the gap and writes no RED line after the fact.

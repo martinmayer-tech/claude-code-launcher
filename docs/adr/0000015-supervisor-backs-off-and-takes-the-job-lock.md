@@ -1,7 +1,7 @@
 ---
 title: "ADR 0000015: The supervisor backs off and takes the job lock"
 summary: "ccl hub ensure reopens a missing hub, stops after three starts in ten minutes, and skips while an update job holds the lock."
-status: "amended"
+status: "superseded"
 component: "hub"
 version: "0.11.0"
 ---
@@ -68,7 +68,7 @@ The `hub` component owns `hub-health.json`. The `hub` component must not write t
 
 ## Superseded By
 
-- none
+- ADR-0000031 - Remove the hub and clean up its install (0000053-remove-hub)
 
 ## Amended By
 

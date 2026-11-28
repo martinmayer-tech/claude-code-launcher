@@ -15,7 +15,7 @@ Add a `remoteControl` boolean to each `sessions.json` entry. A missing field rea
 
 ## Approval
 
-The `## Schema changes` table of `plan/current-initiative/initiative.md` lists row 2: component `registry`, "New `remoteControl` field in each `sessions.json` entry", Kind `additive`. This proposal matches that row on step, component, and field. The human approved the row when they confirmed the chart.
+The `## Schema changes` table of `plan/_archive/0000041-projects-and-tui-initiative-2026-11-28/initiative.md` lists row 2: component `registry`, "New `remoteControl` field in each `sessions.json` entry", Kind `additive`. This proposal matches that row on step, component, and field. The human approved the row when they confirmed the chart.
 
 ## Rollback
 

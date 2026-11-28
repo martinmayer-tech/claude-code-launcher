@@ -165,3 +165,4 @@ Blocked: CI did not start on PR #39. GitHub reports "recent account payments hav
 - Resolved: the human made the repo public on 2026-11-28, so Actions runs without the paid allowance. The initiative session reran the failed jobs. `gates`, `prose`, and `validate-branch` pass on PR #39. Continue to the merge. (2026-11-28T16:32:00Z)
 
 - Ready: PR #39 passes `gates`, `prose`, and `validate-branch`. The merge-guard stops the step from merging. The agent wrote 39 to the step's `ready` file for the merge queue (2026-11-28T16:34:50Z)
+- Archive: the initiative session archived this folder at delivery, because the step merged before its closing push (2026-11-28T16:40:30Z)

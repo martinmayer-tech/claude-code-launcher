@@ -15,7 +15,7 @@ Remove the optional `hub` boolean from each session in `job.json`. Remove the `I
 
 ## Approval
 
-The `## Schema changes` table of `plan/current-initiative/initiative.md` has no row for `lifecycle` in step 5. Discovery found the field. Removing a field is destructive, so Hard Limit 4 applies. The step stops until the human approves.
+The `## Schema changes` table of `plan/_archive/0000041-projects-and-tui-initiative-2026-11-28/initiative.md` has no row for `lifecycle` in step 5. Discovery found the field. Removing a field is destructive, so Hard Limit 4 applies. The step stops until the human approves.
 
 ## Rollback
 

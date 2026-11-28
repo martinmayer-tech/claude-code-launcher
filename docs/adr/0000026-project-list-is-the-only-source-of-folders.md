@@ -19,7 +19,7 @@ The `repos` component scans roots from `~/.ccl/repos.json`, or `~/d` by default,
 
 ## Decision
 
-`ccl open` and `ccl resume` accept a project name and nothing else. They look the name up with `projects.Store.Get`. A name with no project fails and names `ccl project add`. The `repos` component, `ccl repos`, and `~/.ccl/repos.json` go. `ccl project list` replaces `ccl repos`. `ccl doctor` reports an old `~/.ccl/repos.json` as unused and nothing deletes it. This supersedes ADR-0000009 and ADR-0000010.
+`ccl open` and `ccl resume` accept a project name and nothing else. They look the name up with `projects.Store.Get`. A name with no project fails and names `ccl project add`. The `repos` component, `ccl repos`, and `~/.ccl/repos.json` go. `ccl project list` replaces `ccl repos`. Nothing reads, reports, or deletes an old `~/.ccl/repos.json`. The human dropped the doctor warning on 2026-11-28. This supersedes ADR-0000009 and ADR-0000010.
 
 ## Alternatives Considered
 
@@ -34,7 +34,7 @@ The `repos` component scans roots from `~/.ccl/repos.json`, or `~/d` by default,
 | Component | Impact |
 |-----------|--------|
 | repos | Removed with its data contract. |
-| cli | Resolves a project name. Drops `ccl repos`. Adds the doctor warning. |
+| cli | Resolves a project name. Drops `ccl repos`. |
 | projects | Unchanged. It owns the project list. |
 
 ## Consequences
