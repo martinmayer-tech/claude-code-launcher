@@ -16,7 +16,7 @@
 
 | ID | Severity | Category | Component | Description | Recommendation | Status |
 |----|----------|----------|-----------|-------------|----------------|--------|
-| S-001 | informational | injection | cli | `src/cli/open.go` and `src/cli/resume.go` take a project name only. `projects.ValidName` rejects `/`, `..`, and a leading `.` before any path join. Tests `TestReq001*` cover each case. | none | mitigated |
+| S-001 | informational | injection | cli | `src/cli/open.go` and `src/cli/resume.go` take a project name only. `projects.ValidName` allows only letters, digits, `.`, `_`, and `-`, and rejects `.` and `..`, before any path join. Tests `TestReq001*` cover each case. | none | mitigated |
 | S-002 | informational | data-exposure | cli | The step removes the only read of `~/.ccl/repos.json` and the `CCL_ROOTS` variable. A guard test fails if any shipped file names `.ccl`. | none | mitigated |
 | S-003 | low | config | hub | The hub allowlist in `src/hub/files.go` no longer lists a `repos` rule. The change narrows the allowlist. | none | mitigated |
 
@@ -31,7 +31,7 @@
 | Threat | Attack Vector | Affected Component | Likelihood | Impact | Existing Mitigation | Gap |
 |--------|--------------|-------------------|------------|--------|--------------------|----|
 | A crafted name escapes the project folder | `ccl open ../x` | cli | low | medium | The name rule runs before the lookup | none |
-| R-1: a script that calls `ccl repos` breaks | A removed command | cli | low | low | The changelog carries `Breaking:` | none |
+| R-1 in design.md: a script that calls `ccl repos` breaks | A removed command | cli | low | low | The changelog carries `Breaking:` | none |
 
 ## Recommendations
 
