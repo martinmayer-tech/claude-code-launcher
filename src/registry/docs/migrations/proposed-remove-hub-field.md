@@ -15,7 +15,7 @@ Remove the `hub` boolean from each `sessions.json` entry. A reader ignores an ol
 
 ## Approval
 
-The `## Schema changes` table of `plan/current-initiative/initiative.md` lists row 5: component `registry`, "Remove the `hub` field from `sessions.json` entries", Kind `destructive`. Hard Limit 4 allows no pre-approval. The step stops until the human approves.
+The `## Schema changes` table of `plan/_archive/0000041-projects-and-tui-initiative-2026-11-28/initiative.md` lists row 5: component `registry`, "Remove the `hub` field from `sessions.json` entries", Kind `destructive`. Hard Limit 4 allows no pre-approval. The step stops until the human approves.
 
 ## Rollback
 

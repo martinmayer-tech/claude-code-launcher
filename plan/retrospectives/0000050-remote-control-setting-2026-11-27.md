@@ -28,7 +28,7 @@ Step 2 shipped the per-project Remote Control setting in about 8 minutes, with g
 ## Keep
 
 - The grep for each caller of a changed request type, before the design closes.
-- The chart-time schema approval rows (`plan/current-initiative/initiative.md`).
+- The chart-time schema approval rows (`plan/_archive/0000041-projects-and-tui-initiative-2026-11-28/initiative.md`).
 
 ## Change
 

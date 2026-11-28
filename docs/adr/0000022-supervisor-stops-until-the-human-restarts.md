@@ -1,7 +1,7 @@
 ---
 title: "ADR 0000022: The supervisor stops until the human restarts the hub"
 summary: "After 3 failed starts the supervisor writes a stopped state that only ccl hub start clears."
-status: "accepted"
+status: "superseded"
 component: "hub"
 version: "0.1.0"
 ---
@@ -56,3 +56,7 @@ A failed `Open` closes any new window titled `ccl:hub:...` that `List` shows, th
 ## Supersedes
 
 - None.
+
+## Superseded By
+
+- ADR-0000031 - Remove the hub and clean up its install (0000053-remove-hub)
