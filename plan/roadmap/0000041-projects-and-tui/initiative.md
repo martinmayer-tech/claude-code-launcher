@@ -11,7 +11,7 @@ status: "charted"
 
 **Status:** charted
 
-**Position:** 4
+**Position:** 5
 
 **Speed:** standard
 
@@ -140,7 +140,7 @@ status: "charted"
 | 1 | 0000049-project-config | Project config and ccl project commands | 0000042 | minor | 0.13.0 | merged | projects | |
 | 2 | 0000050-remote-control-setting | Remote Control as a per-project setting | 0000043 | minor | 0.14.0 | merged | projects | 1 |
 | 3 | 0000051-remove-repo-search | Remove repos.json and the root search | 0000046 | minor | 0.15.0 | merged | projects | 2 |
-| 4 | 0000052-session-tui | TUI to control sessions | 0000044 | minor | | pending | tui | 3 |
+| 4 | 0000052-session-tui | TUI to control sessions | 0000044 | minor | 0.16.0 | merged | tui | 3 |
 | 5 | 0000053-remove-hub | Remove the hub | 0000045 | minor | | pending | hub | 4 |
 | 6 | 0000054-launcher-cleanup | Launcher cleanup and doctor auth detail | 0000047 | patch | 0.13.1 | merged | maintenance | |
 | 7 | 0000055-tui-animated-characters | Animated kawaii characters in the TUI | 0000048 | minor | | pending | tui | 4 |
@@ -155,3 +155,4 @@ The merge queue adds one row for each step it merges. See the merge queue sectio
 | 6 | #32 | tag v0.13.1 | 0.13.1 | 2026-11-27T02:21:47Z |
 | 2 | #33 | tag v0.14.0 | 0.14.0 | 2026-11-27T02:33:12Z |
 | 3 | #36 | tag v0.15.0 | 0.15.0 | 2026-11-28T13:01:04Z |
+| 4 | #37 | tag v0.16.0 | 0.16.0 | 2026-11-28T13:21:25Z |

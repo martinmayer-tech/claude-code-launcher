@@ -3,13 +3,13 @@
 > Living document. Index of all ADRs across all features. Updated after every pipeline run.
 > Do not archive this file. Update it in place.
 
-Last updated: 0000051-remove-repo-search
+Last updated: 0000052-session-tui
 
 ## All Architecture Decision Records
 
 | ADR | Title | Feature | Status | Summary |
 |-----|-------|---------|--------|---------|
-| ADR-0000001 | Build ccl in Go with the standard library only | 0000002-scaffold-and-gates | active | No third-party module, so the audit surface stays small. |
+| ADR-0000001 | Build ccl in Go with the standard library only | 0000002-scaffold-and-gates | amended | No third-party module, so the audit surface stays small. ADR-0000028 allows the three TUI modules. |
 | ADR-0000002 | Register commands and checks from init functions | 0000002-scaffold-and-gates | active | A step adds a file and edits no shared list. |
 | ADR-0000003 | The registry component owns sessions.json | 0000006-session-registry | active | One owner and one API for the session file. |
 | ADR-0000004 | Write sessions.json through a temp file under an flock lock | 0000006-session-registry | active | A crash keeps the old file and writers lose no entry. |
@@ -35,6 +35,8 @@ Last updated: 0000051-remove-repo-search
 | ADR-0000022 | The supervisor stops until the human restarts the hub | 0000039-hub-supervisor-stops | active | After 3 failed starts the supervisor writes `stopped` and opens nothing until `ccl hub start`. |
 | ADR-0000023 | Prune launchers by the uuid in the window title | 0000054-launcher-cleanup | active | `ccl list` and `ccl close` remove launchers of ended sessions and keep the launchers of live windows. |
 | ADR-0000025 | Remote Control defaults to off and follows the project setting | 0000050-remote-control-setting | active | Only the text `on` in a project's `remote-control` file turns it on. Open, resume, and restore read the setting at launch. |
+| ADR-0000027 | The TUI talks to a backend interface | 0000052-session-tui | active | The `tui` component calls a `Backend` that the `cli` component implements, so `tui` imports no other component. |
+| ADR-0000028 | Link the three charmbracelet modules for the TUI | 0000052-session-tui | active | Amends ADR-0000001. The build links `bubbletea`, `lipgloss`, and `bubbles`, and the licence file lists every linked module. |
 
 ## Status Definitions
 
