@@ -76,11 +76,29 @@ Complete: P0 (2026-11-28T13:25:34Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-28T13:25:49Z` |
-| End | `pending` |
-| Wall clock | `pending` |
+| End | `2026-11-28T13:27:14Z` |
+| Wall clock | `2` |
 | Model tier | primary |
 | Skills loaded | ravintio-plan |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | The agent writes the artifacts inline. Autonomous run, so no gate stop. |
+
+Schema change approved (initiative chart): src/projects/docs/migrations/proposed-motion-setting.md
+
+Complete: P1 (2026-11-28T13:27:14Z)
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-28T13:27:14Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-implement |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | The agent runs each unit inline in its own context. |
