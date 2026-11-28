@@ -78,8 +78,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-27T02:38:05Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-11-28T11:16:47Z` |
+| Wall clock | `1958` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -108,3 +108,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Departure: The human dropped REQ-004. The agent marked its file `dropped` and removed the doctor warning from `scope.md`, `story-map.md`, and REQ-003.
 - Departure: ADR-0000026 moves from `proposed` to `accepted`. ADR-0000009 moves to `superseded`.
 - Done: U-docs (content, inline, none, 2026-11-28T11:04:17Z)
+- Tests run: full suite: go test -race ./... all packages ok, coverage 90.2%, golangci-lint 0 issues, file-gates pass (2026-11-28T11:16:47Z)
+- Complete: P2 (2026-11-28T11:16:47Z)
