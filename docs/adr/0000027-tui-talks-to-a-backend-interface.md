@@ -1,7 +1,7 @@
 ---
 title: "ADR 0000027: The TUI talks to a backend interface"
 summary: "The tui component calls a Backend interface that the cli component implements, so tui imports no other component."
-status: "proposed"
+status: "accepted"
 component: "tui"
 version: "0.1.0"
 ---

@@ -1,7 +1,7 @@
 ---
 title: "ADR 0000028: Link the three charmbracelet modules for the TUI"
 summary: "The TUI links bubbletea, lipgloss, and bubbles. This amends ADR-0000001 for those modules and their dependencies."
-status: "proposed"
+status: "accepted"
 component: "cli"
 version: "0.1.0"
 ---

@@ -84,7 +84,7 @@ quality:
 pipeline:
   templateVersion: "1.0.0"
   featureMode: "greenfield"
-  domainKnowledgePath: "plan/current"
+  domainKnowledgePath: "plan/_archive/0000052-session-tui-2026-11-28"
 
 metadata:
   createdAt: "2026-11-28T13:06:00Z"
