@@ -26,8 +26,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-28T13:24:17Z` |
-| End | `pending` |
-| Wall clock | `pending` |
+| End | `2026-11-28T13:25:34Z` |
+| Wall clock | `2` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -54,3 +54,19 @@ Decision applied (initiative chart): The timer cost
 Decision applied (initiative chart): The motion setting
 
 Queue: one item exists (`resume-uses-repo-names`) and it names no step 7.
+
+Scope Lock (happy path): The human runs `ccl`, sees a smiling Mochi beside each running session, and watches Neko trot while a project opens. [source: draft-accepted (initiative)]
+
+Scope Lock (first-run path): With no project or session, no character shows and the model schedules no animation tick. [source: draft-accepted (initiative)]
+
+Scope Lock (error path): A lost session shows a dizzy Mochi. A failed action clears its character. [source: draft-accepted (initiative)]
+
+Scope Lock (cross-session continuity): The TUI keeps no animation state, so a new TUI starts every character at its first frame. The `motion` file is the only stored value. [source: draft-accepted (initiative)]
+
+Scope Lock complete. All four scenario paths captured.
+
+Deviation from the entry: Piyo and the waiting-for-input state have no data source or TUI action, so the design defers both. Sleepy Mochi shows an exited session.
+
+Design confirmed: draft-accepted (initiative) (2026-11-28T13:25:34Z)
+
+Complete: P0 (2026-11-28T13:25:34Z)
