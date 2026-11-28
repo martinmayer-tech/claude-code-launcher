@@ -20,7 +20,7 @@ The hub lets the phone app launch sessions through Remote Control. The human tre
 |---------|-------------|----------|------|
 | Remove the hub code | As a launcher user, I no longer see a hub command or hub session, so that no empty window opens. | must-have | 1 |
 | Clean up an old install | As a launcher user, I run `ccl install` or `ccl uninstall` and the old supervisor job and hub files go, so that nothing reopens a hub. | must-have | 1 |
-| Drop the hub flag | As a launcher user, I see sessions with no hub column, and `close --all`, `snapshot`, and `update` treat every session alike, so that no session gets special handling. | must-have | 1 |
+| Drop the hub flag | As a launcher user, I see sessions with no hub column. `close --all`, `snapshot`, and `update` treat every session alike, so that no session gets special handling. | must-have | 1 |
 | Drop the hub checks | As a launcher user, I run `ccl doctor` and it checks nothing about the hub, so that it reports no failure for a removed part. | must-have | 1 |
 
 ## Waves
@@ -106,7 +106,7 @@ One wave. The four rows share one removal.
 
 ## Scenario Paths
 
-**Happy path:** The human runs `ccl install` on a Mac with the old hub. launchd holds no hub job afterwards and the data folder holds no hub files.
+**Happy path:** The human runs `ccl install` on a Mac with the old hub. launchd holds no hub job afterwards. The data folder holds no hub files.
 
 > The install deletes the legacy parts.
 
@@ -116,7 +116,7 @@ One wave. The four rows share one removal.
 
 **Error / sad path:** A removal fails. `ccl install` reports the exact error and exits non-zero.
 
-> Only a missing path is ignored.
+> A missing path raises no error.
 
 **Cross-session continuity:** An old `sessions.json` holds a hub entry. The entry loads as an ordinary session.
 

@@ -10,7 +10,7 @@
 - User stories:
   - US-001: As a launcher user, I no longer see a hub command or hub session, so that no empty window opens.
   - US-002: As a launcher user, I run `ccl install` or `ccl uninstall` and the old supervisor job and hub files go, so that nothing reopens a hub.
-  - US-003: As a launcher user, I see sessions with no hub column, and `close --all`, `snapshot`, and `update` treat every session alike, so that no session gets special handling.
+  - US-003: As a launcher user, I see sessions with no hub column. `close --all`, `snapshot`, and `update` treat every session alike, so that no session gets special handling.
   - US-004: As a launcher user, I run `ccl doctor` and it checks nothing about the hub, so that it reports no failure for a removed part.
 - Acceptance criteria confirmed: 4
 - Constraints: Nobody else uses `ccl`, so the step adds no alias. The changelog carries a `Breaking:` line. Each destructive schema change waits for human approval.

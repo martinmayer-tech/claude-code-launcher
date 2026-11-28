@@ -55,7 +55,7 @@ Decision applied (initiative chart): `ccl doctor` has hub checks
 
 Queue item resume-uses-repo-names: not written. Step 3 already did the work. `resolveRepo` in `src/cli/resume.go` calls `projectByName`, and `src/cli/resume_test.go` covers a short name, an ambiguous name, and an unknown name. Step 5 corrects the stale line in `src/resume/docs/scope.md` instead.
 
-Scope Lock (happy path): After `ccl install` on a Mac with the old hub, launchd holds no `com.ccl.hub-supervisor` job and the data folder holds no hub files. [source: draft-accepted (initiative)]
+Scope Lock (happy path): After `ccl install` on a Mac with the old hub, launchd holds no hub job. The data folder holds no hub files. [source: draft-accepted (initiative)]
 
 Scope Lock (first-run path): On a Mac that never ran the hub, `ccl install` finds nothing to remove and succeeds. [source: draft-accepted (initiative)]
 
