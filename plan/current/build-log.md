@@ -130,3 +130,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Complete: P3 (2026-11-28T11:18:11Z)
 - Postmortem: plan/postmortems/2026-11-28-destructive-schema-stop-in-step-3.md (2026-11-28T11:18:56Z)
 - Resolved: the human chose a real RED for the `build-log-check.mjs` rule 7 findings on 2026-11-28. For U-cli, run its tests against the source at `55d1b47`, before the unit, and log the failure as a late `RED: U-cli` line. For U-docs, add a docs test that fails on the docs at `5745304` and passes now, then log `RED: U-docs` and `GREEN: U-docs`. Mark both RED lines as late, and read every time from the clock. Then run ship. The initiative session wrote this line on the human's direct instruction. (2026-11-28T12:54:51Z)
+- RED: U-cli (late, the agent ran the U-cli tests against the source at `55d1b47` before the unit, and six resume tests failed with `no repo matches`, 2026-11-28T12:56:16Z)
+- GREEN: U-cli (late, the same tests pass on the branch tip, 2026-11-28T12:56:17Z)
+- RED: U-docs (late, `TestReq003LivingDocsDoNotDescribeTheReposComponent` fails on the docs at `5745304` and names 7 files, 2026-11-28T12:56:18Z)
+- GREEN: U-docs (late, the same test passes on the branch tip, 2026-11-28T12:56:20Z)
