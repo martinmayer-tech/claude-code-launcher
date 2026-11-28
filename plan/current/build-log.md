@@ -1,0 +1,58 @@
+---
+title: "Build Log - 0000052-session-tui"
+summary: "Working record of the pipeline run, maintained by the orchestrator."
+---
+# Build Log - 0000052-session-tui
+
+> Created at discovery (P0). Appended by the orchestrator at each phase boundary. Survives session changes.
+
+## Header
+
+| Field | Value |
+|-------|-------|
+| Feature ID | `0000052-session-tui` |
+| Pipeline start | `2026-11-28T13:02:26Z` |
+| Tool | `claude-code` |
+| Primary model | `claude-sonnet-5-5` |
+| Cheaper model | `claude-haiku-5-5` |
+| Run speed | `standard` |
+
+---
+
+## Phase Log
+
+### P0: Discovery
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-28T13:02:26Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | Initiative 0000041 step 4. Run mode autonomous (initiative). |
+
+Run mode: autonomous (2026-11-28T13:03:00Z)
+
+Adoption mode: standard-iterative (signal: source in `src/` beside an archive in `plan/_archive/`)
+
+Version: last known 0.15.0, step bump minor (planned 0.16.0). The merge queue sets the released version.
+
+Decisions: Decision applied (initiative chart): The P0 baseline would run the pack suite, which CI doesn't run
+
+Decisions: Decision applied (initiative chart): Two steps conflict on the same file
+
+Decisions: Decision applied (initiative chart): A step breaks a command that someone may use
+
+Decisions: Decision applied (initiative chart): Where the TUI code lives
+
+Decisions: Decision applied (initiative chart): How the TUI starts
+
+Decisions: Decision applied (initiative chart): The TUI needs live status
+
+Decisions: Decision applied (initiative chart): Distribution notices
+
+Queue: no items name step 4.
