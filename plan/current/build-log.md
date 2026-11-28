@@ -128,3 +128,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Departure: the docs edit pass ran inline, because the doc edits are one-line changes. `prose-check.mjs` exits 0 on the 11 changed docs.
 - Tests run: clean clone: go test ./... all packages ok, coverage 90.2% (2026-11-28T11:18:11Z)
 - Complete: P3 (2026-11-28T11:18:11Z)
+- Postmortem: plan/postmortems/2026-11-28-destructive-schema-stop-in-step-3.md (2026-11-28T11:18:56Z)
