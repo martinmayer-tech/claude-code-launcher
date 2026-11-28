@@ -3,7 +3,7 @@
 > Living document. Reflects current system state. Updated after every pipeline run.
 > Do not archive this file. Update it in place.
 
-Last updated: 0000052-session-tui
+Last updated: 0000055-tui-animated-characters
 
 ## System Summary
 
@@ -15,9 +15,9 @@ Last updated: 0000052-session-tui
 - The session list and the checked close.
 - The snapshot job that closes every session and reopens each one once.
 - The update and restart job that runs in launchd, upgrades Claude Code, and reopens the hub last.
-- The projects component, which adds, lists, and removes the folders that `ccl` opens, and stores the Remote Control setting of each.
+- The projects component, which adds, lists, and removes the folders that `ccl` opens, and stores the Remote Control setting of each and the motion setting.
 - The hub component, which starts the session that coordinates the others and reopens it when it goes missing.
-- The tui component, which shows the projects and sessions in one terminal screen and opens, resumes, and closes sessions.
+- The tui component, which shows the projects and sessions in one terminal screen and opens, resumes, and closes sessions. Animated characters show each state.
 
 ## Components
 
@@ -87,6 +87,7 @@ flowchart LR
 | Data Store | Owner | Consumers |
 |------------|-------|-----------|
 | `~/Library/Application Support/ccl/projects/` | projects | cli, through the `projects` API |
+| `~/Library/Application Support/ccl/motion` | projects | cli, through the `projects` API |
 | `~/.claude.json` | Claude Code (external) | projects reads only |
 | `~/Library/Application Support/ccl/sessions.json` | registry | none. Other components use the registry API. |
 | `~/Library/Application Support/ccl/job.json`, `job.lock`, and `update.json` | lifecycle | none |
@@ -115,6 +116,8 @@ flowchart LR
 
 - ADR-0000001: Go with the standard library only. ADR-0000028 amends it for the three charmbracelet modules of the TUI.
 - ADR-0000027: The `tui` component calls a `Backend` interface and imports no other component. The `cli` component implements it.
+- ADR-0000029: The `tui` component draws characters from frame lists and runs a timer only while a character animates.
+- ADR-0000030: The `projects` component owns the motion setting file.
 - ADR-0000028: The build links `bubbletea`, `lipgloss`, and `bubbles`, and `THIRD_PARTY_LICENSES.md` lists every linked module.
 - ADR-0000002: Commands and checks register from `init`, so a step adds a file and edits no shared list.
 - ADR-0000026: The project list is the only source of folders, and `ccl` reads no `~/.ccl/` file.

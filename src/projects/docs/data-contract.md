@@ -31,12 +31,21 @@ One folder for each project. The folder name is the project name.
 **Relationships:**
 - none
 
+### `~/Library/Application Support/ccl/motion`
+
+One file for the whole install. It sits beside the `projects/` folder, outside every project folder.
+
+| File | Type | Nullable | Default | Constraints |
+|------|------|----------|---------|------------|
+| `motion` | text, one line | yes | missing means on | `off` means off. Any other text means on. |
+
 ## Invariants
 
 - The folder name matches `^[A-Za-z0-9._-]+$`, holds 255 characters or fewer, and is neither `.` nor `..`.
 - No file holds config for more than one project.
 - A missing `projects/` folder means no projects.
-- The component alone writes the folders. It never writes `~/.claude.json`.
+- The `motion` file holds no project data, and no project name can collide with it.
+- The component alone writes the folders and the `motion` file. It never writes `~/.claude.json`.
 
 ## Migration History
 
@@ -44,3 +53,4 @@ One folder for each project. The folder name is the project name.
 |----|---------|------------|--------|------------|
 | M-001 | 1 | Initial layout with the path file | approved (initiative chart) | no |
 | M-002 | 1 | Optional `remote-control` file | approved (initiative chart) | no |
+| M-003 | 1 | Optional `motion` file beside `projects/` | approved (initiative chart) | no |

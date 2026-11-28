@@ -10,8 +10,14 @@ import (
 	"github.com/charmbracelet/lipgloss"
 )
 
-// RefreshInterval is how often the model reloads the session list.
-const RefreshInterval = 2 * time.Second
+const (
+	// RefreshInterval is how often the model reloads the session list.
+	RefreshInterval = 2 * time.Second
+	// AnimInterval is the time between frames while a character animates.
+	AnimInterval = 400 * time.Millisecond
+	// BlinkInterval is the time between idle blinks of a running session.
+	BlinkInterval = 3 * time.Second
+)
 
 type focus int
 
@@ -26,8 +32,20 @@ var scheduleTick = func(d time.Duration) tea.Cmd {
 	return tea.Tick(d, func(time.Time) tea.Msg { return tickMsg{} })
 }
 
+// scheduleAnim and scheduleBlink are variables so tests can count the timers.
+var (
+	scheduleAnim = func(d time.Duration) tea.Cmd {
+		return tea.Tick(d, func(time.Time) tea.Msg { return animMsg{} })
+	}
+	scheduleBlink = func(d time.Duration) tea.Cmd {
+		return tea.Tick(d, func(time.Time) tea.Msg { return blinkMsg{} })
+	}
+)
+
 type (
 	tickMsg   struct{}
+	animMsg   struct{}
+	blinkMsg  struct{}
 	loadedMsg struct {
 		projects []Project
 		sessions []Session
@@ -45,6 +63,8 @@ type (
 	resultMsg struct {
 		text string
 		err  error
+		// closed names the session that a successful close ended.
+		closed string
 	}
 )
 
@@ -73,11 +93,45 @@ type Model struct {
 	// loaded turns true after the first load ends, so the first frame
 	// shows loading and not an empty state.
 	loaded bool
+
+	// motion lets characters animate. With it off, no animation timer runs.
+	motion bool
+	// frame counts the animation ticks.
+	frame int
+	// blink is true for the one tick after a blink timer fires.
+	blink bool
+	// animOn and blinkOn are true while that timer is in flight.
+	animOn, blinkOn bool
+	// opening names the project whose open call is running.
+	opening string
+	// storing is 1 while a snapshot runs and 2 while a restore runs.
+	storing int
+	// waves holds the sessions whose bye wave still plays.
+	waves map[string]wave
+}
+
+// wave is one bye wave on a closed session's row.
+type wave struct {
+	left    int
+	session Session
+}
+
+// Option changes how New builds the model.
+type Option func(*Model)
+
+// WithMotion lets the characters animate. Without it the model shows static
+// faces and starts no animation timer.
+func WithMotion(on bool) Option {
+	return func(m *Model) { m.motion = on }
 }
 
 // New builds the model around a backend.
-func New(b Backend) Model {
-	return Model{backend: b, keys: newKeyMap(), help: newHelp()}
+func New(b Backend, opts ...Option) Model {
+	m := Model{backend: b, keys: newKeyMap(), help: newHelp()}
+	for _, o := range opts {
+		o(&m)
+	}
+	return m
 }
 
 // newHelp builds the footer with fixed colours. The default help styles use
@@ -131,9 +185,71 @@ func (m Model) act(f func() (string, error)) tea.Cmd {
 	}
 }
 
-// Update handles one message.
+// Update handles one message, then starts any timer that a character needs.
 func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
+	next, cmd := m.update(msg)
+	return next.(Model).withTimers(cmd)
+}
+
+// withTimers starts the animation timer while a character animates and the
+// blink timer while a session runs. It starts neither with motion off.
+func (m Model) withTimers(cmd tea.Cmd) (tea.Model, tea.Cmd) {
+	if !m.motion || m.quitting {
+		return m, cmd
+	}
+	cmds := []tea.Cmd{cmd}
+	if !m.animOn && m.animating() {
+		m.animOn = true
+		cmds = append(cmds, scheduleAnim(AnimInterval))
+	}
+	if !m.blinkOn && m.hasStatus("running") {
+		m.blinkOn = true
+		cmds = append(cmds, scheduleBlink(BlinkInterval))
+	}
+	return m, tea.Batch(cmds...)
+}
+
+// animating reports whether any character moves.
+func (m Model) animating() bool {
+	return m.blink || m.opening != "" || m.storing != 0 || len(m.waves) > 0 ||
+		m.hasStatus("exited") || m.hasStatus("window-lost") || m.hasStatus("unknown")
+}
+
+func (m Model) hasStatus(status string) bool {
+	for _, s := range m.sessions {
+		if s.Status == status {
+			return true
+		}
+	}
+	return false
+}
+
+// onAnim advances every character by one frame and ages the waves.
+func (m Model) onAnim() Model {
+	m.animOn = false
+	if !m.motion {
+		return m
+	}
+	m.frame++
+	m.blink = false
+	waves := make(map[string]wave, len(m.waves))
+	for name, w := range m.waves {
+		if w.left--; w.left > 0 {
+			waves[name] = w
+		}
+	}
+	m.waves = waves
+	return m
+}
+
+func (m Model) update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	switch msg := msg.(type) {
+	case animMsg:
+		return m.onAnim(), nil
+	case blinkMsg:
+		m.blinkOn = false
+		m.blink = m.motion && m.hasStatus("running")
+		return m, nil
 	case tea.WindowSizeMsg:
 		m.width = msg.Width
 		m.help.Width = msg.Width
@@ -165,16 +281,35 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		m.past, m.pastProject, m.pastCursor, m.focus = msg.items, msg.project, 0, focusPast
 		m.status = ""
 	case resultMsg:
+		m.opening, m.storing = "", 0
 		if msg.err != nil {
 			m.status = "error: " + msg.err.Error()
 		} else {
 			m.status = msg.text
+			m.startWave(msg.closed)
 		}
 		return m, m.loadSessions()
 	case tea.KeyMsg:
 		return m.onKey(msg)
 	}
 	return m, nil
+}
+
+// startWave plays the bye wave for a session that a close just ended.
+func (m *Model) startWave(name string) {
+	if !m.motion || name == "" {
+		return
+	}
+	waves := make(map[string]wave, len(m.waves)+1)
+	for k, v := range m.waves {
+		waves[k] = v
+	}
+	for _, s := range m.sessions {
+		if s.Name == name {
+			waves[name] = wave{left: waveTicks, session: s}
+		}
+	}
+	m.waves = waves
 }
 
 func (m *Model) setSessions(s []Session) {
@@ -202,7 +337,10 @@ func (m Model) onKey(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 		m.confirmClose = ""
 		if key.Matches(msg, m.keys.Close) {
 			b := m.backend
-			return m, m.act(func() (string, error) { return b.Close(name) })
+			return m, func() tea.Msg {
+				text, err := b.Close(name)
+				return resultMsg{text: text, err: err, closed: name}
+			}
 		}
 		m.status = "close cancelled"
 		return m, nil
@@ -233,9 +371,11 @@ func (m Model) onKey(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 		m.status = fmt.Sprintf("close %s? press c again to confirm, any other key cancels", name)
 	case key.Matches(msg, m.keys.Snapshot):
 		b := m.backend
+		m.storing = 1
 		return m, m.act(b.Snapshot)
 	case key.Matches(msg, m.keys.Restore):
 		b := m.backend
+		m.storing = 2
 		return m, m.act(b.Restore)
 	}
 	return m, nil
@@ -247,6 +387,7 @@ func (m Model) onProjectKey(f func(Backend, Project) (string, error)) (tea.Model
 		return m, nil
 	}
 	b, p := m.backend, m.projects[m.projectCursor]
+	m.opening = p.Name
 	return m, m.act(func() (string, error) { return f(b, p) })
 }
 

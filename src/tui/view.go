@@ -2,6 +2,7 @@ package tui
 
 import (
 	"fmt"
+	"sort"
 	"strings"
 
 	"github.com/charmbracelet/lipgloss"
@@ -27,7 +28,7 @@ func (m Model) View() string {
 	} else {
 		b.WriteString(m.projectsView() + "\n" + m.sessionsView())
 	}
-	b.WriteString("\n" + statusStyle.Render(m.status) + "\n")
+	b.WriteString("\n" + m.statusLine() + "\n")
 	b.WriteString(m.help.View(m.keys) + "\n")
 	return b.String()
 }
@@ -48,8 +49,11 @@ func (m Model) projectsView() string {
 		lines = append(lines, dimStyle.Render("  no projects. Run ccl project add {path} to add one"))
 	}
 	for i, p := range m.projects {
-		lines = append(lines, row(m.focus == focusProjects && i == m.projectCursor,
-			fmt.Sprintf("%s  %s  %s", p.Name, p.Path, rcText(p.RemoteControl))))
+		text := fmt.Sprintf("%s  %s  %s", p.Name, p.Path, rcText(p.RemoteControl))
+		if p.Name == m.opening {
+			text += "  " + neko.render(m.step(0))
+		}
+		lines = append(lines, row(m.focus == focusProjects && i == m.projectCursor, text))
 	}
 	return boxStyle.Render(strings.Join(lines, "\n"))
 }
@@ -64,9 +68,87 @@ func (m Model) sessionsView() string {
 	}
 	for i, s := range m.sessions {
 		lines = append(lines, row(m.focus == focusSessions && i == m.sessionCursor,
-			fmt.Sprintf("%s  %s  %s  %s", s.Name, s.Status, rcText(s.RemoteControl), s.Repo)))
+			fmt.Sprintf("%s %s  %s  %s  %s", m.face(s), s.Name, s.Status, rcText(s.RemoteControl), s.Repo)))
 	}
+	lines = append(lines, m.ghostRows()...)
 	return boxStyle.Render(strings.Join(lines, "\n"))
+}
+
+// step is the frame index for a character. With motion off it stays at the
+// first frame, so every face is static.
+func (m Model) step(n int) int {
+	if !m.motion {
+		return 0
+	}
+	return m.frame + n
+}
+
+// face draws the character of a session in a column of fixed width.
+func (m Model) face(s Session) string {
+	if w, ok := m.waves[s.Name]; ok {
+		return padFace(waveFace(w), byeWave.frames[0])
+	}
+	c, n := sessionCharacter(s.Status), m.step(0)
+	if s.Status == "running" {
+		n = 0
+		if m.blink {
+			n = 1
+		}
+	}
+	return padFace(c.render(n), c.frames[0])
+}
+
+// waveFace draws the bye wave for the ticks that remain. The last tick fades.
+func waveFace(w wave) string {
+	n := waveTicks - w.left
+	if w.left == 1 {
+		return faded.Render(byeWave.frame(n))
+	}
+	return byeWave.render(n)
+}
+
+// padFace pads a drawn face to the width of the face column.
+func padFace(drawn, plain string) string {
+	return drawn + strings.Repeat(" ", max(0, columnWidth()-lipgloss.Width(plain)))
+}
+
+// ghostRows draws a row for each closed session that has left the list but
+// still waves.
+func (m Model) ghostRows() []string {
+	var names []string
+	for name := range m.waves {
+		if !m.listed(name) {
+			names = append(names, name)
+		}
+	}
+	sort.Strings(names)
+	rows := make([]string, len(names))
+	for i, name := range names {
+		w := m.waves[name]
+		rows[i] = "  " + waveFace(w) + " " + dimStyle.Render(name+"  closed")
+	}
+	return rows
+}
+
+func (m Model) listed(name string) bool {
+	for _, s := range m.sessions {
+		if s.Name == name {
+			return true
+		}
+	}
+	return false
+}
+
+// statusLine shows the status text. Hamu leads it while a snapshot or restore runs.
+func (m Model) statusLine() string {
+	text := statusStyle.Render(m.status)
+	switch m.storing {
+	case 1:
+		return hamuStore.render(m.step(0)) + " " + text
+	case 2:
+		return hamuFree.render(m.step(0)) + " " + text
+	}
+	return text
 }
 
 func (m Model) pastView() string {

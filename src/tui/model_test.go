@@ -412,7 +412,16 @@ func TestSessionSelectionClampsAfterAReload(t *testing.T) {
 func TestRunQuitsOnQ(t *testing.T) {
 	noTick(t)
 	var out strings.Builder
-	if err := Run(newFake(), strings.NewReader("q"), &out); err != nil {
+	if err := Run(newFake(), strings.NewReader("q"), &out, false); err != nil {
+		t.Fatalf("Run: %v", err)
+	}
+}
+
+func TestRunQuitsOnQWithMotion(t *testing.T) {
+	noTick(t)
+	spyTimers(t)
+	var out strings.Builder
+	if err := Run(newFake(), strings.NewReader("q"), &out, true); err != nil {
 		t.Fatalf("Run: %v", err)
 	}
 }
@@ -431,3 +440,5 @@ func TestReq001TheFirstFrameShowsLoading(t *testing.T) {
 		t.Errorf("the first frame should say loading:\n%s", v)
 	}
 }
+
+var errBoom = errors.New("boom")
