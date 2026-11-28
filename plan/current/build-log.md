@@ -102,3 +102,6 @@ Complete: P1 (2026-11-28T13:06:20Z)
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | The agent ran each unit inline in its own context. The four units run in four sequential batches because each depends on the one before. |
+
+- Done: U-tui (inline, primary, none, 2026-11-28T13:08:08Z)
+- Tests run: REQ-001, REQ-002, REQ-003, REQ-004, REQ-006: src/tui/model_test.go (2026-11-28T13:08:08Z)
