@@ -13,6 +13,8 @@
 | `Send(ctx, Window, text)` | Type one line into the window's tab. The text holds 1 to 255 characters and no control character. `Fake.Send` records it and runs `OnSend`. |
 | `AppleScript{Dir, Runner, Timeout, NewID}` | The real adapter. `Dir` is required. |
 | `Fake{Dir, NewID}` | An in-memory Terminal that writes real launchers and opens no window. |
+| `PruneLaunchers(dir, keep, olderThan)` | Remove each regular file `launcher-{uuid}.sh` in `dir` whose uuid is outside `keep` and whose modification time is before `olderThan`. Return the removed paths and the first removal error. A missing folder is not an error. |
+| `LauncherUUID(title)` | Return the uuid at the end of a `ccl:{name}:{uuid}` title. |
 | `Title(name, uuid)` | Build `ccl:{name}:{uuid}`. |
 | `NewUUID()` | Return a random version 4 UUID. |
 

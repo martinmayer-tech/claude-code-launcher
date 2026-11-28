@@ -33,6 +33,7 @@ Last updated: 0000049-project-config
 | ADR-0000023 | The projects component owns the project config | 0000049-project-config | active | One folder for each project with a `path` file. No file holds config for more than one project. |
 | ADR-0000024 | The trust check reads claude.json and fails closed | 0000049-project-config | active | Only the folder's own entry with `hasTrustDialogAccepted: true` passes. A missing file, key, or flag fails. |
 | ADR-0000022 | The supervisor stops until the human restarts the hub | 0000039-hub-supervisor-stops | active | After 3 failed starts the supervisor writes `stopped` and opens nothing until `ccl hub start`. |
+| ADR-0000023 | Prune launchers by the uuid in the window title | 0000054-launcher-cleanup | active | `ccl list` and `ccl close` remove launchers of ended sessions and keep the launchers of live windows. |
 
 ## Status Definitions
 

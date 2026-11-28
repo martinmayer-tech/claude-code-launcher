@@ -82,7 +82,7 @@ Each check that is not `ok` prints a fix. Run `ccl doctor --json` to read the sa
 |-------|---------------|
 | `platform` | The Mac runs macOS. |
 | `claude-code` | The Homebrew cask `claude-code@latest` or `claude-code` exists, and `claude --version` runs. |
-| `claude-auth` | `claude auth status` reports a login. |
+| `claude-auth` | `claude auth status` reports a login. The detail reads `logged in with claude.ai`, or the first output line if the JSON lacks the field. |
 | `remote-control` | `claude --help` lists `remote-control`. |
 | `automation-terminal-window` | A Terminal window can control Terminal. |
 | `automation-hub-bash` | The hub's Bash tool can control Terminal. |

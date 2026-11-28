@@ -192,3 +192,18 @@ func TestReq002CloseWiringError(t *testing.T) {
 		t.Fatalf("code %d, stderr %q", code, errOut)
 	}
 }
+
+func TestReq001ClosePrunesLaunchers(t *testing.T) {
+	e := newCloseCLIEnv(t)
+	e.add(t, "api", false)
+	var seen []registry.Entry
+	saved := pruneLaunchers
+	pruneLaunchers = func(entries []registry.Entry) { seen = entries }
+	t.Cleanup(func() { pruneLaunchers = saved })
+	if _, _, code := run("close", "api"); code != 0 {
+		t.Fatalf("code %d", code)
+	}
+	if len(seen) != 1 || seen[0].Status != registry.StatusExited {
+		t.Fatalf("prune saw %+v", seen)
+	}
+}

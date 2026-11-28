@@ -10,6 +10,7 @@ Statement coverage of the package is 91.8%. The module gate fails below 80%.
 | REQ-004 | `TestReq004*` in `osascript_test.go` |
 | REQ-005 | `TestReq005*` in `contract_test.go` and `emulator_test.go` |
 | Step 6 REQ-004 | `TestReq004*` in `list_send_test.go` |
+| 0000054 REQ-001 | `TestReq001*` in `prune_test.go` |
 | 0000032 REQ-001 to REQ-003, REQ-006 | `TestStep32*` in `osascript_test.go` |
 
 The contract suite runs three ways:

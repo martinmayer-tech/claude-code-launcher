@@ -7,6 +7,7 @@
 - Terminal asks to confirm when a window still runs a process, and the question blocks the close. `close.applescript` first sends a hangup to every process on the window's tty with `ps` and `kill`, then closes the window. Closing a window ends its programs. The script then checks that the window is gone and fails with `window stayed open` if a confirm sheet blocked the close.
 - `list.applescript` reads ids, ttys, and titles in three bulk Apple events. It reads them again, up to 3 times, if a window closes during the read, and then fails. The call took under 1 second with 14 windows open, against 29 seconds with 9 windows before.
 - After a parse failure or a timeout, `Open` keeps the launcher so that Terminal can still start it. `Close` removes it by the title uuid. See ADR 0000019.
+- `PruneLaunchers` removes only `launcher-{uuid}.sh` regular files with a valid uuid. It follows no symlink. See ADR 0000023.
 - Closing a window that no longer exists returns error -1719 on real Terminal. The adapter maps it, and -1728, to `ErrWindowNotFound`.
 - `send.applescript` uses `do script ... in tab`. Terminal runs that text as a typed line, so a program that reads the tab's input receives it.
 - The Go doc formatter rewrites a doubled single quote in a comment. Comments avoid that form.
