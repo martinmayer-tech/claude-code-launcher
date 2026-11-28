@@ -3,7 +3,7 @@
 **Component:** repos
 **Step:** 3 of initiative 0000041
 **Kind:** destructive
-**Status:** proposed, awaiting human approval
+**Status:** approved (human, 2026-11-28)
 
 ## Change
 
@@ -12,7 +12,7 @@ Remove the `repos` component and its data contract for `~/.ccl/repos.json`. No c
 | Item | Change |
 |------|--------|
 | `src/repos/` | Deleted with its manifest, docs, and tests |
-| `~/.ccl/repos.json` | Left on disk. No code reads it. `ccl doctor` reports it as unused. |
+| `~/.ccl/repos.json` | Left on disk. No code reads or reports it. The human dropped the `ccl doctor` warning on 2026-11-28. |
 | `roots` and `aliases` fields | No owner. Schema version 1 retires. |
 | `CCL_ROOTS` | No code reads it |
 | `product.yml`, `docs/` | No longer list `repos` |

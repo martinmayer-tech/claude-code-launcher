@@ -94,3 +94,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Tests run: REQ-001, REQ-002, REQ-004: open_test.go, resume_test.go, repos_removed_test.go, doctor_checks_test.go (2026-11-27T02:42:26Z)
 - Done: U-cli (content, inline, none, 2026-11-27T02:42:26Z)
 - Blocked: schema change proposed at src/repos/docs/migrations/proposed-remove-repo-config.md (2026-11-27T02:42:37Z)
+- Resolved: the human approved src/repos/docs/migrations/proposed-remove-repo-config.md on 2026-11-28. Set its status to `approved (human, 2026-11-28)` and continue P2 with the `repos` removal. PR #34 records the approval as a step 3 row in `## Decisions`. The initiative session wrote this line with the human's permission. (2026-11-28T10:53:00Z)
+- Scope change: the human dropped the `ccl doctor` warning for an old `~/.ccl/repos.json` on 2026-11-28. Remove the warning and its test. PR #35 records it in `## Decisions`. The initiative session set the proposal status and committed both lines on the human's direct instruction. (2026-11-28T11:01:00Z)
