@@ -1,7 +1,7 @@
 ---
 title: "Backlog Entry: 0000059 - Check RED and GREEN lines at each unit Done line"
 summary: "Run the rule 7 check of build-log-check.mjs when an inline unit logs its Done line, so a missing RED surfaces in P2 and not in P3."
-status: "open"
+status: "parked"
 priority: "medium"
 theme: "pipeline-checks"
 ---
@@ -30,3 +30,7 @@ Run the rule 7 check for one unit when its `Done:` line lands in P2. A unit with
 ## Why Deferred
 
 The change edits a pack script and the P2 flow. It needs its own design and sits outside the repos removal.
+
+## Moved
+
+The problem sits in the RAVINTIO Zero pack, so RAVINTIO Zero entry 0000648 tracks it. Delivery of initiative 0000041 parked this entry on 2026-11-28.

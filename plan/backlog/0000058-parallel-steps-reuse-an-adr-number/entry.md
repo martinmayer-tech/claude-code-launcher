@@ -1,7 +1,7 @@
 ---
 title: "Backlog Entry: 0000058 - Parallel steps reuse an ADR number"
 summary: "Steps 1 and 6 of initiative 0000041 each reserved ADR number 0000023, so docs/adr holds two files with that number."
-status: "open"
+status: "parked"
 priority: "medium"
 theme: "pipeline"
 ---
@@ -28,3 +28,7 @@ Make the counter safe across worktrees. Read the counter from `$RAVINTIO_INITIAT
 ## Why Deferred
 
 The fix edits a pack script and renames an ADR that another step owns. A step that builds a feature must not do either.
+
+## Moved
+
+The problem sits in the RAVINTIO Zero pack, so RAVINTIO Zero entry 0000598 tracks it. Delivery of initiative 0000041 parked this entry on 2026-11-28.
