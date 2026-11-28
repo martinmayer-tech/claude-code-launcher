@@ -2,7 +2,7 @@
 
 **Feature:** Animated kawaii characters in the TUI
 **Version:** set by the merge queue at merge
-**PR:** pending
+**PR:** 38
 
 ## What changed
 
