@@ -140,8 +140,8 @@ func TestReq003RestoreFollowsTheProjectSetting(t *testing.T) {
 	seedProject(t, data, "off", "/work/off", false)
 	inner := &recordingReopener{}
 	r := settingReopener{inner: inner}
-	for _, repo := range []string{"/work/on", "/work/off", "/work/none", "/work/hub"} {
-		if _, err := r.Resume(context.Background(), resume.Request{Repo: repo, RemoteControl: repo == "/work/hub"}); err != nil {
+	for _, repo := range []string{"/work/on", "/work/off", "/work/none", "/work/asks"} {
+		if _, err := r.Resume(context.Background(), resume.Request{Repo: repo, RemoteControl: repo == "/work/asks"}); err != nil {
 			t.Fatal(err)
 		}
 	}
@@ -218,11 +218,11 @@ func TestReq002SetUnknownProjectNamesTheProject(t *testing.T) {
 
 func TestReq004ListShowsTheFlag(t *testing.T) {
 	e := newListEnv(t)
-	e.add(t, "api", false, true)
+	e.add(t, "api", true)
 	if err := registry.Open(e.dir).Update("api", func(x *registry.Entry) { x.RemoteControl = true }); err != nil {
 		t.Fatal(err)
 	}
-	e.add(t, "web", false, true)
+	e.add(t, "web", true)
 	out, _, code := run("list")
 	if code != 0 || !strings.Contains(out, "RC") {
 		t.Fatalf("code %d, out %q", code, out)

@@ -19,7 +19,7 @@ var newCloser = defaultCloser
 func init() {
 	Register(Command{
 		Name:    "close",
-		Summary: "Close one session by name, or every session except the hub with --all",
+		Summary: "Close one session by name, or every session with --all",
 		Run:     runClose,
 	})
 }

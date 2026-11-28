@@ -245,7 +245,7 @@ func (c *Closer) clock() Clock {
 // AllResult is the outcome for one entry of CloseAll.
 type AllResult struct {
 	Name string
-	// Skipped is "hub" or "exited" when CloseAll left the entry alone.
+	// Skipped is "exited" when CloseAll left the entry alone.
 	Skipped string
 	// Result is set when the close succeeded.
 	Result CloseResult
@@ -253,7 +253,7 @@ type AllResult struct {
 	Err error
 }
 
-// CloseAll closes every entry in name order. It skips the hub and any entry
+// CloseAll closes every entry in name order. It skips any entry
 // that already reads exited. A failure does not stop the run.
 func (c *Closer) CloseAll(ctx context.Context) ([]AllResult, error) {
 	entries, err := c.Registry.List()
@@ -265,8 +265,6 @@ func (c *Closer) CloseAll(ctx context.Context) ([]AllResult, error) {
 	for _, e := range entries {
 		r := AllResult{Name: e.Name}
 		switch {
-		case e.Hub:
-			r.Skipped = "hub"
 		case e.Status == registry.StatusExited:
 			r.Skipped = "exited"
 		default:

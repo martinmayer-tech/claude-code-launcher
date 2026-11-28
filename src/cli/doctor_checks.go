@@ -149,8 +149,7 @@ func (s system) windowRestore() (string, error) {
 
 func (s system) installed() (string, error) {
 	bin := install.BinaryPath(s.Home)
-	plist := filepath.Join(s.Home, "Library", "LaunchAgents", "com.ccl.hub-supervisor.plist")
-	if !s.Exists(bin) || !s.Exists(plist) {
+	if !s.Exists(bin) {
 		return "", Warn("ccl is not installed at "+bin, "Run ccl install")
 	}
 	binDir := filepath.Dir(bin)
@@ -209,7 +208,7 @@ func init() {
 	RegisterCheck(Check{Name: "sleep-assertion", Run: systemCheck(system.sleepAssertion)})
 	RegisterCheck(Check{Name: "window-restore", Run: systemCheck(system.windowRestore)})
 	RegisterCheck(Check{Name: "install", Run: systemCheck(system.installed)})
-	for _, name := range []string{"automation-terminal-window", "automation-hub-bash", "automation-launchd"} {
+	for _, name := range []string{"automation-terminal-window", "automation-launchd"} {
 		RegisterCheck(Check{Name: name, Run: probeCheck(name)})
 	}
 }

@@ -110,7 +110,7 @@ func newCloseEnv(t *testing.T) *closeEnv {
 }
 
 // session opens a fake window and records a running entry with a claude process.
-func (e *closeEnv) session(t *testing.T, name string, hub bool) registry.Entry {
+func (e *closeEnv) session(t *testing.T, name string) registry.Entry {
 	t.Helper()
 	e.nextID++
 	id := fmt.Sprintf("00000000-0000-4000-8000-%012d", e.nextID)
@@ -118,7 +118,7 @@ func (e *closeEnv) session(t *testing.T, name string, hub bool) registry.Entry {
 	if err != nil {
 		t.Fatal(err)
 	}
-	ent := registry.Entry{Name: name, RepoPath: "/work/" + name, SessionID: id, WindowID: w.ID, TTY: w.TTY, Status: registry.StatusRunning, Hub: hub}
+	ent := registry.Entry{Name: name, RepoPath: "/work/" + name, SessionID: id, WindowID: w.ID, TTY: w.TTY, Status: registry.StatusRunning}
 	if err := e.reg.Add(ent); err != nil {
 		t.Fatal(err)
 	}
@@ -156,7 +156,7 @@ func (e *closeEnv) entry(t *testing.T, name string) registry.Entry {
 
 func TestReq002ExitSucceeds(t *testing.T) {
 	e := newCloseEnv(t)
-	ent := e.session(t, "api", false)
+	ent := e.session(t, "api")
 	e.exitsOnSlash()
 	res, err := e.closer.Close(t.Context(), "api")
 	if err != nil {
@@ -182,7 +182,7 @@ func TestReq002ExitSucceeds(t *testing.T) {
 
 func TestReq002SigtermAfterFifteenSeconds(t *testing.T) {
 	e := newCloseEnv(t)
-	ent := e.session(t, "api", false)
+	ent := e.session(t, "api")
 	claudePID := e.procs.nextClaudePID(ent)
 	res, err := e.closer.Close(t.Context(), "api")
 	if err != nil {
@@ -223,7 +223,7 @@ func TestReq002WrongProcessRefuses(t *testing.T) {
 	for name, cmd := range cases {
 		t.Run(name, func(t *testing.T) {
 			e := newCloseEnv(t)
-			ent := e.session(t, "api", false)
+			ent := e.session(t, "api")
 			e.procs.byTTY[ent.TTY] = []Process{{PID: 5, Command: "-zsh"}, {PID: 6, Command: cmd}}
 			_, err := e.closer.Close(t.Context(), "api")
 			if !errors.Is(err, ErrWrongProcess) {
@@ -251,7 +251,7 @@ func TestReq002NoTTYRefuses(t *testing.T) {
 
 func TestReq002ChildProcessesDoNotRefuse(t *testing.T) {
 	e := newCloseEnv(t)
-	ent := e.session(t, "api", false)
+	ent := e.session(t, "api")
 	e.procs.byTTY[ent.TTY] = append(e.procs.byTTY[ent.TTY],
 		Process{PID: 900, Command: "node /opt/mcp/server.js"},
 		Process{PID: 901, Command: "/bin/bash -c sleep 1"})
@@ -266,7 +266,7 @@ func TestReq002ChildProcessesDoNotRefuse(t *testing.T) {
 
 func TestReq002ShellsOnlyMeansEnded(t *testing.T) {
 	e := newCloseEnv(t)
-	ent := e.session(t, "api", false)
+	ent := e.session(t, "api")
 	e.procs.dropClaude(ent.TTY)
 	res, err := e.closer.Close(t.Context(), "api")
 	if err != nil {
@@ -282,7 +282,7 @@ func TestReq002ShellsOnlyMeansEnded(t *testing.T) {
 
 func TestReq002StillRunningLeavesWindowOpen(t *testing.T) {
 	e := newCloseEnv(t)
-	e.session(t, "api", false)
+	e.session(t, "api")
 	e.sig.survive = true
 	_, err := e.closer.Close(t.Context(), "api")
 	if !errors.Is(err, ErrStillRunning) {
@@ -298,7 +298,7 @@ func TestReq002StillRunningLeavesWindowOpen(t *testing.T) {
 
 func TestReq002UnknownNameFails(t *testing.T) {
 	e := newCloseEnv(t)
-	e.session(t, "api", false)
+	e.session(t, "api")
 	for _, name := range []string{"ap", "missing", ""} {
 		if _, err := e.closer.Close(t.Context(), name); !errors.Is(err, registry.ErrNotFound) {
 			t.Errorf("name %q: error %v, want ErrNotFound", name, err)
@@ -311,7 +311,7 @@ func TestReq002UnknownNameFails(t *testing.T) {
 
 func TestReq002MissingWindowStillCloses(t *testing.T) {
 	e := newCloseEnv(t)
-	ent := e.session(t, "api", false)
+	ent := e.session(t, "api")
 	if err := e.term.Close(t.Context(), terminal.Window{ID: ent.WindowID}); err != nil {
 		t.Fatal(err)
 	}
@@ -329,7 +329,7 @@ func TestReq002MissingWindowStillCloses(t *testing.T) {
 
 func TestReq002ListFailureStopsBeforeActing(t *testing.T) {
 	e := newCloseEnv(t)
-	e.session(t, "api", false)
+	e.session(t, "api")
 	e.term.ListErr = terminal.ErrPermission
 	if _, err := e.closer.Close(t.Context(), "api"); !errors.Is(err, terminal.ErrPermission) {
 		t.Fatalf("error %v", err)
@@ -341,7 +341,7 @@ func TestReq002ListFailureStopsBeforeActing(t *testing.T) {
 
 func TestReq002ProcessReadFailure(t *testing.T) {
 	e := newCloseEnv(t)
-	e.session(t, "api", false)
+	e.session(t, "api")
 	e.procs.err = errors.New("ps failed")
 	if _, err := e.closer.Close(t.Context(), "api"); err == nil || !strings.Contains(err.Error(), "ps failed") {
 		t.Fatalf("error %v", err)
@@ -351,12 +351,11 @@ func TestReq002ProcessReadFailure(t *testing.T) {
 	}
 }
 
-func TestReq003CloseAllSkipsHubAndExited(t *testing.T) {
+func TestReq003CloseAllSkipsExited(t *testing.T) {
 	e := newCloseEnv(t)
-	e.session(t, "a", false)
-	e.session(t, "hub", true)
-	e.session(t, "b", false)
-	e.session(t, "done", false)
+	e.session(t, "a")
+	e.session(t, "b")
+	e.session(t, "done")
 	if err := e.reg.Update("done", func(en *registry.Entry) { en.Status = registry.StatusExited }); err != nil {
 		t.Fatal(err)
 	}
@@ -369,23 +368,20 @@ func TestReq003CloseAllSkipsHubAndExited(t *testing.T) {
 	for _, r := range results {
 		got = append(got, fmt.Sprintf("%s:%s:%v", r.Name, r.Skipped, r.Err))
 	}
-	want := []string{"a::<nil>", "b::<nil>", "done:exited:<nil>", "hub:hub:<nil>"}
+	want := []string{"a::<nil>", "b::<nil>", "done:exited:<nil>"}
 	if strings.Join(got, ",") != strings.Join(want, ",") {
 		t.Fatalf("results %v, want %v", got, want)
 	}
-	if left := e.term.Windows(); len(left) != 2 {
-		t.Fatalf("windows left %+v, want the hub and the exited entry", left)
-	}
-	if e.entry(t, "hub").Status != registry.StatusRunning {
-		t.Fatal("hub entry changed")
+	if left := e.term.Windows(); len(left) != 1 {
+		t.Fatalf("windows left %+v, want the exited entry", left)
 	}
 }
 
 func TestReq003CloseAllContinuesAfterFailure(t *testing.T) {
 	e := newCloseEnv(t)
-	first := e.session(t, "a", false)
-	e.session(t, "b", false)
-	e.session(t, "c", false)
+	first := e.session(t, "a")
+	e.session(t, "b")
+	e.session(t, "c")
 	e.procs.byTTY[first.TTY] = []Process{{PID: 7, Command: "vim"}}
 	e.exitsOnSlash()
 	results, err := e.closer.CloseAll(t.Context())

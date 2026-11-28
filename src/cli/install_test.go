@@ -9,7 +9,6 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/martinmayer-tech/claude-code-launcher/src/hub"
 	"github.com/martinmayer-tech/claude-code-launcher/src/install"
 	"github.com/martinmayer-tech/claude-code-launcher/src/lifecycle"
 	"github.com/martinmayer-tech/claude-code-launcher/src/terminal"
@@ -48,18 +47,14 @@ func swapInstall(t *testing.T) *installEnv {
 	savedI, savedP, savedE := newInstaller, newProbers, getenv
 	newInstaller = func() (*install.Installer, error) {
 		return &install.Installer{
-			Home: home, DataDir: e.data, Exe: src, Runner: e.runner,
-			Agent: &hub.Agent{
-				Dir: filepath.Join(home, "Library", "LaunchAgents"), Exe: install.BinaryPath(home),
-				LogFile: filepath.Join(e.data, "logs", "x.log"), UID: 501, Home: home, Path: "/usr/bin", Runner: e.runner,
-			},
+			Home: home, DataDir: e.data, Exe: src, UID: 501, Runner: e.runner,
 			JobOpen: func() (bool, error) { return false, nil },
 		}, nil
 	}
 	newProbers = func() ([]install.Prober, error) {
 		return []install.Prober{
 			stubProbe{"automation-terminal-window", install.ProbeResult{Status: install.StatusOK, Detail: "listed"}},
-			stubProbe{"automation-hub-bash", install.ProbeResult{Status: install.StatusFail, Detail: "denied", Fix: "allow it"}},
+			stubProbe{"automation-launchd", install.ProbeResult{Status: install.StatusFail, Detail: "denied", Fix: "allow it"}},
 		}, nil
 	}
 	getenv = func(string) string { return "" }
@@ -74,8 +69,8 @@ func TestReq001InstallCommandText(t *testing.T) {
 		t.Fatalf("code %d, stderr %q", code, errOut)
 	}
 	for _, want := range []string{
-		"Installed ccl at " + install.BinaryPath(e.home), `signed with "-"`, "Hub folder:", "Hub agent:",
-		"ok   automation-terminal-window: listed", "FAIL automation-hub-bash: denied", "fix: allow it",
+		"Installed ccl at " + install.BinaryPath(e.home), `signed with "-"`,
+		"ok   automation-terminal-window: listed", "FAIL automation-launchd: denied", "fix: allow it",
 	} {
 		if !strings.Contains(out, want) {
 			t.Errorf("output lacks %q:\n%s", want, out)
@@ -234,7 +229,7 @@ func TestReq004DoctorProbeCheckFailsWithTheFix(t *testing.T) {
 	if _, err := probeCheck("automation-terminal-window")(); err != nil {
 		t.Fatalf("ok probe: %v", err)
 	}
-	level, fix := levelOf(second(probeCheck("automation-hub-bash")()))
+	level, fix := levelOf(second(probeCheck("automation-launchd")()))
 	if level != LevelFail || fix != "allow it" {
 		t.Fatalf("%s %q", level, fix)
 	}
@@ -242,7 +237,7 @@ func TestReq004DoctorProbeCheckFailsWithTheFix(t *testing.T) {
 		t.Fatalf("unknown probe: %s", level)
 	}
 	newProbers = func() ([]install.Prober, error) { return nil, errors.New("no probers") }
-	if level, _ := levelOf(second(probeCheck("automation-hub-bash")())); level != LevelFail {
+	if level, _ := levelOf(second(probeCheck("automation-launchd")())); level != LevelFail {
 		t.Fatalf("wiring: %s", level)
 	}
 }
@@ -265,11 +260,11 @@ func TestReq003SystemCheckWrapperRunsOnTheRealHome(t *testing.T) {
 func TestReq004DefaultWiringBuilds(t *testing.T) {
 	t.Setenv("HOME", t.TempDir())
 	inst, err := defaultInstaller()
-	if err != nil || inst.Home == "" || inst.Agent == nil {
+	if err != nil || inst.Home == "" || inst.Runner == nil {
 		t.Fatalf("installer %+v, %v", inst, err)
 	}
 	probers, err := defaultProbers()
-	if err != nil || len(probers) != 3 {
+	if err != nil || len(probers) != 2 {
 		t.Fatalf("probers %v, %v", probers, err)
 	}
 	if l, err := defaultProbeLister(); err != nil || l == nil {

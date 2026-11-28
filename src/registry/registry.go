@@ -47,7 +47,6 @@ type Entry struct {
 	WindowID  string `json:"windowId"`
 	TTY       string `json:"tty"`
 	Status    Status `json:"status"`
-	Hub       bool   `json:"hub"`
 	// RemoteControl is true when the session started with Remote Control on.
 	// A missing field reads as false.
 	RemoteControl bool      `json:"remoteControl"`

@@ -143,7 +143,7 @@ func TestReq003RunningEntry(t *testing.T) {
 		t.Fatalf("entries %v, err %v", entries, err)
 	}
 	got := entries[0]
-	if got.Status != registry.StatusRunning || got.RepoPath != repo || got.SessionID != res.SessionID || got.WindowID != res.Window.ID || got.TTY != res.Window.TTY || got.Hub {
+	if got.Status != registry.StatusRunning || got.RepoPath != repo || got.SessionID != res.SessionID || got.WindowID != res.Window.ID || got.TTY != res.Window.TTY {
 		t.Fatalf("entry %+v", got)
 	}
 }

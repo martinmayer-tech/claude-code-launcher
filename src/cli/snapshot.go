@@ -23,7 +23,7 @@ var newJob = defaultJob
 func init() {
 	Register(Command{
 		Name:    "snapshot",
-		Summary: "Record the running sessions except the hub and close them. Run ccl restore to reopen them",
+		Summary: "Record the running sessions and close them. Run ccl restore to reopen them",
 		Run:     runSnapshot,
 	})
 }

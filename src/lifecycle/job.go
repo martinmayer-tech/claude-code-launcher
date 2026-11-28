@@ -43,8 +43,6 @@ type Job struct {
 	Now func() time.Time
 	// RepoExists reports whether a repo folder exists. It defaults to os.Stat.
 	RepoExists func(path string) bool
-	// IncludeHub makes Snapshot record and close the hub session too.
-	IncludeHub bool
 
 	// fault runs after each write and each call. A test returns an error to
 	// stop the job at that point.
@@ -123,8 +121,7 @@ func (j *Job) at(point string) error {
 	return j.fault(point)
 }
 
-// Snapshot records every running session except the hub, unless IncludeHub is
-// set. It writes the phase
+// Snapshot records every running session, writes the phase
 // snapshotted, and closes each session. It refuses with ErrJobOpen while a job
 // file holds any phase except done.
 func (j *Job) Snapshot(ctx context.Context) (Report, error) {
@@ -151,8 +148,8 @@ func (j *Job) snapshot(ctx context.Context, s store) (Report, error) {
 	}
 	f := File{Phase: PhaseSnapshotted, Sessions: []Session{}}
 	for _, e := range entries {
-		if e.Status == registry.StatusRunning && (!e.Hub || j.IncludeHub) {
-			f.Sessions = append(f.Sessions, Session{Name: e.Name, RepoPath: e.RepoPath, SessionID: e.SessionID, State: StatePending, Hub: e.Hub})
+		if e.Status == registry.StatusRunning {
+			f.Sessions = append(f.Sessions, Session{Name: e.Name, RepoPath: e.RepoPath, SessionID: e.SessionID, State: StatePending})
 		}
 	}
 	if err := s.save(&f); err != nil {
@@ -256,22 +253,19 @@ func (j *Job) reopenPhase(ctx context.Context, s store, f *File) error {
 			return err
 		}
 	}
-	// Every session that is not the hub reopens first, then the hub.
-	for _, hub := range []bool{false, true} {
-		for i := range f.Sessions {
-			sess := &f.Sessions[i]
-			if sess.Hub != hub || (sess.State != StateClosed && sess.State != StateReopenFailed) {
-				continue
-			}
-			if err := ctx.Err(); err != nil {
-				return err
-			}
-			if err := j.reopen(ctx, sess); err != nil {
-				return err
-			}
-			if err := s.save(f); err != nil {
-				return err
-			}
+	for i := range f.Sessions {
+		sess := &f.Sessions[i]
+		if sess.State != StateClosed && sess.State != StateReopenFailed {
+			continue
+		}
+		if err := ctx.Err(); err != nil {
+			return err
+		}
+		if err := j.reopen(ctx, sess); err != nil {
+			return err
+		}
+		if err := s.save(f); err != nil {
+			return err
 		}
 	}
 	if open(f) {
@@ -284,8 +278,7 @@ func (j *Job) reopenPhase(ctx context.Context, s store, f *File) error {
 	return j.at("done")
 }
 
-// reopen runs one session through the resume call and sets its state. The hub
-// reopens with Remote Control on. The caller sets it for any other session. It
+// reopen runs one session through the resume call and sets its state. It
 // returns an error only for an injected stop.
 func (j *Job) reopen(ctx context.Context, sess *Session) error {
 	sess.Detail = ""
@@ -293,7 +286,7 @@ func (j *Job) reopen(ctx context.Context, sess *Session) error {
 		sess.State, sess.Detail = StateSkipped, "repo missing"
 		return nil
 	}
-	_, err := j.Reopener.Resume(ctx, resume.Request{Repo: sess.RepoPath, Session: resume.Session{ID: sess.SessionID}, Name: sess.Name, RemoteControl: sess.Hub})
+	_, err := j.Reopener.Resume(ctx, resume.Request{Repo: sess.RepoPath, Session: resume.Session{ID: sess.SessionID}, Name: sess.Name})
 	switch {
 	case err == nil, errors.Is(err, resume.ErrSessionOpen):
 		sess.State = StateReopened
