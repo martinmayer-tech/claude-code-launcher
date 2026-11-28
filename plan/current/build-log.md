@@ -135,3 +135,34 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Postmortem: plan/postmortems/2026-11-28-destructive-schema-stop-in-step-3.md (2026-11-28T11:18:56Z)
 - Resolved: the human chose a real RED for the `build-log-check.mjs` rule 7 findings on 2026-11-28. For U-cli, run its tests against the source at `55d1b47`, before the unit, and log the failure as a late `RED: U-cli` line. For U-docs, add a docs test that fails on the docs at `5745304` and passes now, then log `RED: U-docs` and `GREEN: U-docs`. Mark both RED lines as late, and read every time from the clock. Then run ship. The initiative session wrote this line on the human's direct instruction. (2026-11-28T12:54:51Z)
 - Postmortem: plan/postmortems/2026-11-28-unit-done-without-red-in-step-3.md (2026-11-28T12:57:13Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-28T12:55:30Z` |
+| End | `2026-11-28T12:57:37Z` |
+| Wall clock | `2` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship, ravintio-postmortem |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | initiative 0000041 step 3 |
+
+- Version: set by the merge queue at merge.
+- Complete: P4 (2026-11-28T12:57:41Z)
+
+## Summary
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | `5` |
+| Total wall clock | `2062` |
+| Total agents spawned | `0` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `0` |
+| Primary tier agent calls | `0` |
+| Cheaper tier agent calls | `0` |
+| Self-corrections | `0` |
+| Phases skipped | none |
