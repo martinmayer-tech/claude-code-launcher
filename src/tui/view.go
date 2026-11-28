@@ -41,7 +41,10 @@ func row(selected bool, text string) string {
 
 func (m Model) projectsView() string {
 	lines := []string{heading("Projects", m.focus == focusProjects)}
-	if len(m.projects) == 0 {
+	switch {
+	case !m.loaded:
+		lines = append(lines, dimStyle.Render("  loading"))
+	case len(m.projects) == 0:
 		lines = append(lines, dimStyle.Render("  no projects. Run ccl project add {path} to add one"))
 	}
 	for i, p := range m.projects {
@@ -53,7 +56,10 @@ func (m Model) projectsView() string {
 
 func (m Model) sessionsView() string {
 	lines := []string{heading("Sessions", m.focus == focusSessions)}
-	if len(m.sessions) == 0 {
+	switch {
+	case !m.loaded:
+		lines = append(lines, dimStyle.Render("  loading"))
+	case len(m.sessions) == 0:
 		lines = append(lines, dimStyle.Render("  no sessions"))
 	}
 	for i, s := range m.sessions {

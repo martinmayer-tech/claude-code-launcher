@@ -70,6 +70,9 @@ type Model struct {
 	status       string
 	width        int
 	quitting     bool
+	// loaded turns true after the first load ends, so the first frame
+	// shows loading and not an empty state.
+	loaded bool
 }
 
 // New builds the model around a backend.
@@ -140,6 +143,7 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		}
 		return m, tea.Batch(m.loadSessions(), scheduleTick(RefreshInterval))
 	case loadedMsg:
+		m.loaded = true
 		if msg.err != nil {
 			m.status = "error: " + msg.err.Error()
 			return m, nil

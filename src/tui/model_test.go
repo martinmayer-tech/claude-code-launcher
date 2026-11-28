@@ -423,3 +423,11 @@ func TestFullHelpMatchesShortHelp(t *testing.T) {
 		t.Error("FullHelp differs from ShortHelp")
 	}
 }
+
+func TestReq001TheFirstFrameShowsLoading(t *testing.T) {
+	noTick(t)
+	v := New(newFake()).View()
+	if !strings.Contains(v, "loading") || strings.Contains(v, "ccl project add") || strings.Contains(v, "no sessions") {
+		t.Errorf("the first frame should say loading:\n%s", v)
+	}
+}

@@ -1,6 +1,6 @@
 # Test coverage: tui
 
-Statement coverage of the package is 91.7%. The gate fails below 80%.
+Statement coverage of the package is 91.8%. The gate fails below 80%.
 
 | Requirement | Tests |
 |-------------|-------|
