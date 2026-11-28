@@ -3,7 +3,7 @@
 **Component:** hub
 **Step:** 5 of initiative 0000041
 **Kind:** destructive
-**Status:** pending human approval
+**Status:** approved (human, 2026-11-28)
 
 ## Change
 
