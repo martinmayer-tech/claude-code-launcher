@@ -1,0 +1,167 @@
+package cli
+
+import (
+	"context"
+	"errors"
+	"fmt"
+	"strings"
+
+	"github.com/martinmayer-tech/claude-code-launcher/src/lifecycle"
+	"github.com/martinmayer-tech/claude-code-launcher/src/resume"
+	"github.com/martinmayer-tech/claude-code-launcher/src/sessions"
+	"github.com/martinmayer-tech/claude-code-launcher/src/tui"
+)
+
+var errNoTerminal = errors.New("ccl tui needs a terminal for input and output")
+
+// tuiBackend implements tui.Backend over the packages that the commands use.
+// Each call builds fresh handles through the same constructors as the
+// commands, so the TUI holds no state.
+type tuiBackend struct{}
+
+func (tuiBackend) Projects() ([]tui.Project, error) {
+	store, err := projectStore()
+	if err != nil {
+		return nil, err
+	}
+	list, err := store.List()
+	if err != nil {
+		return nil, err
+	}
+	out := make([]tui.Project, len(list))
+	for i, p := range list {
+		out[i] = tui.Project{Name: p.Name, Path: p.Path, RemoteControl: p.RemoteControl}
+	}
+	return out, nil
+}
+
+// Sessions reconciles the registry. It prunes no launcher, because the
+// refresh calls it every 2 seconds.
+func (tuiBackend) Sessions() ([]tui.Session, error) {
+	reg, err := newLister()
+	if err != nil {
+		return nil, err
+	}
+	entries, err := reg.Reconcile()
+	if err != nil {
+		return nil, err
+	}
+	out := make([]tui.Session, len(entries))
+	for i, e := range entries {
+		out[i] = tui.Session{Name: e.Name, Repo: e.RepoPath, Status: string(e.Status), RemoteControl: e.RemoteControl}
+	}
+	return out, nil
+}
+
+func (tuiBackend) PastSessions(project string) ([]tui.PastSession, error) {
+	repo, err := resolveRepo(project)
+	if err != nil {
+		return nil, err
+	}
+	found, err := resume.ListSessions(resumeRoot(), repo)
+	if err != nil {
+		return nil, err
+	}
+	out := make([]tui.PastSession, len(found))
+	for i, s := range found {
+		out[i] = tui.PastSession{ID: s.ID, Title: s.Title, LastActive: s.LastActive}
+	}
+	return out, nil
+}
+
+func (tuiBackend) Open(project string) (string, error) {
+	p, err := projectByName(project)
+	if err != nil {
+		return "", err
+	}
+	o, err := newOpener()
+	if err != nil {
+		return "", err
+	}
+	res, err := o.Open(context.Background(), sessions.Request{Repo: p.Path, RemoteControl: p.RemoteControl})
+	if err != nil {
+		return "", err
+	}
+	return fmt.Sprintf("Opened session %s. Answer the folder trust prompt in the window if it shows.", res.Name), nil
+}
+
+func (tuiBackend) Resume(project, id string) (string, error) {
+	repo, err := resolveRepo(project)
+	if err != nil {
+		return "", err
+	}
+	found, err := resume.ListSessions(resumeRoot(), repo)
+	if err != nil {
+		return "", err
+	}
+	session, err := resume.FindSession(found, id)
+	if err != nil {
+		return "", err
+	}
+	r, err := newResumer()
+	if err != nil {
+		return "", err
+	}
+	res, err := r.Resume(context.Background(), resume.Request{Repo: repo, Session: session, RemoteControl: remoteControlFor(repo)})
+	if err != nil {
+		return "", err
+	}
+	return fmt.Sprintf("Resumed session %s as %s", res.SessionID, res.Name), nil
+}
+
+func (tuiBackend) Close(name string) (string, error) {
+	c, err := newCloser()
+	if err != nil {
+		return "", err
+	}
+	res, err := c.Close(context.Background(), name)
+	if err != nil {
+		return "", err
+	}
+	pruneAfterClose(c)
+	return closedText(res), nil
+}
+
+func (tuiBackend) Snapshot() (string, error) {
+	job, err := newJob()
+	if err != nil {
+		return "", err
+	}
+	rep, err := job.Snapshot(context.Background())
+	if err != nil {
+		return "", err
+	}
+	text := "no running sessions"
+	if len(rep.Sessions) > 0 {
+		text = oneLine(sessionLines(rep)) + ". Press R to reopen them."
+	}
+	if rep.Count(lifecycle.StateCloseFailed) > 0 {
+		return "", errors.New(oneLine(sessionLines(rep)))
+	}
+	return text, nil
+}
+
+func (tuiBackend) Restore() (string, error) {
+	job, err := newJob()
+	if err != nil {
+		return "", err
+	}
+	rep, err := job.Restore(context.Background())
+	if err != nil {
+		return "", err
+	}
+	if rep.Idle {
+		return "No job is waiting.", nil
+	}
+	text := fmt.Sprintf("The job reads %s.", rep.Phase)
+	if len(rep.Sessions) > 0 {
+		text = oneLine(sessionLines(rep)) + ". " + text
+	}
+	if rep.Phase != lifecycle.PhaseDone {
+		return "", errors.New(text)
+	}
+	return text, nil
+}
+
+// oneLine joins the lines of s so the status line shows them on one row.
+func oneLine(s string) string { return strings.ReplaceAll(s, "\n", "; ") }

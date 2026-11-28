@@ -78,6 +78,9 @@ func Run(args []string, stdout, stderr io.Writer) int {
 		rest = append(rest, a)
 	}
 	if len(rest) == 0 {
+		if !ctx.JSON && stdoutIsTerminal(stdout) {
+			return finish(ctx, startTUI(ctx))
+		}
 		return finish(ctx, printHelp(ctx))
 	}
 	switch rest[0] {

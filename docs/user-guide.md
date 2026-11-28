@@ -2,7 +2,7 @@
 
 > Living document. Describes how to install, check, and recover `ccl`.
 
-Last updated: 0000051-remove-repo-search
+Last updated: 0000052-session-tui
 
 `ccl` opens Claude Code sessions in visible Terminal windows. Remote Control is off until you turn it on for a project. You then drive that project's sessions from the Claude phone app. A hub session coordinates the others. This guide covers setup, health checks, the security model, and recovery.
 
@@ -78,6 +78,23 @@ Before version 0.15.0, `ccl` searched the roots in `~/.ccl/repos.json`, or `~/d`
 Remote Control is off for every project until you turn it on. Run `ccl project set {name} remote-control on`. The next `ccl open`, `ccl resume`, or `ccl restore` for that folder passes `--remote-control`. A session that already runs keeps the setting it started with.
 
 A resume follows the project's current setting, not the setting of the old session. A folder that is not a project opens with Remote Control off. `ccl project list` shows the setting. `ccl list` shows an `RC` column for each session.
+
+## The TUI
+
+Run `ccl` with no arguments, or `ccl tui`, in a terminal. The screen lists your projects with their Remote Control setting and your sessions with their status. The session list refreshes every 2 seconds.
+
+| Key | Action |
+|-----|--------|
+| up, down | Move the selection |
+| tab | Switch between the project list and the session list |
+| `o` | Open a session for the selected project |
+| `r` | List the past sessions of the selected project. Enter resumes the selected one and esc returns. |
+| `c` | Close the selected session. Press `c` again to confirm. Any other key cancels. |
+| `s` | Snapshot the running sessions |
+| `R` | Restore the snapshot |
+| `q` | Quit. Running sessions stay open. |
+
+If you pipe the output, or you pass `--json`, `ccl` with no arguments prints the help. `ccl tui` needs a terminal and fails without one. `ccl --help` always prints the help. A terminal that doesn't answer the background colour query can delay the start by up to 5 seconds.
 
 ## Check health
 

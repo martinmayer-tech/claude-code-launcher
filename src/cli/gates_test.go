@@ -5,6 +5,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 )
@@ -104,12 +105,26 @@ func TestReq004FileGatesPassGoodFiles(t *testing.T) {
 	}
 }
 
-func TestReq004GoModHasNoRequireLine(t *testing.T) {
+// approvedModules are the only direct requires that go.mod may hold
+// (ADR-0000028). Every other require line must end in // indirect.
+var approvedModules = []string{
+	"github.com/charmbracelet/bubbles",
+	"github.com/charmbracelet/bubbletea",
+	"github.com/charmbracelet/lipgloss",
+}
+
+func TestReq004GoModDirectRequiresAreApproved(t *testing.T) {
 	body, err := os.ReadFile(filepath.Join("..", "..", "go.mod"))
 	if err != nil {
 		t.Fatal(err)
 	}
-	if strings.Contains(string(body), "require") {
-		t.Fatal("go.mod holds a require line")
+	for _, line := range strings.Split(string(body), "\n") {
+		f := strings.Fields(line)
+		if len(f) < 2 || !strings.Contains(f[0], ".") || strings.HasSuffix(line, "// indirect") {
+			continue
+		}
+		if !slices.Contains(approvedModules, f[0]) {
+			t.Errorf("go.mod requires %s directly. ADR-0000028 approves only %v", f[0], approvedModules)
+		}
 	}
 }

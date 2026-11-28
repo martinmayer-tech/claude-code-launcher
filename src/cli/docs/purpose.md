@@ -10,6 +10,7 @@ The `cli` component provides the `ccl` entry point. It parses the global flags, 
 - Run the doctor checks for Claude Code, auth, Remote Control, sleep, window restore, and the install.
 - Run `ccl project add`, `list`, `remove`, and `set` through the `projects` component.
 - Look up the Remote Control setting of a folder for `ccl open`, `ccl resume`, and `ccl restore`, and pass it down.
+- Start the TUI for `ccl` with no arguments on a terminal and for `ccl tui`, and implement its `Backend` over the existing packages.
 - Run `ccl install`, `ccl uninstall`, and the hidden `ccl probe` through the `install` component.
 - Print results through `Context.Print`.
 - Keep a hidden command out of the help.
@@ -18,7 +19,7 @@ The `cli` component provides the `ccl` entry point. It parses the global flags, 
 
 - Session, registry, or repo state.
 - Calls to a network service.
-- Any third-party Go module.
+- Drawing the screen. The `tui` component does that.
 
 ## Layout
 
@@ -36,4 +37,6 @@ The `cli` component provides the `ccl` entry point. It parses the global flags, 
 | `src/cli/update.go` | `ccl update`, `ccl restart`, and the hidden `ccl job-run`, which call the `lifecycle` launcher and updater |
 | `src/cli/open.go` | `ccl open`, which resolves the project name and calls the `sessions` component |
 | `src/cli/hub.go` | `ccl hub start`, `ccl hub ensure`, and `ccl hub agent`, which wire the real terminal, registry, process list, lifecycle lock, and `launchctl` and call the `hub` component |
+| `src/cli/tui.go` | `ccl tui`, the terminal check, and the no-argument start |
+| `src/cli/tui_backend.go` | The `Backend` that maps the `tui` calls to the existing packages |
 | `src/cli/cmd/ccl/main.go` | The `main` function |

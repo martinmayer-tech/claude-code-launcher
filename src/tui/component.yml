@@ -1,0 +1,96 @@
+# RAVINTIO Component Manifest
+id: "tui"
+name: "ccl terminal UI"
+feature: "0000052-session-tui"
+version: "0.1.0"
+status: "active"
+type: "component-pack"
+domain: "session-launching"
+summary: "Shows the projects and sessions in a terminal screen and opens, resumes, and closes sessions through a backend."
+systemContext: "The cli component starts it for ccl with no arguments and for ccl tui. It calls the cli component back through the Backend interface."
+
+responsibilities:
+  - "Hold the Bubble Tea model, its keys, and its views for the projects list, the sessions list, and the past-session list"
+  - "Call Backend.Open, Resume, Close, Snapshot, and Restore for the matching keys"
+  - "Reload the sessions every 2 seconds through a timer command"
+  - "Show backend errors and results in a status line and keep running"
+
+exceptions:
+  - "Must not import another component of the repo"
+  - "Must not own or write data"
+  - "Must not open a Terminal window or read a registry itself"
+
+stack:
+  language: "go"
+  runtime: "go"
+  frontend: "none"
+  styling: "none"
+  componentLibrary: "none"
+  database: "none"
+  orm: "none"
+  testing: "go-test"
+  iac: "none"
+  cloud: "none"
+  compute: "none"
+  ci: "github-actions"
+
+contract:
+  apiSpec: "none"
+  inputs:
+    - name: "tui.Run(backend, in, out)"
+      type: "http"
+      description: "A Go package call. The type field reads http because the schema has no library value."
+  outputs:
+    - name: "Backend calls and the screen"
+      type: "http"
+      description: "One backend call for each matching key, and a rendered screen on the output."
+  consumedBy: []
+  consumes: []
+  breakingChangePolicy: "requires-adr"
+
+data:
+  ownsData: false
+  dataContract: "none"
+  tables: []
+  schemaVersion: "0.0.0"
+  migrationPath: "src/tui/docs/migrations/"
+
+scope:
+  inScope:
+    - "The TUI model, keys, and views, and the Backend interface"
+  outOfScope:
+    - "Animated characters, which step 7 of initiative 0000041 adds"
+    - "Changing the Remote Control setting"
+    - "Any data store"
+  deferred:
+    - "Hub handling waits for step 5, which removes the hub"
+
+risk:
+  level: "medium"
+  items:
+    - "R-001: the three charmbracelet modules widen the supply chain surface"
+    - "R-002: the 2-second refresh runs osascript on each tick"
+
+quality:
+  testCoverage:
+    unit: 91
+    integration: 0
+    e2e: 0
+  techDebt: []
+  quirks:
+    - "Bubble Tea queries the terminal background at start-up. A silent terminal delays the start by up to 5 seconds. See docs/quirks.md."
+    - "Component schema has no library input type, so the manifest uses http. See docs/quirks.md."
+
+pipeline:
+  templateVersion: "1.0.0"
+  featureMode: "greenfield"
+  domainKnowledgePath: "plan/_archive/0000052-session-tui-2026-11-28"
+
+metadata:
+  createdAt: "2026-11-28T13:06:00Z"
+  updatedAt: "2026-11-28T13:15:00Z"
+  createdBy: "agent"
+  lastModifiedBy: "agent"
+  skill: "ravintio-implement"
+  tool: "claude-code"
+  model: "claude-sonnet-5-5"
