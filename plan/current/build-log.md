@@ -102,3 +102,6 @@ Complete: P1 (2026-11-28T13:27:14Z)
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | The agent runs each unit inline in its own context. |
+
+- Done: U-projects (inline, primary, none, 2026-11-28T13:27:44Z)
+- Tests run: REQ-005: src/projects/motion_test.go (2026-11-28T13:27:44Z)
