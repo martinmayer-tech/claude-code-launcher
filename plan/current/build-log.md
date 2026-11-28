@@ -71,3 +71,35 @@ Deviation: discovery found `Session.Hub` in `job.json`, a destructive change tha
 Design confirmed: draft-accepted (initiative) (2026-11-28T13:24:40Z)
 
 Complete: P0 (2026-11-28T13:24:45Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-28T13:24:45Z` |
+| End | `2026-11-28T13:26:42Z` |
+| Wall clock | `2` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | The agent wrote the artifacts inline. Autonomous run, so no gate stop. |
+
+Complete: P1 (2026-11-28T13:26:42Z)
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-28T13:26:42Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-implement |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | Stopped at the start for the destructive schema approvals. |
+
+Blocked: schema change proposed at src/hub/docs/migrations/proposed-remove-hub-component.md, src/registry/docs/migrations/proposed-remove-hub-field.md, and src/lifecycle/docs/migrations/proposed-remove-hub-state-field.md (2026-11-28T13:26:42Z)
