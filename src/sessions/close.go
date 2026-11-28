@@ -264,10 +264,9 @@ func (c *Closer) CloseAll(ctx context.Context) ([]AllResult, error) {
 	results := make([]AllResult, 0, len(entries))
 	for _, e := range entries {
 		r := AllResult{Name: e.Name}
-		switch {
-		case e.Status == registry.StatusExited:
+		if e.Status == registry.StatusExited {
 			r.Skipped = "exited"
-		default:
+		} else {
 			r.Result, r.Err = c.Close(ctx, e.Name)
 		}
 		results = append(results, r)
