@@ -1,7 +1,7 @@
 ---
 title: "ADR 0000030: The projects component owns the motion setting"
 summary: "The projects component stores the motion setting in a file beside the projects folder."
-status: "proposed"
+status: "accepted"
 component: "projects"
 version: "0.1.0"
 ---

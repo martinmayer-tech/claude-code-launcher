@@ -9,7 +9,9 @@
 | `ccl --version` | Prints `ccl {version}`. Exit 0. |
 | `ccl --version --json` | Prints `{"version":"{version}"}`. Exit 0. |
 | `ccl` | On a terminal, opens the TUI. With `--json`, or when standard output isn't a terminal, prints the sorted command list. Exit 0. |
-| `ccl tui` | Opens the TUI. Exit 1 when standard output or input isn't a terminal. Exit 2 for an argument or `--json`. |
+| `ccl tui [--no-motion]` | Opens the TUI. With `--no-motion` the characters show static faces. Exit 1 when standard output or input isn't a terminal. Exit 2 for another argument or `--json`. |
+| `ccl --no-motion` | Opens the TUI with static faces, as `ccl tui --no-motion` does. |
+| `ccl motion [on\|off]` | Prints the motion setting, or sets it. The `--no-motion` flag wins over the setting. Exit 2 for another argument. See `src/projects/docs/interface-contract.md`. |
 | `ccl --help`, `ccl -h`, `ccl help` | Prints the sorted command list. Exit 0. |
 | `ccl doctor` | Prints one line per check with its level and a fix. Exit 0, or exit 1 if a check fails. A warning exits 0. |
 | `ccl list`, `ccl close` | After the command, remove the launchers of ended sessions. A prune failure never fails the command. |

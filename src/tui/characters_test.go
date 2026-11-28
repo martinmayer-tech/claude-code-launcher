@@ -253,7 +253,7 @@ func TestReq002OnlyTheBlinkTimerRunsForARunningSession(t *testing.T) {
 	if c.anim != 1 || c.blink != 2 {
 		t.Fatalf("after a blink: anim %d, blink %d, want 1 and 2", c.anim, c.blink)
 	}
-	m = tickN(m, 1)
+	_ = tickN(m, 1)
 	if c.anim != 1 {
 		t.Fatalf("the animation timer kept running with nothing to animate: %d", c.anim)
 	}
@@ -297,7 +297,7 @@ func TestReq002QuittingStartsNoTimer(t *testing.T) {
 	m := loaded(true, exited)
 	before := c.anim
 	m, _ = upd(m, keyOf("q"))
-	m, _ = upd(m, animMsg{})
+	_, _ = upd(m, animMsg{})
 	if c.anim != before {
 		t.Fatalf("a timer started while quitting: %d to %d", before, c.anim)
 	}
@@ -310,7 +310,7 @@ func TestReq003MotionOffSchedulesNoTimer(t *testing.T) {
 		m, _ = upd(m, keyOf(k))
 	}
 	m, _ = upd(m, resultMsg{text: "closed run", closed: "run"})
-	m, _ = upd(m, blinkMsg{})
+	_, _ = upd(m, blinkMsg{})
 	if c.anim != 0 || c.blink != 0 {
 		t.Fatalf("motion off scheduled timers: anim %d, blink %d", c.anim, c.blink)
 	}

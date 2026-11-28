@@ -1,7 +1,7 @@
 ---
 title: "ADR 0000029: Animate with frame lists and on-demand timers"
 summary: "The TUI draws characters from frame lists and runs a timer only while a character animates."
-status: "proposed"
+status: "accepted"
 component: "tui"
 version: "0.1.0"
 ---
@@ -20,6 +20,8 @@ The chart approved `harmonica` v0.2.0 as a fallback, to use only if a frame list
 ## Decision
 
 Draw each character from a frame list, and link no `harmonica` module. Run two timers. A slow blink timer fires every 3 seconds while a session runs. A fast animation timer fires every 400 ms while a character animates. With motion off, neither starts. Each timer runs at most once at a time, and the model starts it from the same function after each message.
+
+A width test imports `github.com/mattn/go-runewidth`. The module already links as an indirect requirement, so `go.mod` lists it as direct and the build gains no module. `TestReq004GoModDirectRequiresAreApproved` allows it.
 
 ## Alternatives Considered
 

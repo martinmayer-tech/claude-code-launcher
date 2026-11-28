@@ -94,6 +94,19 @@ Run `ccl` with no arguments, or `ccl tui`, in a terminal. The screen lists your 
 | `R` | Restore the snapshot |
 | `q` | Quit. Running sessions stay open. |
 
+Each session row starts with a character that shows its state.
+
+| Character | Shows |
+|-----------|-------|
+| Mochi smiles `(｡•ᴗ•｡)` and blinks every few seconds | The session runs |
+| Mochi sleeps `(－ω－) zZz` | The session ended |
+| Mochi is dizzy `(×﹏×) ✦ ✧` | The session lost its window, or `ccl` can't tell its state |
+| Neko `ฅ^•ﻌ•^ฅ` trots along the project row | A session opens |
+| Hamu `(っ˘ω˘ς )` puffs its cheeks in the status line | A snapshot stores sessions, or a restore releases them |
+| Mochi waves `(｡•ᴗ•｡)ﾉ゛` and fades | A close ended the session |
+
+Run `ccl --no-motion` or `ccl tui --no-motion` to show static faces. Run `ccl motion off` to keep them static every time, and `ccl motion on` to animate again. `ccl motion` prints the setting. The flag wins over the setting. The animation timer runs only while a character moves, and with motion off no timer runs.
+
 If you pipe the output, or you pass `--json`, `ccl` with no arguments prints the help. `ccl tui` needs a terminal and fails without one. `ccl --help` always prints the help. A terminal that doesn't answer the background colour query can delay the start by up to 5 seconds.
 
 ## Check health
