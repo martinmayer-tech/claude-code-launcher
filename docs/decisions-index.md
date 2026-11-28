@@ -18,7 +18,7 @@ Last updated: 0000055-tui-animated-characters
 | ADR-0000007 | Read only the head and tail of a transcript | 0000014-resume-session | active | The reader takes the folder from the records and the title from the first and last 64 KiB. |
 | ADR-0000008 | Retry a failed resume once with --settings | 0000014-resume-session | active | A resume that exits within 10 seconds retries once, then fails. |
 | ADR-0000009 | The repos component owns the repo config | 0000008-repo-catalogue | superseded by ADR-0000026 | One owner for the config, and `cli` calls it through a Go API. |
-| ADR-0000010 | Name resolution never guesses | 0000008-repo-catalogue | active | Exact name, then unique prefix, else a failure that names the candidates. |
+| ADR-0000010 | Name resolution never guesses | 0000008-repo-catalogue | superseded by ADR-0000026 | Exact name, then unique prefix, else a failure that names the candidates. |
 | ADR-0000011 | A close checks the tty before it types | 0000012-list-close-sessions | active | A matching claude process allows the close. Another program refuses it. |
 | ADR-0000012 | A job file makes the reopen run exactly once | 0000016-snapshot-restore | active | Each phase and state reaches `job.json` first, and `ErrSessionOpen` counts as reopened. |
 | ADR-0000013 | The hub runs under a fixed allowlist | 0000020-hub-session | superseded by ADR-0000031 | The hub folder allows five subcommands, asks for three, and denies two. Every start rewrites it. |
@@ -33,13 +33,14 @@ Last updated: 0000055-tui-animated-characters
 | ADR-0000023 | The projects component owns the project config | 0000049-project-config | active | One folder for each project with a `path` file. No file holds config for more than one project. |
 | ADR-0000024 | The trust check reads claude.json and fails closed | 0000049-project-config | active | Only the folder's own entry with `hasTrustDialogAccepted: true` passes. A missing file, key, or flag fails. |
 | ADR-0000022 | The supervisor stops until the human restarts the hub | 0000039-hub-supervisor-stops | superseded by ADR-0000031 | After 3 failed starts the supervisor writes `stopped` and opens nothing until `ccl hub start`. |
-| ADR-0000023 | Prune launchers by the uuid in the window title | 0000054-launcher-cleanup | active | `ccl list` and `ccl close` remove launchers of ended sessions and keep the launchers of live windows. |
 | ADR-0000025 | Remote Control defaults to off and follows the project setting | 0000050-remote-control-setting | active | Only the text `on` in a project's `remote-control` file turns it on. Open, resume, and restore read the setting at launch. |
+| ADR-0000026 | The project list is the only source of folders | 0000051-remove-repo-search | active | `ccl open` and `ccl resume` take a project name and nothing else. The `repos` component and `ccl repos` go. |
 | ADR-0000027 | The TUI talks to a backend interface | 0000052-session-tui | active | The `tui` component calls a `Backend` that the `cli` component implements, so `tui` imports no other component. |
 | ADR-0000028 | Link the three charmbracelet modules for the TUI | 0000052-session-tui | active | Amends ADR-0000001. The build links `bubbletea`, `lipgloss`, and `bubbles`, and the licence file lists every linked module. |
 | ADR-0000029 | Animate with frame lists and on-demand timers | 0000055-tui-animated-characters | active | The `tui` component draws characters from frame lists and links no `harmonica`. It runs a timer only while a character animates. |
 | ADR-0000030 | The projects component owns the motion setting | 0000055-tui-animated-characters | active | The `motion` file sits beside `projects/`. `off` means off and anything else means on. |
 | ADR-0000031 | Remove the hub and clean up its install | 0000053-remove-hub | active | `ccl hub` and the `hub` component go. `ccl install` and `ccl uninstall` delete the old supervisor job, plist, and hub files. |
+| ADR-0000032 | Prune launchers by the uuid in the window title | 0000054-launcher-cleanup | active | `ccl list` and `ccl close` remove launchers of ended sessions and keep the launchers of live windows. |
 
 ## Status Definitions
 

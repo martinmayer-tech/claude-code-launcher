@@ -29,7 +29,7 @@ Step 3 removed `ccl repos`, the `repos` component, and every read of `~/.ccl/`. 
 
 ## Keep
 
-- Chart-time approval for each destructive change, with the stop named in the chart (`plan/current-initiative/initiative.md`, stop conditions).
+- Chart-time approval for each destructive change, with the stop named in the chart (`plan/_archive/0000041-projects-and-tui-initiative-2026-11-28/initiative.md`, stop conditions).
 
 ## Change
 

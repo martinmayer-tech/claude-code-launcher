@@ -29,7 +29,7 @@ Step 7 added five animated characters, `--no-motion`, and the `motion` setting. 
 
 ## Keep
 
-- Chart-time decision rows for forks that a test can't settle, such as glyph width and timer cost (`plan/current-initiative/initiative.md`, `## Decisions`).
+- Chart-time decision rows for forks that a test can't settle, such as glyph width and timer cost (`plan/_archive/0000041-projects-and-tui-initiative-2026-11-28/initiative.md`, `## Decisions`).
 
 ## Change
 

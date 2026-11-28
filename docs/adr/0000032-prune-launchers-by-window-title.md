@@ -1,16 +1,16 @@
 ---
-title: "ADR 0000023: Prune launchers by the uuid in the window title"
+title: "ADR 0000032: Prune launchers by the uuid in the window title"
 summary: "The prune keeps a launcher when a live window of a non-exited session carries its uuid, and skips files younger than one minute."
 status: "accepted"
 component: "terminal"
 version: "0.1.0"
 ---
-# ADR-0000023 - Prune launchers by the uuid in the window title
+# ADR-0000032 - Prune launchers by the uuid in the window title
 
 **Skill:** [plan](../skills/ravintio-plan/SKILL.md)
 **Feature:** 0000054-launcher-cleanup
 **Component:** terminal
-**File:** `docs/adr/0000023-prune-launchers-by-window-title.md`
+**File:** `docs/adr/0000032-prune-launchers-by-window-title.md`
 **Date:** 2026-11-27
 
 ## Context

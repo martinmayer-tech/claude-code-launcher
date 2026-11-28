@@ -57,4 +57,4 @@ The `repos` component owns `~/.ccl/repos.json`. It holds `schemaVersion`, `roots
 
 ## Superseded By
 
-- none
+- ADR-0000026 - The project list is the only source of folders (0000051-remove-repo-search)

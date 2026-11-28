@@ -15,7 +15,7 @@ Add one optional `motion` file in the `ccl` data folder, beside the `projects/` 
 
 ## Approval
 
-The `## Schema changes` table of `plan/current-initiative/initiative.md` lists row 7: component `projects`, "New `motion` setting file, outside any project folder", Kind `additive`. This proposal matches that row on step, component, and file. The human approved the row when they confirmed the chart.
+The `## Schema changes` table of `plan/_archive/0000041-projects-and-tui-initiative-2026-11-28/initiative.md` lists row 7: component `projects`, "New `motion` setting file, outside any project folder", Kind `additive`. This proposal matches that row on step, component, and file. The human approved the row when they confirmed the chart.
 
 ## Rollback
 
