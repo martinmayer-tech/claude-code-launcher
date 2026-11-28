@@ -15,10 +15,15 @@ import (
 type orderReopener struct {
 	inner Reopener
 	order []string
+	rc    map[string]bool
 }
 
 func (o *orderReopener) Resume(ctx context.Context, req resume.Request) (resume.Result, error) {
 	o.order = append(o.order, req.Name)
+	if o.rc == nil {
+		o.rc = map[string]bool{}
+	}
+	o.rc[req.Name] = req.RemoteControl
 	return o.inner.Resume(ctx, req)
 }
 
@@ -64,6 +69,25 @@ func TestReq003HubReopensAfterEveryOtherSession(t *testing.T) {
 	want := []string{"b", "c", "a"}
 	if len(rec.order) != 3 || rec.order[0] != want[0] || rec.order[1] != want[1] || rec.order[2] != want[2] {
 		t.Fatalf("reopen order = %v, want %v", rec.order, want)
+	}
+}
+
+func TestReq003HubReopensWithRemoteControlAndOthersLeaveItToTheCaller(t *testing.T) {
+	r := newRig(t,
+		entry("a", registry.StatusRunning, true),
+		entry("b", registry.StatusRunning, false),
+	)
+	rec := &orderReopener{inner: r.rs}
+	r.job.Reopener = rec
+	r.job.IncludeHub = true
+	if _, err := r.job.Snapshot(context.Background()); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := r.job.Restore(context.Background()); err != nil {
+		t.Fatal(err)
+	}
+	if !rec.rc["a"] || rec.rc["b"] {
+		t.Fatalf("RemoteControl by name = %v, want hub only", rec.rc)
 	}
 }
 

@@ -40,7 +40,7 @@ func defaultJob() (*lifecycle.Job, error) {
 		Dir:      dir,
 		Registry: reg,
 		Closer:   &sessions.Closer{Terminal: term, Registry: reg},
-		Reopener: &resume.Resumer{Terminal: term, Registry: reg, Procs: resume.NewProcesses()},
+		Reopener: settingReopener{inner: &resume.Resumer{Terminal: term, Registry: reg, Procs: resume.NewProcesses()}},
 	}, nil
 }
 

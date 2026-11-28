@@ -332,3 +332,23 @@ func TestReq004DefaultClock(t *testing.T) {
 		t.Fatal("default clock did not set a time")
 	}
 }
+
+func TestReq003EntryWithoutRemoteControlFieldReadsFalse(t *testing.T) {
+	dir := t.TempDir()
+	old := `{"schemaVersion":1,"sessions":[{"name":"a","repoPath":"/a","sessionId":"s","windowId":"1","tty":"","status":"running","hub":false,"createdAt":"2026-01-01T00:00:00Z","updatedAt":"2026-01-01T00:00:00Z"}]}`
+	if err := os.WriteFile(filepath.Join(dir, "sessions.json"), []byte(old), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	r := Open(dir)
+	list, err := r.List()
+	if err != nil || len(list) != 1 || list[0].RemoteControl {
+		t.Fatalf("got %+v, %v", list, err)
+	}
+	if err := r.Update("a", func(e *Entry) { e.RemoteControl = true }); err != nil {
+		t.Fatal(err)
+	}
+	list, _ = r.List()
+	if !list[0].RemoteControl {
+		t.Fatalf("got %+v", list)
+	}
+}

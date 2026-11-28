@@ -11,7 +11,7 @@ status: "charted"
 
 **Status:** charted
 
-**Position:** 2
+**Position:** 3
 
 **Speed:** standard
 
@@ -137,7 +137,7 @@ status: "charted"
 | Step | Feature id | Title | Backlog entries | Bump | Version | Status | Lane | After |
 |------|------------|-------|-----------------|------|---------|--------|------|-------|
 | 1 | 0000049-project-config | Project config and ccl project commands | 0000042 | minor | 0.13.0 | merged | projects | |
-| 2 | 0000050-remote-control-setting | Remote Control as a per-project setting | 0000043 | minor | | pending | projects | 1 |
+| 2 | 0000050-remote-control-setting | Remote Control as a per-project setting | 0000043 | minor | 0.14.0 | merged | projects | 1 |
 | 3 | 0000051-remove-repo-search | Remove repos.json and the root search | 0000046 | minor | | pending | projects | 2 |
 | 4 | 0000052-session-tui | TUI to control sessions | 0000044 | minor | | pending | tui | 3 |
 | 5 | 0000053-remove-hub | Remove the hub | 0000045 | minor | | pending | hub | 4 |
@@ -152,3 +152,4 @@ The merge queue adds one row for each step it merges. See the merge queue sectio
 |------|----|--------------|---------|-----------|
 | 1 | #31 | tag v0.13.0 | 0.13.0 | 2026-11-27T02:19:41Z |
 | 6 | #32 | tag v0.13.1 | 0.13.1 | 2026-11-27T02:21:47Z |
+| 2 | #33 | tag v0.14.0 | 0.14.0 | 2026-11-27T02:33:12Z |

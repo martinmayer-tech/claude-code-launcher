@@ -8,10 +8,16 @@
 | `CheckTrusted(claudeJSON, folder)` | Returns nil when the folder's own entry has `hasTrustDialogAccepted: true`. Any other result returns an error that wraps `ErrNotTrusted`. |
 | `Store{Dir}` | The projects folder. |
 | `Store.Add(name, path)` | Creates the project folder and its `path` file. Returns `ErrInvalidName` or `ErrExists`. |
-| `Store.Get(name)` | Returns one `Project`, or `ErrInvalidName` or `ErrNotFound`. |
+| `Store.Get(name)` | Returns one `Project` with its `RemoteControl` setting, or `ErrInvalidName` or `ErrNotFound`. |
+| `Store.SetRemoteControl(name, on)` | Writes `on` or `off` to the project's `remote-control` file through a temp file and a rename. Returns `ErrInvalidName` or `ErrNotFound`. |
+| `Store.ByPath(path)` | Returns the project whose folder is `path`. It compares the given and the resolved path. The bool is false when none matches. |
 | `Store.List()` | Returns the projects sorted by name. A missing folder gives an empty list. |
 | `Store.Remove(name)` | Deletes the project folder. Returns `ErrInvalidName` or `ErrNotFound`. |
 | `ValidName(s)` | Reports whether `s` matches `^[A-Za-z0-9._-]+$` and holds 255 characters or fewer. |
+
+## Remote Control rule
+
+`Project.RemoteControl` is true only when the `remote-control` file holds the text `on`. A missing file, an unreadable file, or any other text means off. No fault turns Remote Control on.
 
 ## Trust rule
 
@@ -25,6 +31,7 @@
 | Call | Result |
 |------|--------|
 | `ccl project add {path} [--name {name}]` | Checks trust, writes the project, opens the first session. Exit 1 if the trust check, the name, or the open fails. An open failure keeps the project. Exit 2 for a usage error. |
-| `ccl project list` | One `name  path` line per project. Exit 0. |
-| `ccl project list --json` | `{"projects":[{"name","path"}]}`. Exit 0. |
+| `ccl project list` | One `name  path  remote-control on\|off` line per project. Exit 0. |
+| `ccl project list --json` | `{"projects":[{"name","path","remoteControl"}]}`. Exit 0. |
+| `ccl project set {name} remote-control on\|off` | Writes the setting. Exit 1 for an unknown name. Exit 2 for a bad name, key, or value. |
 | `ccl project remove {name}` | Deletes the project folder and keeps the repo. Exit 1 for an unknown name. Exit 2 for a bad name. |

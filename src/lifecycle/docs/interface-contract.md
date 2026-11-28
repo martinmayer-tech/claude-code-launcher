@@ -42,7 +42,7 @@ The package path is `github.com/martinmayer-tech/claude-code-launcher/src/lifecy
 | `Runner`, `Cmd`, `ExecRunner` | The process call. `Cmd` holds `Path`, `Args`, `Env`, and `Dir`, the working folder. `ExecRunner` runs a process in its own group and stops the group when the context ends. |
 | `ValidID(s) bool` | Checks for 16 lowercase hex digits. |
 
-`Closer` fits `*sessions.Closer`. `Reopener` fits `*resume.Resumer`. `Registry` fits `*registry.Registry`.
+`Closer` fits `*sessions.Closer`. `Reopener` fits `*resume.Resumer`. The job asks for Remote Control only on a hub reopen. The `cli` component adds the project setting for every other session. `Registry` fits `*registry.Registry`.
 
 ## Phases and states
 

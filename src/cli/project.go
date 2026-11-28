@@ -8,16 +8,19 @@ import (
 	"path/filepath"
 	"strings"
 
+	"github.com/martinmayer-tech/claude-code-launcher/src/lifecycle"
 	"github.com/martinmayer-tech/claude-code-launcher/src/projects"
 	"github.com/martinmayer-tech/claude-code-launcher/src/registry"
+	"github.com/martinmayer-tech/claude-code-launcher/src/resume"
 	"github.com/martinmayer-tech/claude-code-launcher/src/sessions"
 )
 
 const (
-	projectUsage       = "usage: ccl project add {path} [--name {name}] | list | remove {name}"
+	projectUsage       = "usage: ccl project add {path} [--name {name}] | list | remove {name} | set {name} remote-control on|off"
 	projectAddUsage    = "usage: ccl project add {path} [--name {name}]"
 	projectListUsage   = "usage: ccl project list [--json]"
 	projectRemoveUsage = "usage: ccl project remove {name}"
+	projectSetUsage    = "usage: ccl project set {name} remote-control on|off"
 )
 
 // projectHome and projectDataDir are variables so tests can replace them.
@@ -29,7 +32,7 @@ var (
 func init() {
 	Register(Command{
 		Name:    "project",
-		Summary: "Add, list, or remove a project: a local folder that Claude Code trusts",
+		Summary: "Add, list, remove, or set up a project: a local folder that Claude Code trusts",
 		Run:     runProject,
 	})
 }
@@ -53,6 +56,8 @@ func runProject(ctx *Context, args []string) error {
 		return runProjectList(ctx, args[1:])
 	case "remove":
 		return runProjectRemove(ctx, args[1:])
+	case "set":
+		return runProjectSet(ctx, args[1:])
 	}
 	return UsageErrorf("unknown project command %q. %s", args[0], projectUsage)
 }
@@ -170,7 +175,7 @@ func runProjectList(ctx *Context, args []string) error {
 	}
 	lines := make([]string, len(list))
 	for i, p := range list {
-		lines[i] = p.Name + "  " + p.Path
+		lines[i] = p.Name + "  " + p.Path + "  remote-control " + onOff(p.RemoteControl)
 	}
 	text := strings.Join(lines, "\n")
 	if text == "" {
@@ -198,4 +203,55 @@ func runProjectRemove(ctx *Context, args []string) error {
 		return err
 	}
 	return ctx.Print("Removed project "+name+". The folder is untouched.", map[string]any{"removed": name})
+}
+
+func onOff(on bool) string {
+	if on {
+		return "on"
+	}
+	return "off"
+}
+
+// remoteControlFor reports the Remote Control setting of the project whose
+// folder is repo. A folder with no project, or a store that fails to read,
+// counts as off, so a fault never turns Remote Control on.
+func remoteControlFor(repo string) bool {
+	store, err := projectStore()
+	if err != nil {
+		return false
+	}
+	p, ok, err := store.ByPath(repo)
+	return err == nil && ok && p.RemoteControl
+}
+
+func runProjectSet(ctx *Context, args []string) error {
+	if len(args) != 3 || args[1] != "remote-control" || (args[2] != "on" && args[2] != "off") {
+		return UsageErrorf("%s", projectSetUsage)
+	}
+	store, err := projectStore()
+	if err != nil {
+		return err
+	}
+	name, on := args[0], args[2] == "on"
+	err = store.SetRemoteControl(name, on)
+	switch {
+	case errors.Is(err, projects.ErrInvalidName):
+		return UsageErrorf("%s", err.Error())
+	case errors.Is(err, projects.ErrNotFound):
+		return fmt.Errorf("%w. Run ccl project list", err)
+	case err != nil:
+		return err
+	}
+	text := fmt.Sprintf("Project %s: remote-control %s. The next open or resume uses it.", name, onOff(on))
+	return ctx.Print(text, map[string]any{"name": name, "remoteControl": on})
+}
+
+// settingReopener adds the project's current Remote Control setting to each
+// reopen request. It never copies the old session's choice. A request that
+// already asks for Remote Control, such as the hub's, keeps it.
+type settingReopener struct{ inner lifecycle.Reopener }
+
+func (r settingReopener) Resume(ctx context.Context, req resume.Request) (resume.Result, error) {
+	req.RemoteControl = req.RemoteControl || remoteControlFor(req.Repo)
+	return r.inner.Resume(ctx, req)
 }

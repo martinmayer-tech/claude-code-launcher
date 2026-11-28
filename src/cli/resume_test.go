@@ -20,10 +20,10 @@ func (s stubProcs) All() ([]string, error)       { return s.all, nil }
 func (stubProcs) OnTTY(string) ([]string, error) { return []string{"claude"}, nil }
 
 type resumeEnv struct {
-	root, repo string
-	reg        *registry.Registry
-	term       *terminal.Fake
-	procs      stubProcs
+	root, repo, data string
+	reg              *registry.Registry
+	term             *terminal.Fake
+	procs            stubProcs
 }
 
 // newResumeEnv points the resume command at temporary folders and fakes.
@@ -36,15 +36,17 @@ func newResumeEnv(t *testing.T) *resumeEnv {
 	env := &resumeEnv{
 		root: t.TempDir(),
 		repo: repo,
+		data: t.TempDir(),
 		reg:  registry.Open(t.TempDir()),
 		term: &terminal.Fake{Dir: filepath.Join(t.TempDir(), "launchers")},
 	}
-	savedRoot, savedNew := resumeRoot, newResumer
+	savedRoot, savedNew, savedData := resumeRoot, newResumer, projectDataDir
 	resumeRoot = func() string { return env.root }
+	projectDataDir = func() (string, error) { return env.data, nil }
 	newResumer = func() (*resume.Resumer, error) {
 		return &resume.Resumer{Terminal: env.term, Registry: env.reg, Procs: env.procs, Sleep: func(time.Duration) {}}, nil
 	}
-	t.Cleanup(func() { resumeRoot, newResumer = savedRoot, savedNew })
+	t.Cleanup(func() { resumeRoot, newResumer, projectDataDir = savedRoot, savedNew, savedData })
 	return env
 }
 
@@ -154,9 +156,9 @@ func TestReq003ResumeOpensWindow(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	want := "exec 'claude' '--resume' 'abc-123' '--name' 'api' '--remote-control' 'api'"
-	if !strings.Contains(string(script), want) {
-		t.Fatalf("launcher %q lacks %q", script, want)
+	want := "exec 'claude' '--resume' 'abc-123' '--name' 'api'"
+	if !strings.Contains(string(script), want) || strings.Contains(string(script), "--remote-control") {
+		t.Fatalf("launcher %q should hold %q and no --remote-control", script, want)
 	}
 	entries, _ := env.reg.List()
 	if len(entries) != 1 || entries[0].SessionID != "abc-123" || entries[0].RepoPath != env.repo {

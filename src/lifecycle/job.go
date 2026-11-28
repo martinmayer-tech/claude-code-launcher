@@ -284,7 +284,8 @@ func (j *Job) reopenPhase(ctx context.Context, s store, f *File) error {
 	return j.at("done")
 }
 
-// reopen runs one session through the resume call and sets its state. It
+// reopen runs one session through the resume call and sets its state. The hub
+// reopens with Remote Control on. The caller sets it for any other session. It
 // returns an error only for an injected stop.
 func (j *Job) reopen(ctx context.Context, sess *Session) error {
 	sess.Detail = ""
@@ -292,7 +293,7 @@ func (j *Job) reopen(ctx context.Context, sess *Session) error {
 		sess.State, sess.Detail = StateSkipped, "repo missing"
 		return nil
 	}
-	_, err := j.Reopener.Resume(ctx, resume.Request{Repo: sess.RepoPath, Session: resume.Session{ID: sess.SessionID}, Name: sess.Name})
+	_, err := j.Reopener.Resume(ctx, resume.Request{Repo: sess.RepoPath, Session: resume.Session{ID: sess.SessionID}, Name: sess.Name, RemoteControl: sess.Hub})
 	switch {
 	case err == nil, errors.Is(err, resume.ErrSessionOpen):
 		sess.State = StateReopened

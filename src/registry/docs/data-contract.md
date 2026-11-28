@@ -38,6 +38,7 @@ Entry:
 | tty | string | no | `""` | Such as `/dev/ttys003`. |
 | status | string | no | `unknown` | One of `running`, `window-lost`, `exited`, `unknown`. |
 | hub | boolean | no | `false` | True for the hub session. |
+| remoteControl | boolean | no | `false` | True when the session started with Remote Control on. A missing field reads as false. |
 | createdAt | string | no | set by `Add` | RFC 3339 UTC. |
 | updatedAt | string | no | set by each change | RFC 3339 UTC. |
 
@@ -58,3 +59,4 @@ Entry:
 | ID | Version | Description | Status | Destructive |
 |----|---------|------------|--------|------------|
 | M-001 | 1.0.0 | Initial schema (approved by the initiative chart, step 3) | applied | no |
+| M-002 | 1.0.0 | Optional `remoteControl` field | approved (initiative chart) | no |
