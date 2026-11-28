@@ -3,7 +3,7 @@
 > Living document. Reflects current system state. Updated after every pipeline run.
 > Do not archive this file. Update it in place.
 
-Last updated: 0000050-remote-control-setting
+Last updated: 0000051-remove-repo-search
 
 ## System Summary
 
@@ -23,7 +23,6 @@ Last updated: 0000050-remote-control-setting
 | Component | Type | Purpose | Status |
 |-----------|------|---------|--------|
 | cli | component-pack | The `ccl` entry point, command registry, output helpers, and doctor check registry | active |
-| repos | component-pack | The repo config, the root scan, and name resolution | active |
 | projects | component-pack | The trust check against `~/.claude.json`, the project folders, and their Remote Control setting | active |
 | registry | component-pack | The owner of `sessions.json`, with safe writes and reconciliation | active |
 | terminal | component-pack | Opens, lists, and closes Terminal windows, types one line, writes launcher scripts, and offers a fake | active |
@@ -40,8 +39,6 @@ flowchart LR
     M[main] -->|Run| R[command registry]
     R -->|dispatch| C[command files]
     C -->|RegisterCheck| D[doctor checks]
-    C -->|ccl repos| P[repos]
-    P -->|read| F[~/.ccl/repos.json]
     C -->|API| S[session registry]
     S -->|flock and rename| F[sessions.json]
     T[Terminal interface] --> A[AppleScript adapter]
@@ -85,7 +82,6 @@ flowchart LR
 
 | Data Store | Owner | Consumers |
 |------------|-------|-----------|
-| `~/.ccl/repos.json` | repos | cli, through the `repos` API |
 | `~/Library/Application Support/ccl/projects/` | projects | cli, through the `projects` API |
 | `~/.claude.json` | Claude Code (external) | projects reads only |
 | `~/Library/Application Support/ccl/sessions.json` | registry | none. Other components use the registry API. |
@@ -114,7 +110,7 @@ flowchart LR
 
 - ADR-0000001: Go with the standard library only, so `go.mod` holds no `require` line.
 - ADR-0000002: Commands and checks register from `init`, so a step adds a file and edits no shared list.
-- ADR-0000009: The `repos` component owns the repo config, and `cli` calls it through a Go API.
+- ADR-0000026: The project list is the only source of folders, and `ccl` reads no `~/.ccl/` file.
 - ADR-0000023: The `projects` component owns one folder for each project, and no file holds config for more than one project.
 - ADR-0000024: The trust check reads `~/.claude.json`, accepts only the folder's own entry, and fails closed.
 - ADR-0000010: Name resolution takes an exact name, then a unique prefix, and never guesses.

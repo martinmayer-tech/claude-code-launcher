@@ -18,7 +18,7 @@ The `sessions` component opens one Claude Code session in a Terminal window. It 
 
 - Printing the list. `ccl list` reconciles through the registry.
 - Resuming sessions.
-- Resolving a short repo name. The `cli` component does that with `repos`.
+- Resolving a project name. The `cli` component does that with `projects`.
 - Reading the folder-trust state.
 - Writing `sessions.json` except through the registry API.
 

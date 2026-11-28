@@ -14,7 +14,6 @@ version: "0.1.0"
 
 - `ccl open` and `ccl resume` accept a project name and nothing else.
 - Removal of `ccl repos`, the `repos` component, `CCL_ROOTS`, the `roots` and `aliases` fields, and the `~/d` default.
-- A `ccl doctor` warning for an old `~/.ccl/repos.json`.
 - A guard test that keeps `.ccl` out of the shipped code.
 - Updates to the docs, `product.yml`, and the cli tests.
 

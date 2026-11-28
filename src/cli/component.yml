@@ -16,7 +16,6 @@ responsibilities:
   - "Print text or JSON results and errors through one output helper"
   - "Run the registered doctor checks and report each result"
   - "Resolve the project name of ccl open and ccl resume through the projects component, and print the opened session through the sessions component"
-  - "Report an old ~/.ccl/repos.json as unused in ccl doctor, and never open or delete it"
   - "Print the reconciled session list for ccl list, and print the close result for ccl close, through the sessions component"
   - "Run ccl snapshot and ccl restore through the lifecycle component and print each session state"
   - "Run ccl update, ccl restart, and the hidden ccl job-run through the lifecycle component"

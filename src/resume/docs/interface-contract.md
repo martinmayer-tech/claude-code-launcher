@@ -11,7 +11,7 @@ The package path is `github.com/martinmayer-tech/claude-code-launcher/src/resume
 | `ccl resume {repo} {id}` | Reopens the session in a new window. Prints the id, name, and window id. |
 | `ccl resume {repo} {id} --name {name}` | Names the window and the registry entry. The default is the base name of the repo folder. |
 
-`{repo}` is a short repo name that `ccl repos` lists, or a folder path. An argument with a `/`, or a leading `~` or `.`, is a folder path. Any other argument resolves as a name, so a unique prefix works. `{id}` is a full session id or a unique prefix.
+`{repo}` is a project name that `ccl project list` shows. The `cli` component resolves it before `resume` runs. `{id}` is a full session id or a unique prefix.
 
 | Exit code | Cause |
 |-----------|-------|

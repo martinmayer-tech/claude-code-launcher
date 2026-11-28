@@ -16,7 +16,7 @@ Statement coverage of the package is 90.0%. The gate fails below 80%.
 | `ccl repos` removed, `ccl project list` instead | `TestReq002*` in `repos_removed_test.go` |
 | `ccl resume {project}` | `TestReq001Resume*` and `TestReq002Resume*` in `resume_test.go` |
 | `ccl open {project}` | `TestReq001Open*` and `TestReq002Open*` in `open_test.go` |
-| The old repo config check | `TestReq004*` in `doctor_checks_test.go` |
+| No shipped code names the `.ccl` folder | `TestReq003NoShippedCodeNamesTheCclFolder` in `ccl_folder_guard_test.go` |
 | `ccl list` | `TestReq001List*` in `list_test.go` |
 | `ccl close` | `TestReq002Close*` and `TestReq003Close*` in `close_test.go` |
 | `ccl snapshot` | `TestReq002Snapshot*` in `snapshot_test.go` |

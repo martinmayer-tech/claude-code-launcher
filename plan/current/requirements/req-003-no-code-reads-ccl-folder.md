@@ -16,15 +16,13 @@ version: "0.1.0"
 As a maintainer, I remove the `repos` component and `~/.ccl/repos.json`, so that no code reads `~/.ccl/`.
 
 ## Functional Requirements
-- A test scans the Go source files that ship in the binary. It fails on any reference to `.ccl` outside one file.
-- The one file is the doctor check of REQ-004. It checks that the old file exists and never opens it.
+- A test scans the Go source files that ship in the binary. It fails on any reference to `.ccl`. No file is exempt, because the human dropped the doctor warning of REQ-004 on 2026-11-28.
 
 ## Acceptance Criteria
 - [ ] AC-1: The guard test passes
   - Given the Go source under `src/`
   - When the guard test scans every non-test file
-  - Then only the doctor check file names `.ccl`, and that file holds no `ReadFile` or `Open` call on the path
+  - Then no file names `.ccl`
 
 ## Dependencies
 - REQ-002
-- REQ-004

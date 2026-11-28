@@ -1,7 +1,7 @@
 ---
 title: "ADR 0000026: The project list is the only source of folders"
 summary: "ccl opens a folder only when a project of that name exists, and the repos component goes."
-status: "proposed"
+status: "accepted"
 component: "cli"
 version: "0.1.0"
 ---

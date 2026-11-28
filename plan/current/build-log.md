@@ -104,3 +104,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Tests run: REQ-002, REQ-003: repos_removed_test.go, ccl_folder_guard_test.go (2026-11-28T11:03:35Z)
 - Tests run: full suite: go test ./... all packages ok (2026-11-28T11:03:35Z)
 - Done: U-remove (content, inline, none, 2026-11-28T11:03:35Z)
+- In progress: U-docs (2026-11-28T11:04:17Z)
+- Departure: The human dropped REQ-004. The agent marked its file `dropped` and removed the doctor warning from `scope.md`, `story-map.md`, and REQ-003.
+- Departure: ADR-0000026 moves from `proposed` to `accepted`. ADR-0000009 moves to `superseded`.
+- Done: U-docs (content, inline, none, 2026-11-28T11:04:17Z)

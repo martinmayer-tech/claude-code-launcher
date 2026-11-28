@@ -71,7 +71,7 @@ If the first session fails to open, the project stays and the command exits 1. E
 
 Run `ccl open {name}` or `ccl resume {name}` with the name of a project. Run `ccl project list` to see the names. A name must match a project exactly. A path, a short form, or a folder that you did not add fails. If no project has the name, the error names `ccl project add`.
 
-Before version 0.15.0, `ccl` searched the roots in `~/.ccl/repos.json`, or `~/d`, and `ccl repos` listed the result. Both are gone. `ccl project list` replaces `ccl repos`. If the old file still exists, `ccl doctor` reports it as unused. Nothing deletes it.
+Before version 0.15.0, `ccl` searched the roots in `~/.ccl/repos.json`, or `~/d`, and `ccl repos` listed the result. Both are gone. `ccl project list` replaces `ccl repos`. If the old file still exists, `ccl` ignores it and nothing deletes it. Delete it by hand, then run `ccl project add` for each folder you open.
 
 ### Remote Control for a project
 
@@ -103,7 +103,6 @@ Each check that is not `ok` prints a fix. Run `ccl doctor --json` to read the sa
 | `sleep-assertion` | Something keeps the Mac awake. |
 | `window-restore` | Terminal does not restore old windows beside the ones `ccl` reopens. |
 | `install` | The binary and the hub agent exist, and `~/.local/bin` is on the `PATH`. |
-| `old-repo-config` | The old file `~/.ccl/repos.json` is absent. This check shows only when the file exists. |
 
 The `remote-control` and `window-restore` checks rest on behaviour that Anthropic and Apple do not document. They report `warn` and never `fail`.
 
@@ -172,7 +171,6 @@ Read the `fix` line. Then run `ccl doctor` again.
 | `sleep-assertion` | `caffeinate -s` |
 | `window-restore` | `defaults write com.apple.Terminal NSQuitAlwaysKeepsWindows -bool false` |
 | `install` | `ccl install` |
-| `old-repo-config` | Delete `~/.ccl/repos.json`. Then run `ccl project add` for each folder you open. |
 
 If an Automation prompt never appeared, run `ccl install` again. If you clicked **Don't Allow**, change it in the Automation list.
 

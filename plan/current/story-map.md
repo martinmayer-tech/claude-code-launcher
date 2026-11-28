@@ -16,7 +16,7 @@ summary: "The backbone of activities and steps, with the requirement that covers
 | List folders | List projects with `ccl project list` in place of `ccl repos` | US-003 | REQ-002 |
 | Maintain the code | Remove the `repos` component and its config | US-003 | REQ-002 |
 | Maintain the code | Keep `~/.ccl/` out of the code | US-003 | REQ-003 |
-| Check health | See the old `~/.ccl/repos.json` reported as unused | US-004 | REQ-004 |
+| Check health | Dropped on 2026-11-28: the doctor does not report the old `~/.ccl/repos.json` | US-004 | none |
 
 ## Gaps
 
