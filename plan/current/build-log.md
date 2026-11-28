@@ -160,3 +160,5 @@ Complete: P4 (2026-11-28T14:39:19Z)
 | Phases skipped | `none` |
 
 - Postmortem: plan/postmortems/2026-11-28-destructive-schema-stop-in-step-5.md (2026-11-28T14:39:36Z)
+
+Blocked: CI did not start on PR #39. GitHub reports "recent account payments have failed or your spending limit needs to be increased" for every job. The local checks pass (2026-11-28T14:41:47Z)
