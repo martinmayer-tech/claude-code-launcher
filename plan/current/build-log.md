@@ -94,8 +94,8 @@ Complete: P1 (2026-11-28T13:27:14Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-28T13:27:14Z` |
-| End | `pending` |
-| Wall clock | `pending` |
+| End | `2026-11-28T13:31:33Z` |
+| Wall clock | `6` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -105,3 +105,31 @@ Complete: P1 (2026-11-28T13:27:14Z)
 
 - Done: U-projects (inline, primary, none, 2026-11-28T13:27:44Z)
 - Tests run: REQ-005: src/projects/motion_test.go (2026-11-28T13:27:44Z)
+- Done: U-tui (inline, primary, none, 2026-11-28T13:31:33Z)
+- Done: U-cli (inline, primary, none, 2026-11-28T13:31:33Z)
+- Tests run: REQ-001, REQ-002, REQ-003, REQ-004: src/tui/characters_test.go (2026-11-28T13:31:33Z)
+- Tests run: REQ-003, REQ-005: src/cli/motion_test.go (2026-11-28T13:31:33Z)
+- Tests run: full suite: all packages pass with the race detector (2026-11-28T13:31:33Z)
+- Done: U-docs (inline, primary, none, 2026-11-28T13:31:33Z)
+
+Deviation: The tests passed on their first run, so the log holds no separate RED run. The agent wrote the code and its tests in one unit, as step 4 did.
+
+Deviation: `src/cli/gates_test.go` now allows `github.com/mattn/go-runewidth` as a direct require. The module already linked as an indirect requirement, so the build gains no module. ADR-0000029 records it.
+
+Deviation: Piyo the chick and the waiting-for-input state have no data source or TUI action. The design defers both. Sleepy Mochi shows an exited session.
+
+Complete: P2 (2026-11-28T13:31:33Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-28T13:31:33Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | The agent runs each check inline. |
