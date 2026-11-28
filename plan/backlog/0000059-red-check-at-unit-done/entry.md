@@ -21,6 +21,8 @@ theme: "pipeline-checks"
 
 In step 3, unit U-cli logged `Done:` with no `RED:` and no `GREEN:` line. The agent wrote code before its tests and recorded the departure. `build-log-check.mjs` rule 7 found the gap only at P3, after P2 closed. A fix then needed late RED lines and a new test.
 
+Source retrospective: `plan/retrospectives/0000051-remove-repo-search-2026-11-28.md`.
+
 ## Suggested Action
 
 Run the rule 7 check for one unit when its `Done:` line lands in P2. A unit with no RED line then stops before the next unit starts.

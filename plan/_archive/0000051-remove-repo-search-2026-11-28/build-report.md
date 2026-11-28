@@ -52,3 +52,4 @@ Breaches: 0. The gate reports and does not block. Counts come from marker lines 
 | Class | Tier | Units | Rework |
 |-------|------|-------|--------|
 | content | inline | 3 | 0 |
+Retrospective: plan/retrospectives/0000051-remove-repo-search-2026-11-28.md
