@@ -78,11 +78,13 @@ Complete: P0 (2026-11-28T13:06:14Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-28T13:06:14Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-11-28T13:06:20Z` |
+| Wall clock | `1` |
 | Model tier | primary |
 | Skills loaded | ravintio-plan |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | The agent wrote the artifacts inline. Autonomous run, so no gate stop. |
+
+Complete: P1 (2026-11-28T13:06:20Z)
