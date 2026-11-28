@@ -157,7 +157,7 @@ func TestReq003InstallCheck(t *testing.T) {
 	if level, fix := levelOf(second(s.installed())); level != LevelWarn || fix != "Run ccl install" {
 		t.Fatalf("missing: %s %q", level, fix)
 	}
-	for _, p := range []string{install.BinaryPath(home), filepath.Join(home, "Library", "LaunchAgents", "com.ccl.hub-supervisor.plist")} {
+	for _, p := range []string{install.BinaryPath(home)} {
 		if err := os.MkdirAll(filepath.Dir(p), 0o755); err != nil {
 			t.Fatal(err)
 		}
@@ -177,7 +177,7 @@ func TestReq003InstallCheck(t *testing.T) {
 func TestReq003DoctorRegistersTheSystemChecks(t *testing.T) {
 	for _, name := range []string{
 		"claude-code", "claude-auth", "remote-control", "sleep-assertion", "window-restore", "install",
-		"automation-terminal-window", "automation-hub-bash", "automation-launchd",
+		"automation-terminal-window", "automation-launchd",
 	} {
 		if _, ok := checks[name]; !ok {
 			t.Errorf("check %s is not registered", name)

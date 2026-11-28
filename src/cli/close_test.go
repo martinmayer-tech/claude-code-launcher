@@ -60,7 +60,7 @@ func newCloseCLIEnv(t *testing.T) *closeCLIEnv {
 	return e
 }
 
-func (e *closeCLIEnv) add(t *testing.T, name string, hub bool) {
+func (e *closeCLIEnv) add(t *testing.T, name string) {
 	t.Helper()
 	e.n++
 	id := fmt.Sprintf("00000000-0000-4000-8000-%012d", e.n)
@@ -68,7 +68,7 @@ func (e *closeCLIEnv) add(t *testing.T, name string, hub bool) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if err := e.reg.Add(registry.Entry{Name: name, RepoPath: "/work/" + name, SessionID: id, WindowID: w.ID, TTY: w.TTY, Status: registry.StatusRunning, Hub: hub}); err != nil {
+	if err := e.reg.Add(registry.Entry{Name: name, RepoPath: "/work/" + name, SessionID: id, WindowID: w.ID, TTY: w.TTY, Status: registry.StatusRunning}); err != nil {
 		t.Fatal(err)
 	}
 	e.procs.byTTY[w.TTY] = []sessions.Process{{PID: 10 + e.n, Command: "claude --session-id " + id}}
@@ -76,7 +76,7 @@ func (e *closeCLIEnv) add(t *testing.T, name string, hub bool) {
 
 func TestReq002CloseOneJSON(t *testing.T) {
 	e := newCloseCLIEnv(t)
-	e.add(t, "api", false)
+	e.add(t, "api")
 	out, errOut, code := run("close", "api", "--json")
 	if code != 0 || errOut != "" {
 		t.Fatalf("code %d, stderr %q", code, errOut)
@@ -96,7 +96,7 @@ func TestReq002CloseOneJSON(t *testing.T) {
 
 func TestReq002CloseOneText(t *testing.T) {
 	e := newCloseCLIEnv(t)
-	e.add(t, "api", false)
+	e.add(t, "api")
 	out, _, code := run("close", "api")
 	if code != 0 || !strings.Contains(out, "Closed session api") {
 		t.Fatalf("code %d, out %q", code, out)
@@ -113,7 +113,7 @@ func TestReq002CloseUnknownNameExitsOne(t *testing.T) {
 
 func TestReq002CloseWrongProcessExitsOne(t *testing.T) {
 	e := newCloseCLIEnv(t)
-	e.add(t, "api", false)
+	e.add(t, "api")
 	ent, _ := e.reg.List()
 	e.procs.byTTY[ent[0].TTY] = []sessions.Process{{PID: 9, Command: "vim"}}
 	_, errOut, code := run("close", "api")
@@ -133,9 +133,9 @@ func TestReq002CloseUsage(t *testing.T) {
 
 func TestReq003CloseAllJSON(t *testing.T) {
 	e := newCloseCLIEnv(t)
-	e.add(t, "a", false)
-	e.add(t, "hub", true)
-	e.add(t, "b", false)
+	e.add(t, "a")
+	e.add(t, "c")
+	e.add(t, "b")
 	out, errOut, code := run("close", "--all", "--json")
 	if code != 0 || errOut != "" {
 		t.Fatalf("code %d, stderr %q", code, errOut)
@@ -153,18 +153,18 @@ func TestReq003CloseAllJSON(t *testing.T) {
 		t.Fatalf("out %q: %v", out, err)
 	}
 	r := got.Results
-	if !r[0].Ok || r[0].Method != "exit" || !r[1].Ok || r[2].Name != "hub" || r[2].Skipped != "hub" || r[2].Ok {
+	if !r[0].Ok || r[0].Method != "exit" || !r[1].Ok || !r[2].Ok || r[2].Skipped != "" {
 		t.Fatalf("results %+v", r)
 	}
-	if len(e.term.Windows()) != 1 {
-		t.Fatalf("windows %+v, want the hub only", e.term.Windows())
+	if len(e.term.Windows()) != 0 {
+		t.Fatalf("windows %+v, want none", e.term.Windows())
 	}
 }
 
 func TestReq003CloseAllReportsFailureAndExitsOne(t *testing.T) {
 	e := newCloseCLIEnv(t)
-	e.add(t, "a", false)
-	e.add(t, "b", false)
+	e.add(t, "a")
+	e.add(t, "b")
 	ent, _ := e.reg.List()
 	e.procs.byTTY[ent[0].TTY] = []sessions.Process{{PID: 9, Command: "vim"}}
 	out, _, code := run("close", "--all")
@@ -195,7 +195,7 @@ func TestReq002CloseWiringError(t *testing.T) {
 
 func TestReq001ClosePrunesLaunchers(t *testing.T) {
 	e := newCloseCLIEnv(t)
-	e.add(t, "api", false)
+	e.add(t, "api")
 	var seen []registry.Entry
 	saved := pruneLaunchers
 	pruneLaunchers = func(entries []registry.Entry) { seen = entries }

@@ -14,7 +14,6 @@
 - Snapshot and restore. Step 8 owns them.
 - A short name in `ccl resume`. Backlog entry 0000027 holds it.
 - A watch of the window after it opens.
-- The hub flag. Step 10 owns it.
 
 ## Deferred
 

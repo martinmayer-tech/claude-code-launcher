@@ -24,8 +24,7 @@ Statement coverage of the package is 87.9%. The gate fails below 80%.
 | `ccl snapshot` | `TestReq002Snapshot*` in `snapshot_test.go` |
 | `ccl restore` | `TestReq003Restore*` in `restore_test.go` |
 | `ccl update`, `ccl restart`, `ccl job-run` | `TestReq004*` in `update_test.go` |
-| `ccl hub start` | `TestReq002Hub*` and `TestReq003Hub*` in `hub_test.go` |
-| `ccl hub ensure`, `ccl hub agent` | `TestReq001Hub*`, `TestReq002Hub*`, `TestReq003Hub*`, and `TestReq004Hub*` in `hub_supervisor_test.go` |
+| `ccl hub` | `hub_removed_test.go` checks that the command no longer exists |
 
 | 0000054 REQ-001 | `TestReq001ListRemoves*` in `list_test.go` and `TestReq001ClosePrunes*` in `close_test.go` |
 | 0000051 REQ-003 docs | `TestReq003LivingDocs*` in `docs_repos_removed_test.go` |

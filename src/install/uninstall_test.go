@@ -15,6 +15,7 @@ func TestReq002InstallThenUninstallLeavesNoFile(t *testing.T) {
 	if _, err := r.inst.Install(context.Background()); err != nil {
 		t.Fatal(err)
 	}
+	seedLegacy(t, r)
 	// Data that ccl writes later, as the registry does.
 	if err := os.WriteFile(filepath.Join(r.data, "sessions.json"), []byte("{}"), 0o600); err != nil {
 		t.Fatal(err)
@@ -39,6 +40,7 @@ func TestReq002KeepDataLeavesTheRegistry(t *testing.T) {
 	if _, err := r.inst.Install(context.Background()); err != nil {
 		t.Fatal(err)
 	}
+	seedLegacy(t, r)
 	reg := filepath.Join(r.data, "sessions.json")
 	if err := os.WriteFile(reg, []byte("{}"), 0o600); err != nil {
 		t.Fatal(err)
@@ -91,6 +93,9 @@ func TestReq002UninstallKeepsFoldersThatHoldOtherFiles(t *testing.T) {
 		t.Fatal(err)
 	}
 	other := filepath.Join(r.home, "Library", "LaunchAgents", "other.plist")
+	if err := os.MkdirAll(filepath.Dir(other), 0o755); err != nil {
+		t.Fatal(err)
+	}
 	if err := os.WriteFile(other, []byte("x"), 0o600); err != nil {
 		t.Fatal(err)
 	}

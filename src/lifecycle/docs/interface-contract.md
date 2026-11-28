@@ -6,9 +6,9 @@ The package path is `github.com/martinmayer-tech/claude-code-launcher/src/lifecy
 
 | Call | Result |
 |------|--------|
-| `ccl snapshot` | Records the running sessions except the hub, closes them, and prints each state. Exit 1 if any close failed. |
+| `ccl snapshot` | Records the running sessions, closes them, and prints each state. Exit 1 if any close failed. |
 | `ccl snapshot --json` | Prints `{"phase","idle","sessions":[{"name","state","detail"}]}`. |
-| `ccl restore` | Closes any session still pending, reopens each closed session once with the hub last, and prints each state. Prints `No job is waiting.` and exits 0 when no job is open. |
+| `ccl restore` | Closes any session still pending, reopens each closed session once in list order, and prints each state. Prints `No job is waiting.` and exits 0 when no job is open. |
 | `ccl restore --json` | Prints the same shape as `ccl snapshot --json`. |
 | `ccl update` | Starts the update job in launchd, prints the job id and the status file path, and returns. |
 | `ccl restart` | Starts the same job with no upgrade. |
@@ -25,8 +25,8 @@ The package path is `github.com/martinmayer-tech/claude-code-launcher/src/lifecy
 
 | Name | Use |
 |------|-----|
-| `Job{Dir, Registry, Closer, Reopener, Alive, PID, Now, RepoExists, IncludeHub}` | The job. The first four fields are required. The others default to a signal 0 probe, `os.Getpid`, `time.Now`, `os.Stat`, and false. |
-| `Snapshot(ctx) (Report, error)` | Records, writes `snapshotted`, and closes. Refuses with `ErrJobOpen` while a job is open. Records the hub when `IncludeHub` is set. |
+| `Job{Dir, Registry, Closer, Reopener, Alive, PID, Now, RepoExists}` | The job. The first four fields are required. The others default to a signal 0 probe, `os.Getpid`, `time.Now`, and `os.Stat`. |
+| `Snapshot(ctx) (Report, error)` | Records, writes `snapshotted`, and closes. Refuses with `ErrJobOpen` while a job is open. |
 | `Restore(ctx) (Report, error)` | Finishes the open job. Returns an idle report when none is open. |
 | `Run(ctx) (Report, error)` | Takes a snapshot, then restores, under one lock. |
 | `Report{Phase, Sessions, Idle}` | The result. `Count(state)` counts the sessions in a state. |
@@ -36,13 +36,13 @@ The package path is `github.com/martinmayer-tech/claude-code-launcher/src/lifecy
 | `Updater{Job, Runner, Timeout, BrewPath, ClaudePath, Exists, LookPath, Now, Log}` | Runs the snapshot, the upgrade, and the restore. |
 | `Updater.Run(ctx, kind, id) (Status, error)` | Writes `update.json` before the first step and after the last. Returns `ErrSessionsOpen` when a session stays closed. |
 | `ReadStatus(dir) (Status, bool, error)` | Reads `update.json`. |
-| `StatusPath(dir) string` | Returns the path of `update.json` in `dir`. The `cli` hub wiring passes it to the hub as its status file. |
+| `StatusPath(dir) string` | Returns the path of `update.json` in `dir`. |
 | `TakeLock(dir) (release, error)` | Takes `job.lock` for the current process. Returns `ErrLocked` while a live process holds it. Takes over a stale lock. |
 | `JobOpen(dir) (bool, error)` | Reports true when `job.json` holds a phase other than `done`. A missing file reports false. |
 | `Runner`, `Cmd`, `ExecRunner` | The process call. `Cmd` holds `Path`, `Args`, `Env`, and `Dir`, the working folder. `ExecRunner` runs a process in its own group and stops the group when the context ends. |
 | `ValidID(s) bool` | Checks for 16 lowercase hex digits. |
 
-`Closer` fits `*sessions.Closer`. `Reopener` fits `*resume.Resumer`. The job asks for Remote Control only on a hub reopen. The `cli` component adds the project setting for every other session. `Registry` fits `*registry.Registry`.
+`Closer` fits `*sessions.Closer`. `Reopener` fits `*resume.Resumer`. The `cli` component adds the project Remote Control setting to each reopen. `Registry` fits `*registry.Registry`.
 
 ## Phases and states
 

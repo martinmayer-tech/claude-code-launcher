@@ -4,7 +4,7 @@
 
 - The transcript reader, the session list, and the resume logic.
 - The open-session check, the `--settings` fallback, and the 10 second failure rule.
-- The `ccl resume` command file in `src/cli/`. It resolves a short repo name through the repo catalogue, as `ccl open` does.
+- The `ccl resume` command file in `src/cli/`. It resolves a project name through the `projects` lookup, as `ccl open` does.
 
 ## Out of scope
 

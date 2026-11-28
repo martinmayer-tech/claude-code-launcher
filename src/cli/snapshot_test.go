@@ -48,7 +48,7 @@ func newJobEnv(t *testing.T, names ...string) *jobEnv {
 	e := &jobEnv{opener: fakeJobOpener{opens: map[string]int{}, fail: map[string]error{}}, closer: fakeJobCloser{fail: map[string]error{}}}
 	var entries []registry.Entry
 	for _, n := range names {
-		entries = append(entries, registry.Entry{Name: n, RepoPath: "/work/" + n, SessionID: "id-" + n, Status: registry.StatusRunning, Hub: n == "hub"})
+		entries = append(entries, registry.Entry{Name: n, RepoPath: "/work/" + n, SessionID: "id-" + n, Status: registry.StatusRunning})
 	}
 	dir := filepath.Join(t.TempDir(), "ccl")
 	saved := newJob
@@ -60,7 +60,7 @@ func newJobEnv(t *testing.T, names ...string) *jobEnv {
 }
 
 func TestReq002SnapshotJSON(t *testing.T) {
-	newJobEnv(t, "api", "hub", "web")
+	newJobEnv(t, "api", "web")
 	out, errOut, code := run("snapshot", "--json")
 	if code != 0 {
 		t.Fatalf("exit %d, stderr %q", code, errOut)

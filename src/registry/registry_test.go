@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"strings"
 	"sync"
 	"testing"
 	"time"
@@ -23,7 +24,7 @@ func sample(name string) Entry {
 	return Entry{
 		Name: name, RepoPath: "/repo/" + name, SessionID: "sid-" + name,
 		WindowID: "w-" + name, TTY: "/dev/ttys00" + name[len(name)-1:],
-		Status: StatusRunning, Hub: name == "hub",
+		Status: StatusRunning,
 	}
 }
 
@@ -350,5 +351,24 @@ func TestReq003EntryWithoutRemoteControlFieldReadsFalse(t *testing.T) {
 	list, _ = r.List()
 	if !list[0].RemoteControl {
 		t.Fatalf("got %+v", list)
+	}
+}
+
+func TestReq003EntryWithAHubKeyLoadsAndSavesWithoutIt(t *testing.T) {
+	dir := t.TempDir()
+	old := `{"schemaVersion":1,"sessions":[{"name":"a","repoPath":"/a","sessionId":"s","windowId":"1","tty":"","status":"running","hub":true,"createdAt":"2026-01-01T00:00:00Z","updatedAt":"2026-01-01T00:00:00Z"}]}`
+	if err := os.WriteFile(filepath.Join(dir, "sessions.json"), []byte(old), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	r := Open(dir)
+	if err := r.Update("a", func(e *Entry) { e.TTY = "/dev/ttys001" }); err != nil {
+		t.Fatal(err)
+	}
+	b, err := os.ReadFile(filepath.Join(dir, "sessions.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if strings.Contains(string(b), `"hub"`) || !strings.Contains(string(b), `"a"`) {
+		t.Fatalf("saved file %s", b)
 	}
 }

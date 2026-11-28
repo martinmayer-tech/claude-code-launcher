@@ -17,7 +17,7 @@ responsibilities:
   - "Record a running entry in the registry and close the window if the write fails"
   - "Check that a claude process on the entry tty names the session id before it types or signals"
   - "Close a session with /exit, SIGTERM after 15 seconds, and the window, then mark the entry exited and keep its session id"
-  - "Close every session except the hub, and report each result"
+  - "Close every session that has not exited, and report each result"
 
 exceptions:
   - "Must not write sessions.json except through the registry API"

@@ -22,7 +22,5 @@ The Go standard library, and the `tui` component. The `tui` component links `bub
 | `lifecycle` | `src/cli/snapshot.go` calls `Job.Snapshot`, and `src/cli/restore.go` calls `Job.Restore`. `src/cli/update.go` calls `Launcher.Start`, `Updater.Run`, and `Bootout`. |
 | `resume` (also) | `src/cli/snapshot.go` builds the real `Resumer` for the job. |
 | `terminal` | `src/cli/list.go` and `src/cli/close.go` build the real `AppleScript` adapter. |
-| `hub` | `src/cli/hub.go` calls `Starter.Start` for `ccl hub start`, `Supervisor.Ensure` for `ccl hub ensure`, and `Agent.Install` and `Agent.Remove` for `ccl hub agent`. It also passes `resume.NewProcesses` as the process list. |
-| `resume` | `src/cli/hub.go` calls `NewProcesses`. |
 | `tui` | `src/cli/tui.go` calls `tui.Run`. `src/cli/tui_backend.go` implements `tui.Backend`. |
-| `install` | `src/cli/install.go` calls `Installer`, the three probes, and `RunTerminalProbe`. `src/cli/doctor_checks.go` calls `BinaryPath` and the probes. |
+| `install` | `src/cli/install.go` calls `Installer`, the two probes, and `RunTerminalProbe`. `src/cli/doctor_checks.go` calls `BinaryPath` and the probes. |

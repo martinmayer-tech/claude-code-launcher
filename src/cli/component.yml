@@ -24,7 +24,6 @@ responsibilities:
   - "Run ccl project add, list, remove, and set through the projects component, and open the first session after an add"
   - "Look up the project setting for ccl open, resume, and restore, and pass Remote Control down only when it is on"
   - "Start the TUI for ccl with no arguments on a terminal and for ccl tui, and implement its Backend over the projects, registry, sessions, resume, and lifecycle packages"
-  - "Print the started hub session for ccl hub start, the check result for ccl hub ensure, and the agent result for ccl hub agent, through the hub component"
 
 exceptions:
   - "Must not hold session, registry, or repo state"
@@ -59,7 +58,6 @@ contract:
   consumes:
     - "projects"
     - "sessions"
-    - "hub"
     - "install"
     - "tui"
   breakingChangePolicy: "requires-adr"

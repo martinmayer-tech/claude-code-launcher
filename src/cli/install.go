@@ -9,7 +9,6 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/martinmayer-tech/claude-code-launcher/src/hub"
 	"github.com/martinmayer-tech/claude-code-launcher/src/install"
 	"github.com/martinmayer-tech/claude-code-launcher/src/lifecycle"
 	"github.com/martinmayer-tech/claude-code-launcher/src/registry"
@@ -34,12 +33,12 @@ var (
 func init() {
 	Register(Command{
 		Name:    "install",
-		Summary: "Place a signed ccl, set up the hub, and test the Terminal Automation grant",
+		Summary: "Place a signed ccl, remove an old hub install, and test the Terminal Automation grant",
 		Run:     runInstall,
 	})
 	Register(Command{
 		Name:    "uninstall",
-		Summary: "Remove ccl, the hub agent, and the data folder",
+		Summary: "Remove ccl, any old hub job, and the data folder",
 		Run:     runUninstall,
 	})
 	Register(Command{Name: "probe", Summary: "Probe the Terminal Automation grant", Hidden: true, Run: runProbe})
@@ -72,17 +71,12 @@ func defaultInstaller() (*install.Installer, error) {
 	}
 	runner := lifecycle.ExecRunner{}
 	return &install.Installer{
-		Home: home, DataDir: dir, Exe: exe, Runner: runner,
-		Agent: &hub.Agent{
-			Dir: filepath.Join(home, "Library", "LaunchAgents"), Exe: install.BinaryPath(home),
-			LogFile: filepath.Join(dir, "logs", "hub-supervisor.log"),
-			UID:     currentUID(), Home: home, Path: jobPath, Runner: runner,
-		},
+		Home: home, DataDir: dir, Exe: exe, UID: currentUID(), Runner: runner,
 		JobOpen: func() (bool, error) { return lifecycle.JobOpen(dir) },
 	}, nil
 }
 
-// defaultProbers wires the three probes. They run the installed binary when it exists.
+// defaultProbers wires the two probes. They run the installed binary when it exists.
 func defaultProbers() ([]install.Prober, error) {
 	dir, err := registry.DefaultDir()
 	if err != nil {
@@ -102,7 +96,6 @@ func defaultProbers() ([]install.Prober, error) {
 	runner := lifecycle.ExecRunner{}
 	return []install.Prober{
 		&install.TerminalWindowProbe{Env: env, Term: &terminal.AppleScript{Dir: filepath.Join(dir, "launchers")}},
-		&install.HubBashProbe{Env: env, Runner: runner, HubDir: filepath.Join(dir, "hub")},
 		&install.LaunchdProbe{Env: env, Runner: runner, UID: currentUID(), Home: home, Path: jobPath},
 	}, nil
 }
@@ -169,14 +162,12 @@ func runInstall(ctx *Context, args []string) error {
 	}
 	text := []string{
 		fmt.Sprintf("Installed ccl at %s, signed with %q.", res.Binary, res.Identity),
-		"Hub folder: " + res.HubDir,
-		"Hub agent: " + res.Agent,
 	}
 	for _, l := range lines {
 		text = append(text, probeText(l))
 	}
 	return ctx.Print(strings.Join(text, "\n"), map[string]any{
-		"binary": res.Binary, "identity": res.Identity, "hubDir": res.HubDir, "agent": res.Agent, "probes": lines,
+		"binary": res.Binary, "identity": res.Identity, "probes": lines,
 	})
 }
 
