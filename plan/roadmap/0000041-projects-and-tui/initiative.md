@@ -143,7 +143,7 @@ status: "charted"
 | 4 | 0000052-session-tui | TUI to control sessions | 0000044 | minor | 0.16.0 | merged | tui | 3 |
 | 5 | 0000053-remove-hub | Remove the hub | 0000045 | minor | | pending | hub | 4 |
 | 6 | 0000054-launcher-cleanup | Launcher cleanup and doctor auth detail | 0000047 | patch | 0.13.1 | merged | maintenance | |
-| 7 | 0000055-tui-animated-characters | Animated kawaii characters in the TUI | 0000048 | minor | | pending | tui | 4 |
+| 7 | 0000055-tui-animated-characters | Animated kawaii characters in the TUI | 0000048 | minor | 0.17.0 | merged | tui | 4 |
 
 ## Merges
 
@@ -156,3 +156,4 @@ The merge queue adds one row for each step it merges. See the merge queue sectio
 | 2 | #33 | tag v0.14.0 | 0.14.0 | 2026-11-27T02:33:12Z |
 | 3 | #36 | tag v0.15.0 | 0.15.0 | 2026-11-28T13:01:04Z |
 | 4 | #37 | tag v0.16.0 | 0.16.0 | 2026-11-28T13:21:25Z |
+| 7 | #38 | tag v0.17.0 | 0.17.0 | 2026-11-28T13:39:23Z |

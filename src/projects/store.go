@@ -22,6 +22,7 @@ var (
 const (
 	pathFile          = "path"
 	remoteControlFile = "remote-control"
+	motionFile        = "motion"
 )
 
 // Project is one project: its name and its folder.
@@ -104,12 +105,43 @@ func (s *Store) SetRemoteControl(name string, on bool) error {
 	if _, err := s.Get(name); err != nil {
 		return err
 	}
-	dir := filepath.Join(s.Dir, name)
 	text := "off\n"
 	if on {
 		text = "on\n"
 	}
-	tmp, err := os.CreateTemp(dir, ".remote-control-*")
+	return writeAtomic(filepath.Join(s.Dir, name), remoteControlFile, text)
+}
+
+// motionPath is the motion file. It sits beside the projects folder, so no
+// project name can collide with it.
+func (s *Store) motionPath() string {
+	return filepath.Join(filepath.Dir(s.Dir), motionFile)
+}
+
+// Motion reports whether characters may animate. Only the text "off" turns it
+// off. A missing or unreadable file, or any other text, means on.
+func (s *Store) Motion() bool {
+	data, err := os.ReadFile(s.motionPath())
+	return err != nil || strings.TrimSpace(string(data)) != "off"
+}
+
+// SetMotion writes "on" or "off" to the motion file.
+func (s *Store) SetMotion(on bool) error {
+	text := "off\n"
+	if on {
+		text = "on\n"
+	}
+	dir := filepath.Dir(s.motionPath())
+	if err := os.MkdirAll(dir, 0o700); err != nil {
+		return err
+	}
+	return writeAtomic(dir, motionFile, text)
+}
+
+// writeAtomic writes text to dir/name through a temporary file and a rename,
+// and keeps the file private to the user.
+func writeAtomic(dir, name, text string) error {
+	tmp, err := os.CreateTemp(dir, "."+name+"-*")
 	if err != nil {
 		return err
 	}
@@ -121,7 +153,7 @@ func (s *Store) SetRemoteControl(name string, on bool) error {
 		werr = os.Chmod(tmp.Name(), 0o600)
 	}
 	if werr == nil {
-		werr = os.Rename(tmp.Name(), filepath.Join(dir, remoteControlFile))
+		werr = os.Rename(tmp.Name(), filepath.Join(dir, name))
 	}
 	if werr != nil {
 		_ = os.Remove(tmp.Name())

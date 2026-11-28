@@ -10,6 +10,8 @@
 | `Store.Add(name, path)` | Creates the project folder and its `path` file. Returns `ErrInvalidName` or `ErrExists`. |
 | `Store.Get(name)` | Returns one `Project` with its `RemoteControl` setting, or `ErrInvalidName` or `ErrNotFound`. |
 | `Store.SetRemoteControl(name, on)` | Writes `on` or `off` to the project's `remote-control` file through a temp file and a rename. Returns `ErrInvalidName` or `ErrNotFound`. |
+| `Store.Motion()` | Returns false only when the `motion` file beside the projects folder holds `off`. A missing or unreadable file means on. |
+| `Store.SetMotion(on)` | Writes `on` or `off` to the `motion` file through a temp file and a rename, and creates the data folder if it is missing. |
 | `Store.ByPath(path)` | Returns the project whose folder is `path`. It compares the given and the resolved path. The bool is false when none matches. |
 | `Store.List()` | Returns the projects sorted by name. A missing folder gives an empty list. |
 | `Store.Remove(name)` | Deletes the project folder. Returns `ErrInvalidName` or `ErrNotFound`. |
@@ -34,4 +36,9 @@
 | `ccl project list` | One `name  path  remote-control on\|off` line per project. Exit 0. |
 | `ccl project list --json` | `{"projects":[{"name","path","remoteControl"}]}`. Exit 0. |
 | `ccl project set {name} remote-control on\|off` | Writes the setting. Exit 1 for an unknown name. Exit 2 for a bad name, key, or value. |
+| `ccl motion [on\|off]` | Prints or writes the `motion` setting. Exit 2 for another argument. |
 | `ccl project remove {name}` | Deletes the project folder and keeps the repo. Exit 1 for an unknown name. Exit 2 for a bad name. |
+
+## Motion rule
+
+`Store.Motion` returns false only when the `motion` file holds the text `off`. A missing file, an unreadable file, or any other text means on. The file sits beside the `projects/` folder, so no project name can collide with it.
