@@ -2,7 +2,7 @@
 
 **Feature:** Remove repos.json and the root search
 **Version:** set by the merge queue at merge
-**PR:** pending
+**PR:** 36
 
 ## What changed
 
