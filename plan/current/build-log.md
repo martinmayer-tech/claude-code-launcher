@@ -105,3 +105,12 @@ Complete: P1 (2026-11-28T13:06:20Z)
 
 - Done: U-tui (inline, primary, none, 2026-11-28T13:08:08Z)
 - Tests run: REQ-001, REQ-002, REQ-003, REQ-004, REQ-006: src/tui/model_test.go (2026-11-28T13:08:08Z)
+
+- Done: U-cli (inline, primary, none, 2026-11-28T13:14:10Z)
+- Done: U-licence (inline, primary, none, 2026-11-28T13:14:10Z)
+- Tests run: REQ-005, REQ-007: src/cli/tui_test.go, src/cli/licence_test.go (2026-11-28T13:14:10Z)
+- Tests run: full suite: all packages pass with the race detector (2026-11-28T13:14:10Z)
+
+Deviation: `src/cli/gates_test.go` held `TestReq004GoModHasNoRequireLine`. ADR-0000028 allows three direct modules, so the test now allows only those direct requires.
+
+Finding: bubbletea v1.3.10 queries the terminal background at start-up, in every ccl command on a terminal. A terminal that doesn't answer delays the start by up to 5 seconds. Terminal.app answers at once. The quirks file records it.

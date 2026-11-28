@@ -7,6 +7,7 @@ import (
 	"github.com/charmbracelet/bubbles/help"
 	"github.com/charmbracelet/bubbles/key"
 	tea "github.com/charmbracelet/bubbletea"
+	"github.com/charmbracelet/lipgloss"
 )
 
 // RefreshInterval is how often the model reloads the session list.
@@ -73,7 +74,25 @@ type Model struct {
 
 // New builds the model around a backend.
 func New(b Backend) Model {
-	return Model{backend: b, keys: newKeyMap(), help: help.New()}
+	return Model{backend: b, keys: newKeyMap(), help: newHelp()}
+}
+
+// newHelp builds the footer with fixed colours. The default help styles use
+// adaptive colours, which make the renderer query the terminal for its
+// background.
+func newHelp() help.Model {
+	h := help.New()
+	dim := lipgloss.NewStyle().Foreground(lipgloss.Color("8"))
+	h.Styles = help.Styles{
+		Ellipsis:       dim,
+		ShortKey:       dim,
+		ShortDesc:      dim,
+		ShortSeparator: dim,
+		FullKey:        dim,
+		FullDesc:       dim,
+		FullSeparator:  dim,
+	}
+	return h
 }
 
 // Init loads both lists and starts the refresh timer.

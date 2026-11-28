@@ -408,3 +408,18 @@ func TestSessionSelectionClampsAfterAReload(t *testing.T) {
 		t.Errorf("session cursor = %d after the list shrank", m.sessionCursor)
 	}
 }
+
+func TestRunQuitsOnQ(t *testing.T) {
+	noTick(t)
+	var out strings.Builder
+	if err := Run(newFake(), strings.NewReader("q"), &out); err != nil {
+		t.Fatalf("Run: %v", err)
+	}
+}
+
+func TestFullHelpMatchesShortHelp(t *testing.T) {
+	k := newKeyMap()
+	if len(k.FullHelp()) != 1 || len(k.FullHelp()[0]) != len(k.ShortHelp()) {
+		t.Error("FullHelp differs from ShortHelp")
+	}
+}
