@@ -1,8 +1,8 @@
 # RAVINTIO Component Manifest
 id: "tui"
 name: "ccl terminal UI"
-feature: "0000052-session-tui"
-version: "0.1.0"
+feature: "0000055-tui-animated-characters"
+version: "0.2.0"
 status: "active"
 type: "component-pack"
 domain: "session-launching"
@@ -14,6 +14,7 @@ responsibilities:
   - "Call Backend.Open, Resume, Close, Snapshot, and Restore for the matching keys"
   - "Reload the sessions every 2 seconds through a timer command"
   - "Show backend errors and results in a status line and keep running"
+  - "Draw one animated kaomoji character for each session and for open, snapshot, restore, and close, and run a timer only while a character animates"
 
 exceptions:
   - "Must not import another component of the repo"
@@ -37,7 +38,7 @@ stack:
 contract:
   apiSpec: "none"
   inputs:
-    - name: "tui.Run(backend, in, out)"
+    - name: "tui.Run(backend, in, out, motion)"
       type: "http"
       description: "A Go package call. The type field reads http because the schema has no library value."
   outputs:
@@ -57,28 +58,31 @@ data:
 
 scope:
   inScope:
-    - "The TUI model, keys, and views, and the Backend interface"
+    - "The TUI model, keys, views, the cast of characters, and the Backend interface"
   outOfScope:
-    - "Animated characters, which step 7 of initiative 0000041 adds"
+    - "A Go module for spring motion"
     - "Changing the Remote Control setting"
     - "Any data store"
-  deferred: []
+  deferred:
+    - "Piyo the chick waits for a TUI update key. A waiting-for-input state waits for a registry status."
 
 risk:
   level: "medium"
   items:
     - "R-001: the three charmbracelet modules widen the supply chain surface"
     - "R-002: the 2-second refresh runs osascript on each tick"
+    - "R-004: a kaomoji glyph measures differently in go-runewidth and in Terminal"
 
 quality:
   testCoverage:
-    unit: 91
+    unit: 94
     integration: 0
     e2e: 0
   techDebt: []
   quirks:
     - "Bubble Tea queries the terminal background at start-up. A silent terminal delays the start by up to 5 seconds. See docs/quirks.md."
     - "Component schema has no library input type, so the manifest uses http. See docs/quirks.md."
+    - "Every frame of a character holds trailing spaces so all frames share one width. See docs/quirks.md."
 
 pipeline:
   templateVersion: "1.0.0"
@@ -87,7 +91,7 @@ pipeline:
 
 metadata:
   createdAt: "2026-11-28T13:06:00Z"
-  updatedAt: "2026-11-28T13:15:00Z"
+  updatedAt: "2026-11-28T13:35:00Z"
   createdBy: "agent"
   lastModifiedBy: "agent"
   skill: "ravintio-implement"

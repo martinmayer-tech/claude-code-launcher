@@ -106,11 +106,14 @@ func TestReq004FileGatesPassGoodFiles(t *testing.T) {
 }
 
 // approvedModules are the only direct requires that go.mod may hold
-// (ADR-0000028). Every other require line must end in // indirect.
+// (ADR-0000028). go-runewidth joins them because a width test imports it. It
+// already linked as an indirect module (ADR-0000029). Every other require line
+// must end in // indirect.
 var approvedModules = []string{
 	"github.com/charmbracelet/bubbles",
 	"github.com/charmbracelet/bubbletea",
 	"github.com/charmbracelet/lipgloss",
+	"github.com/mattn/go-runewidth",
 }
 
 func TestReq004GoModDirectRequiresAreApproved(t *testing.T) {
@@ -124,7 +127,7 @@ func TestReq004GoModDirectRequiresAreApproved(t *testing.T) {
 			continue
 		}
 		if !slices.Contains(approvedModules, f[0]) {
-			t.Errorf("go.mod requires %s directly. ADR-0000028 approves only %v", f[0], approvedModules)
+			t.Errorf("go.mod requires %s directly. ADR-0000028 and ADR-0000029 approve only %v", f[0], approvedModules)
 		}
 	}
 }

@@ -6,7 +6,7 @@ import (
 	"github.com/martinmayer-tech/claude-code-launcher/src/tui"
 )
 
-const tuiUsage = "usage: ccl tui"
+const tuiUsage = "usage: ccl tui [--no-motion]"
 
 // startTUI and stdoutIsTerminal are variables so tests can swap them.
 var (
@@ -33,8 +33,14 @@ func isTerminal(w any) bool {
 }
 
 func runTUI(ctx *Context, args []string) error {
-	if len(args) > 0 || ctx.JSON {
+	if ctx.JSON {
 		return UsageErrorf("%s", tuiUsage)
+	}
+	for _, a := range args {
+		if a != "--no-motion" {
+			return UsageErrorf("%s", tuiUsage)
+		}
+		ctx.NoMotion = true
 	}
 	if !stdoutIsTerminal(ctx.Stdout) {
 		return errNoTerminal
@@ -47,5 +53,15 @@ func defaultStartTUI(ctx *Context) error {
 	if !isTerminal(os.Stdin) {
 		return errNoTerminal
 	}
-	return tui.Run(tuiBackend{}, os.Stdin, ctx.Stdout)
+	return tui.Run(tuiBackend{}, os.Stdin, ctx.Stdout, motionOn(ctx))
+}
+
+// motionOn reports whether the characters animate. The flag wins over the
+// setting, and a store that can't be read leaves motion on.
+func motionOn(ctx *Context) bool {
+	if ctx.NoMotion {
+		return false
+	}
+	store, err := projectStore()
+	return err != nil || store.Motion()
 }

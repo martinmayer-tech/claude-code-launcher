@@ -7,10 +7,10 @@ The `install` component places the `ccl` binary at a fixed path and signs it. It
 - Copy the running binary to `~/.local/bin/ccl` through a temp file and a rename, with mode `0755`.
 - Sign the copy with `/usr/bin/codesign`, ad hoc or with the identity in `CCL_SIGN_ID` (ADR-0000016).
 - Check the identity against a fixed pattern before any write.
-- Boot out the old hub supervisor job and delete its plist, hub folder, health file, and log (ADR-0000029).
+- Boot out the old hub supervisor job and delete its plist, hub folder, health file, and log (ADR-0000031).
 - Remove the binary, the data folder, and the empty folders that install made.
 - Refuse install and uninstall while an update or restart job is open.
-- Probe the Automation grant from a Terminal window and a launchd job (ADR-0000017, amended by ADR-0000029).
+- Probe the Automation grant from a Terminal window and a launchd job (ADR-0000017, amended by ADR-0000031).
 
 ## Not responsible for
 

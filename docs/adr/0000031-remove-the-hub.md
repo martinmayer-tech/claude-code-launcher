@@ -1,16 +1,16 @@
 ---
-title: "ADR 0000029: Remove the hub and clean up its install"
+title: "ADR 0000031: Remove the hub and clean up its install"
 summary: "The hub component, its supervisor job, and its files go. Install and uninstall delete leftovers from an earlier install."
-status: "proposed"
+status: "accepted"
 component: "install"
 version: "0.1.0"
 ---
-# ADR-0000029 - Remove the hub and clean up its install
+# ADR-0000031 - Remove the hub and clean up its install
 
 **Skill:** [plan](../skills/ravintio-plan/SKILL.md)
 **Feature:** 0000053-remove-hub
 **Component:** install
-**File:** `docs/adr/0000029-remove-the-hub.md`
+**File:** `docs/adr/0000031-remove-the-hub.md`
 **Date:** 2026-11-28
 
 ## Context
