@@ -1,7 +1,7 @@
 ---
 title: "ADR 0000009: The repos component owns the repo config"
 summary: "The repos component owns ~/.ccl/repos.json, and the cli component calls it through a Go package API."
-status: "accepted"
+status: "superseded"
 component: "repos"
 version: "0.2.0"
 ---

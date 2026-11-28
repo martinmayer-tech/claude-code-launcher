@@ -184,3 +184,11 @@ func TestReq003DoctorRegistersTheSystemChecks(t *testing.T) {
 		}
 	}
 }
+
+func TestDoctorLeavesASkippedCheckOut(t *testing.T) {
+	withChecks(t, Check{Name: "kept", Run: pass("fine")}, Check{Name: "quiet", Run: func() (string, error) { return "", ErrSkipCheck }})
+	out, _, code := run("doctor")
+	if code != 0 || strings.Contains(out, "quiet") || !strings.Contains(out, "kept") {
+		t.Fatalf("code %d, stdout %q", code, out)
+	}
+}

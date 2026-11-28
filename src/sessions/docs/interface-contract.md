@@ -24,7 +24,7 @@ The package path is `github.com/martinmayer-tech/claude-code-launcher/src/sessio
 | `ccl close --all` | Closes every entry in name order except the hub and an entry that reads `exited`. Exit 1 if any close failed. |
 | `ccl close --all --json` | Prints `{"results":[{"name","ok","skipped","method","error"}]}`. |
 
-`{repo}` is a short name or a folder path. An argument with a `/`, or one that starts with `~` or `.`, is a path. Any other argument resolves through `repos.Resolve`.
+`{repo}` is a project name. The `cli` component resolves it through `projects` before the command runs.
 
 | Exit code | Cause |
 |-----------|-------|

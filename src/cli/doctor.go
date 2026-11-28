@@ -30,6 +30,10 @@ func Warn(msg, fix string) error { return &CheckError{Level: LevelWarn, Msg: msg
 // Fail builds a failure that the doctor shows with its fix.
 func Fail(msg, fix string) error { return &CheckError{Level: LevelFail, Msg: msg, Fix: fix} }
 
+// ErrSkipCheck tells the doctor to leave a check out of its report. A check
+// returns it when it has nothing to say.
+var ErrSkipCheck = errors.New("skip check")
+
 // Check is one doctor check. A check file registers it from init.
 type Check struct {
 	Name string
@@ -98,7 +102,11 @@ func runDoctor(ctx *Context, _ []string) error {
 	text := ""
 	labels := map[string]string{LevelOK: "ok  ", LevelWarn: "warn", LevelFail: "FAIL"}
 	for _, n := range names {
-		level, detail, fix := grade(checks[n].Run())
+		detail, err := checks[n].Run()
+		if errors.Is(err, ErrSkipCheck) {
+			continue
+		}
+		level, detail, fix := grade(detail, err)
 		r := checkResult{Name: n, Ok: level != LevelFail, Status: level, Detail: detail, Fix: fix}
 		failed = failed || level == LevelFail
 		results = append(results, r)

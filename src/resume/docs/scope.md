@@ -8,7 +8,7 @@
 
 ## Out of scope
 
-- Repo aliases and roots. The `repos` component owns them.
+- Name resolution. The `projects` component owns it.
 - `ccl open`, `ccl list`, and `ccl close`.
 - Any change to a transcript.
 

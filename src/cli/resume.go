@@ -14,20 +14,20 @@ import (
 	"github.com/martinmayer-tech/claude-code-launcher/src/terminal"
 )
 
-const resumeUsage = "usage: ccl resume {repo} [{id}] [--name {name}]"
+const resumeUsage = "usage: ccl resume {project} [{id}] [--name {name}]"
 
 // resumeRoot and newResumer are variables so tests can swap them.
 var (
 	resumeRoot = resume.DefaultRoot
 	newResumer = defaultResumer
-	// resolveRepo turns the repo argument into a folder.
+	// resolveRepo turns the project name into its folder.
 	resolveRepo = resumeRepoFolder
 )
 
 func init() {
 	Register(Command{
 		Name:    "resume",
-		Summary: "List past sessions of a repo, or resume one",
+		Summary: "List past sessions of a project, or resume one",
 		Run:     runResume,
 	})
 }
@@ -45,36 +45,20 @@ func defaultResumer() (*resume.Resumer, error) {
 	}, nil
 }
 
-// resumeRepoFolder resolves a short repo name, or a folder path, to the folder.
-// A transcript holds the real path, so the result follows symbolic links.
+// resumeRepoFolder resolves a project name to its folder. A transcript holds
+// the real path, so the result follows symbolic links.
 func resumeRepoFolder(arg string) (string, error) {
-	folder, err := openRepoFolder(arg)
+	project, err := projectByName(arg)
 	if err != nil {
 		return "", err
 	}
-	return repoFromPath(folder)
-}
-
-// repoFromPath expands ~, makes the path absolute, and follows symbolic links.
-func repoFromPath(arg string) (string, error) {
-	if arg == "~" || strings.HasPrefix(arg, "~/") {
-		home, err := os.UserHomeDir()
-		if err != nil {
-			return "", err
-		}
-		arg = filepath.Join(home, strings.TrimPrefix(arg, "~"))
-	}
-	abs, err := filepath.Abs(arg)
+	resolved, err := filepath.EvalSymlinks(project.Path)
 	if err != nil {
-		return "", err
-	}
-	resolved, err := filepath.EvalSymlinks(abs)
-	if err != nil {
-		return "", UsageErrorf("repo folder %q does not exist", arg)
+		return "", fmt.Errorf("the folder of project %q does not exist: %s", arg, project.Path)
 	}
 	info, err := os.Stat(resolved)
 	if err != nil || !info.IsDir() {
-		return "", UsageErrorf("repo %q is not a folder", arg)
+		return "", fmt.Errorf("the folder of project %q is not a folder: %s", arg, project.Path)
 	}
 	return resolved, nil
 }

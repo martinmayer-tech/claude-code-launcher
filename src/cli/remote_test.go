@@ -47,7 +47,7 @@ func TestReq003OpenWithSettingOnPassesTheFlag(t *testing.T) {
 	e := newOpenEnv(t)
 	repo := gitRepo(t, t.TempDir(), "app")
 	seedProject(t, e.data, "app", repo, true)
-	if _, errOut, code := run("open", repo); code != 0 {
+	if _, errOut, code := run("open", "app"); code != 0 {
 		t.Fatalf("code %d, stderr %q", code, errOut)
 	}
 	if body := launcherOf(t, e); !strings.Contains(body, "--remote-control") {
@@ -63,7 +63,7 @@ func TestReq003OpenWithNoSettingFileOmitsTheFlag(t *testing.T) {
 	e := newOpenEnv(t)
 	repo := gitRepo(t, t.TempDir(), "app")
 	seedProject(t, e.data, "app", repo, false)
-	if _, errOut, code := run("open", repo); code != 0 {
+	if _, errOut, code := run("open", "app"); code != 0 {
 		t.Fatalf("code %d, stderr %q", code, errOut)
 	}
 	if body := launcherOf(t, e); strings.Contains(body, "--remote-control") {
@@ -75,13 +75,13 @@ func TestReq003SettingChangeAppliesToTheNextOpen(t *testing.T) {
 	e := newOpenEnv(t)
 	repo := gitRepo(t, t.TempDir(), "app")
 	seedProject(t, e.data, "app", repo, false)
-	if _, _, code := run("open", repo); code != 0 {
+	if _, _, code := run("open", "app"); code != 0 {
 		t.Fatal("first open failed")
 	}
 	if _, _, code := run("project", "set", "app", "remote-control", "on"); code != 0 {
 		t.Fatal("set failed")
 	}
-	if _, _, code := run("open", repo, "--name", "second"); code != 0 {
+	if _, _, code := run("open", "app", "--name", "second"); code != 0 {
 		t.Fatal("second open failed")
 	}
 	wins := e.term.Windows()
@@ -98,21 +98,24 @@ func TestReq003SettingChangeAppliesToTheNextOpen(t *testing.T) {
 func TestReq003ResumeFollowsTheCurrentSetting(t *testing.T) {
 	env := newResumeEnv(t)
 	env.transcript(t, "abc-123", "Work", time.Minute)
-	s := seedProject(t, env.data, "api", env.repo, true)
-	if _, errOut, code := run("resume", env.repo, "abc", "--name", "api"); code != 0 {
+	s := &projects.Store{Dir: filepath.Join(env.data, "projects")}
+	if err := s.SetRemoteControl("proj", true); err != nil {
+		t.Fatal(err)
+	}
+	if _, errOut, code := run("resume", "proj", "abc", "--name", "api"); code != 0 {
 		t.Fatalf("code %d, stderr %q", code, errOut)
 	}
 	body, _ := os.ReadFile(env.term.Windows()[0].Launcher)
 	if !strings.Contains(string(body), "'--remote-control' 'api'") {
 		t.Fatalf("launcher lacks the flag:\n%s", body)
 	}
-	if err := s.SetRemoteControl("api", false); err != nil {
+	if err := s.SetRemoteControl("proj", false); err != nil {
 		t.Fatal(err)
 	}
 	if err := env.reg.Update("api", func(e *registry.Entry) { e.WindowID = "gone"; e.TTY = "" }); err != nil {
 		t.Fatal(err)
 	}
-	if _, errOut, code := run("resume", env.repo, "abc", "--name", "api2"); code != 0 {
+	if _, errOut, code := run("resume", "proj", "abc", "--name", "api2"); code != 0 {
 		t.Fatalf("code %d, stderr %q", code, errOut)
 	}
 	body, _ = os.ReadFile(env.term.Windows()[1].Launcher)
