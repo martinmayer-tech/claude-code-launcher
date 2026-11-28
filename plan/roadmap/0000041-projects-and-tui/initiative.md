@@ -11,7 +11,7 @@ status: "charted"
 
 **Status:** charted
 
-**Position:** 3
+**Position:** 4
 
 **Speed:** standard
 
@@ -73,7 +73,8 @@ status: "charted"
 | 2 | `ccl resume` of a session that ran with Remote Control | Follow the project's current setting, not the old session's | none |
 | 3 | `ccl repos` has no source left | Remove the command. `ccl project list` replaces it. | none |
 | 3 | `ccl open` and `ccl resume` get a name that no project has | Fail and name `ccl project add` | none |
-| 3 | An old `~/.ccl/repos.json` exists | `ccl doctor` reports it as unused. Nothing deletes it. | none |
+| 3 | An old `~/.ccl/repos.json` exists | Nothing reads, reports, or deletes it. The human dropped the `ccl doctor` warning on 2026-11-28, because nobody else uses `ccl` yet. Remove the warning and its test. | none |
+| 3 | Destructive schema change: `src/repos/docs/migrations/proposed-remove-repo-config.md` removes the `repos` component and its data contract | The human approved it on 2026-11-28. Set the proposal status to `approved (human, 2026-11-28)`, log a `Resolved:` line, and carry on. | none |
 | 4 | Where the TUI code lives | A new `tui` component. It calls the same packages as the commands and owns no data. | none |
 | 4 | How the TUI starts | `ccl` with no arguments, or `ccl tui`. `ccl --help` still prints help. | none |
 | 4 | The TUI needs live status | Refresh the session list on a timer of 2 seconds | none |
@@ -138,7 +139,7 @@ status: "charted"
 |------|------------|-------|-----------------|------|---------|--------|------|-------|
 | 1 | 0000049-project-config | Project config and ccl project commands | 0000042 | minor | 0.13.0 | merged | projects | |
 | 2 | 0000050-remote-control-setting | Remote Control as a per-project setting | 0000043 | minor | 0.14.0 | merged | projects | 1 |
-| 3 | 0000051-remove-repo-search | Remove repos.json and the root search | 0000046 | minor | | pending | projects | 2 |
+| 3 | 0000051-remove-repo-search | Remove repos.json and the root search | 0000046 | minor | 0.15.0 | merged | projects | 2 |
 | 4 | 0000052-session-tui | TUI to control sessions | 0000044 | minor | | pending | tui | 3 |
 | 5 | 0000053-remove-hub | Remove the hub | 0000045 | minor | | pending | hub | 4 |
 | 6 | 0000054-launcher-cleanup | Launcher cleanup and doctor auth detail | 0000047 | patch | 0.13.1 | merged | maintenance | |
@@ -153,3 +154,4 @@ The merge queue adds one row for each step it merges. See the merge queue sectio
 | 1 | #31 | tag v0.13.0 | 0.13.0 | 2026-11-27T02:19:41Z |
 | 6 | #32 | tag v0.13.1 | 0.13.1 | 2026-11-27T02:21:47Z |
 | 2 | #33 | tag v0.14.0 | 0.14.0 | 2026-11-27T02:33:12Z |
+| 3 | #36 | tag v0.15.0 | 0.15.0 | 2026-11-28T13:01:04Z |

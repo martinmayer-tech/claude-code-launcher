@@ -54,7 +54,7 @@ The package path is `github.com/martinmayer-tech/claude-code-launcher/src/hub`. 
 | `.claude/skills/ccl/SKILL.md` | The `ccl` skill. |
 | `.claude/settings.json` | The allow, ask, and deny lists. |
 
-The allow list holds `Bash(ccl list:*)`, `open`, `resume`, `close`, and `repos`. The ask list holds `update`, `restart`, and `close *--all*`. The deny list holds `install` and `uninstall`.
+The allow list holds `Bash(ccl list:*)`, `open`, `resume`, and `close`. The ask list holds `update`, `restart`, and `close *--all*`. The deny list holds `install` and `uninstall`.
 
 ## Errors
 

@@ -10,7 +10,7 @@ import (
 )
 
 // allowed lists the ccl subcommands that run with no prompt.
-var allowed = []string{"list", "open", "resume", "close", "repos"}
+var allowed = []string{"list", "open", "resume", "close"}
 
 // asked lists the ccl subcommands that prompt first. The close pattern
 // matches --all in any position, and ask beats allow.
@@ -44,10 +44,10 @@ Run these commands with the Bash tool. Add --json to read the result.
 | Command | Use |
 |---------|-----|
 | ccl list | List the sessions and their state. |
-| ccl open {repo} | Open a session in a repo with Remote Control. |
-| ccl resume {repo} [{id}] | List past sessions of a repo, or resume one. |
+| ccl open {project} | Open a session in a project with Remote Control. |
+| ccl resume {project} [{id}] | List past sessions of a project, or resume one. |
 | ccl close {name} | Close one session. |
-| ccl repos | List the repos that ccl knows. |
+| ccl project list | List the projects that ccl knows. |
 
 These commands prompt the human first: ccl update, ccl restart, and ccl close --all.
 Never run ccl install or ccl uninstall.
