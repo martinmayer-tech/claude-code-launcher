@@ -41,19 +41,19 @@ Adoption mode: standard-iterative (signal: source in `src/` beside an archive in
 
 Version: last known 0.15.0, step bump minor (planned 0.16.0). The merge queue sets the released version.
 
-Decisions: Decision applied (initiative chart): The P0 baseline would run the pack suite, which CI doesn't run
+Decision applied (initiative chart): The P0 baseline would run the pack suite, which CI doesn't run
 
-Decisions: Decision applied (initiative chart): Two steps conflict on the same file
+Decision applied (initiative chart): Two steps conflict on the same file
 
-Decisions: Decision applied (initiative chart): A step breaks a command that someone may use
+Decision applied (initiative chart): A step breaks a command that someone may use
 
-Decisions: Decision applied (initiative chart): Where the TUI code lives
+Decision applied (initiative chart): Where the TUI code lives
 
-Decisions: Decision applied (initiative chart): How the TUI starts
+Decision applied (initiative chart): How the TUI starts
 
-Decisions: Decision applied (initiative chart): The TUI needs live status
+Decision applied (initiative chart): The TUI needs live status
 
-Decisions: Decision applied (initiative chart): Distribution notices
+Decision applied (initiative chart): Distribution notices
 
 Queue: no items name step 4.
 
@@ -126,7 +126,7 @@ Complete: P2 (2026-11-28T13:15:15Z)
 |-------|-------|
 | Start | `2026-11-28T13:15:33Z` |
 | End | `2026-11-28T13:17:10Z` |
-| Wall clock | `4` |
+| Wall clock | `2` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
 | Agents spawned | `1` |
@@ -138,3 +138,33 @@ Complete: P2 (2026-11-28T13:15:15Z)
 - Self-correction: the first frame showed an empty state. The agent added a loading line and a test.
 
 Complete: P3 (2026-11-28T13:17:10Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-28T13:17:23Z` |
+| End | `2026-11-28T13:17:29Z` |
+| Wall clock | `1` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | Initiative step. The merge queue sets the version. |
+
+Complete: P4 (2026-11-28T13:17:29Z)
+
+## Summary
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | `5` |
+| Total wall clock | `16` |
+| Total agents spawned | `1` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `0` |
+| Primary tier agent calls | `1` |
+| Cheaper tier agent calls | `0` |
+| Self-corrections | `1` |
+| Phases skipped | none |
