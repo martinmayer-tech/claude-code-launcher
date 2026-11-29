@@ -79,9 +79,15 @@ func (r *Registry) Reconcile() ([]Entry, error) {
 		return nil, err
 	}
 	windows, werr := r.windows.Windows()
+	states := r.sessionStates()
 	verdicts := make(map[string]verdict, len(entries))
 	for _, e := range entries {
 		verdicts[e.Name] = r.judge(e, windows, werr)
+		if verdicts[e.Name].status == StatusRunning && states[e.SessionID] == "waiting" && e.SessionID != "" {
+			v := verdicts[e.Name]
+			v.status = StatusWaiting
+			verdicts[e.Name] = v
+		}
 	}
 	var out []Entry
 	err = r.change(func(f *file) (bool, error) {
@@ -99,6 +105,19 @@ func (r *Registry) Reconcile() ([]Entry, error) {
 		return changed, nil
 	})
 	return out, err
+}
+
+// sessionStates reads the Claude Code states. A failure gives none, so every
+// live session stays running.
+func (r *Registry) sessionStates() map[string]string {
+	if r.states == nil {
+		return nil
+	}
+	m, err := r.states.States()
+	if err != nil {
+		return nil
+	}
+	return m
 }
 
 func (r *Registry) judge(e Entry, windows []Window, werr error) verdict {

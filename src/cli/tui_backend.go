@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"strings"
+	"time"
 
 	"github.com/martinmayer-tech/claude-code-launcher/src/lifecycle"
 	"github.com/martinmayer-tech/claude-code-launcher/src/resume"
@@ -165,3 +166,41 @@ func (tuiBackend) Restore() (string, error) {
 
 // oneLine joins the lines of s so the status line shows them on one row.
 func oneLine(s string) string { return strings.ReplaceAll(s, "\n", "; ") }
+
+// Update starts the update job, as ccl update does, and returns at once. The
+// job closes every session, upgrades Claude Code, and reopens the sessions.
+func (tuiBackend) Update() (string, error) {
+	l, err := newLauncher()
+	if err != nil {
+		return "", err
+	}
+	id, err := l.Start(context.Background(), lifecycle.KindUpdate)
+	if err != nil {
+		return "", err
+	}
+	return fmt.Sprintf("Started update job %s. Every session closes and reopens.", id), nil
+}
+
+// UpdateStatus reads update.json. A job counts only when it started at or
+// after since, so the file of an earlier job never ends the wait.
+func (tuiBackend) UpdateStatus(since time.Time) (tui.UpdateState, error) {
+	l, err := newLauncher()
+	if err != nil {
+		return tui.UpdateState{}, err
+	}
+	st, ok, err := lifecycle.ReadStatus(l.Dir)
+	if err != nil {
+		return tui.UpdateState{}, err
+	}
+	if !ok || st.State != lifecycle.StatusDone || st.StartedAt.Before(since) {
+		return tui.UpdateState{}, nil
+	}
+	detail := oneLine(st.Detail)
+	switch st.Outcome {
+	case lifecycle.OutcomeFailed, lifecycle.OutcomeTimeout, lifecycle.OutcomeNotInstalled:
+		return tui.UpdateState{Done: true, Failed: true, Text: strings.TrimSpace(fmt.Sprintf("update %s. %s", st.Outcome, detail))}, nil
+	case lifecycle.OutcomeUpgraded:
+		return tui.UpdateState{Done: true, Text: strings.TrimSpace(fmt.Sprintf("Claude Code upgraded from %s to %s. %s", st.VersionBefore, st.VersionAfter, detail))}, nil
+	}
+	return tui.UpdateState{Done: true, Text: strings.TrimSpace(fmt.Sprintf("Claude Code is %s. %s", st.Outcome, detail))}, nil
+}

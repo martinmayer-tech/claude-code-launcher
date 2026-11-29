@@ -21,6 +21,7 @@ The package path is `github.com/martinmayer-tech/claude-code-launcher/src/regist
 | `WithClock(func() time.Time)` | Sets the clock. The default is `time.Now`. |
 | `WithWindowLister(WindowLister)` | Sets the source of live windows. Required for `Reconcile`. |
 | `WithProcessLister(ProcessLister)` | Sets the source of process command lines. The default runs `ps -t {tty} -o command=`. |
+| `WithSessionStates(SessionStateReader)` | Sets the source of Claude Code session states. The default reads `~/.claude/sessions`. Nil turns the `waiting` status off. |
 
 ## Interfaces
 
@@ -28,6 +29,7 @@ The package path is `github.com/martinmayer-tech/claude-code-launcher/src/regist
 |-----------|--------|
 | `WindowLister` | `Windows() ([]Window, error)` with `Window{ID, Title, TTY}` |
 | `ProcessLister` | `Commands(tty string) ([]string, error)` |
+| `SessionStateReader` | `States() (map[string]string, error)` maps a session id to the Claude Code status |
 
 ## Reconcile rules
 
@@ -37,6 +39,9 @@ The package path is `github.com/martinmayer-tech/claude-code-launcher/src/regist
 | no | yes | `window-lost` |
 | yes or no | no | `exited` |
 | any | lister error, or no tty known | `unknown` |
+| yes | yes, and the Claude Code file for the entry's session id reports `waiting` | `waiting` |
+
+`Status.Live()` is true for `running` and `waiting`. A caller that means "alive" uses it.
 
 A window matches an entry by tty, then by window id, then by a title that contains the entry name.
 

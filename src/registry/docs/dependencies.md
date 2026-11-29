@@ -10,7 +10,7 @@ The component adds no tool. It uses the tools that the `cli` component lists.
 
 ## Other components
 
-None. The component reads window and process state through interfaces that its callers inject.
+None. The component reads window, process, and Claude Code session state through interfaces. Its callers inject them, and the defaults read `ps` and the files in `~/.claude/sessions`.
 
 ## Used by
 

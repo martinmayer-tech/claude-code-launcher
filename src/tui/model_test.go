@@ -26,6 +26,8 @@ type fakeBackend struct {
 	past        []PastSession
 	sessionsErr error
 	openErr     error
+	updateErr   error
+	updateState UpdateState
 	calls       []string
 }
 
@@ -82,6 +84,16 @@ func (f *fakeBackend) Snapshot() (string, error) {
 func (f *fakeBackend) Restore() (string, error) {
 	f.record("restore")
 	return "restore done", nil
+}
+
+func (f *fakeBackend) Update() (string, error) {
+	f.record("update")
+	return "update started", f.updateErr
+}
+
+func (f *fakeBackend) UpdateStatus(time.Time) (UpdateState, error) {
+	f.record("update-status")
+	return f.updateState, nil
 }
 
 func newFake() *fakeBackend {
@@ -451,3 +463,115 @@ func TestReq001TheFirstFrameShowsLoading(t *testing.T) {
 }
 
 var errBoom = errors.New("boom")
+
+func TestReq001UpdateNeedsTwoPresses(t *testing.T) {
+	f := newFake()
+	m := press(started(t, f), "u")
+	if f.count("update") != 0 {
+		t.Fatalf("the first press updated: %v", f.calls)
+	}
+	if !strings.Contains(m.text(), "press u again") {
+		t.Errorf("the status line lacks the prompt:\n%s", m.text())
+	}
+	m = press(m, "u")
+	if f.count("update") != 1 {
+		t.Errorf("calls = %v, want one update", f.calls)
+	}
+	if !strings.Contains(m.text(), "update started") {
+		t.Errorf("the status line lacks the result:\n%s", m.text())
+	}
+}
+
+func TestReq001AnotherKeyCancelsTheUpdate(t *testing.T) {
+	f := newFake()
+	m := press(started(t, f), "u", "x")
+	if f.count("update") != 0 || !strings.Contains(m.text(), "update cancelled") {
+		t.Errorf("calls = %v\n%s", f.calls, m.text())
+	}
+	press(m, "u")
+	if f.count("update") != 0 {
+		t.Errorf("a new u updated with no prompt: %v", f.calls)
+	}
+}
+
+func TestReq001AFailedUpdateShowsTheErrorAndNoPiyo(t *testing.T) {
+	f := newFake()
+	f.updateErr = errors.New("a job is open")
+	m := press(started(t, f), "u", "u")
+	view := m.text()
+	if !strings.Contains(view, "error: a job is open") || strings.Contains(view, "( ◯ )") {
+		t.Errorf("view:\n%s", view)
+	}
+	if m.updating {
+		t.Error("a failed update left the model updating")
+	}
+}
+
+func TestReq001PiyoPlaysEggThenHatches(t *testing.T) {
+	spyTimers(t)
+	f := newFake()
+	noTick(t)
+	m := New(f, WithMotion(true))
+	m = run(m, m.Init())
+	m = press(m, "u", "u")
+	if f.count("update") != 1 || !strings.Contains(m.text(), "( ◯ )") {
+		t.Fatalf("no egg while the job runs: %v\n%s", f.calls, m.text())
+	}
+	m = run(m, func() tea.Msg { return tickMsg{} })
+	if f.count("update-status") != 1 || !strings.Contains(m.text(), "( ◯ )") {
+		t.Fatalf("an unfinished job must keep the egg: %v\n%s", f.calls, m.text())
+	}
+	f.updateState = UpdateState{Done: true, Text: "Claude Code upgraded"}
+	m = run(m, func() tea.Msg { return tickMsg{} })
+	if !strings.Contains(m.text(), "( •ө• )") || !strings.Contains(m.text(), "Claude Code upgraded") {
+		t.Fatalf("no chick after the job:\n%s", m.text())
+	}
+	m = run(m, func() tea.Msg { return tickMsg{} })
+	if f.count("update-status") != 2 {
+		t.Errorf("the model polled after the job ended: %v", f.calls)
+	}
+	m = tickN(m, hatchTicks)
+	if strings.Contains(m.text(), "( •ө• )") {
+		t.Errorf("Piyo must leave after %d ticks:\n%s", hatchTicks, m.text())
+	}
+}
+
+func TestReq001AFailedJobShowsTheErrorAndNoChick(t *testing.T) {
+	spyTimers(t)
+	f := newFake()
+	f.updateState = UpdateState{Done: true, Failed: true, Text: "upgrade failed"}
+	noTick(t)
+	m := New(f, WithMotion(true))
+	m = run(m, m.Init())
+	m = press(m, "u", "u")
+	m = run(m, func() tea.Msg { return tickMsg{} })
+	view := m.text()
+	if !strings.Contains(view, "error: upgrade failed") || strings.Contains(view, "( •ө• )") {
+		t.Errorf("view:\n%s", view)
+	}
+}
+
+func TestReq001NoPollWithoutAnUpdate(t *testing.T) {
+	f := newFake()
+	m := started(t, f)
+	run(m, func() tea.Msg { return tickMsg{} })
+	if f.count("update-status") != 0 {
+		t.Errorf("the model polled with no update: %v", f.calls)
+	}
+}
+
+func TestReq001UpdateKeyAppearsInTheFooter(t *testing.T) {
+	m := started(t, newFake())
+	m, _ = upd(m, tea.WindowSizeMsg{Width: 200, Height: 30})
+	if !strings.Contains(m.text(), "u update") {
+		t.Errorf("the footer lacks the update key:\n%s", m.text())
+	}
+}
+
+func TestReq001UpdateKeyWhileUpdatingSaysSo(t *testing.T) {
+	f := newFake()
+	m := press(started(t, f), "u", "u", "u")
+	if f.count("update") != 1 || !strings.Contains(m.text(), "update is running") {
+		t.Errorf("calls = %v\n%s", f.calls, m.text())
+	}
+}

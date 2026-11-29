@@ -3,7 +3,7 @@
 > Living document. Index of all ADRs across all features. Updated after every pipeline run.
 > Do not archive this file. Update it in place.
 
-Last updated: 0000065-tui-bubbletea-v2
+Last updated: 0000066-tui-piyo-and-waiting
 
 ## All Architecture Decision Records
 
@@ -43,6 +43,7 @@ Last updated: 0000065-tui-bubbletea-v2
 | ADR-0000032 | Prune launchers by the uuid in the window title | 0000054-launcher-cleanup | active | `ccl list` and `ccl close` remove launchers of ended sessions and keep the launchers of live windows. |
 | ADR-0000033 | Print help from a page table before the command runs | 0000064-standard-cli-help | active | `Run` prints the page of a command for a help flag, and the command never runs. |
 | ADR-0000034 | Move the TUI to Bubble Tea v2 | 0000065-tui-bubbletea-v2 | active | The `tui` component imports `charm.land/bubbletea/v2`, `lipgloss/v2`, and `bubbles/v2`, so no `ccl` command queries the terminal at start-up. |
+| ADR-0000035 | Read the waiting status from the Claude Code session files | 0000066-tui-piyo-and-waiting | active | The registry reads `status` for each session from `~/.claude/sessions/{pid}.json`, adds the `waiting` status, and falls back to `running` on any failure. |
 
 ## Status Definitions
 

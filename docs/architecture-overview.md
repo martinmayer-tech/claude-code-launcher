@@ -3,7 +3,7 @@
 > Living document. Reflects current system state. Updated after every pipeline run.
 > Do not archive this file. Update it in place.
 
-Last updated: 0000065-tui-bubbletea-v2
+Last updated: 0000066-tui-piyo-and-waiting
 
 ## System Summary
 
@@ -29,7 +29,7 @@ Last updated: 0000065-tui-bubbletea-v2
 | resume | component-pack | Reads transcripts, lists past sessions, and reopens one | active |
 | sessions | component-pack | Opens a session in a window, with Remote Control only on request, records it, and closes sessions with a checked timeline | active |
 | lifecycle | component-pack | Owns the job file, lock, and update status file. Closes and reopens the sessions exactly once, and runs the update and restart as a launchd job | active |
-| tui | component-pack | The terminal screen that lists projects and sessions and calls a backend to open, resume, and close them | active |
+| tui | component-pack | The terminal screen that lists projects and sessions and calls a backend to open, resume, close, and update them | active |
 | install | component-pack | Copies and signs the binary at a fixed path, removes files left by an earlier hub install, and probes the Terminal Automation grant | active |
 
 ## Communication Patterns
@@ -108,6 +108,7 @@ flowchart LR
 - ADR-0000031: `ccl hub` and the `hub` component go, and `ccl install` and `ccl uninstall` delete the old supervisor job, plist, and hub files.
 - ADR-0000028: The build links the three Charm modules of the TUI, and `THIRD_PARTY_LICENSES.md` lists every linked module.
 - ADR-0000034: The `tui` component imports the v2 Charm modules, so no `ccl` command queries the terminal at start-up.
+- ADR-0000035: The `registry` component reads the status of each session from the files that Claude Code writes, and adds the `waiting` status.
 - ADR-0000002: Commands and checks register from `init`, so a step adds a file and edits no shared list.
 - ADR-0000026: The project list is the only source of folders, and `ccl` reads no `~/.ccl/` file.
 - ADR-0000023: The `projects` component owns one folder for each project, and no file holds config for more than one project.

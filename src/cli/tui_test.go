@@ -1,11 +1,14 @@
 package cli
 
 import (
+	"encoding/json"
 	"errors"
+	"os"
 	"strings"
 	"testing"
 	"time"
 
+	"github.com/martinmayer-tech/claude-code-launcher/src/lifecycle"
 	"github.com/martinmayer-tech/claude-code-launcher/src/tui"
 )
 
@@ -218,3 +221,62 @@ func TestReq004BackendReportsAFailedClose(t *testing.T) {
 }
 
 var _ tui.Backend = tuiBackend{}
+
+func TestReq001BackendStartsTheUpdateJob(t *testing.T) {
+	e := newUpdateEnv(t)
+	text, err := tuiBackend{}.Update()
+	if err != nil || !strings.Contains(text, "update") || strings.Contains(text, "\n") {
+		t.Fatalf("text %q, err %v", text, err)
+	}
+	if len(e.launch.calls) != 1 || e.launch.calls[0].Args[0] != "bootstrap" {
+		t.Fatalf("launchctl calls = %+v", e.launch.calls)
+	}
+	e.launch.err = errors.New("launchctl failed")
+	if _, err := (tuiBackend{}).Update(); err == nil {
+		t.Fatal("a failed launch reported success")
+	}
+}
+
+func writeUpdateStatus(t *testing.T, dir string, st lifecycle.Status) {
+	t.Helper()
+	st.SchemaVersion = lifecycle.SchemaVersion
+	b, err := json.Marshal(st)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := os.MkdirAll(dir, 0o700); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(lifecycle.StatusPath(dir), b, 0o600); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestReq001BackendReportsTheJobState(t *testing.T) {
+	e := newUpdateEnv(t)
+	since := time.Now()
+	state, err := tuiBackend{}.UpdateStatus(since)
+	if err != nil || state.Done {
+		t.Fatalf("no file: %+v, err %v", state, err)
+	}
+	fin := since.Add(time.Minute)
+	cases := []struct {
+		name       string
+		st         lifecycle.Status
+		done, fail bool
+		text       string
+	}{
+		{"running", lifecycle.Status{State: lifecycle.StatusRunning, StartedAt: since.Add(time.Second)}, false, false, ""},
+		{"an older job", lifecycle.Status{State: lifecycle.StatusDone, Outcome: lifecycle.OutcomeUpgraded, StartedAt: since.Add(-time.Hour), FinishedAt: &fin}, false, false, ""},
+		{"upgraded", lifecycle.Status{State: lifecycle.StatusDone, Outcome: lifecycle.OutcomeUpgraded, VersionBefore: "2.1.1", VersionAfter: "2.1.2", StartedAt: since.Add(time.Second), FinishedAt: &fin, Detail: "3 sessions reopened, 0 still open"}, true, false, "2.1.1 to 2.1.2"},
+		{"unchanged", lifecycle.Status{State: lifecycle.StatusDone, Outcome: lifecycle.OutcomeUnchanged, StartedAt: since.Add(time.Second), FinishedAt: &fin}, true, false, "unchanged"},
+		{"failed", lifecycle.Status{State: lifecycle.StatusDone, Outcome: lifecycle.OutcomeFailed, StartedAt: since.Add(time.Second), FinishedAt: &fin, Detail: "brew failed"}, true, true, "brew failed"},
+	}
+	for _, c := range cases {
+		writeUpdateStatus(t, e.dir, c.st)
+		got, err := tuiBackend{}.UpdateStatus(since)
+		if err != nil || got.Done != c.done || got.Failed != c.fail || !strings.Contains(got.Text, c.text) || strings.Contains(got.Text, "\n") {
+			t.Errorf("%s: %+v, err %v", c.name, got, err)
+		}
+	}
+}
