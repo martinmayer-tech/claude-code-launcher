@@ -29,4 +29,4 @@ Add a line to the Chart-time decisions section of `roadmap-standards.md`. It tel
 
 ## Why Deferred
 
-The fix edits pack standards or scripts. A step that builds a feature must not edit pack files.
+The fix edits pack standards or scripts. A step that builds a feature must not edit pack files. Source: retrospective `plan/retrospectives/0000066-tui-piyo-and-waiting-2026-11-29.md`.

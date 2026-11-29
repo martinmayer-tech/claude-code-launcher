@@ -50,3 +50,5 @@ Breaches: 0. The gate reports and does not block. Counts come from marker lines 
 | Class | Tier | Units | Rework |
 |-------|------|-------|--------|
 | unclassified | unclassified | 3 | 0 |
+
+Retrospective: plan/retrospectives/0000066-tui-piyo-and-waiting-2026-11-29.md
