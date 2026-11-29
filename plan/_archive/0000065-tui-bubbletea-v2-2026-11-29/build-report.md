@@ -35,8 +35,6 @@ Inherited failures: none
 
 ## Workflow governance
 
-## Workflow governance
-
 | Metric | Value | Threshold | Result |
 |--------|-------|-----------|--------|
 | Rework loops per requirement (highest) | 0 | 2 | ok |
@@ -52,20 +50,5 @@ Breaches: 0. The gate reports and does not block. Counts come from marker lines 
 | Class | Tier | Units | Rework |
 |-------|------|-------|--------|
 | unclassified | unclassified | 3 | 0 |
-## Workflow governance
 
-| Metric | Value | Threshold | Result |
-|--------|-------|-----------|--------|
-| Rework loops per requirement (highest) | 0 | 2 | ok |
-| `Blocked:` stops | 1 | 1 | ok |
-| Mid-pipeline design changes | 0 | 1 | ok |
-| Human corrections at gates | 0 | 2 | ok |
-| Longest CI run (seconds) | 165 (run 46301156849) | 420 | ok |
-
-Breaches: 0. The gate reports and does not block. Counts come from marker lines only.
-
-## Dispatch by class and tier
-
-| Class | Tier | Units | Rework |
-|-------|------|-------|--------|
-| unclassified | unclassified | 3 | 0 |
+Retrospective: plan/retrospectives/0000065-tui-bubbletea-v2-2026-11-29.md
