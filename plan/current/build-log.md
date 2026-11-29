@@ -26,8 +26,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-29T19:39:42Z` |
-| End | `pending` |
-| Wall clock | `pending` |
+| End | `2026-11-29T19:40:36Z` |
+| Wall clock | `1` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -44,3 +44,41 @@ Version: last known 0.20.0, step bump minor (planned 0.21.0). The merge queue se
 Queue: no item names step 3.
 
 Migration pending: none applies. Files 0004 to 0009 sit outside `_done/`, and the ledger in `plan/state/migrations.md` lists each as done.
+
+Decision applied (initiative chart): The P0 baseline would run the pack suite, which CI doesn't run
+
+Decision applied (initiative chart): A step breaks a command that someone may use
+
+Decision applied (initiative chart): An inline unit has no `RED:` line
+
+Decision applied (initiative chart): Ship order
+
+Decision applied (initiative chart): Lint
+
+Decision applied (initiative chart): The `brew` install of `freeze` fails
+
+Decision applied (initiative chart): TUI images
+
+Decision applied (initiative chart): Window capture fails
+
+Decision applied (initiative chart): The update key
+
+Decision not applicable (initiative chart): Claude Code reports no waiting state: Claude Code 2.1.332 reports `waiting` in `~/.claude/sessions/{pid}.json`, so the waiting state ships.
+
+Baseline: `go test ./...` passes on the base commit. `plan/current/baseline-failures.md` reads `None.`
+
+Pulled in: backlog entry 0000061, folder deleted with the index regenerated.
+
+Scope Lock (happy path): The human presses `u` twice. Piyo shows an egg while the job runs, then hatches, and the status line reports the outcome. [source: draft-accepted (initiative)]
+
+Scope Lock (first-run path): With no `update.json` and no Claude Code session files, the TUI shows the same screen as before. No session reads `waiting`. [source: draft-accepted (initiative)]
+
+Scope Lock (error path): If `Update` fails, the status line shows the error and Piyo does not play. An unreadable session file leaves the status as `running`. [source: draft-accepted (initiative)]
+
+Scope Lock (cross-session continuity): Old `sessions.json` files hold no `waiting` value and load as before. A job that outlives the TUI shows no Piyo in a new TUI. [source: draft-accepted (initiative)]
+
+Scope Lock complete. All four scenario paths captured.
+
+Design confirmed: draft-accepted (initiative) (2026-11-29T19:40:36Z)
+
+Complete: P0 (2026-11-29T19:40:36Z)
