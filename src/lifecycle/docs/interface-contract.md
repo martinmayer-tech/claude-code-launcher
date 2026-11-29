@@ -6,7 +6,7 @@ The package path is `github.com/martinmayer-tech/claude-code-launcher/src/lifecy
 
 | Call | Result |
 |------|--------|
-| `ccl snapshot` | Records the running sessions, closes them, and prints each state. Exit 1 if any close failed. |
+| `ccl snapshot` | Records the live sessions, which are the `running` and `waiting` ones, closes them, and prints each state. Exit 1 if any close failed. |
 | `ccl snapshot --json` | Prints `{"phase","idle","sessions":[{"name","state","detail"}]}`. |
 | `ccl restore` | Closes any session still pending, reopens each closed session once in list order, and prints each state. Prints `No job is waiting.` and exits 0 when no job is open. |
 | `ccl restore --json` | Prints the same shape as `ccl snapshot --json`. |

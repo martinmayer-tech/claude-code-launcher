@@ -2,13 +2,21 @@ package tui
 
 import (
 	"errors"
+	"regexp"
 	"strings"
 	"sync"
 	"testing"
 	"time"
 
-	tea "github.com/charmbracelet/bubbletea"
+	tea "charm.land/bubbletea/v2"
 )
+
+// text is the screen without styling. Bubble Tea v2 always emits colour codes,
+// where v1 emitted none in a test, so the assertions read the plain text.
+func (m Model) text() string { return styleCodes.ReplaceAllString(m.View().Content, "") }
+
+// styleCodes matches the colour and style codes that lipgloss writes.
+var styleCodes = regexp.MustCompile(`\x1b\[[0-9;]*m`)
 
 // fakeBackend records each call and returns canned data.
 type fakeBackend struct {
@@ -18,6 +26,8 @@ type fakeBackend struct {
 	past        []PastSession
 	sessionsErr error
 	openErr     error
+	updateErr   error
+	updateState UpdateState
 	calls       []string
 }
 
@@ -76,6 +86,16 @@ func (f *fakeBackend) Restore() (string, error) {
 	return "restore done", nil
 }
 
+func (f *fakeBackend) Update() (string, error) {
+	f.record("update")
+	return "update started", f.updateErr
+}
+
+func (f *fakeBackend) UpdateStatus(time.Time) (UpdateState, error) {
+	f.record("update-status")
+	return f.updateState, nil
+}
+
 func newFake() *fakeBackend {
 	return &fakeBackend{
 		projects: []Project{
@@ -124,22 +144,23 @@ func run(m Model, cmd tea.Cmd) Model {
 	return m
 }
 
-func keyOf(s string) tea.KeyMsg {
+func keyOf(s string) tea.KeyPressMsg {
 	switch s {
 	case "tab":
-		return tea.KeyMsg{Type: tea.KeyTab}
+		return tea.KeyPressMsg{Code: tea.KeyTab}
 	case "enter":
-		return tea.KeyMsg{Type: tea.KeyEnter}
+		return tea.KeyPressMsg{Code: tea.KeyEnter}
 	case "esc":
-		return tea.KeyMsg{Type: tea.KeyEsc}
+		return tea.KeyPressMsg{Code: tea.KeyEscape}
 	case "down":
-		return tea.KeyMsg{Type: tea.KeyDown}
+		return tea.KeyPressMsg{Code: tea.KeyDown}
 	case "up":
-		return tea.KeyMsg{Type: tea.KeyUp}
+		return tea.KeyPressMsg{Code: tea.KeyUp}
 	case "ctrl+c":
-		return tea.KeyMsg{Type: tea.KeyCtrlC}
+		return tea.KeyPressMsg{Code: 'c', Mod: tea.ModCtrl}
 	}
-	return tea.KeyMsg{Type: tea.KeyRunes, Runes: []rune(s)}
+	r := []rune(s)
+	return tea.KeyPressMsg{Code: r[0], Text: s}
 }
 
 func press(m Model, keys ...string) Model {
@@ -159,7 +180,7 @@ func started(t *testing.T, b Backend) Model {
 
 func TestReq001ListsShowProjectsAndSessions(t *testing.T) {
 	m := started(t, newFake())
-	v := m.View()
+	v := m.text()
 	for _, want := range []string{"alpha", "beta", "/p/beta", "running", "remote-control on", "remote-control off"} {
 		if !strings.Contains(v, want) {
 			t.Errorf("view lacks %q:\n%s", want, v)
@@ -169,7 +190,7 @@ func TestReq001ListsShowProjectsAndSessions(t *testing.T) {
 
 func TestReq001EmptyStateNamesProjectAdd(t *testing.T) {
 	f := &fakeBackend{}
-	v := started(t, f).View()
+	v := started(t, f).text()
 	if !strings.Contains(v, "ccl project add") {
 		t.Errorf("empty view lacks the project add hint:\n%s", v)
 	}
@@ -182,8 +203,8 @@ func TestReq001AnErrorStaysOnScreen(t *testing.T) {
 	f := newFake()
 	f.sessionsErr = errors.New("window list failed")
 	m := started(t, f)
-	if !strings.Contains(m.View(), "window list failed") {
-		t.Errorf("the status line lacks the error:\n%s", m.View())
+	if !strings.Contains(m.text(), "window list failed") {
+		t.Errorf("the status line lacks the error:\n%s", m.text())
 	}
 	if m.quitting {
 		t.Error("the model quit after an error")
@@ -221,8 +242,8 @@ func TestReq002OpenCallsTheBackend(t *testing.T) {
 	if f.count("open beta") != 1 {
 		t.Errorf("calls = %v, want one open beta", f.calls)
 	}
-	if !strings.Contains(m.View(), "opened beta") {
-		t.Errorf("the status line lacks the result:\n%s", m.View())
+	if !strings.Contains(m.text(), "opened beta") {
+		t.Errorf("the status line lacks the result:\n%s", m.text())
 	}
 }
 
@@ -230,8 +251,8 @@ func TestReq002AFailedOpenShowsTheError(t *testing.T) {
 	f := newFake()
 	f.openErr = errors.New("terminal refused")
 	m := press(started(t, f), "o")
-	if !strings.Contains(m.View(), "terminal refused") {
-		t.Errorf("the status line lacks the error:\n%s", m.View())
+	if !strings.Contains(m.text(), "terminal refused") {
+		t.Errorf("the status line lacks the error:\n%s", m.text())
 	}
 }
 
@@ -241,8 +262,8 @@ func TestReq002ResumeCallsTheBackend(t *testing.T) {
 	if f.count("past alpha") != 1 {
 		t.Fatalf("calls = %v, want one past alpha", f.calls)
 	}
-	if !strings.Contains(m.View(), "fix the bug") {
-		t.Errorf("the past list lacks the title:\n%s", m.View())
+	if !strings.Contains(m.text(), "fix the bug") {
+		t.Errorf("the past list lacks the title:\n%s", m.text())
 	}
 	m = press(m, "enter")
 	if f.count("resume alpha 11111111-1111-1111-1111-111111111111") != 1 {
@@ -264,8 +285,8 @@ func TestReq002NoPastSessionsSaysSo(t *testing.T) {
 	f := newFake()
 	f.past = nil
 	m := press(started(t, f), "r")
-	if !strings.Contains(m.View(), "no past sessions") {
-		t.Errorf("the view lacks the empty line:\n%s", m.View())
+	if !strings.Contains(m.text(), "no past sessions") {
+		t.Errorf("the view lacks the empty line:\n%s", m.text())
 	}
 	press(m, "enter")
 	if f.count("resume alpha ") != 0 {
@@ -279,15 +300,15 @@ func TestReq003CloseNeedsTwoPresses(t *testing.T) {
 	if f.count("close alpha") != 0 {
 		t.Fatalf("the first press closed: %v", f.calls)
 	}
-	if !strings.Contains(m.View(), "press c again") {
-		t.Errorf("the status line lacks the prompt:\n%s", m.View())
+	if !strings.Contains(m.text(), "press c again") {
+		t.Errorf("the status line lacks the prompt:\n%s", m.text())
 	}
 	m = press(m, "c")
 	if f.count("close alpha") != 1 {
 		t.Errorf("calls = %v, want one close alpha", f.calls)
 	}
-	if !strings.Contains(m.View(), "closed alpha") {
-		t.Errorf("the status line lacks the result:\n%s", m.View())
+	if !strings.Contains(m.text(), "closed alpha") {
+		t.Errorf("the status line lacks the result:\n%s", m.text())
 	}
 }
 
@@ -309,19 +330,19 @@ func TestReq003CloseWithNoSessionDoesNothing(t *testing.T) {
 	if len(f.calls) != 1 || f.calls[0] != "sessions" {
 		t.Errorf("calls = %v, want only the load", f.calls)
 	}
-	if !strings.Contains(m.View(), "no session") {
-		t.Errorf("the status line lacks the note:\n%s", m.View())
+	if !strings.Contains(m.text(), "no session") {
+		t.Errorf("the status line lacks the note:\n%s", m.text())
 	}
 }
 
 func TestReq004SnapshotAndRestoreCallTheBackend(t *testing.T) {
 	f := newFake()
 	m := press(started(t, f), "s")
-	if f.count("snapshot") != 1 || !strings.Contains(m.View(), "snapshot done") {
+	if f.count("snapshot") != 1 || !strings.Contains(m.text(), "snapshot done") {
 		t.Errorf("snapshot: calls = %v", f.calls)
 	}
 	m = press(m, "R")
-	if f.count("restore") != 1 || !strings.Contains(m.View(), "restore done") {
+	if f.count("restore") != 1 || !strings.Contains(m.text(), "restore done") {
 		t.Errorf("restore: calls = %v", f.calls)
 	}
 }
@@ -386,10 +407,10 @@ func TestWindowSizeAndHelp(t *testing.T) {
 	if m.width != 100 {
 		t.Errorf("width = %d", m.width)
 	}
-	if !strings.Contains(m.View(), "quit") {
-		t.Errorf("the footer lacks the key help:\n%s", m.View())
+	if !strings.Contains(m.text(), "quit") {
+		t.Errorf("the footer lacks the key help:\n%s", m.text())
 	}
-	if (Model{quitting: true}).View() != "" {
+	if (Model{quitting: true}).text() != "" {
 		t.Error("a quitting model drew a screen")
 	}
 }
@@ -435,10 +456,122 @@ func TestFullHelpMatchesShortHelp(t *testing.T) {
 
 func TestReq001TheFirstFrameShowsLoading(t *testing.T) {
 	noTick(t)
-	v := New(newFake()).View()
+	v := New(newFake()).text()
 	if !strings.Contains(v, "loading") || strings.Contains(v, "ccl project add") || strings.Contains(v, "no sessions") {
 		t.Errorf("the first frame should say loading:\n%s", v)
 	}
 }
 
 var errBoom = errors.New("boom")
+
+func TestReq001UpdateNeedsTwoPresses(t *testing.T) {
+	f := newFake()
+	m := press(started(t, f), "u")
+	if f.count("update") != 0 {
+		t.Fatalf("the first press updated: %v", f.calls)
+	}
+	if !strings.Contains(m.text(), "press u again") {
+		t.Errorf("the status line lacks the prompt:\n%s", m.text())
+	}
+	m = press(m, "u")
+	if f.count("update") != 1 {
+		t.Errorf("calls = %v, want one update", f.calls)
+	}
+	if !strings.Contains(m.text(), "update started") {
+		t.Errorf("the status line lacks the result:\n%s", m.text())
+	}
+}
+
+func TestReq001AnotherKeyCancelsTheUpdate(t *testing.T) {
+	f := newFake()
+	m := press(started(t, f), "u", "x")
+	if f.count("update") != 0 || !strings.Contains(m.text(), "update cancelled") {
+		t.Errorf("calls = %v\n%s", f.calls, m.text())
+	}
+	press(m, "u")
+	if f.count("update") != 0 {
+		t.Errorf("a new u updated with no prompt: %v", f.calls)
+	}
+}
+
+func TestReq001AFailedUpdateShowsTheErrorAndNoPiyo(t *testing.T) {
+	f := newFake()
+	f.updateErr = errors.New("a job is open")
+	m := press(started(t, f), "u", "u")
+	view := m.text()
+	if !strings.Contains(view, "error: a job is open") || strings.Contains(view, "( ◯ )") {
+		t.Errorf("view:\n%s", view)
+	}
+	if m.updating {
+		t.Error("a failed update left the model updating")
+	}
+}
+
+func TestReq001PiyoPlaysEggThenHatches(t *testing.T) {
+	spyTimers(t)
+	f := newFake()
+	noTick(t)
+	m := New(f, WithMotion(true))
+	m = run(m, m.Init())
+	m = press(m, "u", "u")
+	if f.count("update") != 1 || !strings.Contains(m.text(), "( ◯ )") {
+		t.Fatalf("no egg while the job runs: %v\n%s", f.calls, m.text())
+	}
+	m = run(m, func() tea.Msg { return tickMsg{} })
+	if f.count("update-status") != 1 || !strings.Contains(m.text(), "( ◯ )") {
+		t.Fatalf("an unfinished job must keep the egg: %v\n%s", f.calls, m.text())
+	}
+	f.updateState = UpdateState{Done: true, Text: "Claude Code upgraded"}
+	m = run(m, func() tea.Msg { return tickMsg{} })
+	if !strings.Contains(m.text(), "( •ө• )") || !strings.Contains(m.text(), "Claude Code upgraded") {
+		t.Fatalf("no chick after the job:\n%s", m.text())
+	}
+	m = run(m, func() tea.Msg { return tickMsg{} })
+	if f.count("update-status") != 2 {
+		t.Errorf("the model polled after the job ended: %v", f.calls)
+	}
+	m = tickN(m, hatchTicks)
+	if strings.Contains(m.text(), "( •ө• )") {
+		t.Errorf("Piyo must leave after %d ticks:\n%s", hatchTicks, m.text())
+	}
+}
+
+func TestReq001AFailedJobShowsTheErrorAndNoChick(t *testing.T) {
+	spyTimers(t)
+	f := newFake()
+	f.updateState = UpdateState{Done: true, Failed: true, Text: "upgrade failed"}
+	noTick(t)
+	m := New(f, WithMotion(true))
+	m = run(m, m.Init())
+	m = press(m, "u", "u")
+	m = run(m, func() tea.Msg { return tickMsg{} })
+	view := m.text()
+	if !strings.Contains(view, "error: upgrade failed") || strings.Contains(view, "( •ө• )") {
+		t.Errorf("view:\n%s", view)
+	}
+}
+
+func TestReq001NoPollWithoutAnUpdate(t *testing.T) {
+	f := newFake()
+	m := started(t, f)
+	run(m, func() tea.Msg { return tickMsg{} })
+	if f.count("update-status") != 0 {
+		t.Errorf("the model polled with no update: %v", f.calls)
+	}
+}
+
+func TestReq001UpdateKeyAppearsInTheFooter(t *testing.T) {
+	m := started(t, newFake())
+	m, _ = upd(m, tea.WindowSizeMsg{Width: 200, Height: 30})
+	if !strings.Contains(m.text(), "u update") {
+		t.Errorf("the footer lacks the update key:\n%s", m.text())
+	}
+}
+
+func TestReq001UpdateKeyWhileUpdatingSaysSo(t *testing.T) {
+	f := newFake()
+	m := press(started(t, f), "u", "u", "u")
+	if f.count("update") != 1 || !strings.Contains(m.text(), "update is running") {
+		t.Errorf("calls = %v\n%s", f.calls, m.text())
+	}
+}

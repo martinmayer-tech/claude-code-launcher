@@ -4,10 +4,11 @@ The `tui` component draws a terminal screen that lists projects and sessions. It
 
 ## Responsibilities
 
-- Hold the Bubble Tea model, its keys, and its views.
-- Call `Backend.Open`, `Resume`, `Close`, `Snapshot`, and `Restore` for the matching keys.
+- Hold the Bubble Tea v2 model, its keys, and its views.
+- Call `Backend.Open`, `Resume`, `Close`, `Snapshot`, `Restore`, and `Update` for the matching keys.
+- Ask for a confirmation before an update, and poll `Backend.UpdateStatus` while it runs.
 - Reload the sessions every 2 seconds.
-- Draw one animated kaomoji character for each session and for each open, snapshot, restore, and close.
+- Draw one animated kaomoji character for each session and for each open, snapshot, restore, update, and close.
 - Run an animation timer only while a character animates, and none with motion off.
 - Show backend errors and results in a status line.
 

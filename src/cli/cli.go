@@ -25,6 +25,9 @@ type Context struct {
 	NoMotion bool
 	Stdout   io.Writer
 	Stderr   io.Writer
+	// command is the name of the command that Run found. A usage error
+	// points to its help page.
+	command string
 }
 
 // Print writes human text, or v as one JSON object when --json is set.
@@ -92,12 +95,18 @@ func Run(args []string, stdout, stderr io.Writer) int {
 	switch rest[0] {
 	case "--version":
 		return finish(ctx, ctx.Print("ccl "+Version, map[string]string{"version": Version}))
-	case "--help", "-h", "help":
+	case "--help", "-h":
 		return finish(ctx, printHelp(ctx))
+	case "help":
+		return finish(ctx, runHelp(ctx, rest[1:]))
 	}
 	cmd, ok := commands[rest[0]]
 	if !ok {
-		return finish(ctx, UsageErrorf("unknown command %q. Run ccl --help.", rest[0]))
+		return finish(ctx, UsageErrorf("unknown command %q", rest[0]))
+	}
+	ctx.command = rest[0]
+	if helpRequested(rest[1:]) {
+		return finish(ctx, printPage(ctx, rest[0], rest[1:], false))
 	}
 	return finish(ctx, cmd.Run(ctx, rest[1:]))
 }
@@ -110,16 +119,40 @@ func finish(ctx *Context, err error) int {
 	if errors.Is(err, ErrReported) {
 		return 1
 	}
-	if ctx.JSON {
+	var usage *UsageError
+	isUsage := errors.As(err, &usage)
+	hint := ""
+	if isUsage {
+		hint = "Run 'ccl --help'"
+		if ctx.command != "" {
+			hint = "Run 'ccl " + ctx.command + " --help'"
+		}
+	}
+	switch {
+	case ctx.JSON && isUsage:
+		_ = json.NewEncoder(ctx.Stderr).Encode(map[string]string{"error": err.Error(), "hint": hint})
+	case ctx.JSON:
 		_ = json.NewEncoder(ctx.Stderr).Encode(map[string]string{"error": err.Error()})
-	} else {
+	case isUsage:
+		_, _ = fmt.Fprintln(ctx.Stderr, "ccl: "+err.Error()+"\n"+hint)
+	default:
 		_, _ = fmt.Fprintln(ctx.Stderr, "ccl: "+err.Error())
 	}
-	var usage *UsageError
-	if errors.As(err, &usage) {
+	if isUsage {
 		return 2
 	}
 	return 1
+}
+
+// runHelp prints the command list, or the page of the command that args name.
+func runHelp(ctx *Context, args []string) error {
+	if len(args) == 0 || args[0] == "help" {
+		return printHelp(ctx)
+	}
+	if _, ok := commands[args[0]]; !ok {
+		return UsageErrorf("unknown help topic %q", args[0])
+	}
+	return printPage(ctx, args[0], args[1:], true)
 }
 
 type commandInfo struct {
@@ -136,7 +169,7 @@ func printHelp(ctx *Context) error {
 	}
 	sort.Strings(names)
 	infos := make([]commandInfo, 0, len(names))
-	text := "Usage: ccl [--json] <command> [args]\n\nCommands:"
+	text := "Usage: ccl [--json] <command> [args]\n\nRun ccl help <command> for the page of one command.\n\nCommands:"
 	for _, n := range names {
 		infos = append(infos, commandInfo{n, commands[n].Summary})
 		text += fmt.Sprintf("\n  %-12s %s", n, commands[n].Summary)

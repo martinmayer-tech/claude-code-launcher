@@ -3,7 +3,7 @@
 > Living document. Reflects current system state. Updated after every pipeline run.
 > Do not archive this file. Update it in place.
 
-Last updated: 0000055-tui-animated-characters
+Last updated: 0000066-tui-piyo-and-waiting
 
 ## System Summary
 
@@ -22,14 +22,14 @@ Last updated: 0000055-tui-animated-characters
 
 | Component | Type | Purpose | Status |
 |-----------|------|---------|--------|
-| cli | component-pack | The `ccl` entry point, command registry, output helpers, and doctor check registry | active |
+| cli | component-pack | The `ccl` entry point, command registry, help pages, output helpers, and doctor check registry | active |
 | projects | component-pack | The trust check against `~/.claude.json`, the project folders, and their Remote Control setting | active |
 | registry | component-pack | The owner of `sessions.json`, with safe writes and reconciliation | active |
 | terminal | component-pack | Opens, lists, and closes Terminal windows, types one line, writes launcher scripts, and offers a fake | active |
 | resume | component-pack | Reads transcripts, lists past sessions, and reopens one | active |
 | sessions | component-pack | Opens a session in a window, with Remote Control only on request, records it, and closes sessions with a checked timeline | active |
 | lifecycle | component-pack | Owns the job file, lock, and update status file. Closes and reopens the sessions exactly once, and runs the update and restart as a launchd job | active |
-| tui | component-pack | The terminal screen that lists projects and sessions and calls a backend to open, resume, and close them | active |
+| tui | component-pack | The terminal screen that lists projects and sessions and calls a backend to open, resume, close, and update them | active |
 | install | component-pack | Copies and signs the binary at a fixed path, removes files left by an earlier hub install, and probes the Terminal Automation grant | active |
 
 ## Communication Patterns
@@ -97,16 +97,18 @@ flowchart LR
 | `brew` and `claude --version` | Homebrew and Claude Code programs | lifecycle, cli |
 | `codesign` | macOS system program | install |
 | `pmset` and `defaults` | macOS system programs, read only | cli |
-| `bubbletea`, `lipgloss`, and `bubbles` | Go modules, linked into the binary. `THIRD_PARTY_LICENSES.md` lists them and their requirements. | tui |
+| `charm.land/bubbletea/v2`, `charm.land/lipgloss/v2`, and `charm.land/bubbles/v2` | Go modules, linked into the binary. `THIRD_PARTY_LICENSES.md` lists them and their requirements. | tui |
 
 ## Key Architectural Decisions
 
-- ADR-0000001: Go with the standard library only. ADR-0000028 amends it for the three charmbracelet modules of the TUI.
+- ADR-0000001: Go with the standard library only. ADR-0000028 amends it for the three charmbracelet modules of the TUI, and ADR-0000034 moves them to their v2 paths.
 - ADR-0000027: The `tui` component calls a `Backend` interface and imports no other component. The `cli` component implements it.
 - ADR-0000029: The `tui` component draws characters from frame lists and runs a timer only while a character animates.
 - ADR-0000030: The `projects` component owns the motion setting file.
 - ADR-0000031: `ccl hub` and the `hub` component go, and `ccl install` and `ccl uninstall` delete the old supervisor job, plist, and hub files.
-- ADR-0000028: The build links `bubbletea`, `lipgloss`, and `bubbles`, and `THIRD_PARTY_LICENSES.md` lists every linked module.
+- ADR-0000028: The build links the three Charm modules of the TUI, and `THIRD_PARTY_LICENSES.md` lists every linked module.
+- ADR-0000034: The `tui` component imports the v2 Charm modules, so no `ccl` command queries the terminal at start-up.
+- ADR-0000035: The `registry` component reads the status of each session from the files that Claude Code writes, and adds the `waiting` status.
 - ADR-0000002: Commands and checks register from `init`, so a step adds a file and edits no shared list.
 - ADR-0000026: The project list is the only source of folders, and `ccl` reads no `~/.ccl/` file.
 - ADR-0000023: The `projects` component owns one folder for each project, and no file holds config for more than one project.

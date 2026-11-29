@@ -4,10 +4,10 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/charmbracelet/bubbles/help"
-	"github.com/charmbracelet/bubbles/key"
-	tea "github.com/charmbracelet/bubbletea"
-	"github.com/charmbracelet/lipgloss"
+	"charm.land/bubbles/v2/help"
+	"charm.land/bubbles/v2/key"
+	tea "charm.land/bubbletea/v2"
+	"charm.land/lipgloss/v2"
 )
 
 const (
@@ -60,6 +60,14 @@ type (
 		items   []PastSession
 		err     error
 	}
+	updateStartedMsg struct {
+		text string
+		err  error
+	}
+	updateStateMsg struct {
+		state UpdateState
+		err   error
+	}
 	resultMsg struct {
 		text string
 		err  error
@@ -106,6 +114,14 @@ type Model struct {
 	opening string
 	// storing is 1 while a snapshot runs and 2 while a restore runs.
 	storing int
+	// confirmUpdate is true while an update awaits its second press.
+	confirmUpdate bool
+	// updating is true from the confirmed key until the job ends.
+	updating bool
+	// updateSince is when the confirmed key was pressed.
+	updateSince time.Time
+	// hatch counts the animation ticks that the chick still shows.
+	hatch int
 	// waves holds the sessions whose bye wave still plays.
 	waves map[string]wave
 }
@@ -212,7 +228,8 @@ func (m Model) withTimers(cmd tea.Cmd) (tea.Model, tea.Cmd) {
 // animating reports whether any character moves.
 func (m Model) animating() bool {
 	return m.blink || m.opening != "" || m.storing != 0 || len(m.waves) > 0 ||
-		m.hasStatus("exited") || m.hasStatus("window-lost") || m.hasStatus("unknown")
+		m.updating || m.hatch > 0 ||
+		m.hasStatus("waiting") || m.hasStatus("window-lost") || m.hasStatus("unknown")
 }
 
 func (m Model) hasStatus(status string) bool {
@@ -239,6 +256,7 @@ func (m Model) onAnim() Model {
 		}
 	}
 	m.waves = waves
+	m.hatch = max(0, m.hatch-1)
 	return m
 }
 
@@ -252,12 +270,25 @@ func (m Model) update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		return m, nil
 	case tea.WindowSizeMsg:
 		m.width = msg.Width
-		m.help.Width = msg.Width
+		m.help.SetWidth(msg.Width)
 	case tickMsg:
 		if m.quitting {
 			return m, nil
 		}
-		return m, tea.Batch(m.loadSessions(), scheduleTick(RefreshInterval))
+		cmds := []tea.Cmd{m.loadSessions(), scheduleTick(RefreshInterval)}
+		if m.updating {
+			cmds = append(cmds, m.pollUpdate())
+		}
+		return m, tea.Batch(cmds...)
+	case updateStartedMsg:
+		if msg.err != nil {
+			m.updating = false
+			m.status = "error: " + msg.err.Error()
+			return m, nil
+		}
+		m.status = msg.text
+	case updateStateMsg:
+		return m.onUpdateState(msg), nil
 	case loadedMsg:
 		m.loaded = true
 		if msg.err != nil {
@@ -289,7 +320,7 @@ func (m Model) update(msg tea.Msg) (tea.Model, tea.Cmd) {
 			m.startWave(msg.closed)
 		}
 		return m, m.loadSessions()
-	case tea.KeyMsg:
+	case tea.KeyPressMsg:
 		return m.onKey(msg)
 	}
 	return m, nil
@@ -327,7 +358,7 @@ func clamp(i, n int) int {
 	return i
 }
 
-func (m Model) onKey(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
+func (m Model) onKey(msg tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 	if key.Matches(msg, m.keys.Quit) {
 		m.quitting = true
 		return m, tea.Quit
@@ -343,6 +374,14 @@ func (m Model) onKey(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 			}
 		}
 		m.status = "close cancelled"
+		return m, nil
+	}
+	if m.confirmUpdate {
+		m.confirmUpdate = false
+		if key.Matches(msg, m.keys.Update) {
+			return m.startUpdate()
+		}
+		m.status = "update cancelled"
 		return m, nil
 	}
 	if m.focus == focusPast {
@@ -369,6 +408,13 @@ func (m Model) onKey(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 		name := m.sessions[m.sessionCursor].Name
 		m.confirmClose = name
 		m.status = fmt.Sprintf("close %s? press c again to confirm, any other key cancels", name)
+	case key.Matches(msg, m.keys.Update):
+		if m.updating {
+			m.status = "an update is running"
+			return m, nil
+		}
+		m.confirmUpdate = true
+		m.status = "update Claude Code? every session closes and reopens. press u again to confirm, any other key cancels"
 	case key.Matches(msg, m.keys.Snapshot):
 		b := m.backend
 		m.storing = 1
@@ -379,6 +425,48 @@ func (m Model) onKey(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 		return m, m.act(b.Restore)
 	}
 	return m, nil
+}
+
+// startUpdate calls the backend once and leaves Piyo to the status line.
+func (m Model) startUpdate() (tea.Model, tea.Cmd) {
+	b := m.backend
+	m.updating, m.updateSince, m.hatch = true, time.Now(), 0
+	m.status = "starting the update"
+	return m, func() tea.Msg {
+		text, err := b.Update()
+		return updateStartedMsg{text: text, err: err}
+	}
+}
+
+func (m Model) pollUpdate() tea.Cmd {
+	b, since := m.backend, m.updateSince
+	return func() tea.Msg {
+		s, err := b.UpdateStatus(since)
+		return updateStateMsg{state: s, err: err}
+	}
+}
+
+// onUpdateState ends the update when the job has finished. The chick shows
+// only for a job that succeeded, and only with motion on.
+func (m Model) onUpdateState(msg updateStateMsg) Model {
+	if msg.err != nil {
+		m.updating = false
+		m.status = "error: " + msg.err.Error()
+		return m
+	}
+	if !msg.state.Done {
+		return m
+	}
+	m.updating = false
+	if msg.state.Failed {
+		m.status = "error: " + msg.state.Text
+		return m
+	}
+	m.status = msg.state.Text
+	if m.motion {
+		m.hatch = hatchTicks
+	}
+	return m
 }
 
 func (m Model) onProjectKey(f func(Backend, Project) (string, error)) (tea.Model, tea.Cmd) {
@@ -403,7 +491,7 @@ func (m Model) onResumeKey() (tea.Model, tea.Cmd) {
 	}
 }
 
-func (m Model) onPastKey(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
+func (m Model) onPastKey(msg tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 	switch msg.String() {
 	case "esc":
 		m.focus = focusProjects

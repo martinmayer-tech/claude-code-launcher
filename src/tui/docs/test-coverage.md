@@ -1,6 +1,6 @@
 # Test coverage: tui
 
-Statement coverage of the package is 94.1%. The gate fails below 80%.
+Statement coverage of the repo is 91.3%. The gate fails below 80%.
 
 | Requirement | Tests |
 |-------------|-------|
@@ -12,3 +12,5 @@ Statement coverage of the package is 94.1%. The gate fails below 80%.
 | REQ-005 | `TestReq005*` in `src/cli/tui_test.go` |
 | REQ-006 | `TestReq006*` in `model_test.go` |
 | REQ-007 | `TestReq007*` in `src/cli/licence_test.go` |
+| REQ-001 to REQ-003 of feature 0000066 (Piyo and waiting) | `TestReq001*` to `TestReq003*` in `model_test.go` and `characters_test.go`, and `TestReq001Backend*` in `src/cli/tui_test.go` |
+| REQ-001, REQ-002 of feature 0000065 (Bubble Tea v2) | `TestReq001*` in `modules_test.go`, and the ported tests in `model_test.go` and `characters_test.go` |

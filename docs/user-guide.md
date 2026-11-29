@@ -2,9 +2,17 @@
 
 > Living document. Describes how to install, check, and recover `ccl`.
 
-Last updated: 0000052-session-tui
+Last updated: 0000066-tui-piyo-and-waiting
 
 `ccl` opens Claude Code sessions in visible Terminal windows. Remote Control is off until you turn it on for a project. You then drive that project's sessions from the Claude phone app. This guide covers setup, health checks, the security model, and recovery.
+
+## Read the help
+
+Every command answers `--help` and `-h`. Run `ccl help {command}` for the same page. `ccl --help` lists the commands.
+
+Each page holds a usage line, a description, the flags, what the command changes, and examples. The page for `ccl project add` says that the command opens a new Terminal window. The pages for `close`, `update`, `restart`, `snapshot`, `restore`, and `uninstall` name the windows they close or change.
+
+A help flag among other arguments shows the page and runs nothing. `ccl project add . --help` adds no project and opens no window. `ccl project` with no subcommand prints the `project` page. After a usage error, `ccl` prints one message and `Run 'ccl {command} --help'` to stderr and exits 2.
 
 ## Install
 
@@ -91,6 +99,7 @@ Run `ccl` with no arguments, or `ccl tui`, in a terminal. The screen lists your 
 | `c` | Close the selected session. Press `c` again to confirm. Any other key cancels. |
 | `s` | Snapshot the running sessions |
 | `R` | Restore the snapshot |
+| `u` | Update Claude Code. The status line asks first, because every session closes and reopens. Press `u` again to confirm. Any other key cancels. |
 | `q` | Quit. Running sessions stay open. |
 
 Each session row starts with a character that shows its state.
@@ -98,15 +107,17 @@ Each session row starts with a character that shows its state.
 | Character | Shows |
 |-----------|-------|
 | Mochi smiles `(｡•ᴗ•｡)` and blinks every few seconds | The session runs |
-| Mochi sleeps `(－ω－) zZz` | The session ended |
+| Mochi sleeps `(－ω－) zZz` | The session waits for your input |
+| Mochi rests `(-_-)` | The session ended |
 | Mochi is dizzy `(×﹏×) ✦ ✧` | The session lost its window, or `ccl` can't tell its state |
 | Neko `ฅ^•ﻌ•^ฅ` trots along the project row | A session opens |
 | Hamu `(っ˘ω˘ς )` puffs its cheeks in the status line | A snapshot stores sessions, or a restore releases them |
+| Piyo `( ◯ )` rocks in the status line, then hatches `( •ө• )` | An update that you started with `u` runs, then ends |
 | Mochi waves `(｡•ᴗ•｡)ﾉ゛` and fades | A close ended the session |
 
 Run `ccl --no-motion` or `ccl tui --no-motion` to show static faces. Run `ccl motion off` to keep them static every time, and `ccl motion on` to animate again. `ccl motion` prints the setting. The flag wins over the setting. The animation timer runs only while a character moves, and with motion off no timer runs.
 
-If you pipe the output, or you pass `--json`, `ccl` with no arguments prints the help. `ccl tui` needs a terminal and fails without one. `ccl --help` always prints the help. A terminal that doesn't answer the background colour query can delay the start by up to 5 seconds.
+If you pipe the output, or you pass `--json`, `ccl` with no arguments prints the help. `ccl tui` needs a terminal and fails without one. `ccl --help` always prints the help. No `ccl` command waits on a terminal colour query. Only the TUI asks the terminal when it starts.
 
 ## Check health
 

@@ -1,8 +1,8 @@
 # RAVINTIO Component Manifest
 id: "tui"
 name: "ccl terminal UI"
-feature: "0000055-tui-animated-characters"
-version: "0.2.0"
+feature: "0000066-tui-piyo-and-waiting"
+version: "0.4.0"
 status: "active"
 type: "component-pack"
 domain: "session-launching"
@@ -10,11 +10,12 @@ summary: "Shows the projects and sessions in a terminal screen and opens, resume
 systemContext: "The cli component starts it for ccl with no arguments and for ccl tui. It calls the cli component back through the Backend interface."
 
 responsibilities:
-  - "Hold the Bubble Tea model, its keys, and its views for the projects list, the sessions list, and the past-session list"
-  - "Call Backend.Open, Resume, Close, Snapshot, and Restore for the matching keys"
+  - "Hold the Bubble Tea v2 model, its keys, and its views for the projects list, the sessions list, and the past-session list"
+  - "Call Backend.Open, Resume, Close, Snapshot, Restore, and Update for the matching keys"
+  - "Ask before an update and poll Backend.UpdateStatus while it runs"
   - "Reload the sessions every 2 seconds through a timer command"
   - "Show backend errors and results in a status line and keep running"
-  - "Draw one animated kaomoji character for each session and for open, snapshot, restore, and close, and run a timer only while a character animates"
+  - "Draw one animated kaomoji character for each session and for open, snapshot, restore, update, and close, and run a timer only while a character animates"
 
 exceptions:
   - "Must not import another component of the repo"
@@ -63,24 +64,23 @@ scope:
     - "A Go module for spring motion"
     - "Changing the Remote Control setting"
     - "Any data store"
-  deferred:
-    - "Piyo the chick waits for a TUI update key. A waiting-for-input state waits for a registry status."
+  deferred: []
 
 risk:
   level: "medium"
   items:
-    - "R-001: the three charmbracelet modules widen the supply chain surface"
+    - "R-001: the three charm.land modules widen the supply chain surface"
     - "R-002: the 2-second refresh runs osascript on each tick"
     - "R-004: a kaomoji glyph measures differently in go-runewidth and in Terminal"
 
 quality:
   testCoverage:
-    unit: 94
+    unit: 91
     integration: 0
     e2e: 0
   techDebt: []
   quirks:
-    - "Bubble Tea queries the terminal background at start-up. A silent terminal delays the start by up to 5 seconds. See docs/quirks.md."
+    - "Bubble Tea v2 writes colour codes to the screen text in a test, so the tests strip them. See docs/quirks.md."
     - "Component schema has no library input type, so the manifest uses http. See docs/quirks.md."
     - "Every frame of a character holds trailing spaces so all frames share one width. See docs/quirks.md."
 
@@ -91,7 +91,7 @@ pipeline:
 
 metadata:
   createdAt: "2026-11-28T13:06:00Z"
-  updatedAt: "2026-11-28T13:35:00Z"
+  updatedAt: "2026-11-29T19:46:55Z"
   createdBy: "agent"
   lastModifiedBy: "agent"
   skill: "ravintio-implement"

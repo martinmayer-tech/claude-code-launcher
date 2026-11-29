@@ -5,8 +5,8 @@ import (
 	"testing"
 	"time"
 
-	tea "github.com/charmbracelet/bubbletea"
-	"github.com/charmbracelet/lipgloss"
+	tea "charm.land/bubbletea/v2"
+	"charm.land/lipgloss/v2"
 	"github.com/mattn/go-runewidth"
 )
 
@@ -38,6 +38,7 @@ func loaded(motion bool, sessions ...Session) Model {
 var (
 	running = Session{Name: "run", Repo: "/p/run", Status: "running"}
 	exited  = Session{Name: "old", Repo: "/p/old", Status: "exited"}
+	waiting = Session{Name: "ask", Repo: "/p/ask", Status: "waiting"}
 	lost    = Session{Name: "gone", Repo: "/p/gone", Status: "window-lost"}
 )
 
@@ -88,9 +89,9 @@ func TestReq004TheLibrariesAgreeOnEveryFrame(t *testing.T) {
 }
 
 func TestReq001StatusPicksTheCharacter(t *testing.T) {
-	m := loaded(true, running, exited, lost)
-	view := m.View()
-	for _, want := range []string{"(｡•ᴗ•｡)", "(－ω－) z", "(×﹏×) ✦ ✧"} {
+	m := loaded(true, running, waiting, exited, lost)
+	view := m.text()
+	for _, want := range []string{"(｡•ᴗ•｡)", "(－ω－) z", "(-_-)", "(×﹏×) ✦ ✧"} {
 		if !strings.Contains(view, want) {
 			t.Errorf("view lacks %q:\n%s", want, view)
 		}
@@ -103,7 +104,7 @@ func TestReq001StatusPicksTheCharacter(t *testing.T) {
 }
 
 func TestReq001NoSessionShowsNoCharacter(t *testing.T) {
-	view := loaded(true).View()
+	view := loaded(true).text()
 	for _, c := range []character{mochiHappy, mochiSleep, mochiDizzy, byeWave} {
 		if strings.Contains(view, strings.TrimSpace(c.frames[0])) {
 			t.Errorf("view shows %q with no session:\n%s", c.frames[0], view)
@@ -113,10 +114,10 @@ func TestReq001NoSessionShowsNoCharacter(t *testing.T) {
 
 func TestReq002SleepyMochiCyclesItsZs(t *testing.T) {
 	spyTimers(t)
-	m := loaded(true, exited)
+	m := loaded(true, waiting)
 	for i, want := range []string{"(－ω－) z  ", "(－ω－) zZ ", "(－ω－) zZz", "(－ω－) z  "} {
-		if !strings.Contains(m.View(), want) {
-			t.Errorf("tick %d: view lacks %q:\n%s", i, want, m.View())
+		if !strings.Contains(m.text(), want) {
+			t.Errorf("tick %d: view lacks %q:\n%s", i, want, m.text())
 		}
 		m = tickN(m, 1)
 	}
@@ -126,8 +127,8 @@ func TestReq002DizzyMochiTwinklesItsSparks(t *testing.T) {
 	spyTimers(t)
 	m := loaded(true, lost)
 	for i, want := range []string{"(×﹏×) ✦ ✧", "(×﹏×) ✧ ✦", "(×﹏×) ✦ ✧"} {
-		if !strings.Contains(m.View(), want) {
-			t.Errorf("tick %d: view lacks %q:\n%s", i, want, m.View())
+		if !strings.Contains(m.text(), want) {
+			t.Errorf("tick %d: view lacks %q:\n%s", i, want, m.text())
 		}
 		m = tickN(m, 1)
 	}
@@ -136,35 +137,35 @@ func TestReq002DizzyMochiTwinklesItsSparks(t *testing.T) {
 func TestReq002HappyMochiBlinksForOneTick(t *testing.T) {
 	spyTimers(t)
 	m := loaded(true, running)
-	if !strings.Contains(m.View(), "(｡•ᴗ•｡)") {
-		t.Fatalf("open eyes missing:\n%s", m.View())
+	if !strings.Contains(m.text(), "(｡•ᴗ•｡)") {
+		t.Fatalf("open eyes missing:\n%s", m.text())
 	}
 	m, _ = upd(m, blinkMsg{})
-	if !strings.Contains(m.View(), "(｡-ᴗ-｡)") {
-		t.Fatalf("closed eyes missing:\n%s", m.View())
+	if !strings.Contains(m.text(), "(｡-ᴗ-｡)") {
+		t.Fatalf("closed eyes missing:\n%s", m.text())
 	}
 	m = tickN(m, 1)
-	if !strings.Contains(m.View(), "(｡•ᴗ•｡)") {
-		t.Fatalf("eyes must open again:\n%s", m.View())
+	if !strings.Contains(m.text(), "(｡•ᴗ•｡)") {
+		t.Fatalf("eyes must open again:\n%s", m.text())
 	}
 }
 
 func TestReq002NekoTrotsWhileAProjectOpens(t *testing.T) {
 	spyTimers(t)
 	m := loaded(true, running)
-	if strings.Contains(m.View(), "ฅ") {
+	if strings.Contains(m.text(), "ฅ") {
 		t.Fatal("Neko shows before an open")
 	}
 	m, _ = upd(m, keyOf("o"))
 	for i := 0; i < 3; i++ {
 		want := strings.Repeat(" ", i) + "ฅ^•ﻌ•^ฅ" + strings.Repeat(" ", trotSpan-i)
-		if !strings.Contains(m.View(), "  "+want) {
-			t.Errorf("tick %d: view lacks the cat at column %d:\n%s", i, i, m.View())
+		if !strings.Contains(m.text(), "  "+want) {
+			t.Errorf("tick %d: view lacks the cat at column %d:\n%s", i, i, m.text())
 		}
 		m = tickN(m, 1)
 	}
 	m, _ = upd(m, resultMsg{text: "opened alpha"})
-	if strings.Contains(m.View(), "ฅ") {
+	if strings.Contains(m.text(), "ฅ") {
 		t.Fatal("Neko must leave when the result arrives")
 	}
 }
@@ -174,19 +175,19 @@ func TestReq002HamuStoresAndReleases(t *testing.T) {
 	m := loaded(true, running)
 	m, _ = upd(m, keyOf("s"))
 	for i, want := range []string{"(っ˘ω˘ς )", "(っ◕ω◕ς )", "(っ●ω●ς )"} {
-		if !strings.Contains(m.View(), want) {
-			t.Errorf("store tick %d: view lacks %q:\n%s", i, want, m.View())
+		if !strings.Contains(m.text(), want) {
+			t.Errorf("store tick %d: view lacks %q:\n%s", i, want, m.text())
 		}
 		m = tickN(m, 1)
 	}
 	m, _ = upd(m, resultMsg{text: "snapshot done"})
-	if strings.Contains(m.View(), "(っ") {
+	if strings.Contains(m.text(), "(っ") {
 		t.Fatal("Hamu must leave when the result arrives")
 	}
 	m, _ = upd(m, keyOf("R"))
 	for i, want := range []string{"(っ●ω●ς )", "(っ◕ω◕ς )", "(っ˘ω˘ς )"} {
-		if !strings.Contains(m.View(), want) {
-			t.Errorf("restore tick %d: view lacks %q:\n%s", i, want, m.View())
+		if !strings.Contains(m.text(), want) {
+			t.Errorf("restore tick %d: view lacks %q:\n%s", i, want, m.text())
 		}
 		m = tickN(m, 1)
 	}
@@ -198,8 +199,8 @@ func TestReq002ByeWaveWavesOnceThenFades(t *testing.T) {
 	m, _ = upd(m, resultMsg{text: "closed run", closed: "run"})
 	frames := []string{"(｡•ᴗ•｡)ﾉ ", "(｡•ᴗ•｡)ﾉ゛", "(｡•ᴗ•｡)ﾉ ", "(｡˘ᴗ˘｡)  "}
 	for i, want := range frames {
-		if !strings.Contains(m.View(), want) {
-			t.Errorf("tick %d: view lacks %q:\n%s", i, want, m.View())
+		if !strings.Contains(m.text(), want) {
+			t.Errorf("tick %d: view lacks %q:\n%s", i, want, m.text())
 		}
 		m = tickN(m, 1)
 	}
@@ -213,12 +214,12 @@ func TestReq002GhostRowKeepsTheWaveWhenTheSessionLeavesTheList(t *testing.T) {
 	m := loaded(true, running)
 	m, _ = upd(m, resultMsg{text: "closed run", closed: "run"})
 	m, _ = upd(m, sessionsMsg{})
-	view := m.View()
+	view := m.text()
 	if !strings.Contains(view, "run  closed") || !strings.Contains(view, "(｡•ᴗ•｡)ﾉ ") {
 		t.Fatalf("ghost row missing:\n%s", view)
 	}
 	m = tickN(m, waveTicks)
-	if strings.Contains(m.View(), "run  closed") {
+	if strings.Contains(m.text(), "run  closed") {
 		t.Fatal("ghost row must go after the wave")
 	}
 }
@@ -318,15 +319,15 @@ func TestReq003MotionOffSchedulesNoTimer(t *testing.T) {
 
 func TestReq003MotionOffShowsStaticFaces(t *testing.T) {
 	spyTimers(t)
-	m := loaded(false, running, exited, lost)
-	before := m.View()
+	m := loaded(false, running, waiting, exited, lost)
+	before := m.text()
 	m, _ = upd(m, animMsg{})
 	m, _ = upd(m, animMsg{})
 	m, _ = upd(m, blinkMsg{})
-	if m.View() != before {
-		t.Fatalf("faces moved with motion off:\n%s\nthen\n%s", before, m.View())
+	if m.text() != before {
+		t.Fatalf("faces moved with motion off:\n%s\nthen\n%s", before, m.text())
 	}
-	for _, want := range []string{"(｡•ᴗ•｡)", "(－ω－) z", "(×﹏×) ✦ ✧"} {
+	for _, want := range []string{"(｡•ᴗ•｡)", "(－ω－) z", "(-_-)", "(×﹏×) ✦ ✧"} {
 		if !strings.Contains(before, want) {
 			t.Errorf("static view lacks %q", want)
 		}
@@ -344,3 +345,40 @@ func TestReq003NewHasMotionOffByDefault(t *testing.T) {
 }
 
 func widthOf(s string) int { return lipgloss.Width(s) }
+
+func TestReq003EveryPiyoFrameHasOneWidth(t *testing.T) {
+	cond := runewidth.NewCondition()
+	cond.EastAsianWidth = false
+	for _, c := range []character{piyoEgg, piyoChick} {
+		want := cond.StringWidth(c.frames[0])
+		for j, f := range c.frames {
+			if got := cond.StringWidth(f); got != want {
+				t.Errorf("frame %d %q: width %d, want %d", j, f, got, want)
+			}
+		}
+	}
+	if piyoEgg.frames[0] != "( ◯ )" || strings.TrimSpace(piyoChick.frames[0]) != "( •ө• )" {
+		t.Errorf("first frames = %q and %q", piyoEgg.frames[0], piyoChick.frames[0])
+	}
+}
+
+func TestReq002WaitingShowsSleepyMochiAndExitedShowsAnotherFace(t *testing.T) {
+	if sessionCharacter("waiting").frames[0] != mochiSleep.frames[0] {
+		t.Error("a waiting session must show sleepy Mochi")
+	}
+	if sessionCharacter("exited").frames[0] == mochiSleep.frames[0] {
+		t.Error("an exited session must not show sleepy Mochi")
+	}
+	view := loaded(true, waiting, exited).text()
+	if !strings.Contains(view, "(－ω－) z") || !strings.Contains(view, "(-_-)") {
+		t.Errorf("view:\n%s", view)
+	}
+}
+
+func TestReq002AnExitedFaceNeedsNoAnimationTimer(t *testing.T) {
+	c := spyTimers(t)
+	loaded(true, exited)
+	if c.anim != 0 {
+		t.Errorf("a still face started %d animation timers", c.anim)
+	}
+}

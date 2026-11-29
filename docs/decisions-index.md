@@ -3,7 +3,7 @@
 > Living document. Index of all ADRs across all features. Updated after every pipeline run.
 > Do not archive this file. Update it in place.
 
-Last updated: 0000055-tui-animated-characters
+Last updated: 0000066-tui-piyo-and-waiting
 
 ## All Architecture Decision Records
 
@@ -36,11 +36,14 @@ Last updated: 0000055-tui-animated-characters
 | ADR-0000025 | Remote Control defaults to off and follows the project setting | 0000050-remote-control-setting | active | Only the text `on` in a project's `remote-control` file turns it on. Open, resume, and restore read the setting at launch. |
 | ADR-0000026 | The project list is the only source of folders | 0000051-remove-repo-search | active | `ccl open` and `ccl resume` take a project name and nothing else. The `repos` component and `ccl repos` go. |
 | ADR-0000027 | The TUI talks to a backend interface | 0000052-session-tui | active | The `tui` component calls a `Backend` that the `cli` component implements, so `tui` imports no other component. |
-| ADR-0000028 | Link the three charmbracelet modules for the TUI | 0000052-session-tui | active | Amends ADR-0000001. The build links `bubbletea`, `lipgloss`, and `bubbles`, and the licence file lists every linked module. |
+| ADR-0000028 | Link the three charmbracelet modules for the TUI | 0000052-session-tui | amended | Amends ADR-0000001. ADR-0000034 moved the modules to their v2 paths. The build links the three Charm modules, and the licence file lists every linked module. |
 | ADR-0000029 | Animate with frame lists and on-demand timers | 0000055-tui-animated-characters | active | The `tui` component draws characters from frame lists and links no `harmonica`. It runs a timer only while a character animates. |
 | ADR-0000030 | The projects component owns the motion setting | 0000055-tui-animated-characters | active | The `motion` file sits beside `projects/`. `off` means off and anything else means on. |
 | ADR-0000031 | Remove the hub and clean up its install | 0000053-remove-hub | active | `ccl hub` and the `hub` component go. `ccl install` and `ccl uninstall` delete the old supervisor job, plist, and hub files. |
 | ADR-0000032 | Prune launchers by the uuid in the window title | 0000054-launcher-cleanup | active | `ccl list` and `ccl close` remove launchers of ended sessions and keep the launchers of live windows. |
+| ADR-0000033 | Print help from a page table before the command runs | 0000064-standard-cli-help | active | `Run` prints the page of a command for a help flag, and the command never runs. |
+| ADR-0000034 | Move the TUI to Bubble Tea v2 | 0000065-tui-bubbletea-v2 | active | The `tui` component imports `charm.land/bubbletea/v2`, `lipgloss/v2`, and `bubbles/v2`, so no `ccl` command queries the terminal at start-up. |
+| ADR-0000035 | Read the waiting status from the Claude Code session files | 0000066-tui-piyo-and-waiting | active | The registry reads `status` for each session from `~/.claude/sessions/{pid}.json`, adds the `waiting` status, and falls back to `running` on any failure. |
 
 ## Status Definitions
 

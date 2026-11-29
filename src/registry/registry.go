@@ -22,13 +22,18 @@ const (
 // Status is the reconciled state of a session.
 type Status string
 
-// The four statuses of a session entry.
+// The five statuses of a session entry.
 const (
 	StatusRunning    Status = "running"
+	StatusWaiting    Status = "waiting"
 	StatusWindowLost Status = "window-lost"
 	StatusExited     Status = "exited"
 	StatusUnknown    Status = "unknown"
 )
+
+// Live reports whether the session has a Claude Code process behind a live
+// window. A waiting session is live.
+func (s Status) Live() bool { return s == StatusRunning || s == StatusWaiting }
 
 // Errors that callers can test with errors.Is.
 var (
@@ -61,6 +66,7 @@ type Registry struct {
 	now          func() time.Time
 	windows      WindowLister
 	procs        ProcessLister
+	states       SessionStateReader
 	beforeRename func() error
 }
 
@@ -82,6 +88,12 @@ func WithProcessLister(p ProcessLister) Option {
 	return func(r *Registry) { r.procs = p }
 }
 
+// WithSessionStates sets the source of Claude Code session states. Nil turns
+// the waiting status off.
+func WithSessionStates(s SessionStateReader) Option {
+	return func(r *Registry) { r.states = s }
+}
+
 // withBeforeRename injects a fault between the temp write and the rename.
 func withBeforeRename(f func() error) Option {
 	return func(r *Registry) { r.beforeRename = f }
@@ -98,7 +110,7 @@ func DefaultDir() (string, error) {
 
 // Open returns a handle on dir. It touches no file until a call needs one.
 func Open(dir string, opts ...Option) *Registry {
-	r := &Registry{dir: dir, now: time.Now, procs: defaultProcessLister()}
+	r := &Registry{dir: dir, now: time.Now, procs: defaultProcessLister(), states: ClaudeSessionStates()}
 	for _, o := range opts {
 		o(r)
 	}
