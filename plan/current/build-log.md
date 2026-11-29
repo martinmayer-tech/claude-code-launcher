@@ -109,3 +109,6 @@ Complete: P1 (2026-11-29T16:14:56Z)
 
 - In progress: U-cli (2026-11-29T16:15:38Z)
 - RED: U-cli (failing build: help_test.go uses helpPages, which does not exist) (2026-11-29T16:15:43Z)
+- GREEN: U-cli (2026-11-29T16:16:56Z)
+- Tests run: REQ-001, REQ-002, REQ-003, REQ-004: src/cli/help_test.go (2026-11-29T16:16:56Z)
+- Tests run: full suite: all packages pass with the race detector, coverage 91.3% (2026-11-29T16:16:56Z)

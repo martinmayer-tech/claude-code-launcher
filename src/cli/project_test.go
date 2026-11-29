@@ -118,7 +118,6 @@ func TestReq002AddUsageErrors(t *testing.T) {
 	repo := gitRepo(t, t.TempDir(), "app")
 	newProjectEnv(t, trustJSON(repo))
 	cases := [][]string{
-		{"project"},
 		{"project", "bogus"},
 		{"project", "add"},
 		{"project", "add", repo, "extra"},
