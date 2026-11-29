@@ -26,8 +26,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-29T16:12:23Z` |
-| End | |
-| Wall clock | |
+| End | `2026-11-29T16:13:35Z` |
+| Wall clock | `1` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -129,7 +129,7 @@ Complete: P2 (2026-11-29T16:17:33Z)
 |-------|-------|
 | Start | `2026-11-29T16:17:33Z` |
 | End | `2026-11-29T16:18:08Z` |
-| Wall clock | `2` |
+| Wall clock | `1` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
 | Agents spawned | `0` |
@@ -142,3 +142,35 @@ Tests run: full suite: all packages pass with the race detector, clean clone pas
 Skipped: docs edit subagent (the prose check passed on every changed doc, 0 cycles)
 
 Complete: P3 (2026-11-29T16:18:08Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-29T16:18:22Z` |
+| End | `2026-11-29T16:18:30Z` |
+| Wall clock | `1` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | Initiative step. The merge queue sets the version and merges the PR. |
+
+Complete: P4 (2026-11-29T16:18:30Z)
+
+---
+
+## Summary (filled at ship, P4)
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | `5` |
+| Total wall clock | `7` |
+| Total agents spawned | `0` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `0` |
+| Primary tier agent calls | `0` |
+| Cheaper tier agent calls | `0` |
+| Self-corrections | `0` |
+| Phases skipped | none |
