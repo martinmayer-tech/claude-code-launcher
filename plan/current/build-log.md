@@ -128,3 +128,6 @@ Complete: P2 (2026-11-29T16:34:27Z)
 Skipped: docs edit subagent (the prose check passed on every changed doc, 0 cycles)
 
 Blocked: the chart decision for a missing `freeze` names `brew install charmbracelet/tap/freeze`. That command fails because the Command Line Tools are too old for Xcode 27.0. No chart row covers the failure, so the step makes no image and stops. The human can update the Command Line Tools in Software Update, or approve `go install github.com/charmbracelet/freeze@latest`. Then the driver resumes the step, which renders the 22 frames in `plan/current/screenshots/ansi/`, then ships. (2026-11-29T16:35:41Z)
+
+Resolved: the human installed `freeze` v0.2.2 with `go install`. The step rendered the 22 frames in `plan/current/screenshots/ansi/` to PNG in `plan/current/screenshots/`. (2026-11-29T19:27:11Z)
+- Tests run: REQ-003: 22 images exist (2026-11-29T19:27:11Z)
