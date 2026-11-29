@@ -122,3 +122,7 @@ Deviation: the design said the port changes only API calls in the tests. v2 writ
 Pulled in: backlog entry 0000060, folder deleted with the index regenerated.
 
 Complete: P2 (2026-11-29T16:34:27Z)
+- In progress: P3 checks (2026-11-29T16:34:57Z)
+- Tests run: full suite: all packages pass with the race detector, clean clone passes (2026-11-29T16:35:33Z)
+
+Skipped: docs edit subagent (the prose check passed on every changed doc, 0 cycles)
