@@ -148,7 +148,7 @@ func (j *Job) snapshot(ctx context.Context, s store) (Report, error) {
 	}
 	f := File{Phase: PhaseSnapshotted, Sessions: []Session{}}
 	for _, e := range entries {
-		if e.Status == registry.StatusRunning {
+		if e.Status.Live() {
 			f.Sessions = append(f.Sessions, Session{Name: e.Name, RepoPath: e.RepoPath, SessionID: e.SessionID, State: StatePending})
 		}
 	}
