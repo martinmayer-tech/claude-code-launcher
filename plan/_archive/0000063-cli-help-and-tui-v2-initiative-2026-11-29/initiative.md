@@ -1,7 +1,7 @@
 ---
 title: "Initiative: 0000063 - CLI help and TUI v2"
 summary: "Gives every ccl command standard help, removes the start-up terminal delay with Bubble Tea v2, and adds Piyo and a waiting state to the TUI."
-status: "charted"
+status: "delivered"
 ---
 # Initiative: 0000063 - CLI help and TUI v2
 
@@ -9,7 +9,7 @@ status: "charted"
 
 **Branch:** initiative/0000063-cli-help-and-tui-v2
 
-**Status:** charted
+**Status:** delivered
 
 **Position:** 4
 
