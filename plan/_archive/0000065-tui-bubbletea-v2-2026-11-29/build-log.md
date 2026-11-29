@@ -27,7 +27,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 |-------|-------|
 | Start | `2026-11-29T16:24:20Z` |
 | End | `2026-11-29T16:25:44Z` |
-| Wall clock | `3` |
+| Wall clock | `1` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -87,7 +87,7 @@ Complete: P0 (2026-11-29T16:25:44Z)
 |-------|-------|
 | Start | `2026-11-29T16:27:02Z` |
 | End | `2026-11-29T16:27:02Z` |
-| Wall clock | `3` |
+| Wall clock | `0` |
 | Model tier | primary |
 | Skills loaded | ravintio-plan |
 | Agents spawned | `0` |
@@ -96,6 +96,21 @@ Complete: P0 (2026-11-29T16:25:44Z)
 | Notes | The agent writes the artifacts inline. Autonomous run, so no gate stop. |
 
 Complete: P1 (2026-11-29T16:27:02Z)
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-29T16:27:02Z` |
+| End | `2026-11-29T16:34:27Z` |
+| Wall clock | `7` |
+| Model tier | primary |
+| Skills loaded | ravintio-implement |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | The agent builds the units inline. |
+
 - In progress: U-before (2026-11-29T16:27:09Z)
 - RED: U-before (the capture test did not exist, so no before frames existed) (2026-11-29T16:30:55Z)
 - GREEN: U-before (TestCaptureFrames wrote 11 before frames from the v1 code) (2026-11-29T16:30:55Z)
@@ -122,6 +137,21 @@ Deviation: the design said the port changes only API calls in the tests. v2 writ
 Pulled in: backlog entry 0000060, folder deleted with the index regenerated.
 
 Complete: P2 (2026-11-29T16:34:27Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-29T16:34:57Z` |
+| End | `2026-11-29T19:27:35Z` |
+| Wall clock | `173` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | The `freeze` stop held the step from 16:35 to 19:24. Autonomous run, so no acceptance gate. |
+
 - In progress: P3 checks (2026-11-29T16:34:57Z)
 - Tests run: full suite: all packages pass with the race detector, clean clone passes (2026-11-29T16:35:33Z)
 
@@ -131,3 +161,41 @@ Blocked: the chart decision for a missing `freeze` names `brew install charmbrac
 
 Resolved: the human installed `freeze` v0.2.2 with `go install`. The step rendered the 22 frames in `plan/current/screenshots/ansi/` to PNG in `plan/current/screenshots/`. (2026-11-29T19:27:11Z)
 - Tests run: REQ-003: 22 images exist (2026-11-29T19:27:11Z)
+
+- Decision applied (initiative chart): `freeze` is not installed (the pre-approved `brew install` command ran and failed, then the human ran `go install`) (2026-11-29T19:27:35Z)
+
+Complete: P3 (2026-11-29T19:27:35Z)
+Postmortem: plan/postmortems/2026-11-29-freeze-install-stop-in-step-2.md (2026-11-29T19:27:54Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-29T19:27:40Z` |
+| End | `2026-11-29T19:28:06Z` |
+| Wall clock | `0` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | Initiative step. The PR and the CI wait come before the archive. |
+
+Complete: P4 (2026-11-29T19:28:09Z)
+
+---
+
+## Summary (filled at ship, P4)
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | `5` |
+| Total wall clock | `184` |
+| Total agents spawned | `0` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `0` |
+| Primary tier agent calls | `0` |
+| Cheaper tier agent calls | `0` |
+| Self-corrections | `0` |
+| Phases skipped | none |
+CI duration: 165s (run 46301156849, 2026-11-29T19:32:02Z)

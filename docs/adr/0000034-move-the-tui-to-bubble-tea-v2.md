@@ -1,7 +1,7 @@
 ---
 title: "ADR 0000034: Move the TUI to Bubble Tea v2"
 summary: "The tui package replaces the three v1 Charm modules with their v2 versions to remove the start-up terminal query."
-status: "proposed"
+status: "accepted"
 component: "tui"
 version: "0.1.0"
 ---
