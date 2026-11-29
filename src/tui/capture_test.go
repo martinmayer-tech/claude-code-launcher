@@ -67,6 +67,26 @@ func captureStates(t *testing.T) map[string]Model {
 		{Name: "gamma", Repo: "/p/gamma", Status: "window-lost"},
 	}
 	states["statuses"] = motion(mixed)
+
+	asking := newFake()
+	asking.sessions = []Session{
+		{Name: "alpha", Repo: "/p/alpha", Status: "running", RemoteControl: true},
+		{Name: "beta", Repo: "/p/beta", Status: "waiting"},
+		{Name: "gamma", Repo: "/p/gamma", Status: "exited"},
+	}
+	states["waiting"] = motion(asking)
+
+	states["update-confirm"] = press(sized(started(t, newFake())), "u")
+
+	egg := motion(newFake())
+	egg.updating = true
+	egg.status = "Started update job 1. Every session closes and reopens."
+	states["update-running"] = egg
+
+	chick := motion(newFake())
+	chick.hatch = hatchTicks
+	chick.status = "Claude Code upgraded from 2.1.331 to 2.1.332. 3 sessions reopened, 0 still open"
+	states["update-done"] = chick
 	return states
 }
 

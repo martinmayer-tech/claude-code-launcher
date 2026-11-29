@@ -1,0 +1,13 @@
+[1;94mccl[m
+
+╭──────────────────────────────────────╮
+│ [1;94mProjects[m                             │
+│ [1m> alpha  /p/alpha  remote-control on[m │
+│   beta  /p/beta  remote-control off  │
+╰──────────────────────────────────────╯
+╭───────────────────────────────────────────────────────────╮
+│ [90mSessions[m                                                  │
+│   [38;5;218m(｡•ᴗ•｡)[m     alpha  running  remote-control on  /p/alpha │
+╰───────────────────────────────────────────────────────────╯
+[93m[m
+[90mup/down[m [90mmove[m[90m • [m[90mtab[m [90mswitch[m[90m • [m[90mo[m [90mopen[m[90m • [m[90mr[m [90mresume[m[90m • [m[90mc[m [90mclose[m[90m • [m[90ms[m [90msnapshot[m[90m • [m[90mR[m [90mrestore[m[90m • [m[90mu[m [90mupdate[m[90m • [m[90mq[m [90mquit[m

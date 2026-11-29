@@ -4,7 +4,8 @@
 
 - The model, keys, and views for the project, session, and past-session lists.
 - The `Backend` interface and the 2-second refresh.
-- The cast: happy, sleepy, and dizzy Mochi, Neko, Hamu, and the bye wave.
+- The cast: happy, sleepy, still, and dizzy Mochi, Neko, Hamu, Piyo, and the bye wave.
+- The update key and its confirmation.
 - The blink timer, the animation timer, and the motion option.
 
 ## Out of scope
@@ -15,5 +16,4 @@
 
 ## Deferred
 
-- Piyo the chick waits for a TUI key that runs `ccl update`.
-- A waiting-for-input state waits for a registry status that reports it. Sleepy Mochi shows an exited session until then.
+- None.
