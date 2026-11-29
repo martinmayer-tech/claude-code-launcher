@@ -102,4 +102,4 @@ Complete: P1 (2026-11-29T16:27:02Z)
 - Tests run: REQ-003: src/tui/capture_test.go (2026-11-29T16:30:55Z)
 - Done: U-before (inline, primary, none, 2026-11-29T16:30:55Z)
 
-Blocked: freeze is missing. `brew install charmbracelet/tap/freeze` failed: the Command Line Tools are too old for Xcode 27.0 (2026-11-29T16:30:55Z)
+Finding: freeze is missing. The after-port images wait for it. `brew install charmbracelet/tap/freeze` failed: the Command Line Tools are too old for Xcode 27.0 (2026-11-29T16:30:55Z)
