@@ -11,7 +11,7 @@ status: "active"
 
 **Status:** active
 
-**Position:** 3
+**Position:** 4
 
 **Speed:** standard
 
@@ -101,7 +101,7 @@ status: "active"
 |------|------------|-------|-----------------|------|---------|--------|------|-------|
 | 1 | 0000064-standard-cli-help | Standard help for every ccl command | 0000062 | minor | 0.19.0 | merged | cli | |
 | 2 | 0000065-tui-bubbletea-v2 | TUI on Bubble Tea v2 with no start-up delay | 0000060 | minor | 0.20.0 | merged | cli | 1 |
-| 3 | 0000066-tui-piyo-and-waiting | Piyo and a waiting state in the TUI | 0000061 | minor | | pending | cli | 2 |
+| 3 | 0000066-tui-piyo-and-waiting | Piyo and a waiting state in the TUI | 0000061 | minor | 0.21.0 | merged | cli | 2 |
 
 ## Merges
 
@@ -111,3 +111,4 @@ The merge queue adds one row for each step it merges. See the merge queue sectio
 |------|----|--------------|---------|-----------|
 | 1 | #46 | tag v0.19.0 | 0.19.0 | 2026-11-29T16:22:19Z |
 | 2 | #48 | tag v0.20.0 | 0.20.0 | 2026-11-29T19:36:08Z |
+| 3 | #49 | tag v0.21.0 | 0.21.0 | 2026-11-29T19:54:32Z |
