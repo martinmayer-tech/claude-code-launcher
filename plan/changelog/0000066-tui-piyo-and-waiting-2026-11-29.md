@@ -28,7 +28,10 @@ Backlog entry 0000061 asked for the update key, Piyo, and a waiting status. Step
 
 ## Validation results
 
-- `go vet`, `golangci-lint`, and `go test ./...` pass.
+- `go vet`, `golangci-lint`, `govulncheck`, and `go test -race ./...` pass. A clean clone passes. Coverage is 91.3%.
+- A pseudo terminal run shows the confirmation, the footer entry, and the cancel.
+- 15 PNG images show the TUI states, rendered by `freeze` v0.2.2.
+- A real `waiting` session was not verifiable in this run.
 
 ## Skipped phases
 
