@@ -98,8 +98,8 @@ Complete: P1 (2026-11-29T16:14:56Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-29T16:14:56Z` |
-| End | |
-| Wall clock | |
+| End | `2026-11-29T16:17:33Z` |
+| Wall clock | `3` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -114,3 +114,25 @@ Complete: P1 (2026-11-29T16:14:56Z)
 - Tests run: full suite: all packages pass with the race detector, coverage 91.3% (2026-11-29T16:16:56Z)
 - Done: U-cli (inline, primary, none, 2026-11-29T16:17:24Z)
 - Done: U-docs (inline, primary, none, 2026-11-29T16:17:24Z)
+
+Deviation: The design said each Command carries a Help page. The code keeps the pages in a table, helpPages in src/cli/help.go, keyed by command name. The design, ADR-0000033, and the interface contract now say so.
+
+Deviation: The tests and code landed in one unit. RED is a failing build because help_test.go used helpPages before it existed.
+
+Deviation: TestReq002AddUsageErrors in project_test.go listed bare ccl project as a usage error. The chart decision makes it print the page with exit 0, so the case is gone.
+
+Complete: P2 (2026-11-29T16:17:33Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-29T16:17:33Z` |
+| End | |
+| Wall clock | |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | Autonomous run, so the evidence goes to the PR. |
