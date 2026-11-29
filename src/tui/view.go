@@ -5,7 +5,8 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/charmbracelet/lipgloss"
+	tea "charm.land/bubbletea/v2"
+	"charm.land/lipgloss/v2"
 )
 
 var (
@@ -17,7 +18,14 @@ var (
 )
 
 // View draws the screen.
-func (m Model) View() string {
+func (m Model) View() tea.View {
+	v := tea.NewView(m.screen())
+	v.AltScreen = true
+	return v
+}
+
+// screen is the text of the screen.
+func (m Model) screen() string {
 	if m.quitting {
 		return ""
 	}

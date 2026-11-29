@@ -11,7 +11,7 @@ status: "charted"
 
 **Status:** charted
 
-**Position:** 2
+**Position:** 3
 
 **Speed:** standard
 
@@ -64,6 +64,7 @@ status: "charted"
 | 2 | v2 changes how the TUI looks | Match the step 4 look. Capture images before and after the change, and compare them in the PR. | none |
 | 2 | The v2 API breaks the model tests | Port the tests to the v2 API. Keep every assertion. | none |
 | 2-3 | `freeze` is not installed | Run the exact command `brew install charmbracelet/tap/freeze` | none |
+| 2-3 | The `brew` install of `freeze` fails | Use `freeze` v0.2.2 from `~/go/bin/freeze`. The coordinator built it with `go install github.com/charmbracelet/freeze@v0.2.2` on 2026-11-29, as the human approved. If a kaomoji glyph renders as a box, pass a `--font.family` that holds it, or note the gap in the PR. | none |
 | 2-3 | TUI images | Render each TUI state at 100 by 30 cells to PNG with `freeze`. Save the images in `screenshots/` of the run archive, and show them in the PR body with links to the files. | none |
 | 2-3 | Window capture fails | Render captured frames with `freeze`. No process on this Mac holds Screen Recording permission. | none |
 | 3 | Claude Code reports no waiting state | Ship Piyo and the update key only. Keep backlog entry 0000061 open for the waiting state, with the finding. | none |
@@ -99,7 +100,7 @@ status: "charted"
 | Step | Feature id | Title | Backlog entries | Bump | Version | Status | Lane | After |
 |------|------------|-------|-----------------|------|---------|--------|------|-------|
 | 1 | 0000064-standard-cli-help | Standard help for every ccl command | 0000062 | minor | 0.19.0 | merged | cli | |
-| 2 | 0000065-tui-bubbletea-v2 | TUI on Bubble Tea v2 with no start-up delay | 0000060 | minor | | pending | cli | 1 |
+| 2 | 0000065-tui-bubbletea-v2 | TUI on Bubble Tea v2 with no start-up delay | 0000060 | minor | 0.20.0 | merged | cli | 1 |
 | 3 | 0000066-tui-piyo-and-waiting | Piyo and a waiting state in the TUI | 0000061 | minor | | pending | cli | 2 |
 
 ## Merges
@@ -109,3 +110,4 @@ The merge queue adds one row for each step it merges. See the merge queue sectio
 | Step | PR | Merge commit | Version | Merged at |
 |------|----|--------------|---------|-----------|
 | 1 | #46 | tag v0.19.0 | 0.19.0 | 2026-11-29T16:22:19Z |
+| 2 | #48 | tag v0.20.0 | 0.20.0 | 2026-11-29T19:36:08Z |

@@ -2,7 +2,7 @@
 
 > Living document. Lists every component and links its purpose doc.
 
-Last updated: 0000064-standard-cli-help
+Last updated: 0000065-tui-bubbletea-v2
 
 | Component | Purpose | Manifest | Docs |
 |-----------|---------|----------|------|
