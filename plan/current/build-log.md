@@ -138,3 +138,17 @@ Finding: the freeze font draws the kaomoji glyph '｡' as a box and shifts a bor
 Pulled in: backlog entry 0000061 in full, because Claude Code reports a waiting state. The step deleted the folder.
 
 Complete: P2 (2026-11-29T19:47:38Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-29T19:47:57Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | The agent runs the checks inline. Autonomous run, so the evidence goes in the PR. |
