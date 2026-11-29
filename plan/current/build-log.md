@@ -62,3 +62,17 @@ Decision applied (initiative chart): A usage error
 Decision applied (initiative chart): `ccl project` with no subcommand
 
 Queue: no item names step 1.
+
+Scope Lock (happy path): The human runs `ccl project add --help`, reads the usage line, the flags, an example, and the new Terminal window. The command adds no project and opens no window. [source: draft-accepted (initiative)]
+
+Scope Lock (first-run path): With no project or session, every help page prints the same text, because help reads no state. [source: draft-accepted (initiative)]
+
+Scope Lock (error path): An unknown command, an unknown help topic, or a wrong flag prints one message and `Run 'ccl {command} --help'` to stderr and exits 2. [source: draft-accepted (initiative)]
+
+Scope Lock (cross-session continuity): Help writes nothing, so an interrupted run leaves no state. [source: draft-accepted (initiative)]
+
+Scope Lock complete. All four scenario paths captured.
+
+Design confirmed: draft-accepted (initiative) (2026-11-29T16:13:35Z)
+
+Complete: P0 (2026-11-29T16:13:35Z)
