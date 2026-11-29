@@ -80,3 +80,19 @@ Scope Lock complete. All four scenario paths captured.
 Design confirmed: draft-accepted (initiative) (2026-11-29T16:25:44Z)
 
 Complete: P0 (2026-11-29T16:25:44Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-29T16:27:02Z` |
+| End | `2026-11-29T16:27:02Z` |
+| Wall clock | `3` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | The agent writes the artifacts inline. Autonomous run, so no gate stop. |
+
+Complete: P1 (2026-11-29T16:27:02Z)
