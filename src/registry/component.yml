@@ -1,8 +1,8 @@
 # RAVINTIO Component Manifest
 id: "registry"
 name: "Session registry"
-feature: "0000006-session-registry"
-version: "0.2.0"
+feature: "0000066-tui-piyo-and-waiting"
+version: "0.3.0"
 status: "active"
 type: "component-pack"
 domain: "session-launching"
@@ -13,7 +13,7 @@ responsibilities:
   - "Own the session file and keep its folder at 0700 and the file at 0600"
   - "Write every change through a temp file under an flock lock"
   - "Add, update, remove, and list session entries by name"
-  - "Reconcile each entry against live windows and the process table"
+  - "Reconcile each entry against live windows, the process table, and the Claude Code session files"
 
 exceptions:
   - "Must not let another component write sessions.json"
@@ -69,6 +69,7 @@ risk:
     - "R-001: two writers lose an entry"
     - "R-002: a crash mid-write corrupts the file"
     - "R-003: a title change makes a live session read window-lost"
+    - "R-004: a Claude Code release changes the session file, so no session reads waiting"
 
 quality:
   testCoverage:
@@ -78,6 +79,7 @@ quality:
   techDebt: []
   quirks:
     - "Component schema has no go-package input type, so the manifest uses http. See docs/quirks.md."
+    - "The waiting status comes from Claude Code session files that the registry only reads. See docs/quirks.md."
     - "The process lister counts only command lines that contain claude, because a shell can outlive claude on a tty."
 
 pipeline:
@@ -87,7 +89,7 @@ pipeline:
 
 metadata:
   createdAt: "2026-11-23T01:37:00Z"
-  updatedAt: "2026-11-23T01:37:00Z"
+  updatedAt: "2026-11-29T19:43:51Z"
   createdBy: "agent"
   lastModifiedBy: "agent"
   skill: "ravintio-plan"

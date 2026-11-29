@@ -385,3 +385,18 @@ func TestReq001DefaultsReadTheSystem(t *testing.T) {
 		t.Fatal("zero-value Job defaults are wrong")
 	}
 }
+
+func TestReq003SnapshotKeepsAWaitingSession(t *testing.T) {
+	r := newRig(t,
+		entry("api", registry.StatusRunning),
+		entry("ask", registry.StatusWaiting),
+	)
+	r.rs.running["id-ask"] = true
+	rep, err := r.job.Snapshot(context.Background())
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(rep.Sessions) != 2 || rep.Sessions[0].Name != "api" || rep.Sessions[1].Name != "ask" {
+		t.Fatalf("report = %+v, want api and ask", rep)
+	}
+}

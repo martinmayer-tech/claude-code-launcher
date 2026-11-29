@@ -2,7 +2,7 @@
 title: "Data Contract: registry"
 summary: "Defines the schema of sessions.json, the file that the registry component owns."
 status: "active"
-version: "0.2.0"
+version: "0.3.0"
 ---
 # Data Contract - registry
 
@@ -36,7 +36,7 @@ Entry:
 | sessionId | string | no | `""` | The Claude Code session id. |
 | windowId | string | no | `""` | The Terminal window id. |
 | tty | string | no | `""` | Such as `/dev/ttys003`. |
-| status | string | no | `unknown` | One of `running`, `window-lost`, `exited`, `unknown`. |
+| status | string | no | `unknown` | One of `running`, `waiting`, `window-lost`, `exited`, `unknown`. |
 | remoteControl | boolean | no | `false` | True when the session started with Remote Control on. A missing field reads as false. |
 | createdAt | string | no | set by `Add` | RFC 3339 UTC. |
 | updatedAt | string | no | set by each change | RFC 3339 UTC. |
@@ -61,4 +61,5 @@ The `hub` field no longer exists. A reader ignores a `hub` key in an old file, a
 |----|---------|------------|--------|------------|
 | M-001 | 1.0.0 | Initial schema (approved by the initiative chart, step 3) | applied | no |
 | M-002 | 1.0.0 | Optional `remoteControl` field | approved (initiative chart) | no |
+| M-004 | 1.0.0 | Add the `waiting` status value. See `migrations/proposed-waiting-status.md` | approved (initiative chart) | no |
 | M-003 | 1.0.0 | Remove the `hub` field. See `migrations/proposed-remove-hub-field.md` (approved by the human, 2026-11-28, step 5 of initiative 0000041) | applied | yes |

@@ -2,7 +2,9 @@ package registry
 
 import (
 	"errors"
+	"os"
 	"os/exec"
+	"path/filepath"
 	"strings"
 	"testing"
 )
@@ -184,5 +186,96 @@ func TestReq003DefaultPsListerRuns(t *testing.T) {
 	cmds, err := defaultProcessLister().Commands("/dev/ttys-does-not-exist")
 	if err != nil || len(cmds) != 0 {
 		t.Skipf("ps unavailable here: %v %v", cmds, err)
+	}
+}
+
+type fakeStates struct {
+	byID map[string]string
+	err  error
+}
+
+func (f fakeStates) States() (map[string]string, error) { return f.byID, f.err }
+
+func reconcileWaiting(t *testing.T, states SessionStateReader) Status {
+	t.Helper()
+	wl := fakeWindows{ws: []Window{{ID: "1", Title: "run", TTY: "/dev/ttys001"}}}
+	procs := fakeProcs{byTTY: map[string][]string{"/dev/ttys001": {"claude"}}}
+	r, _ := newReg(t, WithWindowLister(wl), WithProcessLister(procs), WithSessionStates(states))
+	if err := r.Add(Entry{Name: "run", TTY: "/dev/ttys001", SessionID: "sid-1"}); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := r.Reconcile(); err != nil {
+		t.Fatal(err)
+	}
+	return statusOf(t, r, "run")
+}
+
+func TestReq002WaitingVerdict(t *testing.T) {
+	if got := reconcileWaiting(t, fakeStates{byID: map[string]string{"sid-1": "waiting"}}); got != StatusWaiting {
+		t.Fatalf("status = %q, want waiting", got)
+	}
+}
+
+func TestReq002FallbackToRunning(t *testing.T) {
+	cases := map[string]SessionStateReader{
+		"busy":       fakeStates{byID: map[string]string{"sid-1": "busy"}},
+		"other id":   fakeStates{byID: map[string]string{"sid-9": "waiting"}},
+		"read error": fakeStates{err: errors.New("no dir")},
+		"no reader":  nil,
+	}
+	for name, states := range cases {
+		if got := reconcileWaiting(t, states); got != StatusRunning {
+			t.Errorf("%s: status = %q, want running", name, got)
+		}
+	}
+}
+
+func TestReq002WaitingNeedsLiveWindow(t *testing.T) {
+	wl := fakeWindows{}
+	procs := fakeProcs{byTTY: map[string][]string{"/dev/ttys001": {"claude"}}}
+	r, _ := newReg(t, WithWindowLister(wl), WithProcessLister(procs),
+		WithSessionStates(fakeStates{byID: map[string]string{"sid-1": "waiting"}}))
+	if err := r.Add(Entry{Name: "run", TTY: "/dev/ttys001", SessionID: "sid-1"}); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := r.Reconcile(); err != nil {
+		t.Fatal(err)
+	}
+	if got := statusOf(t, r, "run"); got != StatusWindowLost {
+		t.Fatalf("status = %q, want window-lost", got)
+	}
+}
+
+func TestReq003LiveStatuses(t *testing.T) {
+	for s, want := range map[Status]bool{
+		StatusRunning: true, StatusWaiting: true, StatusWindowLost: false, StatusExited: false, StatusUnknown: false,
+	} {
+		if s.Live() != want {
+			t.Errorf("%s.Live() = %v, want %v", s, s.Live(), want)
+		}
+	}
+}
+
+func TestReq002FileReaderDecodesTwoFields(t *testing.T) {
+	dir := t.TempDir()
+	write := func(name, body string) {
+		if err := os.WriteFile(filepath.Join(dir, name), []byte(body), 0o600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	write("1.json", `{"sessionId":"a","status":"waiting","peerToken":"secret","waitingFor":"approval"}`)
+	write("2.json", `{"sessionId":"b","status":"busy"}`)
+	write("3.json", `not json`)
+	write("4.json", `{"status":"waiting"}`)
+	write("note.txt", `{"sessionId":"c","status":"waiting"}`)
+	got, err := fileStates{dir: dir}.States()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(got) != 2 || got["a"] != "waiting" || got["b"] != "busy" {
+		t.Fatalf("got %v", got)
+	}
+	if _, err := (fileStates{dir: filepath.Join(dir, "none")}).States(); err != nil {
+		t.Fatalf("a missing folder is not an error, got %v", err)
 	}
 }

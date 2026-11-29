@@ -98,3 +98,23 @@ Complete: P0 (2026-11-29T19:40:36Z)
 | Notes | The agent writes the artifacts inline. Autonomous run, so no gate stop. |
 
 Complete: P1 (2026-11-29T19:42:37Z)
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-29T19:42:49Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-implement |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | The agent builds the units inline, in sequence. |
+
+- In progress: U-registry (2026-11-29T19:42:49Z)
+- RED: U-registry (the registry package did not build: no StatusWaiting, SessionStateReader, or WithSessionStates) (2026-11-29T19:43:15Z)
+- GREEN: U-registry (the registry and lifecycle tests pass, and golangci-lint reports 0 issues) (2026-11-29T19:43:55Z)
+- Tests run: REQ-002, REQ-003: src/registry/reconcile_test.go, src/lifecycle/job_test.go (2026-11-29T19:43:55Z)
+- Done: U-registry (inline, primary, none, 2026-11-29T19:43:55Z)
