@@ -3,7 +3,7 @@
 > Living document. Reflects current system state. Updated after every pipeline run.
 > Do not archive this file. Update it in place.
 
-Last updated: 0000055-tui-animated-characters
+Last updated: 0000064-standard-cli-help
 
 ## System Summary
 
@@ -22,7 +22,7 @@ Last updated: 0000055-tui-animated-characters
 
 | Component | Type | Purpose | Status |
 |-----------|------|---------|--------|
-| cli | component-pack | The `ccl` entry point, command registry, output helpers, and doctor check registry | active |
+| cli | component-pack | The `ccl` entry point, command registry, help pages, output helpers, and doctor check registry | active |
 | projects | component-pack | The trust check against `~/.claude.json`, the project folders, and their Remote Control setting | active |
 | registry | component-pack | The owner of `sessions.json`, with safe writes and reconciliation | active |
 | terminal | component-pack | Opens, lists, and closes Terminal windows, types one line, writes launcher scripts, and offers a fake | active |

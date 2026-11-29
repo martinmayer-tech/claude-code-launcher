@@ -1,6 +1,6 @@
 # Test coverage: cli
 
-Statement coverage of the package is 87.9%. The gate fails below 80%.
+Statement coverage of the package is 91.3%. The gate fails below 80%.
 
 | Requirement | Tests |
 |-------------|-------|
@@ -31,3 +31,4 @@ Statement coverage of the package is 87.9%. The gate fails below 80%.
 | 0000054 REQ-002 | `TestReq002ClaudeAuthDetailFromJSON` in `doctor_checks_test.go` |
 
 The `main` function has no test. It holds one statement that calls `cli.Run`.
+| 0000064 REQ-001 to REQ-004 | `TestReq001*`, `TestReq002*`, `TestReq003*`, and `TestReq004*` in `help_test.go` |

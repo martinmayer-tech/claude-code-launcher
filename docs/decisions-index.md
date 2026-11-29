@@ -3,7 +3,7 @@
 > Living document. Index of all ADRs across all features. Updated after every pipeline run.
 > Do not archive this file. Update it in place.
 
-Last updated: 0000055-tui-animated-characters
+Last updated: 0000064-standard-cli-help
 
 ## All Architecture Decision Records
 
@@ -41,6 +41,7 @@ Last updated: 0000055-tui-animated-characters
 | ADR-0000030 | The projects component owns the motion setting | 0000055-tui-animated-characters | active | The `motion` file sits beside `projects/`. `off` means off and anything else means on. |
 | ADR-0000031 | Remove the hub and clean up its install | 0000053-remove-hub | active | `ccl hub` and the `hub` component go. `ccl install` and `ccl uninstall` delete the old supervisor job, plist, and hub files. |
 | ADR-0000032 | Prune launchers by the uuid in the window title | 0000054-launcher-cleanup | active | `ccl list` and `ccl close` remove launchers of ended sessions and keep the launchers of live windows. |
+| ADR-0000033 | Print help from a page table before the command runs | 0000064-standard-cli-help | active | `Run` prints the page of a command for a help flag, and the command never runs. |
 
 ## Status Definitions
 
