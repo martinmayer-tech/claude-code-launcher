@@ -32,7 +32,7 @@ var (
 func init() {
 	Register(Command{
 		Name:    "project",
-		Summary: "Add, list, remove, or set up a project: a local folder that Claude Code trusts",
+		Summary: "Add, list, remove, or set up a project. Adding one opens a Terminal window",
 		Run:     runProject,
 	})
 }
@@ -47,7 +47,7 @@ func projectStore() (*projects.Store, error) {
 
 func runProject(ctx *Context, args []string) error {
 	if len(args) == 0 {
-		return UsageErrorf("%s", projectUsage)
+		return printPage(ctx, "project", nil, false)
 	}
 	switch args[0] {
 	case "add":
