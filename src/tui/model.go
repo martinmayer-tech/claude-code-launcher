@@ -4,10 +4,10 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/charmbracelet/bubbles/help"
-	"github.com/charmbracelet/bubbles/key"
-	tea "github.com/charmbracelet/bubbletea"
-	"github.com/charmbracelet/lipgloss"
+	"charm.land/bubbles/v2/help"
+	"charm.land/bubbles/v2/key"
+	tea "charm.land/bubbletea/v2"
+	"charm.land/lipgloss/v2"
 )
 
 const (
@@ -252,7 +252,7 @@ func (m Model) update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		return m, nil
 	case tea.WindowSizeMsg:
 		m.width = msg.Width
-		m.help.Width = msg.Width
+		m.help.SetWidth(msg.Width)
 	case tickMsg:
 		if m.quitting {
 			return m, nil
@@ -289,7 +289,7 @@ func (m Model) update(msg tea.Msg) (tea.Model, tea.Cmd) {
 			m.startWave(msg.closed)
 		}
 		return m, m.loadSessions()
-	case tea.KeyMsg:
+	case tea.KeyPressMsg:
 		return m.onKey(msg)
 	}
 	return m, nil
@@ -327,7 +327,7 @@ func clamp(i, n int) int {
 	return i
 }
 
-func (m Model) onKey(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
+func (m Model) onKey(msg tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 	if key.Matches(msg, m.keys.Quit) {
 		m.quitting = true
 		return m, tea.Quit
@@ -403,7 +403,7 @@ func (m Model) onResumeKey() (tea.Model, tea.Cmd) {
 	}
 }
 
-func (m Model) onPastKey(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
+func (m Model) onPastKey(msg tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 	switch msg.String() {
 	case "esc":
 		m.focus = focusProjects

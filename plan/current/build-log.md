@@ -103,3 +103,13 @@ Complete: P1 (2026-11-29T16:27:02Z)
 - Done: U-before (inline, primary, none, 2026-11-29T16:30:55Z)
 
 Finding: freeze is missing. The after-port images wait for it. `brew install charmbracelet/tap/freeze` failed: the Command Line Tools are too old for Xcode 27.0 (2026-11-29T16:30:55Z)
+- In progress: U-tui (2026-11-29T16:31:05Z)
+- RED: U-tui (the v2 imports did not build against the v1 code, and TestReq001NoV1ModuleInGoMod failed on the v1 paths) (2026-11-29T16:33:30Z)
+- GREEN: U-tui (go test -race ./... passes, coverage 91.3%, `ccl --help` takes 0.011 s at most) (2026-11-29T16:33:30Z)
+- Tests run: REQ-001, REQ-002: src/tui/modules_test.go, src/tui/model_test.go, src/tui/characters_test.go (2026-11-29T16:33:30Z)
+- Tests run: full suite: all packages pass with the race detector (2026-11-29T16:33:30Z)
+- Done: U-tui (inline, primary, none, 2026-11-29T16:33:30Z)
+
+Timing: ccl --help and ccl project list, 3 runs each in a silent pseudo terminal. Old build 5.0 to 5.2 s. New build 0.003 to 0.2 s. The fallback binary has no use.
+
+Deviation: the design said the port changes only API calls in the tests. v2 writes colour codes in a test, where v1 wrote none. The tests read the screen through a `text()` helper that strips the codes. No assertion changed.

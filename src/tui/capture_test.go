@@ -6,16 +6,14 @@ import (
 	"testing"
 	"time"
 
-	tea "github.com/charmbracelet/bubbletea"
-	"github.com/charmbracelet/lipgloss"
-	"github.com/muesli/termenv"
+	tea "charm.land/bubbletea/v2"
 )
 
 // sizeMsg builds the window size message.
 func sizeMsg(w, h int) tea.Msg { return tea.WindowSizeMsg{Width: w, Height: h} }
 
 // frameText returns the text that the model draws.
-func frameText(m Model) string { return m.View() }
+func frameText(m Model) string { return m.View().Content }
 
 // captureStates builds one model for each TUI state that the images show.
 func captureStates(t *testing.T) map[string]Model {
@@ -79,7 +77,6 @@ func TestCaptureFrames(t *testing.T) {
 	if dir == "" || prefix == "" {
 		t.Skip("set CCL_CAPTURE_DIR and CCL_CAPTURE_PREFIX to capture frames")
 	}
-	lipgloss.SetColorProfile(termenv.ANSI256)
 	if err := os.MkdirAll(dir, 0o755); err != nil {
 		t.Fatal(err)
 	}

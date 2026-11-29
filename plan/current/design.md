@@ -52,6 +52,7 @@
 - go.mod
 - go.sum
 - THIRD_PARTY_LICENSES.md
+- scripts/
 - ./product.yml
 - plan/current/
 - plan/backlog/

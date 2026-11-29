@@ -1,0 +1,12 @@
+[1;94mccl[m
+
+╭──────────────────────────────────────────────────────╮
+│ [1;94mProjects[m                                             │
+│ [90m  no projects. Run ccl project add {path} to add one[m │
+╰──────────────────────────────────────────────────────╯
+╭───────────────╮
+│ [90mSessions[m      │
+│ [90m  no sessions[m │
+╰───────────────╯
+[93merror: file does not exist[m
+[90mup/down[m [90mmove[m[90m • [m[90mtab[m [90mswitch list[m[90m • [m[90mo[m [90mopen[m[90m • [m[90mr[m [90mresume[m[90m • [m[90mc[m [90mclose[m[90m • [m[90ms[m [90msnapshot[m[90m • [m[90mR[m [90mrestore[m[90m • [m[90mq[m [90mquit[m
