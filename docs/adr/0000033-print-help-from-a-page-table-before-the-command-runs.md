@@ -1,7 +1,7 @@
 ---
 title: "ADR 0000033: Print help from a page table before the command runs"
 summary: "A table holds one help page for each command, and Run prints the page for a help flag before it calls the command."
-status: "active"
+status: "accepted"
 component: "cli"
 version: "0.1.0"
 ---
