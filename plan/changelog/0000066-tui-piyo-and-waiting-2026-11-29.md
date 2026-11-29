@@ -2,7 +2,7 @@
 
 **Feature:** Piyo and a waiting state in the TUI
 **Version:** set by the merge queue at merge
-**PR:** pending
+**PR:** 49
 
 ## What changed
 
