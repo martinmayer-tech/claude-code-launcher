@@ -55,6 +55,8 @@ Decision applied (initiative chart): Ship order
 
 Decision applied (initiative chart): Lint
 
+Decision applied (initiative chart): `freeze` is not installed
+
 Decision applied (initiative chart): The `brew` install of `freeze` fails
 
 Decision applied (initiative chart): TUI images

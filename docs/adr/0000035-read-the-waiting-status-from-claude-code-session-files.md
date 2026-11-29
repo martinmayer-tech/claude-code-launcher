@@ -1,7 +1,7 @@
 ---
 title: "ADR 0000035: Read the waiting status from the Claude Code session files"
 summary: "The registry reads the status of each session from the files that Claude Code writes, and adds a waiting value."
-status: "proposed"
+status: "accepted"
 component: "registry"
 version: "0.1.0"
 ---
