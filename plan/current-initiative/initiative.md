@@ -64,6 +64,7 @@ status: "active"
 | 2 | v2 changes how the TUI looks | Match the step 4 look. Capture images before and after the change, and compare them in the PR. | none |
 | 2 | The v2 API breaks the model tests | Port the tests to the v2 API. Keep every assertion. | none |
 | 2-3 | `freeze` is not installed | Run the exact command `brew install charmbracelet/tap/freeze` | none |
+| 2-3 | The `brew` install of `freeze` fails | Use `freeze` v0.2.2 from `~/go/bin/freeze`. The coordinator built it with `go install github.com/charmbracelet/freeze@v0.2.2` on 2026-11-29, as the human approved. If a kaomoji glyph renders as a box, pass a `--font.family` that holds it, or note the gap in the PR. | none |
 | 2-3 | TUI images | Render each TUI state at 100 by 30 cells to PNG with `freeze`. Save the images in `screenshots/` of the run archive, and show them in the PR body with links to the files. | none |
 | 2-3 | Window capture fails | Render captured frames with `freeze`. No process on this Mac holds Screen Recording permission. | none |
 | 3 | Claude Code reports no waiting state | Ship Piyo and the update key only. Keep backlog entry 0000061 open for the waiting state, with the finding. | none |
