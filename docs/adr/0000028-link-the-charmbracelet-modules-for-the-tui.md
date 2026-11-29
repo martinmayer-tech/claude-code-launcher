@@ -59,4 +59,4 @@ Link those three modules at the pinned versions, with the modules they require. 
 
 ## Superseded By
 
-- none
+- none. ADR-0000034 amends the module paths and versions.
