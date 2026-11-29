@@ -147,9 +147,16 @@ func (m Model) listed(name string) bool {
 	return false
 }
 
-// statusLine shows the status text. Hamu leads it while a snapshot or restore runs.
+// statusLine shows the status text. Hamu leads it while a snapshot or restore
+// runs. Piyo leads it while an update runs and after it ends.
 func (m Model) statusLine() string {
 	text := statusStyle.Render(m.status)
+	switch {
+	case m.updating:
+		return piyoEgg.render(m.step(0)) + " " + text
+	case m.hatch > 0:
+		return piyoChick.render(m.step(0)) + " " + text
+	}
 	switch m.storing {
 	case 1:
 		return hamuStore.render(m.step(0)) + " " + text

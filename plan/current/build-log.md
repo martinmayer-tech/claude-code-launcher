@@ -118,3 +118,10 @@ Complete: P1 (2026-11-29T19:42:37Z)
 - GREEN: U-registry (the registry and lifecycle tests pass, and golangci-lint reports 0 issues) (2026-11-29T19:43:55Z)
 - Tests run: REQ-002, REQ-003: src/registry/reconcile_test.go, src/lifecycle/job_test.go (2026-11-29T19:43:55Z)
 - Done: U-registry (inline, primary, none, 2026-11-29T19:43:55Z)
+- In progress: U-tui (2026-11-29T19:43:59Z)
+- RED: U-tui (the tui tests did not build: no UpdateState, Update, UpdateStatus, piyoEgg, or hatchTicks) (2026-11-29T19:45:54Z)
+- GREEN: U-tui (go test ./... passes and golangci-lint reports 0 issues) (2026-11-29T19:45:54Z)
+- Tests run: REQ-001, REQ-002: src/tui/model_test.go, src/tui/characters_test.go, src/cli/tui_test.go (2026-11-29T19:45:54Z)
+- Done: U-tui (inline, primary, none, 2026-11-29T19:45:54Z)
+
+Deviation: the key help label `switch list` became `switch`, so the footer with the new `u update` entry still shows `q quit` at 100 columns. Five existing assertions moved from `exited` to `waiting` for sleepy Mochi, because `exited` now has its own face.

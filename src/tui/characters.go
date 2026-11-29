@@ -26,6 +26,8 @@ const (
 	trotSpan = 8
 	// waveTicks is how many animation ticks the bye wave lasts.
 	waveTicks = 4
+	// hatchTicks is how many animation ticks the chick stays after an update.
+	hatchTicks = 4
 )
 
 // padFrames pads every frame with trailing spaces to the width of the widest.
@@ -59,7 +61,12 @@ var (
 	neko       = character{trotFrames(), mint}
 	hamuStore  = character{padFrames("(っ˘ω˘ς )", "(っ◕ω◕ς )", "(っ●ω●ς )"), peach}
 	hamuFree   = character{padFrames("(っ●ω●ς )", "(っ◕ω◕ς )", "(っ˘ω˘ς )"), peach}
-	byeWave    = character{padFrames("(｡•ᴗ•｡)ﾉ ", "(｡•ᴗ•｡)ﾉ゛", "(｡•ᴗ•｡)ﾉ ", "(｡˘ᴗ˘｡)  "), pink}
+	// mochiExited is a still face, so an exited row starts no timer.
+	mochiExited = character{padFrames("(-_-)"), faded}
+	// piyoEgg rocks while the update job runs. piyoChick hatches when it ends.
+	piyoEgg   = character{padFrames("( ◯ )", "(◯  )", "( ◯ )", "(  ◯)"), peach}
+	piyoChick = character{padFrames("( •ө• )", "( •ө• )♪"), peach}
+	byeWave   = character{padFrames("(｡•ᴗ•｡)ﾉ ", "(｡•ᴗ•｡)ﾉ゛", "(｡•ᴗ•｡)ﾉ ", "(｡˘ᴗ˘｡)  "), pink}
 )
 
 // frame returns the frame at step n. The step wraps around the list.
@@ -74,13 +81,13 @@ func (c character) render(n int) string {
 
 // cast lists every character, for tests and for the width column.
 func cast() []character {
-	return []character{mochiHappy, mochiSleep, mochiDizzy, neko, hamuStore, hamuFree, byeWave}
+	return []character{mochiHappy, mochiSleep, mochiDizzy, mochiExited, neko, hamuStore, hamuFree, piyoEgg, piyoChick, byeWave}
 }
 
 // columnWidth is the width of the character column before a session name.
 func columnWidth() int {
 	w := 0
-	for _, c := range []character{mochiHappy, mochiSleep, mochiDizzy, byeWave} {
+	for _, c := range []character{mochiHappy, mochiSleep, mochiDizzy, mochiExited, byeWave} {
 		w = max(w, lipgloss.Width(c.frames[0]))
 	}
 	return w
@@ -91,8 +98,10 @@ func sessionCharacter(status string) character {
 	switch status {
 	case "running":
 		return mochiHappy
-	case "exited":
+	case "waiting":
 		return mochiSleep
+	case "exited":
+		return mochiExited
 	default:
 		return mochiDizzy
 	}

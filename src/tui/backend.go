@@ -27,6 +27,16 @@ type PastSession struct {
 	LastActive time.Time
 }
 
+// UpdateState is the progress of the update job that the TUI started.
+type UpdateState struct {
+	// Done is true once the job has finished.
+	Done bool
+	// Failed is true when the finished job reports a failure.
+	Failed bool
+	// Text is the one-line result for the status line.
+	Text string
+}
+
 // Backend is every call the TUI makes. The cli component implements it. The
 // calls that act return a one-line result for the status line.
 type Backend interface {
@@ -38,4 +48,8 @@ type Backend interface {
 	Close(name string) (string, error)
 	Snapshot() (string, error)
 	Restore() (string, error)
+	// Update starts the update job and returns at once.
+	Update() (string, error)
+	// UpdateStatus reports the job that started at or after since.
+	UpdateStatus(since time.Time) (UpdateState, error)
 }
