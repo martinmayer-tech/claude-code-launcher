@@ -106,3 +106,6 @@ Complete: P1 (2026-11-29T16:14:56Z)
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | The agent runs each unit inline in its own context. |
+
+- In progress: U-cli (2026-11-29T16:15:38Z)
+- RED: U-cli (failing build: help_test.go uses helpPages, which does not exist) (2026-11-29T16:15:43Z)
