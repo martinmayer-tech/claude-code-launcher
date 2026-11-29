@@ -4,7 +4,7 @@
 
 | Name | Use |
 |------|-----|
-| `Run(b Backend, in io.Reader, out io.Writer, motion bool) error` | Starts the program and returns when the human quits. With motion false, the characters show static faces and no animation timer runs. |
+| `Run(b Backend, in io.Reader, out io.Writer, motion bool) error` | Starts the program on the alternate screen and returns when the human quits. With motion false, the characters show static faces and no animation timer runs. |
 | `New(b Backend, opts ...Option) Model` | Builds the model. Tests call it with a fake backend. Motion is off unless `WithMotion(true)` is passed. |
 | `WithMotion(on bool) Option` | Lets the characters animate. |
 | `AnimInterval`, `BlinkInterval` | The animation interval of 400 ms and the idle blink interval of 3 seconds. |

@@ -4,7 +4,9 @@
 - Every frame of a character holds trailing spaces so that all frames share one width. A test measures them with `go-runewidth` under a non-East-Asian condition. A terminal in an East Asian locale can draw `×`, `•`, and `●` two columns wide and shift a row.
 - A sleepy Mochi marks an exited session, because the registry has no waiting-for-input status.
 - The tests drive the model with messages and need no terminal.
-- Bubble Tea queries the terminal for its background colour when the program starts. This runs in every `ccl` command on a terminal, because the library does it in its package `init`. A terminal that doesn't answer delays the start by up to 5 seconds. Terminal.app answers at once.
+- Bubble Tea v1 queried the terminal colour in its package `init`. Every `ccl` command then waited up to 5 seconds in a terminal that doesn't answer. Bubble Tea v2 queries only when the TUI starts. In a silent pseudo terminal, `ccl --help` and `ccl project list` now finish in under 0.5 seconds. The slowest run took 0.2 seconds. Warm runs take 0.003 seconds. `scripts/time-start.py` runs the check.
+- Bubble Tea v2 writes colour codes to the screen text even with no terminal. The tests read the screen through a `text()` helper that strips the codes.
+- `capture_test.go` writes the text of each TUI state when you set `CCL_CAPTURE_DIR` and `CCL_CAPTURE_PREFIX`. It is a dev tool for the before and after images.
 - The footer uses fixed colours. The default help styles use adaptive colours, which make the renderer query the terminal again.
 - The refresh reconciles the registry and prunes no launcher. `ccl list` and `ccl close` prune.
 - A resume waits up to 10 seconds to confirm that the session stays up. The status line says so while it waits.

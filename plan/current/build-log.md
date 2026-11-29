@@ -113,3 +113,12 @@ Finding: freeze is missing. The after-port images wait for it. `brew install cha
 Timing: ccl --help and ccl project list, 3 runs each in a silent pseudo terminal. Old build 5.0 to 5.2 s. New build 0.003 to 0.2 s. The fallback binary has no use.
 
 Deviation: the design said the port changes only API calls in the tests. v2 writes colour codes in a test, where v1 wrote none. The tests read the screen through a `text()` helper that strips the codes. No assertion changed.
+- In progress: U-docs (2026-11-29T16:34:27Z)
+- RED: U-docs (no failing test observed: the unit edits prose, and the licence test ran only after U-tui updated the licence file) (2026-11-29T16:34:27Z)
+- GREEN: U-docs (the licence test and the doc trace test pass with the docs updated) (2026-11-29T16:34:27Z)
+- Tests run: REQ-001: src/cli/licence_test.go, src/cli/docs_repos_removed_test.go (2026-11-29T16:34:27Z)
+- Done: U-docs (inline, primary, none, 2026-11-29T16:34:27Z)
+
+Pulled in: backlog entry 0000060, folder deleted with the index regenerated.
+
+Complete: P2 (2026-11-29T16:34:27Z)

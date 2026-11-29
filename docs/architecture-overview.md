@@ -3,7 +3,7 @@
 > Living document. Reflects current system state. Updated after every pipeline run.
 > Do not archive this file. Update it in place.
 
-Last updated: 0000064-standard-cli-help
+Last updated: 0000065-tui-bubbletea-v2
 
 ## System Summary
 
@@ -97,16 +97,17 @@ flowchart LR
 | `brew` and `claude --version` | Homebrew and Claude Code programs | lifecycle, cli |
 | `codesign` | macOS system program | install |
 | `pmset` and `defaults` | macOS system programs, read only | cli |
-| `bubbletea`, `lipgloss`, and `bubbles` | Go modules, linked into the binary. `THIRD_PARTY_LICENSES.md` lists them and their requirements. | tui |
+| `charm.land/bubbletea/v2`, `charm.land/lipgloss/v2`, and `charm.land/bubbles/v2` | Go modules, linked into the binary. `THIRD_PARTY_LICENSES.md` lists them and their requirements. | tui |
 
 ## Key Architectural Decisions
 
-- ADR-0000001: Go with the standard library only. ADR-0000028 amends it for the three charmbracelet modules of the TUI.
+- ADR-0000001: Go with the standard library only. ADR-0000028 amends it for the three charmbracelet modules of the TUI, and ADR-0000034 moves them to their v2 paths.
 - ADR-0000027: The `tui` component calls a `Backend` interface and imports no other component. The `cli` component implements it.
 - ADR-0000029: The `tui` component draws characters from frame lists and runs a timer only while a character animates.
 - ADR-0000030: The `projects` component owns the motion setting file.
 - ADR-0000031: `ccl hub` and the `hub` component go, and `ccl install` and `ccl uninstall` delete the old supervisor job, plist, and hub files.
-- ADR-0000028: The build links `bubbletea`, `lipgloss`, and `bubbles`, and `THIRD_PARTY_LICENSES.md` lists every linked module.
+- ADR-0000028: The build links the three Charm modules of the TUI, and `THIRD_PARTY_LICENSES.md` lists every linked module.
+- ADR-0000034: The `tui` component imports the v2 Charm modules, so no `ccl` command queries the terminal at start-up.
 - ADR-0000002: Commands and checks register from `init`, so a step adds a file and edits no shared list.
 - ADR-0000026: The project list is the only source of folders, and `ccl` reads no `~/.ccl/` file.
 - ADR-0000023: The `projects` component owns one folder for each project, and no file holds config for more than one project.
