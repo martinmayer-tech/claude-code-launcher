@@ -104,8 +104,8 @@ Complete: P1 (2026-11-29T19:42:37Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-29T19:42:49Z` |
-| End | `pending` |
-| Wall clock | `pending` |
+| End | `2026-11-29T19:47:38Z` |
+| Wall clock | `5` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -125,3 +125,16 @@ Complete: P1 (2026-11-29T19:42:37Z)
 - Done: U-tui (inline, primary, none, 2026-11-29T19:45:54Z)
 
 Deviation: the key help label `switch list` became `switch`, so the footer with the new `u update` entry still shows `q quit` at 100 columns. Five existing assertions moved from `exited` to `waiting` for sleepy Mochi, because `exited` now has its own face.
+- In progress: U-docs (2026-11-29T19:47:38Z)
+- RED: U-docs (no failing test observed: the unit edits prose and renders images from the capture test) (2026-11-29T19:47:38Z)
+- GREEN: U-docs (go test -race ./... passes, coverage 91.3%, govulncheck reports none, 15 PNG images render with freeze v0.2.2) (2026-11-29T19:47:38Z)
+- Tests run: full suite: all packages pass with the race detector (2026-11-29T19:47:38Z)
+- Done: U-docs (inline, primary, none, 2026-11-29T19:47:38Z)
+
+Check: assumption A-001 holds on this Mac. One registry entry has a Claude Code session file with the same sessionId, and the file reports a status.
+
+Finding: the freeze font draws the kaomoji glyph '｡' as a box and shifts a border on a wide character. The captured text is right. The PR notes the gap.
+
+Pulled in: backlog entry 0000061 in full, because Claude Code reports a waiting state. The step deleted the folder.
+
+Complete: P2 (2026-11-29T19:47:38Z)
