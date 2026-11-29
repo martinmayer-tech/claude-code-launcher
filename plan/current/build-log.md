@@ -96,3 +96,10 @@ Complete: P0 (2026-11-29T16:25:44Z)
 | Notes | The agent writes the artifacts inline. Autonomous run, so no gate stop. |
 
 Complete: P1 (2026-11-29T16:27:02Z)
+- In progress: U-before (2026-11-29T16:27:09Z)
+- RED: U-before (the capture test did not exist, so no before frames existed) (2026-11-29T16:30:55Z)
+- GREEN: U-before (TestCaptureFrames wrote 11 before frames from the v1 code) (2026-11-29T16:30:55Z)
+- Tests run: REQ-003: src/tui/capture_test.go (2026-11-29T16:30:55Z)
+- Done: U-before (inline, primary, none, 2026-11-29T16:30:55Z)
+
+Blocked: freeze is missing. `brew install charmbracelet/tap/freeze` failed: the Command Line Tools are too old for Xcode 27.0 (2026-11-29T16:30:55Z)
