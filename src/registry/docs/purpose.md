@@ -13,7 +13,6 @@ The `registry` component owns `sessions.json`. It records every session `ccl` op
 
 - Opening, listing, or closing a session. Later commands do that.
 - Reading Terminal windows. Step 2's adapter supplies the window lister.
-- Setting the hub flag from a command. Step 10 does that.
 - Any third-party Go module.
 
 ## Layout

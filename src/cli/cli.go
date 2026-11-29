@@ -20,9 +20,11 @@ var ErrReported = errors.New("reported")
 
 // Context carries the global flags and the output streams to a command.
 type Context struct {
-	JSON   bool
-	Stdout io.Writer
-	Stderr io.Writer
+	JSON bool
+	// NoMotion is true when the human passed --no-motion to start the TUI.
+	NoMotion bool
+	Stdout   io.Writer
+	Stderr   io.Writer
 }
 
 // Print writes human text, or v as one JSON object when --json is set.
@@ -77,7 +79,14 @@ func Run(args []string, stdout, stderr io.Writer) int {
 		}
 		rest = append(rest, a)
 	}
+	if len(rest) == 1 && rest[0] == "--no-motion" {
+		ctx.NoMotion = true
+		rest = rest[:0]
+	}
 	if len(rest) == 0 {
+		if !ctx.JSON && stdoutIsTerminal(stdout) {
+			return finish(ctx, startTUI(ctx))
+		}
 		return finish(ctx, printHelp(ctx))
 	}
 	switch rest[0] {

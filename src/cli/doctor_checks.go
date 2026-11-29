@@ -2,6 +2,7 @@ package cli
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
 	"os"
 	"path/filepath"
@@ -101,6 +102,14 @@ func (s system) claudeAuth() (string, error) {
 	if err != nil {
 		return "", Fail("Claude Code is not logged in: "+clipDetail(out), "claude auth login")
 	}
+	// Read only the login state and method, never the email or organisation.
+	var status struct {
+		LoggedIn   bool   `json:"loggedIn"`
+		AuthMethod string `json:"authMethod"`
+	}
+	if json.Unmarshal([]byte(out), &status) == nil && status.LoggedIn && status.AuthMethod != "" {
+		return "logged in with " + status.AuthMethod, nil
+	}
 	return firstLine(out), nil
 }
 
@@ -140,8 +149,7 @@ func (s system) windowRestore() (string, error) {
 
 func (s system) installed() (string, error) {
 	bin := install.BinaryPath(s.Home)
-	plist := filepath.Join(s.Home, "Library", "LaunchAgents", "com.ccl.hub-supervisor.plist")
-	if !s.Exists(bin) || !s.Exists(plist) {
+	if !s.Exists(bin) {
 		return "", Warn("ccl is not installed at "+bin, "Run ccl install")
 	}
 	binDir := filepath.Dir(bin)
@@ -200,7 +208,7 @@ func init() {
 	RegisterCheck(Check{Name: "sleep-assertion", Run: systemCheck(system.sleepAssertion)})
 	RegisterCheck(Check{Name: "window-restore", Run: systemCheck(system.windowRestore)})
 	RegisterCheck(Check{Name: "install", Run: systemCheck(system.installed)})
-	for _, name := range []string{"automation-terminal-window", "automation-hub-bash", "automation-launchd"} {
+	for _, name := range []string{"automation-terminal-window", "automation-launchd"} {
 		RegisterCheck(Check{Name: name, Run: probeCheck(name)})
 	}
 }

@@ -10,12 +10,10 @@
 - The launchd plist, the launcher, and the `launchctl bootstrap` and `bootout` calls.
 - The cask lookup, the upgrade with a 10-minute timeout, and the two `claude --version` reads.
 - The status file `update.json`.
-- The hub-last reopen and the `hub` field in `job.json`.
-- `TakeLock` and `JobOpen`, for the hub supervisor.
+- `TakeLock` and `JobOpen`, for the callers that must not run during a job.
 
 ## Out of scope
 
-- The hub session and its supervisor. The `hub` component owns both.
 - A command that prints `update.json`. The doctor in step 12 may read it.
 - A retry of a failed upgrade.
 - A change to how `close` or `resume` work.

@@ -20,10 +20,10 @@ func (s stubProcs) All() ([]string, error)       { return s.all, nil }
 func (stubProcs) OnTTY(string) ([]string, error) { return []string{"claude"}, nil }
 
 type resumeEnv struct {
-	root, repo string
-	reg        *registry.Registry
-	term       *terminal.Fake
-	procs      stubProcs
+	root, repo, data string
+	reg              *registry.Registry
+	term             *terminal.Fake
+	procs            stubProcs
 }
 
 // newResumeEnv points the resume command at temporary folders and fakes.
@@ -36,15 +36,18 @@ func newResumeEnv(t *testing.T) *resumeEnv {
 	env := &resumeEnv{
 		root: t.TempDir(),
 		repo: repo,
+		data: t.TempDir(),
 		reg:  registry.Open(t.TempDir()),
 		term: &terminal.Fake{Dir: filepath.Join(t.TempDir(), "launchers")},
 	}
-	savedRoot, savedNew := resumeRoot, newResumer
+	savedRoot, savedNew, savedData := resumeRoot, newResumer, projectDataDir
 	resumeRoot = func() string { return env.root }
+	projectDataDir = func() (string, error) { return env.data, nil }
 	newResumer = func() (*resume.Resumer, error) {
 		return &resume.Resumer{Terminal: env.term, Registry: env.reg, Procs: env.procs, Sleep: func(time.Duration) {}}, nil
 	}
-	t.Cleanup(func() { resumeRoot, newResumer = savedRoot, savedNew })
+	t.Cleanup(func() { resumeRoot, newResumer, projectDataDir = savedRoot, savedNew, savedData })
+	seedProject(t, env.data, "proj", repo, false)
 	return env
 }
 
@@ -70,7 +73,7 @@ func TestReq002ResumeListsSessions(t *testing.T) {
 	env := newResumeEnv(t)
 	env.transcript(t, "old-1", "Older work", 2*time.Hour)
 	env.transcript(t, "new-1", "Newer work", time.Minute)
-	out, errOut, code := run("resume", env.repo)
+	out, errOut, code := run("resume", "proj")
 	if code != 0 || errOut != "" {
 		t.Fatalf("code %d, stderr %q", code, errOut)
 	}
@@ -83,7 +86,7 @@ func TestReq002ResumeListsSessions(t *testing.T) {
 func TestReq002ResumeListJSON(t *testing.T) {
 	env := newResumeEnv(t)
 	env.transcript(t, "new-1", "Newer work", time.Minute)
-	out, _, code := run("--json", "resume", env.repo)
+	out, _, code := run("--json", "resume", "proj")
 	var got struct {
 		Repo     string `json:"repo"`
 		Sessions []struct {
@@ -101,11 +104,11 @@ func TestReq002ResumeListJSON(t *testing.T) {
 
 func TestReq002ResumeEmptyList(t *testing.T) {
 	env := newResumeEnv(t)
-	out, _, code := run("resume", env.repo)
+	out, _, code := run("resume", "proj")
 	if code != 0 || !strings.Contains(out, "No past sessions") || !strings.Contains(out, env.repo) {
 		t.Fatalf("code %d, out %q", code, out)
 	}
-	out, _, code = run("--json", "resume", env.repo)
+	out, _, code = run("--json", "resume", "proj")
 	if code != 0 || !strings.Contains(out, `"sessions":[]`) {
 		t.Fatalf("code %d, out %q", code, out)
 	}
@@ -114,12 +117,12 @@ func TestReq002ResumeEmptyList(t *testing.T) {
 func TestReq002ResumeUsageErrors(t *testing.T) {
 	env := newResumeEnv(t)
 	cases := map[string][]string{
-		"no repo":        {"resume"},
-		"missing folder": {"resume", filepath.Join(env.repo, "absent")},
-		"not a folder":   {"resume", writeTemp(t)},
-		"too many":       {"resume", env.repo, "a", "b"},
-		"unknown flag":   {"resume", env.repo, "--bogus"},
-		"name no value":  {"resume", env.repo, "a", "--name"},
+		"no repo":       {"resume"},
+		"path argument": {"resume", env.repo},
+		"relative path": {"resume", "./proj"},
+		"too many":      {"resume", "proj", "a", "b"},
+		"unknown flag":  {"resume", "proj", "--bogus"},
+		"name no value": {"resume", "proj", "a", "--name"},
 	}
 	for name, args := range cases {
 		t.Run(name, func(t *testing.T) {
@@ -130,19 +133,10 @@ func TestReq002ResumeUsageErrors(t *testing.T) {
 	}
 }
 
-func writeTemp(t *testing.T) string {
-	t.Helper()
-	p := filepath.Join(t.TempDir(), "f")
-	if err := os.WriteFile(p, []byte("x"), 0o600); err != nil {
-		t.Fatal(err)
-	}
-	return p
-}
-
 func TestReq003ResumeOpensWindow(t *testing.T) {
 	env := newResumeEnv(t)
 	env.transcript(t, "abc-123", "Work", time.Minute)
-	out, _, code := run("resume", env.repo, "abc", "--name", "api")
+	out, _, code := run("resume", "proj", "abc", "--name", "api")
 	if code != 0 || !strings.Contains(out, "abc-123") || !strings.Contains(out, "api") {
 		t.Fatalf("code %d, out %q", code, out)
 	}
@@ -154,9 +148,9 @@ func TestReq003ResumeOpensWindow(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	want := "exec 'claude' '--resume' 'abc-123' '--name' 'api' '--remote-control' 'api'"
-	if !strings.Contains(string(script), want) {
-		t.Fatalf("launcher %q lacks %q", script, want)
+	want := "exec 'claude' '--resume' 'abc-123' '--name' 'api'"
+	if !strings.Contains(string(script), want) || strings.Contains(string(script), "--remote-control") {
+		t.Fatalf("launcher %q should hold %q and no --remote-control", script, want)
 	}
 	entries, _ := env.reg.List()
 	if len(entries) != 1 || entries[0].SessionID != "abc-123" || entries[0].RepoPath != env.repo {
@@ -167,7 +161,7 @@ func TestReq003ResumeOpensWindow(t *testing.T) {
 func TestReq003ResumeJSONAndNameFlagForms(t *testing.T) {
 	env := newResumeEnv(t)
 	env.transcript(t, "abc-123", "Work", time.Minute)
-	out, _, code := run("--json", "resume", "--name=web", env.repo, "abc-123")
+	out, _, code := run("--json", "resume", "--name=web", "proj", "abc-123")
 	var got map[string]any
 	if err := json.Unmarshal([]byte(out), &got); err != nil || code != 0 {
 		t.Fatalf("code %d, out %q, err %v", code, out, err)
@@ -181,12 +175,12 @@ func TestReq003ResumeBadIDsExitTwo(t *testing.T) {
 	env := newResumeEnv(t)
 	env.transcript(t, "abc-123", "One", time.Minute)
 	env.transcript(t, "abc-456", "Two", time.Minute)
-	out, errOut, code := run("resume", env.repo, "abc")
+	out, errOut, code := run("resume", "proj", "abc")
 	if code != 2 || !strings.Contains(errOut, "abc-123") || !strings.Contains(errOut, "abc-456") {
 		t.Fatalf("ambiguous: code %d, out %q, stderr %q", code, out, errOut)
 	}
 	for _, id := range []string{"has space", "nope"} {
-		if _, _, code := run("resume", env.repo, id); code != 2 {
+		if _, _, code := run("resume", "proj", id); code != 2 {
 			t.Fatalf("%q: code %d, want 2", id, code)
 		}
 	}
@@ -199,7 +193,7 @@ func TestReq004ResumeOpenSessionExitsOne(t *testing.T) {
 	env := newResumeEnv(t)
 	env.transcript(t, "abc-123", "Work", time.Minute)
 	env.procs.all = []string{"claude --resume abc-123"}
-	_, errOut, code := run("resume", env.repo, "abc-123")
+	_, errOut, code := run("resume", "proj", "abc-123")
 	if code != 1 || !strings.Contains(errOut, "still open") {
 		t.Fatalf("code %d, stderr %q", code, errOut)
 	}
@@ -214,7 +208,7 @@ func TestReq005ResumeFailureExitsOne(t *testing.T) {
 	newResumer = func() (*resume.Resumer, error) {
 		return &resume.Resumer{Terminal: env.term, Registry: env.reg, Procs: deadProcs{}, Sleep: func(time.Duration) {}}, nil
 	}
-	_, errOut, code := run("resume", env.repo, "abc-123")
+	_, errOut, code := run("resume", "proj", "abc-123")
 	if code != 1 || !strings.Contains(errOut, "10 seconds") {
 		t.Fatalf("code %d, stderr %q", code, errOut)
 	}
@@ -233,20 +227,7 @@ func TestReq003DefaultResumerBuilds(t *testing.T) {
 	}
 }
 
-func TestReq002ResumeExpandsHome(t *testing.T) {
-	env := newResumeEnv(t)
-	home := t.TempDir()
-	t.Setenv("HOME", home)
-	if err := os.Mkdir(filepath.Join(home, "proj"), 0o700); err != nil {
-		t.Fatal(err)
-	}
-	out, _, code := run("resume", "~/proj")
-	if code != 0 || !strings.Contains(out, "No past sessions") {
-		t.Fatalf("code %d, out %q (root %s)", code, out, env.root)
-	}
-}
-
-// resumeNameEnv adds a root of fake repos to a resume test environment.
+// resumeNameEnv adds projects named for each folder to a resume test environment.
 func resumeNameEnv(t *testing.T, names ...string) (*resumeEnv, string) {
 	t.Helper()
 	env := newResumeEnv(t)
@@ -255,9 +236,8 @@ func resumeNameEnv(t *testing.T, names ...string) (*resumeEnv, string) {
 		t.Fatal(err)
 	}
 	for _, n := range names {
-		gitRepo(t, root, n)
+		seedProject(t, env.data, n, gitRepo(t, root, n), false)
 	}
-	withRepoEnv(t, map[string]string{"CCL_ROOTS": root})
 	return env, root
 }
 
@@ -281,55 +261,53 @@ func TestReq001ResumeNameListsSessions(t *testing.T) {
 	}
 }
 
-func TestReq001ResumeNamePrefixAndJSON(t *testing.T) {
+func TestReq001ResumeNameJSON(t *testing.T) {
 	env, root := resumeNameEnv(t, "alpha")
 	nameTranscript(t, env, filepath.Join(root, "alpha"), "a-1", "Alpha work")
-	out, _, code := run("--json", "resume", "alp")
+	out, _, code := run("--json", "resume", "alpha")
 	if code != 0 || !strings.Contains(out, `"repo":"`+filepath.Join(root, "alpha")+`"`) {
 		t.Fatalf("code %d, out %q", code, out)
 	}
 }
 
-func TestReq002ResumeNameAmbiguous(t *testing.T) {
-	_, _ = resumeNameEnv(t, "alpha", "alto")
-	out, errOut, code := run("resume", "al")
-	if code == 0 || out != "" {
-		t.Fatalf("code %d, stdout %q", code, out)
-	}
-	if !strings.Contains(errOut, "alpha") || !strings.Contains(errOut, "alto") {
-		t.Fatalf("stderr %q must name both candidates", errOut)
-	}
-}
-
-func TestReq003ResumeNameNoMatch(t *testing.T) {
+func TestReq001ResumeNamePrefixFails(t *testing.T) {
 	_, _ = resumeNameEnv(t, "alpha")
-	_, errOut, code := run("resume", "nope")
-	if code == 0 || !strings.Contains(errOut, "no repo matches") {
+	_, errOut, code := run("resume", "alp")
+	if code != 1 || !strings.Contains(errOut, "ccl project add") {
 		t.Fatalf("code %d, stderr %q", code, errOut)
 	}
 }
 
-func TestReq003ResumeNameWithNoRepos(t *testing.T) {
+func TestReq001ResumeUnknownNameNamesProjectAdd(t *testing.T) {
 	_, _ = resumeNameEnv(t)
 	_, errOut, code := run("resume", "alpha")
-	if code == 0 || !strings.Contains(errOut, "no repo matches") {
+	if code != 1 || !strings.Contains(errOut, "ccl project add") {
 		t.Fatalf("code %d, stderr %q", code, errOut)
 	}
 }
 
-func TestReq003ResumeInvalidNameIsUsageError(t *testing.T) {
+func TestReq001ResumeInvalidNameIsUsageError(t *testing.T) {
 	_, _ = resumeNameEnv(t, "alpha")
 	_, errOut, code := run("resume", "bad name")
-	if code != 2 || !strings.Contains(errOut, "invalid repo name") {
+	if code != 2 || !strings.Contains(errOut, "not a project name") {
 		t.Fatalf("code %d, stderr %q", code, errOut)
 	}
 }
 
-func TestReq003ResumePathFormStillWorks(t *testing.T) {
-	env, _ := resumeNameEnv(t, "alpha")
-	env.transcript(t, "p-1", "Path work", time.Minute)
-	out, errOut, code := run("resume", env.repo)
-	if code != 0 || errOut != "" || !strings.Contains(out, "p-1") {
-		t.Fatalf("code %d, stdout %q, stderr %q", code, out, errOut)
+func TestReq001ResumeMissingFolderFails(t *testing.T) {
+	env := newResumeEnv(t)
+	seedProject(t, env.data, "gone", filepath.Join(env.repo, "absent"), false)
+	_, errOut, code := run("resume", "gone")
+	if code != 1 || !strings.Contains(errOut, "does not exist") {
+		t.Fatalf("code %d, stderr %q", code, errOut)
+	}
+	file := filepath.Join(t.TempDir(), "f")
+	if err := os.WriteFile(file, []byte("x"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	seedProject(t, env.data, "file", file, false)
+	_, errOut, code = run("resume", "file")
+	if code != 1 || !strings.Contains(errOut, "not a folder") {
+		t.Fatalf("code %d, stderr %q", code, errOut)
 	}
 }

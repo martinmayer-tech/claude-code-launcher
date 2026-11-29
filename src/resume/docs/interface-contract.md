@@ -11,7 +11,7 @@ The package path is `github.com/martinmayer-tech/claude-code-launcher/src/resume
 | `ccl resume {repo} {id}` | Reopens the session in a new window. Prints the id, name, and window id. |
 | `ccl resume {repo} {id} --name {name}` | Names the window and the registry entry. The default is the base name of the repo folder. |
 
-`{repo}` is a short repo name that `ccl repos` lists, or a folder path. An argument with a `/`, or a leading `~` or `.`, is a folder path. Any other argument resolves as a name, so a unique prefix works. `{id}` is a full session id or a unique prefix.
+`{repo}` is a project name that `ccl project list` shows. The `cli` component resolves it before `resume` runs. `{id}` is a full session id or a unique prefix.
 
 | Exit code | Cause |
 |-----------|-------|
@@ -35,8 +35,11 @@ The package path is `github.com/martinmayer-tech/claude-code-launcher/src/resume
 
 | Attempt | Arguments to `claude` |
 |---------|----------------------|
-| First | `--resume {id} --name {n} --remote-control {n}` |
-| Second, only after an early exit | The first set plus `--settings {"remoteControlAtStartup":true}` |
+| First, Remote Control off | `--resume {id} --name {n}` |
+| First, Remote Control on | `--resume {id} --name {n} --remote-control {n}` |
+| Second, only with Remote Control on and after an early exit | The first set plus `--settings {"remoteControlAtStartup":true}` |
+
+`Request.RemoteControl` defaults to false. With it off, the second attempt repeats the first and `Result.Fallback` stays false.
 
 ## Errors
 

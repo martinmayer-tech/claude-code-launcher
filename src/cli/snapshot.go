@@ -23,7 +23,7 @@ var newJob = defaultJob
 func init() {
 	Register(Command{
 		Name:    "snapshot",
-		Summary: "Record the running sessions except the hub and close them. Run ccl restore to reopen them",
+		Summary: "Record the running sessions and close them. Run ccl restore to reopen them",
 		Run:     runSnapshot,
 	})
 }
@@ -40,7 +40,7 @@ func defaultJob() (*lifecycle.Job, error) {
 		Dir:      dir,
 		Registry: reg,
 		Closer:   &sessions.Closer{Terminal: term, Registry: reg},
-		Reopener: &resume.Resumer{Terminal: term, Registry: reg, Procs: resume.NewProcesses()},
+		Reopener: settingReopener{inner: &resume.Resumer{Terminal: term, Registry: reg, Procs: resume.NewProcesses()}},
 	}, nil
 }
 

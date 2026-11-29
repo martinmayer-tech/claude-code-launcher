@@ -1,8 +1,8 @@
 # RAVINTIO Component Manifest
 id: "cli"
 name: "ccl command line"
-feature: "0000002-scaffold-and-gates"
-version: "0.1.1"
+feature: "0000055-tui-animated-characters"
+version: "0.4.0"
 status: "active"
 type: "component-pack"
 domain: "session-launching"
@@ -10,23 +10,25 @@ summary: "Provides the ccl entry point, the command registry, the output helpers
 systemContext: "Every later command of ccl registers into this component. It calls no network service and reads no state."
 
 responsibilities:
+  - "Prune the launchers of ended sessions after ccl list and ccl close, and print the claude-auth detail as logged in with the auth method"
   - "Parse the global flags --version, --help, and --json"
   - "Hold the command registry and dispatch a command by name"
   - "Print text or JSON results and errors through one output helper"
   - "Run the registered doctor checks and report each result"
-  - "Print the repo list and one resolved repo for ccl repos, through the repos component"
-  - "Resolve the repo argument of ccl open and print the opened session, through the sessions component"
+  - "Resolve the project name of ccl open and ccl resume through the projects component, and print the opened session through the sessions component"
   - "Print the reconciled session list for ccl list, and print the close result for ccl close, through the sessions component"
   - "Run ccl snapshot and ccl restore through the lifecycle component and print each session state"
   - "Run ccl update, ccl restart, and the hidden ccl job-run through the lifecycle component"
   - "Report each doctor check as ok, warn, or fail with a fix, and run the checks for Claude Code, auth, Remote Control, sleep, window restore, and the install"
   - "Run ccl install, ccl uninstall, and the hidden ccl probe through the install component"
-  - "Print the started hub session for ccl hub start, the check result for ccl hub ensure, and the agent result for ccl hub agent, through the hub component"
+  - "Run ccl project add, list, remove, and set through the projects component, and open the first session after an add"
+  - "Look up the project setting for ccl open, resume, and restore, and pass Remote Control down only when it is on"
+  - "Start the TUI for ccl with no arguments on a terminal and for ccl tui, and implement its Backend over the projects, registry, sessions, resume, and lifecycle packages"
 
 exceptions:
   - "Must not hold session, registry, or repo state"
   - "Must not call a network service"
-  - "Must not link a third-party Go module"
+  - "Must not draw the screen. The tui component does that"
 
 stack:
   language: "go"
@@ -54,10 +56,10 @@ contract:
       description: "Text or one JSON object on stdout, errors on stderr, and an exit code of 0, 1, or 2."
   consumedBy: []
   consumes:
-    - "repos"
+    - "projects"
     - "sessions"
-    - "hub"
     - "install"
+    - "tui"
   breakingChangePolicy: "requires-adr"
 
 data:
@@ -69,7 +71,7 @@ data:
 
 scope:
   inScope:
-    - "The ccl entry point, the command registry, the doctor levels and checks, and the install, uninstall, and probe command files"
+    - "The ccl entry point, the command registry, the doctor levels and checks, the install, uninstall, and probe command files, and the tui command and its backend"
   outOfScope:
     - "The install logic and the probes, which the install component owns"
   deferred: []
@@ -97,7 +99,7 @@ pipeline:
 
 metadata:
   createdAt: "2026-11-22T22:10:00Z"
-  updatedAt: "2026-11-26T06:52:24Z"
+  updatedAt: "2026-11-28T13:35:00Z"
   createdBy: "agent"
   lastModifiedBy: "agent"
   skill: "ravintio-implement"

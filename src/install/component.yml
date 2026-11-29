@@ -2,25 +2,25 @@
 id: "install"
 name: "Install and probes"
 feature: "0000024-install-doctor-guide"
-version: "0.12.0"
+version: "0.13.0"
 status: "active"
 type: "component-pack"
 domain: "session-launching"
-summary: "Copies and signs the ccl binary at a fixed path, sets up the hub folder and the launch agent, removes them again, and probes the Terminal Automation grant from three contexts."
-systemContext: "The ccl install, uninstall, probe, and doctor commands call this component. It calls the hub API, the lifecycle runner, and the terminal adapter. It runs codesign and launchctl through the runner. It calls no network service."
+summary: "Copies and signs the ccl binary at a fixed path, removes the files and launch job of an old hub install, and probes the Terminal Automation grant from two contexts."
+systemContext: "The ccl install, uninstall, probe, and doctor commands call this component. It calls the lifecycle runner, and the terminal adapter. It runs codesign and launchctl through the runner. It calls no network service."
 
 responsibilities:
   - "Copy the running binary to ~/.local/bin/ccl and sign it with codesign"
   - "Check CCL_SIGN_ID against a fixed pattern before any write"
-  - "Write the hub folder and the hub supervisor agent through the hub API"
-  - "Remove the agent, the binary, the data folder, and the empty folders that install created"
+  - "Boot out the old hub supervisor job and delete its plist, hub folder, health file, and log on install and uninstall"
+  - "Remove the binary, the data folder, and the empty folders that install created"
   - "Refuse install and uninstall while an update or restart job is open"
-  - "Run the Terminal Automation probe from a Terminal window, the hub's Bash tool, and a launchd job"
+  - "Run the Terminal Automation probe from a Terminal window and a launchd job"
   - "Write and read the probe result files"
 
 exceptions:
-  - "Must not write sessions.json, job.json, update.json, or hub-health.json"
-  - "Must not write inside the hub folder except through the hub API"
+  - "Must not write sessions.json, job.json, update.json"
+  - "Must not write a hub folder, a hub plist, or a hub-health.json"
   - "Must not start a shell"
   - "Must not write a token or a URL to a probe file"
   - "Must not link a third-party Go module"
@@ -47,7 +47,7 @@ contract:
       description: "Go calls with no request fields. The type field reads http because the schema has no library value."
     - name: "install.Probe"
       type: "http"
-      description: "Go interface with one method. Three implementations probe the three contexts."
+      description: "Go interface with one method. Two implementations probe the two contexts."
   outputs:
     - name: "Result and errors"
       type: "http"
@@ -57,7 +57,6 @@ contract:
       description: "A JSON file in the ccl probe folder with status, detail, and fix. Only this component writes it."
   consumedBy: []
   consumes:
-    - "hub"
     - "lifecycle"
     - "terminal"
   breakingChangePolicy: "requires-adr"
@@ -71,13 +70,13 @@ data:
 
 scope:
   inScope:
-    - "The binary at the fixed path, signing, install, uninstall, and the three probes"
+    - "The binary at the fixed path, signing, install, uninstall, and the two probes"
   outOfScope:
     - "Homebrew packaging and notarisation"
     - "Sleep management"
     - "The doctor checks for Claude Code, auth, sleep, and window restore, which the cli component owns"
   deferred:
-    - "The result of the three probes on a real Mac"
+    - "The result of the two probes on a real Mac"
 
 risk:
   level: "medium"
@@ -94,7 +93,7 @@ quality:
   techDebt: []
   quirks:
     - "Component schema has no library input type, so the manifest uses http."
-    - "The three real probes need a Terminal Automation grant and stay human-verified."
+    - "The two real probes need a Terminal Automation grant and stay human-verified."
 
 pipeline:
   templateVersion: "1.0.0"

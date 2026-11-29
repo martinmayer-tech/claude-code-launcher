@@ -9,7 +9,6 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/martinmayer-tech/claude-code-launcher/src/hub"
 	"github.com/martinmayer-tech/claude-code-launcher/src/lifecycle"
 )
 
@@ -63,11 +62,7 @@ func newRig(t *testing.T) *rig {
 		t.Fatal(err)
 	}
 	r.inst = &Installer{
-		Home: home, DataDir: r.data, Exe: r.src, Runner: r.runner,
-		Agent: &hub.Agent{
-			Dir: filepath.Join(home, "Library", "LaunchAgents"), Exe: filepath.Join(home, ".local", "bin", "ccl"),
-			LogFile: filepath.Join(r.data, "logs", "hub-supervisor.log"), UID: 501, Home: home, Path: "/usr/bin", Runner: r.runner,
-		},
+		Home: home, DataDir: r.data, Exe: r.src, Runner: r.runner, UID: 501,
 		JobOpen: func() (bool, error) { return r.open, nil },
 	}
 	return r
@@ -113,17 +108,6 @@ func TestReq001InstallPlacesAndSignsTheBinary(t *testing.T) {
 	}
 	if strings.Join(sign.Args, " ") != "--force --sign - "+bin {
 		t.Fatalf("codesign args %q", sign.Args)
-	}
-	for _, p := range []string{
-		filepath.Join(r.data, "hub", "CLAUDE.md"),
-		filepath.Join(r.home, "Library", "LaunchAgents", hub.AgentLabel+".plist"),
-	} {
-		if _, err := os.Stat(p); err != nil {
-			t.Errorf("missing %s: %v", p, err)
-		}
-	}
-	if !r.runner.seen("/bin/launchctl", "bootstrap") {
-		t.Error("the agent was not loaded")
 	}
 }
 
@@ -219,15 +203,76 @@ func TestReq001InstallReportsAJobCheckFailure(t *testing.T) {
 	}
 }
 
-func TestReq001InstallReportsAnAgentFailure(t *testing.T) {
+// seedLegacy writes the four hub paths and the old plist.
+func seedLegacy(t *testing.T, r *rig) []string {
+	t.Helper()
+	paths := []string{
+		filepath.Join(r.data, "hub", "CLAUDE.md"),
+		filepath.Join(r.data, "hub-health.json"),
+		filepath.Join(r.data, "logs", "hub-supervisor.log"),
+		LegacyPlist(r.home),
+	}
+	for _, p := range paths {
+		if err := os.MkdirAll(filepath.Dir(p), 0o755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(p, []byte("x"), 0o600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	return paths
+}
+
+func TestReq001InstallRemovesAnOldHubInstall(t *testing.T) {
+	r := newRig(t)
+	paths := seedLegacy(t, r)
+	if _, err := r.inst.Install(context.Background()); err != nil {
+		t.Fatal(err)
+	}
+	if !r.runner.seen("/bin/launchctl", "gui/501/com.ccl.hub-supervisor") {
+		t.Error("the supervisor job was not booted out")
+	}
+	paths[0] = filepath.Join(r.data, "hub")
+	for _, p := range paths {
+		if _, err := os.Stat(p); !errors.Is(err, os.ErrNotExist) {
+			t.Errorf("%s remains: %v", p, err)
+		}
+	}
+	if r.runner.seen("/bin/launchctl", "bootstrap") {
+		t.Error("install loaded a launch agent")
+	}
+}
+
+func TestReq001InstallOnACleanMacSucceeds(t *testing.T) {
 	r := newRig(t)
 	r.runner.fn = func(c lifecycle.Cmd) (string, error) {
-		if len(c.Args) > 0 && c.Args[0] == "bootstrap" {
-			return "denied", errors.New("exit 5")
+		if c.Path == "/bin/launchctl" {
+			return "not loaded", errors.New("exit 3")
 		}
 		return "", nil
 	}
-	if _, err := r.inst.Install(context.Background()); err == nil || !strings.Contains(err.Error(), "bootstrap") {
+	if _, err := r.inst.Install(context.Background()); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestReq001InstallReportsARemovalFailure(t *testing.T) {
+	r := newRig(t)
+	if err := os.MkdirAll(filepath.Join(r.data, "hub"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	// An unwritable parent makes RemoveAll fail on the child.
+	if err := os.WriteFile(filepath.Join(r.data, "hub", "f"), []byte("x"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Chmod(filepath.Join(r.data, "hub"), 0o500); err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = os.Chmod(filepath.Join(r.data, "hub"), 0o700) })
+	if os.Geteuid() == 0 {
+		t.Skip("root ignores file modes")
+	}
+	if _, err := r.inst.Install(context.Background()); err == nil || !strings.Contains(err.Error(), "hub") {
 		t.Fatalf("err %v", err)
 	}
 }

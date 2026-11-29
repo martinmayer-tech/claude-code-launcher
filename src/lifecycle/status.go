@@ -18,7 +18,7 @@ const (
 	maxVersion = 64
 )
 
-// StatusPath returns the path of the status file in dir. The hub wiring calls
+// StatusPath returns the path of the status file in dir. The CLI calls
 // it, so the reader and the writer share one name.
 func StatusPath(dir string) string { return filepath.Join(dir, updateFile) }
 

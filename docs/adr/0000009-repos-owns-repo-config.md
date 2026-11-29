@@ -1,7 +1,7 @@
 ---
 title: "ADR 0000009: The repos component owns the repo config"
 summary: "The repos component owns ~/.ccl/repos.json, and the cli component calls it through a Go package API."
-status: "accepted"
+status: "superseded"
 component: "repos"
 version: "0.2.0"
 ---
@@ -57,4 +57,4 @@ The `repos` component owns `~/.ccl/repos.json`. It holds `schemaVersion`, `roots
 
 ## Superseded By
 
-- none
+- ADR-0000026 - The project list is the only source of folders (0000051-remove-repo-search)

@@ -1,7 +1,7 @@
 ---
 title: "ADR 0000010: Name resolution never guesses"
 summary: "A name resolves by exact match, then by unique prefix. Any other result fails and names the candidates."
-status: "accepted"
+status: "superseded"
 component: "repos"
 version: "0.2.0"
 ---
@@ -58,4 +58,4 @@ The phone user types a short name. A wrong match opens Claude Code in the wrong 
 
 ## Superseded By
 
-- none
+- ADR-0000026 - The project list is the only source of folders (0000051-remove-repo-search)

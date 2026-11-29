@@ -1,0 +1,97 @@
+# RAVINTIO Component Manifest
+id: "projects"
+name: "ccl projects"
+feature: "0000055-tui-animated-characters"
+version: "0.2.0"
+status: "active"
+type: "component-pack"
+domain: "session-launching"
+summary: "Checks that Claude Code trusts a folder and owns the project folders under the ccl data folder."
+systemContext: "The cli component calls it for ccl project. Later steps read the project list before they open a session."
+
+responsibilities:
+  - "Read ~/.claude.json and pass a folder only when its own projects entry has hasTrustDialogAccepted true"
+  - "Add, get, list, and remove a project as one folder with a path file"
+  - "Read and set the Remote Control setting in the remote-control file, with off as the default"
+  - "Find a project by its folder path"
+  - "Read and set the motion setting in the motion file beside the projects folder, with on as the default"
+  - "Enforce the name rule ^[A-Za-z0-9._-]+$ before any path join"
+
+exceptions:
+  - "Must not write ~/.claude.json"
+  - "Must not import another component"
+  - "Must not open a session or call a network service"
+  - "Must not link a third-party Go module"
+
+stack:
+  language: "go"
+  runtime: "go"
+  frontend: "none"
+  styling: "none"
+  componentLibrary: "none"
+  database: "none"
+  orm: "none"
+  testing: "go-test"
+  iac: "none"
+  cloud: "none"
+  compute: "none"
+  ci: "github-actions"
+
+contract:
+  apiSpec: "none"
+  inputs:
+    - name: "projects.CheckTrusted, Store.Add, Get, List, Remove, SetRemoteControl, ByPath"
+      type: "http"
+      description: "Go package calls. The type field reads http because the schema has no library value."
+  outputs:
+    - name: "Project list and one Project"
+      type: "http"
+      description: "A sorted list of projects with their setting, one project, or a typed error."
+  consumedBy: []
+  consumes: []
+  breakingChangePolicy: "requires-adr"
+
+data:
+  ownsData: true
+  dataContract: "src/projects/docs/data-contract.md"
+  tables: []
+  schemaVersion: "1"
+  migrationPath: "src/projects/docs/migrations/"
+
+scope:
+  inScope:
+    - "The trust check, the project folders, and the Remote Control setting"
+  outOfScope:
+    - "Opening a session"
+    - "Any setting except Remote Control"
+    - "Any write to ~/.claude.json"
+  deferred: []
+
+risk:
+  level: "low"
+  items:
+    - "R-001: Claude Code changes the layout of ~/.claude.json"
+    - "R-002: a name with a path separator reaches a path join"
+
+quality:
+  testCoverage:
+    unit: 90
+    integration: 0
+    e2e: 0
+  techDebt: []
+  quirks:
+    - "Component schema has no library input type, so the manifest uses http. See docs/quirks.md."
+
+pipeline:
+  templateVersion: "1.0.0"
+  featureMode: "greenfield"
+  domainKnowledgePath: "plan/_archive/0000049-project-config"
+
+metadata:
+  createdAt: "2026-11-27T02:12:00Z"
+  updatedAt: "2026-11-28T13:35:00Z"
+  createdBy: "agent"
+  lastModifiedBy: "agent"
+  skill: "ravintio-plan"
+  tool: "claude-code"
+  model: "claude-sonnet-5-5"

@@ -91,7 +91,7 @@ var session = Session{ID: "abc-123", Title: "T", CWD: "/work/api"}
 func TestReq003LauncherArgv(t *testing.T) {
 	h := newHarness(t)
 	r, _ := h.resumer(t)
-	res, err := r.Resume(t.Context(), Request{Repo: "/work/api", Session: session})
+	res, err := r.Resume(t.Context(), Request{Repo: "/work/api", Session: session, RemoteControl: true})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -111,7 +111,7 @@ func TestReq003LauncherArgv(t *testing.T) {
 func TestReq003NameOverride(t *testing.T) {
 	h := newHarness(t)
 	r, _ := h.resumer(t)
-	if _, err := r.Resume(t.Context(), Request{Repo: "/work/api", Session: session, Name: "my name"}); err != nil {
+	if _, err := r.Resume(t.Context(), Request{Repo: "/work/api", Session: session, Name: "my name", RemoteControl: true}); err != nil {
 		t.Fatal(err)
 	}
 	if got := h.opened[0].Args; got[3] != "my name" || got[5] != "my name" {
@@ -262,7 +262,7 @@ func TestReq004CheckFailuresStopTheResume(t *testing.T) {
 func TestReq005EarlyExitThenFallback(t *testing.T) {
 	h := newHarness(t, 3, -1)
 	r, reg := h.resumer(t)
-	res, err := r.Resume(t.Context(), Request{Repo: "/work/api", Session: session})
+	res, err := r.Resume(t.Context(), Request{Repo: "/work/api", Session: session, RemoteControl: true})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -403,5 +403,50 @@ func TestReq004PsFailures(t *testing.T) {
 	}
 	if NewProcesses() == nil {
 		t.Fatal("NewProcesses returned nil")
+	}
+}
+
+func TestReq003OffPassesNoRemoteControl(t *testing.T) {
+	h := newHarness(t)
+	r, reg := h.resumer(t)
+	if _, err := r.Resume(t.Context(), Request{Repo: "/work/api", Session: session}); err != nil {
+		t.Fatal(err)
+	}
+	want := []string{"--resume", "abc-123", "--name", "api"}
+	if !slices.Equal(h.opened[0].Args, want) {
+		t.Fatalf("args %v", h.opened[0].Args)
+	}
+	entries, _ := reg.List()
+	if len(entries) != 1 || entries[0].RemoteControl {
+		t.Fatalf("entries %+v", entries)
+	}
+}
+
+func TestReq003OnRecordsRemoteControl(t *testing.T) {
+	h := newHarness(t)
+	r, reg := h.resumer(t)
+	if _, err := r.Resume(t.Context(), Request{Repo: "/work/api", Session: session, RemoteControl: true}); err != nil {
+		t.Fatal(err)
+	}
+	entries, _ := reg.List()
+	if len(entries) != 1 || !entries[0].RemoteControl {
+		t.Fatalf("entries %+v", entries)
+	}
+}
+
+func TestReq003OffNeverUsesTheSettingsFallback(t *testing.T) {
+	h := newHarness(t, 3, -1)
+	r, _ := h.resumer(t)
+	res, err := r.Resume(t.Context(), Request{Repo: "/work/api", Session: session})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if res.Fallback {
+		t.Fatalf("result %+v", res)
+	}
+	for _, o := range h.opened {
+		if slices.Contains(o.Args, "--settings") || slices.Contains(o.Args, "--remote-control") {
+			t.Fatalf("args %v", o.Args)
+		}
 	}
 }

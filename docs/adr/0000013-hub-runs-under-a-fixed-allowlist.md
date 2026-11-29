@@ -1,7 +1,7 @@
 ---
 title: "ADR 0000013: The hub runs under a fixed allowlist"
 summary: "ccl hub start rewrites the hub folder on every start. The folder allows five subcommands, asks for three, and denies two."
-status: "accepted"
+status: "superseded"
 component: "hub"
 version: "0.7.0"
 ---
@@ -64,4 +64,4 @@ The ask rule for `close` uses the pattern `close *--all*`, so the flag asks in a
 
 ## Superseded By
 
-- none
+- ADR-0000031 - Remove the hub and clean up its install (0000053-remove-hub)

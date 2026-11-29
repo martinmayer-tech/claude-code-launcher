@@ -7,13 +7,13 @@ import (
 	"path/filepath"
 	"strings"
 
+	"github.com/martinmayer-tech/claude-code-launcher/src/projects"
 	"github.com/martinmayer-tech/claude-code-launcher/src/registry"
-	"github.com/martinmayer-tech/claude-code-launcher/src/repos"
 	"github.com/martinmayer-tech/claude-code-launcher/src/sessions"
 	"github.com/martinmayer-tech/claude-code-launcher/src/terminal"
 )
 
-const openUsage = "usage: ccl open {repo} [--name {name}]"
+const openUsage = "usage: ccl open {project} [--name {name}]"
 
 // newOpener is a variable so tests can swap it.
 var newOpener = defaultOpener
@@ -21,7 +21,7 @@ var newOpener = defaultOpener
 func init() {
 	Register(Command{
 		Name:    "open",
-		Summary: "Open a Claude Code session in a repo with Remote Control",
+		Summary: "Open a Claude Code session in a project, with Remote Control when the project setting is on",
 		Run:     runOpen,
 	})
 }
@@ -38,8 +38,8 @@ func defaultOpener() (*sessions.Opener, error) {
 	}, nil
 }
 
-// parseOpenArgs splits the arguments into the repo and the --name value.
-func parseOpenArgs(args []string) (repo, name string, err error) {
+// parseOpenArgs splits the arguments into the project name and the --name value.
+func parseOpenArgs(args []string) (project, name string, err error) {
 	var pos []string
 	for i := 0; i < len(args); i++ {
 		a := args[i]
@@ -64,28 +64,22 @@ func parseOpenArgs(args []string) (repo, name string, err error) {
 	return pos[0], name, nil
 }
 
-// isPathArg reports whether the repo argument names a folder, not a short name.
-func isPathArg(arg string) bool {
-	return strings.Contains(arg, "/") || strings.HasPrefix(arg, "~") || strings.HasPrefix(arg, ".")
-}
-
-// openRepoFolder turns the repo argument into a folder.
-func openRepoFolder(arg string) (string, error) {
-	if isPathArg(arg) {
-		return repoFromPath(arg)
-	}
-	_, list, err := catalogue()
+// projectByName finds the project of that name. A name that fails the name
+// rule is a usage error. A name that no project has fails and names
+// ccl project add.
+func projectByName(arg string) (projects.Project, error) {
+	store, err := projectStore()
 	if err != nil {
-		return "", err
+		return projects.Project{}, err
 	}
-	r, err := repos.Resolve(list, arg)
-	if errors.Is(err, repos.ErrInvalidName) {
-		return "", UsageErrorf("%s", err.Error())
+	p, err := store.Get(arg)
+	switch {
+	case errors.Is(err, projects.ErrInvalidName):
+		return projects.Project{}, UsageErrorf("%q is not a project name. Run ccl project list to see the names", arg)
+	case errors.Is(err, projects.ErrNotFound):
+		return projects.Project{}, fmt.Errorf("no project named %q. Run ccl project add {path} to add one, or ccl project list to see the names", arg)
 	}
-	if err != nil {
-		return "", err
-	}
-	return r.Path, nil
+	return p, err
 }
 
 func runOpen(ctx *Context, args []string) error {
@@ -93,7 +87,7 @@ func runOpen(ctx *Context, args []string) error {
 	if err != nil {
 		return err
 	}
-	repo, err := openRepoFolder(arg)
+	project, err := projectByName(arg)
 	if err != nil {
 		return err
 	}
@@ -101,7 +95,7 @@ func runOpen(ctx *Context, args []string) error {
 	if err != nil {
 		return err
 	}
-	res, err := o.Open(context.Background(), sessions.Request{Repo: repo, Name: name})
+	res, err := o.Open(context.Background(), sessions.Request{Repo: project.Path, Name: name, RemoteControl: project.RemoteControl})
 	if errors.Is(err, sessions.ErrInvalidName) {
 		return UsageErrorf("%s", err.Error())
 	}

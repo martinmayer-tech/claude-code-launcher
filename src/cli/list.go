@@ -1,9 +1,11 @@
 package cli
 
 import (
+	"context"
 	"fmt"
 	"path/filepath"
 	"strings"
+	"time"
 
 	"github.com/martinmayer-tech/claude-code-launcher/src/registry"
 	"github.com/martinmayer-tech/claude-code-launcher/src/sessions"
@@ -33,13 +35,29 @@ func defaultLister() (*registry.Registry, error) {
 	return registry.Open(dir, registry.WithWindowLister(sessions.WindowSource(term))), nil
 }
 
+// pruneLaunchers removes the launchers of ended sessions. Tests swap it. It
+// reports no error, because a failed prune must never fail the command.
+var pruneLaunchers = defaultPruneLaunchers
+
+func defaultPruneLaunchers(entries []registry.Entry) {
+	dir, err := registry.DefaultDir()
+	if err != nil {
+		return
+	}
+	dir = filepath.Join(dir, "launchers")
+	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+	defer cancel()
+	_ = sessions.PruneLaunchers(ctx, dir, &terminal.AppleScript{Dir: dir}, entries, time.Now())
+}
+
 type sessionRow struct {
 	Name      string          `json:"name"`
 	RepoPath  string          `json:"repoPath"`
 	SessionID string          `json:"sessionId"`
 	WindowID  string          `json:"windowId"`
 	Status    registry.Status `json:"status"`
-	Hub       bool            `json:"hub"`
+	// RemoteControl is true for a session that started with Remote Control on.
+	RemoteControl bool `json:"remoteControl"`
 }
 
 func runList(ctx *Context, args []string) error {
@@ -54,21 +72,22 @@ func runList(ctx *Context, args []string) error {
 	if err != nil {
 		return err
 	}
+	pruneLaunchers(entries)
 	rows := make([]sessionRow, len(entries))
 	width := len("NAME")
 	for i, e := range entries {
-		rows[i] = sessionRow{e.Name, e.RepoPath, e.SessionID, e.WindowID, e.Status, e.Hub}
+		rows[i] = sessionRow{e.Name, e.RepoPath, e.SessionID, e.WindowID, e.Status, e.RemoteControl}
 		width = max(width, len(e.Name))
 	}
 	text := "no sessions"
 	if len(rows) > 0 {
-		lines := []string{fmt.Sprintf("%-*s  %-11s  %-3s  %s", width, "NAME", "STATUS", "HUB", "REPO")}
+		lines := []string{fmt.Sprintf("%-*s  %-11s  %-3s  %s", width, "NAME", "STATUS", "RC", "REPO")}
 		for _, r := range rows {
-			hub := ""
-			if r.Hub {
-				hub = "hub"
+			rc := ""
+			if r.RemoteControl {
+				rc = "on"
 			}
-			lines = append(lines, fmt.Sprintf("%-*s  %-11s  %-3s  %s", width, r.Name, r.Status, hub, r.RepoPath))
+			lines = append(lines, fmt.Sprintf("%-*s  %-11s  %-3s  %s", width, r.Name, r.Status, rc, r.RepoPath))
 		}
 		text = strings.Join(lines, "\n")
 	}

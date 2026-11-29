@@ -2,6 +2,13 @@
 
 The package path is `github.com/martinmayer-tech/claude-code-launcher/src/sessions`. The commands live in `src/cli/open.go`, `src/cli/list.go`, and `src/cli/close.go`.
 
+## Go API additions
+
+| Name | Use |
+|------|-----|
+| `PruneLaunchers(ctx, dir, lister, entries, now)` | List the live windows, keep the launcher of every window except one that belongs to an `exited` entry, and remove other launchers older than `LauncherGrace`. If the list fails, remove nothing and return the error. |
+| `LauncherGrace` | One minute. A younger launcher stays. |
+
 ## Command line
 
 | Call | Result |
@@ -10,14 +17,14 @@ The package path is `github.com/martinmayer-tech/claude-code-launcher/src/sessio
 | `ccl open {repo} --name {name}` | Uses the name. |
 | `ccl open {repo} --json` | Prints `{"name","sessionId","windowId","awaitsTrust"}`. |
 
-| `ccl list` | Prints one row per entry with the name, reconciled status, hub marker, and repo. Prints `no sessions` for an empty registry. |
-| `ccl list --json` | Prints `{"sessions":[{"name","repoPath","sessionId","windowId","status","hub"}]}`. |
+| `ccl list` | Prints one row per entry with the name, reconciled status, Remote Control marker (`RC`), and repo. Prints `no sessions` for an empty registry. |
+| `ccl list --json` | Prints `{"sessions":[{"name","repoPath","sessionId","windowId","status","remoteControl"}]}`. |
 | `ccl close {name}` | Closes the session. Prints the name, the method, and the kept session id. |
 | `ccl close {name} --json` | Prints `{"name","sessionId","method"}`. |
-| `ccl close --all` | Closes every entry in name order except the hub and an entry that reads `exited`. Exit 1 if any close failed. |
+| `ccl close --all` | Closes every entry in name order except an entry that reads `exited`. Exit 1 if any close failed. |
 | `ccl close --all --json` | Prints `{"results":[{"name","ok","skipped","method","error"}]}`. |
 
-`{repo}` is a short name or a folder path. An argument with a `/`, or one that starts with `~` or `.`, is a path. Any other argument resolves through `repos.Resolve`.
+`{repo}` is a project name. The `cli` component resolves it through `projects` before the command runs.
 
 | Exit code | Cause |
 |-----------|-------|
@@ -30,10 +37,10 @@ The package path is `github.com/martinmayer-tech/claude-code-launcher/src/sessio
 | Name | Use |
 |------|-----|
 | `Opener{Terminal, Registry, NewID}` | The open logic. `NewID` defaults to `terminal.NewUUID`. |
-| `Open(ctx, Request{Repo, Name})` | Checks, opens, and records. Returns a `Result`. |
+| `Open(ctx, Request{Repo, Name, RemoteControl})` | Checks, opens, and records. Returns a `Result`. |
 | `Closer{Terminal, Registry, Procs, Signal, Clock}` | The close logic. `Terminal` is a `Console` that holds `Terminal`, `Lister`, and `Sender`. The other fields default to `ps`, a real `SIGTERM`, and the system clock. |
 | `Close(ctx, name) (CloseResult, error)` | Closes one session by registry name. `CloseResult` holds `Name`, `SessionID`, and `Method`. |
-| `CloseAll(ctx) ([]AllResult, error)` | Closes every entry except the hub and exited entries. `AllResult` holds `Name`, `Skipped`, `Result`, and `Err`. |
+| `CloseAll(ctx) ([]AllResult, error)` | Closes every entry except exited entries. `AllResult` holds `Name`, `Skipped`, `Result`, and `Err`. |
 | `AnyFailed(results)` | Reports whether any result holds an error. |
 | `WindowSource(lister)` | Returns the `registry.WindowLister` that reads windows from a terminal `Lister`. |
 | `NewProcesses()`, `OSSignaler{}` | The real `ps` reader and `SIGTERM` sender. |
@@ -44,7 +51,7 @@ The package path is `github.com/martinmayer-tech/claude-code-launcher/src/sessio
 |----------------------|-------|
 | `--session-id` | A new UUID |
 | `--name` | The session name |
-| `--remote-control` | The session name |
+| `--remote-control` | The session name. Passed only when `Request.RemoteControl` is true. The default is off. |
 
 ## Names
 

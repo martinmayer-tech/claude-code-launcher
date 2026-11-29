@@ -2,9 +2,9 @@
 
 > Living document. Describes how to install, check, and recover `ccl`.
 
-Last updated: 0000024-install-doctor-guide
+Last updated: 0000052-session-tui
 
-`ccl` opens Claude Code sessions in visible Terminal windows with Remote Control on. You drive them from the Claude phone app. A hub session coordinates the others. This guide covers setup, health checks, the security model, and recovery.
+`ccl` opens Claude Code sessions in visible Terminal windows. Remote Control is off until you turn it on for a project. You then drive that project's sessions from the Claude phone app. This guide covers setup, health checks, the security model, and recovery.
 
 ## Install
 
@@ -19,8 +19,8 @@ Install does these steps:
 
 1. Copies the binary to `~/.local/bin/ccl`.
 2. Signs the copy with `codesign`.
-3. Writes the hub folder and loads the hub supervisor launch agent.
-4. Tests the Terminal Automation grant from three places.
+3. Removes files from an earlier hub install, if any exist.
+4. Tests the Terminal Automation grant from two places.
 
 Add `~/.local/bin` to your `PATH` if it is not there. Add this line to `~/.zshrc`:
 
@@ -42,15 +42,71 @@ Install accepts letters, digits, spaces, and `. _ ( ) @ : -` in the identity. It
 
 ### The Automation prompts
 
-macOS asks once for each place that controls Terminal. Install triggers all three prompts so that you answer them in one sitting. Click **OK** or **Allow** on each.
+macOS asks once for each place that controls Terminal. Install triggers both prompts so that you answer them in one sitting. Click **OK** or **Allow** on each.
 
 | Place | What runs there |
 |-------|-----------------|
 | A Terminal window | `ccl probe terminal` in a window that `ccl` opens |
-| The hub's Bash tool | `claude -p` in the hub folder, with one allowed command |
 | A launchd job | A one-off job with `RunAtLoad` |
 
 If you want install to skip the probes, pass `--no-probe`.
+
+## Projects
+
+A `ccl` project is a local folder that Claude Code trusts. It differs from Projects in the Claude apps. Open the folder in Claude Code once and accept the trust prompt. Then add it to `ccl`.
+
+| Command | What it does |
+|---------|--------------|
+| `ccl project add {path}` | Adds the folder and opens the first session. `--name {name}` sets another name. |
+| `ccl project list` | Lists each project and its folder. |
+| `ccl project remove {name}` | Forgets the project and leaves the folder alone. |
+| `ccl project set {name} remote-control on` | Turns Remote Control on for the project. Use `off` to turn it off again. |
+
+`ccl project add` reads `~/.claude.json`. It refuses a folder whose own entry lacks `hasTrustDialogAccepted: true`. A trusted parent folder does not count. If the file or the `projects` key is missing, the command fails and names both.
+
+If the first session fails to open, the project stays and the command exits 1. Each project lives in `~/Library/Application Support/ccl/projects/{name}/`.
+
+### Open a project
+
+Run `ccl open {name}` or `ccl resume {name}` with the name of a project. Run `ccl project list` to see the names. A name must match a project exactly. A path, a short form, or a folder that you did not add fails. If no project has the name, the error names `ccl project add`.
+
+Before version 0.15.0, `ccl` searched the roots in `~/.ccl/repos.json`, or `~/d`, and `ccl repos` listed the result. Both are gone. `ccl project list` replaces `ccl repos`. If the old file still exists, `ccl` ignores it and nothing deletes it. Delete it by hand, then run `ccl project add` for each folder you open.
+
+### Remote Control for a project
+
+Remote Control is off for every project until you turn it on. Run `ccl project set {name} remote-control on`. The next `ccl open`, `ccl resume`, or `ccl restore` for that folder passes `--remote-control`. A session that already runs keeps the setting it started with.
+
+A resume follows the project's current setting, not the setting of the old session. A folder that is not a project opens with Remote Control off. `ccl project list` shows the setting. `ccl list` shows an `RC` column for each session.
+
+## The TUI
+
+Run `ccl` with no arguments, or `ccl tui`, in a terminal. The screen lists your projects with their Remote Control setting and your sessions with their status. The session list refreshes every 2 seconds.
+
+| Key | Action |
+|-----|--------|
+| up, down | Move the selection |
+| tab | Switch between the project list and the session list |
+| `o` | Open a session for the selected project |
+| `r` | List the past sessions of the selected project. Enter resumes the selected one and esc returns. |
+| `c` | Close the selected session. Press `c` again to confirm. Any other key cancels. |
+| `s` | Snapshot the running sessions |
+| `R` | Restore the snapshot |
+| `q` | Quit. Running sessions stay open. |
+
+Each session row starts with a character that shows its state.
+
+| Character | Shows |
+|-----------|-------|
+| Mochi smiles `(｡•ᴗ•｡)` and blinks every few seconds | The session runs |
+| Mochi sleeps `(－ω－) zZz` | The session ended |
+| Mochi is dizzy `(×﹏×) ✦ ✧` | The session lost its window, or `ccl` can't tell its state |
+| Neko `ฅ^•ﻌ•^ฅ` trots along the project row | A session opens |
+| Hamu `(っ˘ω˘ς )` puffs its cheeks in the status line | A snapshot stores sessions, or a restore releases them |
+| Mochi waves `(｡•ᴗ•｡)ﾉ゛` and fades | A close ended the session |
+
+Run `ccl --no-motion` or `ccl tui --no-motion` to show static faces. Run `ccl motion off` to keep them static every time, and `ccl motion on` to animate again. `ccl motion` prints the setting. The flag wins over the setting. The animation timer runs only while a character moves, and with motion off no timer runs.
+
+If you pipe the output, or you pass `--json`, `ccl` with no arguments prints the help. `ccl tui` needs a terminal and fails without one. `ccl --help` always prints the help. A terminal that doesn't answer the background colour query can delay the start by up to 5 seconds.
 
 ## Check health
 
@@ -68,46 +124,33 @@ Each check that is not `ok` prints a fix. Run `ccl doctor --json` to read the sa
 |-------|---------------|
 | `platform` | The Mac runs macOS. |
 | `claude-code` | The Homebrew cask `claude-code@latest` or `claude-code` exists, and `claude --version` runs. |
-| `claude-auth` | `claude auth status` reports a login. |
+| `claude-auth` | `claude auth status` reports a login. The detail reads `logged in with claude.ai`, or the first output line if the JSON lacks the field. |
 | `remote-control` | `claude --help` lists `remote-control`. |
 | `automation-terminal-window` | A Terminal window can control Terminal. |
-| `automation-hub-bash` | The hub's Bash tool can control Terminal. |
 | `automation-launchd` | A launchd job can control Terminal. |
 | `sleep-assertion` | Something keeps the Mac awake. |
 | `window-restore` | Terminal does not restore old windows beside the ones `ccl` reopens. |
-| `install` | The binary and the hub agent exist, and `~/.local/bin` is on the `PATH`. |
+| `install` | The binary exists, and `~/.local/bin` is on the `PATH`. |
 
 The `remote-control` and `window-restore` checks rest on behaviour that Anthropic and Apple do not document. They report `warn` and never `fail`.
 
 ## Uninstall
 
-Run `ccl uninstall`. It removes the hub agent, the binary, and the data folder at `~/Library/Application Support/ccl`. It then removes each empty folder that install made.
+Run `ccl uninstall`. It removes any hub files from an earlier install, the binary, and the data folder at `~/Library/Application Support/ccl`. It then removes each empty folder that install made.
 
-The data folder holds your session registry and repo config. To keep them, run `ccl uninstall --keep-data`.
+The data folder holds your session registry and your projects. To keep them, run `ccl uninstall --keep-data`.
 
 Uninstall refuses while an update or restart job is open. Wait for the job to end, or see the recovery section.
 
 ## Security model
 
-Remote Control lets the Claude phone app drive a session that runs on your Mac. Read Anthropic's current Remote Control documentation for the full details. These points matter most for `ccl`.
+Remote Control lets the Claude phone app drive a session that runs on your Mac. `ccl` leaves it off until you turn it on for a project. Read Anthropic's current Remote Control documentation for the full details. These points matter most for `ccl`.
 
 - The session runs on your Mac. Your files and tools stay there.
 - Your Mac connects outward to Anthropic. Remote Control needs no inbound port.
 - Anyone who signs in to your claude.ai account can drive your sessions. Protect that account with a strong password and two-factor sign-in.
 - A session has your user rights. It can read and change any file you can.
 - Claude Code still asks before it runs a tool outside the allowlist. You answer on the phone.
-
-### The hub allowlist
-
-The hub is the one session that you use to manage the others. Its folder limits what it can run.
-
-| List | Commands |
-|------|----------|
-| Allowed | `ccl list`, `open`, `resume`, `close`, and `repos` |
-| Asks first | `ccl update`, `ccl restart`, and `ccl close --all` |
-| Denied | `ccl install` and `ccl uninstall` |
-
-`ccl` rewrites these files on every hub start, so a hand edit does not last.
 
 ### What `ccl` stores
 
@@ -147,11 +190,9 @@ Read the `fix` line. Then run `ccl doctor` again.
 
 If an Automation prompt never appeared, run `ccl install` again. If you clicked **Don't Allow**, change it in the Automation list.
 
-### The hub window is gone
+### An old hub window or agent remains
 
-The hub agent reopens it within about a minute. To reopen it now, run `ccl hub start`. After three starts in ten minutes, the agent stops and opens no more windows. `ccl hub ensure` then reports that the supervisor stopped. Fix the cause, then run `ccl hub start`, which also restarts the supervisor.
-
-To stop the agent from reopening a hub you closed on purpose, run `ccl hub agent remove`.
+The hub no longer exists. Run `ccl install` or `ccl uninstall` to stop the old supervisor and delete its files. A hub window that stays open appears in the next snapshot as an ordinary session.
 
 ### Sessions did not come back after an update
 

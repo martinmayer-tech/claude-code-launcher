@@ -2,7 +2,7 @@
 title: "Data Contract: install"
 summary: "Defines the probe result file and the installed binary, which the install component owns."
 status: "active"
-version: "0.12.0"
+version: "0.13.0"
 ---
 # Data Contract - install
 
@@ -37,8 +37,8 @@ Path: `~/.local/bin/ccl`. The file has mode `0755`. The installer writes it thro
 | Data | Owner | Other components |
 |------|-------|------------------|
 | The probe result file | install | none |
-| The installed binary | install | The hub agent runs it. |
-| The hub folder and the agent plist | hub | `install` calls the hub API. |
+| The installed binary | install | none |
+| The old hub plist, hub folder, health file, and supervisor log | none | `install` deletes them and writes none. |
 
 ## Migrations
 

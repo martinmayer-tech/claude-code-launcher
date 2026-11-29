@@ -63,8 +63,6 @@ type Session struct {
 	SessionID string `json:"sessionId"`
 	State     State  `json:"state"`
 	Detail    string `json:"detail"`
-	// Hub marks the hub session. The reopen runs it after every other session.
-	Hub bool `json:"hub,omitempty"`
 }
 
 // File is the JSON shape of job.json.

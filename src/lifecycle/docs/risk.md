@@ -12,5 +12,5 @@ Overall risk level: medium.
 | R-006 | A hostile repo path or session id in the job file | The file has mode `0600` in a folder of mode `0700`. `resume` checks the id pattern. |
 | R-007 | A timeout leaves a brew child running | The runner starts brew in its own process group and stops the group. A test with a real grandchild pins it. |
 | R-008 | Brew output with a Remote Control URL reaches `update.json` or the log | The job cuts output to 4 KiB and drops each line that holds `http`. A test pins it. |
-| R-009 | The hub fails to reopen | The job keeps the hub as `reopen-failed`, exits 1, and `ccl restore` retries it. |
+| R-009 | A session fails to reopen | The job keeps it as `reopen-failed`, exits 1, and `ccl restore` retries it. |
 | R-010 | A hostile string reaches the plist | The id comes from `crypto/rand`, and the plist writer escapes every string. |

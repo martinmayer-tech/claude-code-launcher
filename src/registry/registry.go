@@ -41,15 +41,17 @@ var (
 
 // Entry is the record of one session.
 type Entry struct {
-	Name      string    `json:"name"`
-	RepoPath  string    `json:"repoPath"`
-	SessionID string    `json:"sessionId"`
-	WindowID  string    `json:"windowId"`
-	TTY       string    `json:"tty"`
-	Status    Status    `json:"status"`
-	Hub       bool      `json:"hub"`
-	CreatedAt time.Time `json:"createdAt"`
-	UpdatedAt time.Time `json:"updatedAt"`
+	Name      string `json:"name"`
+	RepoPath  string `json:"repoPath"`
+	SessionID string `json:"sessionId"`
+	WindowID  string `json:"windowId"`
+	TTY       string `json:"tty"`
+	Status    Status `json:"status"`
+	// RemoteControl is true when the session started with Remote Control on.
+	// A missing field reads as false.
+	RemoteControl bool      `json:"remoteControl"`
+	CreatedAt     time.Time `json:"createdAt"`
+	UpdatedAt     time.Time `json:"updatedAt"`
 }
 
 // Registry is a handle on one registry folder. Handles hold no cached state,

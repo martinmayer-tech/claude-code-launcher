@@ -1,6 +1,6 @@
 # Purpose: resume
 
-The `resume` component reads Claude Code transcripts, lists the past sessions of a repo, and reopens one in a Terminal window with Remote Control on.
+The `resume` component reads Claude Code transcripts, lists the past sessions of a repo, and reopens one in a Terminal window. It turns Remote Control on only when the request asks.
 
 ## Responsibilities
 
@@ -8,11 +8,12 @@ The `resume` component reads Claude Code transcripts, lists the past sessions of
 - List the past sessions of a repo, newest first, and skip `-p` runs.
 - Pick a session by id or by a unique prefix.
 - Refuse a session that still runs.
-- Open a window that runs `claude --resume`, retry once with `--settings`, and fail an early exit.
+- Open a window that runs `claude --resume`, and fail an early exit.
+- When `Request.RemoteControl` is true, add `--remote-control` and retry once with `--settings` after an early exit.
 
 ## Not responsible for
 
-- Repo aliases and roots. The `repos` component owns them, and `src/cli/resume.go` resolves a short name through it.
+- Name resolution. `src/cli/resume.go` resolves a project name through `projects`.
 - Opening a new session, and listing or closing live sessions. Steps 5 and 6 add those commands.
 - Any change to a transcript.
 - Any third-party Go module.

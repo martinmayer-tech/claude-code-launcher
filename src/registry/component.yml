@@ -39,7 +39,7 @@ contract:
   inputs:
     - name: "registry Go package API"
       type: "http"
-      description: "Open, List, Add, Update, Remove, and Reconcile. The type field reads http because the schema has no go-package value."
+      description: "Open, List, Add, Update, Remove, and Reconcile. An entry carries remoteControl. The type field reads http because the schema has no go-package value."
   outputs:
     - name: "sessions.json"
       type: "http"
@@ -61,7 +61,6 @@ scope:
   outOfScope:
     - "Every ccl command that opens, lists, or closes a session"
     - "The real Terminal window lister"
-    - "Setting the hub flag from a command"
   deferred: []
 
 risk:

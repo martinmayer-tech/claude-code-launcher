@@ -69,6 +69,8 @@ type Request struct {
 	Session Session
 	// Name names the window and the registry entry. It defaults to the base name of Repo.
 	Name string
+	// RemoteControl turns Remote Control on for the session. It defaults to off.
+	RemoteControl bool
 }
 
 // Result describes a session that is running again.
@@ -76,7 +78,8 @@ type Result struct {
 	Name      string
 	SessionID string
 	Window    terminal.Window
-	// Fallback is true when the --settings retry started the session.
+	// Fallback is true when the --settings retry started the session. It is
+	// always false when Remote Control is off.
 	Fallback bool
 }
 
@@ -96,9 +99,10 @@ func (r *Resumer) sleep() func(time.Duration) {
 	return r.Sleep
 }
 
-// Resume reopens a session in a new window with Remote Control on. It refuses
-// a session that is open. It retries once with --settings when claude exits
-// within 10 seconds, and it writes a registry entry only after a window stays up.
+// Resume reopens a session in a new window. It turns Remote Control on only
+// when the request asks for it. It refuses
+// a session that is open. With Remote Control on, it retries once with --settings
+// when claude exits within 10 seconds, and it writes a registry entry only after a window stays up.
 func (r *Resumer) Resume(ctx context.Context, req Request) (Result, error) {
 	name := req.Name
 	if name == "" {
@@ -131,7 +135,7 @@ func (r *Resumer) Resume(ctx context.Context, req Request) (Result, error) {
 			r.closeQuietly(ctx, win)
 			return Result{}, err
 		}
-		return Result{Name: name, SessionID: id, Window: win, Fallback: fallback}, nil
+		return Result{Name: name, SessionID: id, Window: win, Fallback: fallback && req.RemoteControl}, nil
 	}
 	return Result{}, ErrResumeFailed // unreachable: the second attempt returns above
 }
@@ -178,9 +182,12 @@ func (r *Resumer) checkOpen(id, name string, entries []registry.Entry) error {
 // launch opens one window and watches it for 10 seconds. It reports false
 // when claude never ran, or ran and then exited, within that time.
 func (r *Resumer) launch(ctx context.Context, req Request, name string, fallback bool) (terminal.Window, bool, error) {
-	args := []string{"--resume", req.Session.ID, "--name", name, "--remote-control", name}
-	if fallback {
-		args = append(args, "--settings", fallbackSettings)
+	args := []string{"--resume", req.Session.ID, "--name", name}
+	if req.RemoteControl {
+		args = append(args, "--remote-control", name)
+		if fallback {
+			args = append(args, "--settings", fallbackSettings)
+		}
 	}
 	win, err := r.Terminal.Open(ctx, terminal.OpenRequest{Name: name, Dir: req.Repo, Command: "claude", Args: args})
 	if err != nil {
@@ -220,6 +227,7 @@ func (r *Resumer) record(name string, req Request, win terminal.Window, exists b
 		e.WindowID = win.ID
 		e.TTY = win.TTY
 		e.Status = registry.StatusRunning
+		e.RemoteControl = req.RemoteControl
 	}
 	if exists {
 		return r.Registry.Update(name, fill)

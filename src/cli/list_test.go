@@ -3,9 +3,11 @@ package cli
 import (
 	"encoding/json"
 	"errors"
+	"os"
 	"path/filepath"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/martinmayer-tech/claude-code-launcher/src/registry"
 	"github.com/martinmayer-tech/claude-code-launcher/src/sessions"
@@ -38,9 +40,9 @@ func newListEnv(t *testing.T) *listEnv {
 }
 
 // add opens a fake window and records an entry for it.
-func (e *listEnv) add(t *testing.T, name string, hub bool, openWindow bool) {
+func (e *listEnv) add(t *testing.T, name string, openWindow bool) {
 	t.Helper()
-	ent := registry.Entry{Name: name, RepoPath: "/work/" + name, SessionID: "id-" + name, Status: registry.StatusRunning, Hub: hub}
+	ent := registry.Entry{Name: name, RepoPath: "/work/" + name, SessionID: "id-" + name, Status: registry.StatusRunning}
 	if openWindow {
 		w, err := e.term.Open(t.Context(), terminal.OpenRequest{Name: name, Dir: t.TempDir(), Command: "claude"})
 		if err != nil {
@@ -57,8 +59,8 @@ func (e *listEnv) add(t *testing.T, name string, hub bool, openWindow bool) {
 
 func TestReq001ListShowsStatus(t *testing.T) {
 	e := newListEnv(t)
-	e.add(t, "api", false, true)
-	e.add(t, "gone", false, false)
+	e.add(t, "api", true)
+	e.add(t, "gone", false)
 	out, errOut, code := run("list", "--json")
 	if code != 0 || errOut != "" {
 		t.Fatalf("code %d, stderr %q", code, errOut)
@@ -70,7 +72,6 @@ func TestReq001ListShowsStatus(t *testing.T) {
 			SessionID string
 			WindowID  string
 			Status    string
-			Hub       bool
 		}
 	}
 	if err := json.Unmarshal([]byte(out), &got); err != nil {
@@ -86,9 +87,9 @@ func TestReq001ListShowsStatus(t *testing.T) {
 
 func TestReq001ListTextTable(t *testing.T) {
 	e := newListEnv(t)
-	e.add(t, "api", true, true)
+	e.add(t, "api", true)
 	out, _, code := run("list")
-	if code != 0 || !strings.Contains(out, "NAME") || !strings.Contains(out, "api") || !strings.Contains(out, "running") || !strings.Contains(out, "hub") || !strings.Contains(out, "/work/api") {
+	if code != 0 || !strings.Contains(out, "NAME") || !strings.Contains(out, "api") || !strings.Contains(out, "running") || strings.Contains(out, "HUB") || !strings.Contains(out, "/work/api") {
 		t.Fatalf("code %d, out %q", code, out)
 	}
 }
@@ -107,7 +108,7 @@ func TestReq001ListEmptyRegistry(t *testing.T) {
 
 func TestReq001ListWindowFailureGivesUnknown(t *testing.T) {
 	e := newListEnv(t)
-	e.add(t, "api", false, true)
+	e.add(t, "api", true)
 	e.term.ListErr = terminal.ErrPermission
 	out, _, code := run("list", "--json")
 	if code != 0 || !strings.Contains(out, `"status":"unknown"`) {
@@ -131,4 +132,51 @@ func TestReq001ListWiringError(t *testing.T) {
 	if _, errOut, code := run("list"); code != 1 || !strings.Contains(errOut, "no home") {
 		t.Fatalf("code %d, stderr %q", code, errOut)
 	}
+}
+
+func TestReq001ListRemovesTheLauncherOfAnEndedSession(t *testing.T) {
+	e := newListEnv(t)
+	e.add(t, "live", true)
+	e.add(t, "ended", true)
+	ended := e.term.Windows()[1]
+	if err := registry.Open(e.dir).Update("ended", func(en *registry.Entry) { en.TTY = ended.TTY }); err != nil {
+		t.Fatal(err)
+	}
+	old := time.Now().Add(-time.Hour)
+	for _, w := range e.term.Windows() {
+		if err := os.Chtimes(w.Launcher, old, old); err != nil {
+			t.Fatal(err)
+		}
+	}
+	saved := pruneLaunchers
+	pruneLaunchers = func(entries []registry.Entry) {
+		_ = sessions.PruneLaunchers(t.Context(), e.term.Dir, e.term, entries, time.Now())
+	}
+	t.Cleanup(func() { pruneLaunchers = saved })
+	// The fake process lister reports claude on every tty, so mark the entry exited by hand.
+	reg := registry.Open(e.dir, registry.WithWindowLister(sessions.WindowSource(e.term)), registry.WithProcessLister(exitedOn{ended.TTY}))
+	newLister = func() (*registry.Registry, error) { return reg, nil }
+	if _, errOut, code := run("list", "--json"); code != 0 {
+		t.Fatalf("code %d, %s", code, errOut)
+	}
+	if _, err := os.Stat(ended.Launcher); !os.IsNotExist(err) {
+		t.Fatalf("ended launcher stays: %v", err)
+	}
+	for _, w := range e.term.Windows() {
+		if w.ID != ended.ID {
+			if _, err := os.Stat(w.Launcher); err != nil {
+				t.Fatalf("running launcher gone: %v", err)
+			}
+		}
+	}
+}
+
+// exitedOn reports claude on every tty except one.
+type exitedOn struct{ tty string }
+
+func (x exitedOn) Commands(tty string) ([]string, error) {
+	if tty == x.tty {
+		return []string{"-zsh"}, nil
+	}
+	return []string{"claude"}, nil
 }
