@@ -26,8 +26,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-29T16:24:20Z` |
-| End | |
-| Wall clock | |
+| End | `2026-11-29T16:25:44Z` |
+| Wall clock | `3` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -67,3 +67,16 @@ Decision applied (initiative chart): TUI images
 
 Decision applied (initiative chart): Window capture fails
 
+Scope Lock (happy path): The human runs `ccl --help` in a terminal that doesn't answer colour queries. The page prints in under 0.5 seconds. [source: draft-accepted (initiative)]
+
+Scope Lock (first-run path): With no projects or sessions, the TUI shows the same empty-state text and layout as before. [source: draft-accepted (initiative)]
+
+Scope Lock (error path): If v2 still queries the terminal at start-up, the step builds `ccl-tui` and `ccl tui` starts it. [source: draft-accepted (initiative)]
+
+Scope Lock (cross-session continuity): The step changes no stored data, so a session list that exists before the upgrade shows after it. [source: draft-accepted (initiative)]
+
+Scope Lock complete. All four scenario paths captured.
+
+Design confirmed: draft-accepted (initiative) (2026-11-29T16:25:44Z)
+
+Complete: P0 (2026-11-29T16:25:44Z)
