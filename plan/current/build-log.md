@@ -128,11 +128,17 @@ Complete: P2 (2026-11-29T16:17:33Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-29T16:17:33Z` |
-| End | |
-| Wall clock | |
+| End | `2026-11-29T16:18:08Z` |
+| Wall clock | `2` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | Autonomous run, so the evidence goes to the PR. |
+
+Tests run: full suite: all packages pass with the race detector, clean clone passes (2026-11-29T16:18:08Z)
+
+Skipped: docs edit subagent (the prose check passed on every changed doc, 0 cycles)
+
+Complete: P3 (2026-11-29T16:18:08Z)
