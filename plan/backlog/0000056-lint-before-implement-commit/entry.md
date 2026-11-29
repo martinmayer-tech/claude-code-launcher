@@ -1,7 +1,7 @@
 ---
 title: "Backlog Entry: 0000056 - Run the linters before each P2 commit"
 summary: "The implement skill runs lint only at the end of P2, so a lint finding reaches a commit and needs a fix commit."
-status: "open"
+status: "parked"
 priority: "low"
 theme: "pipeline"
 ---
@@ -28,3 +28,7 @@ Add the repo's lint and format commands from the stack declaration to the per-cy
 ## Why Deferred
 
 The change edits a pack skill. A step that builds a feature must not edit pack files.
+
+## Moved
+
+The problem sits in the RAVINTIO Zero pack, so RAVINTIO Zero entry 0000668 tracks it. Chart of the next initiative parked this entry on 2026-11-29.
