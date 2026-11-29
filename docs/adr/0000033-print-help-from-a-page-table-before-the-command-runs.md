@@ -1,11 +1,11 @@
 ---
-title: "ADR 0000033: Help is a registry page that Run prints before the command runs"
-summary: "Each command registers a help page, and Run prints it for a help flag before it calls the command."
-status: "proposed"
+title: "ADR 0000033: Print help from a page table before the command runs"
+summary: "A table holds one help page for each command, and Run prints the page for a help flag before it calls the command."
+status: "active"
 component: "cli"
 version: "0.1.0"
 ---
-# ADR-0000033 - Help is a registry page that Run prints before the command runs
+# ADR-0000033 - Print help from a page table before the command runs
 
 **Skill:** [plan](../../ravintio-zero/skills/ravintio-plan/SKILL.md)
 **Feature:** 0000064-standard-cli-help
@@ -19,7 +19,7 @@ No `ccl` command answers a help flag. Each command parses its own arguments, so 
 
 ## Decision
 
-Each `Command` carries a `Help` page. `Run` finds the command, scans the arguments after its name, and prints the page when one argument equals `-h` or `--help`. The command never runs. `ccl help {command}` prints the same page. A command with subcommands lists a page for each one. A usage error prints a pointer to the page of its command on stderr. A test fails for any registered command with no page.
+A table in `help.go` holds one `Help` page for each command name. `Run` finds the command, scans the arguments after its name, and prints the page when one argument equals `-h` or `--help`. The command never runs. `ccl help {command}` prints the same page. A command with subcommands lists a page for each one. A usage error prints a pointer to the page of its command on stderr. A test fails for any registered command with no page.
 
 ## Alternatives Considered
 

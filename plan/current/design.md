@@ -35,7 +35,7 @@
 
 ### Decisions
 
-- Each `Command` gains a `Help` page: a usage line, a description, flags, examples, and a changes text. A command with subcommands (`project`) also lists a page for each subcommand. A test fails when a registered command, hidden ones included, has no page.
+- A table in `src/cli/help.go` holds one `Help` page for each command name: usage lines, a description, flags, examples, and a changes text. The `project` page also holds a page for each subcommand. A test fails when a registered command, hidden ones included, has no page.
 - `Run` finds the command, then checks the remaining arguments. If any argument equals `-h` or `--help`, `Run` prints the page and returns 0 before the command runs. For `project`, the page of the named subcommand prints when the first argument names one.
 - `ccl help {command}` and `ccl help {command} {subcommand}` print the same pages. `ccl help` with no topic prints the command list. An unknown topic is a usage error.
 - `ccl project` with no subcommand prints the `project` page and exits 0.

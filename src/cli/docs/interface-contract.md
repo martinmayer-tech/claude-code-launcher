@@ -13,6 +13,10 @@
 | `ccl --no-motion` | Opens the TUI with static faces, as `ccl tui --no-motion` does. |
 | `ccl motion [on\|off]` | Prints the motion setting, or sets it. The `--no-motion` flag wins over the setting. Exit 2 for another argument. See `src/projects/docs/interface-contract.md`. |
 | `ccl --help`, `ccl -h`, `ccl help` | Prints the sorted command list. Exit 0. |
+| `ccl {command} --help`, `ccl {command} -h`, `ccl help {command}` | Prints the page of the command: usage, description, flags, what it changes, and examples. Runs nothing. Exit 0. A help flag anywhere after the command name has the same effect, as in `ccl project add . --help`. |
+| `ccl project add --help`, `ccl help project add` | Prints the page of the subcommand. The same holds for `list`, `remove`, and `set`. |
+| `ccl project` | Prints the `project` page. Exit 0. |
+| `ccl help {topic}` | Prints a usage error for a topic that names no command. Exit 2. |
 | `ccl doctor` | Prints one line per check with its level and a fix. Exit 0, or exit 1 if a check fails. A warning exits 0. |
 | `ccl list`, `ccl close` | After the command, remove the launchers of ended sessions. A prune failure never fails the command. |
 | `ccl doctor --json` | Prints `{"checks":[{"name","ok","status","detail","fix"}]}`. The `status` field reads `ok`, `warn`, or `fail`. The `ok` field is false only for `fail`. |
@@ -27,9 +31,11 @@
 | `ccl hub` | Removed. The command prints the unknown command error. |
 | `ccl project add {path} [--name {name}]`, `ccl project list`, `ccl project remove {name}`, `ccl project set {name} remote-control on|off` | Adds, lists, removes, or sets up a project: a local folder that Claude Code trusts. See `src/projects/docs/interface-contract.md`. |
 | `ccl repos` | Removed. `ccl project list` replaces it. The command prints the unknown command error. |
-| `ccl nope` | Prints a usage error to stderr. Exit 2. |
+| `ccl nope` | Prints a usage error and `Run 'ccl --help'` to stderr. Exit 2. |
 
-`--json` works in any position. With `--json`, an error is `{"error":"..."}` on stderr.
+`--json` works in any position. With `--json`, an error is `{"error":"..."}` on stderr. A usage error adds a `hint` field. With `--json`, a help page prints as `{"name","usage","description","flags","changes","examples"}`.
+
+A usage error prints `ccl: {message}` and then `Run 'ccl {command} --help'` to stderr. The pointer names the command that failed, or `ccl --help` when the command is unknown. A runtime failure prints no pointer.
 
 ## Exit codes
 
@@ -43,7 +49,7 @@
 
 | Name | Use |
 |------|-----|
-| `Register(Command)` | Add a command from `init`. Panics on an empty or duplicate name. `Hidden` keeps the command out of the help. |
+| `Register(Command)` | Add a command from `init`. Panics on an empty or duplicate name. `Hidden` keeps the command out of the help. Every registered command needs a page in `helpPages`, and a test fails without one. |
 | `RegisterCheck(Check)` | Add a doctor check from `init`. Panics on an empty or duplicate name. |
 | `CheckError`, `Warn(msg, fix)`, `Fail(msg, fix)` | Return from `Check.Run` to report a level and a fix. Any other error counts as `fail`. |
 | `Context.Print(human, v)` | Print text, or `v` as JSON when `--json` is set. |

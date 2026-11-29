@@ -2,9 +2,17 @@
 
 > Living document. Describes how to install, check, and recover `ccl`.
 
-Last updated: 0000052-session-tui
+Last updated: 0000064-standard-cli-help
 
 `ccl` opens Claude Code sessions in visible Terminal windows. Remote Control is off until you turn it on for a project. You then drive that project's sessions from the Claude phone app. This guide covers setup, health checks, the security model, and recovery.
+
+## Read the help
+
+Every command answers `--help` and `-h`. Run `ccl help {command}` for the same page. `ccl --help` lists the commands.
+
+Each page holds a usage line, a description, the flags, what the command changes, and examples. The page for `ccl project add` says that the command opens a new Terminal window. The pages for `close`, `update`, `restart`, `snapshot`, `restore`, and `uninstall` name the windows they close or change.
+
+A help flag among other arguments shows the page and runs nothing. `ccl project add . --help` adds no project and opens no window. `ccl project` with no subcommand prints the `project` page. After a usage error, `ccl` prints one message and `Run 'ccl {command} --help'` to stderr and exits 2.
 
 ## Install
 
