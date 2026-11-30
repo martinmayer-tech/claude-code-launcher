@@ -118,3 +118,19 @@ Complete: P1 (2026-11-30T08:48:37Z)
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | All units run inline, in turn. The units share one package, so no batch runs in parallel. |
+- In progress: U-theme (2026-11-30T08:49:09Z)
+- RED: U-theme (2026-11-30T08:49:09Z)
+  - Detail: REQ-001: `src/tui/theme_test.go` fails to build because `palette`, `newTheme`, and `tone` do not exist
+- In progress: U-views (2026-11-30T08:51:14Z)
+- RED: U-views (2026-11-30T08:51:14Z)
+  - Detail: REQ-001 to REQ-007: `src/tui/colour_test.go` fails to build because `WithVersion`, `WithPlain`, and the version argument of `Run` do not exist
+- GREEN: U-theme (2026-11-30T08:51:43Z)
+  - Detail: the theme file needed the views to compile, so U-theme and U-views went GREEN together
+- Lint: U-theme: golangci-lint run, 0 issues (2026-11-30T08:51:43Z)
+- Tests run: REQ-001: src/tui/theme_test.go (2026-11-30T08:51:43Z)
+- Done: U-theme (content, inline, none, 2026-11-30T08:51:43Z)
+- GREEN: U-views (2026-11-30T08:51:43Z)
+  - Detail: the bar sets its background again after each reset code. Plain mode strips colour codes from the screen text, because Lip Gloss v2 always writes them.
+- Lint: U-views: golangci-lint run, 0 issues (2026-11-30T08:51:43Z)
+- Tests run: REQ-001 to REQ-007: src/tui/colour_test.go, src/tui/theme_test.go (2026-11-30T08:51:43Z)
+- Done: U-views (content, inline, none, 2026-11-30T08:51:43Z)
