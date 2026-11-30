@@ -29,7 +29,7 @@
 | `ccl snapshot`, `ccl restore` | Records and closes the running sessions, then reopens each one once. See `src/lifecycle/docs/interface-contract.md`. |
 | `ccl update`, `ccl restart` | Start a launchd job that closes every session, upgrades Claude Code for `update`, and reopens the sessions in list order. Print the job id. See `src/lifecycle/docs/interface-contract.md`. |
 | `ccl hub` | Removed. The command prints the unknown command error. |
-| `ccl project add {path} [--name {name}]`, `ccl project list`, `ccl project remove {name}`, `ccl project set {name} remote-control on|off` | Adds, lists, removes, or sets up a project: a local folder that Claude Code trusts. See `src/projects/docs/interface-contract.md`. |
+| `ccl project add {path} [--name {name}]`, `ccl project list`, `ccl project remove {name}`, `ccl project set {name} remote-control on|off` | Adds, lists, removes, or sets up a project: a local folder that Claude Code trusts. `add` saves the project and opens no window. Run `ccl open {name}` to start a session. See `src/projects/docs/interface-contract.md`. |
 | `ccl repos` | Removed. `ccl project list` replaces it. The command prints the unknown command error. |
 | `ccl nope` | Prints a usage error and `Run 'ccl --help'` to stderr. Exit 2. |
 

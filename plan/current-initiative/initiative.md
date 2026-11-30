@@ -11,7 +11,7 @@ status: "active"
 
 **Status:** active
 
-**Position:** 1
+**Position:** 2
 
 **Speed:** standard
 
@@ -100,7 +100,7 @@ status: "active"
 
 | Step | Feature id | Title | Backlog entries | Bump | Version | Status | Lane | After |
 |------|------------|-------|-----------------|------|---------|--------|------|-------|
-| 1 | 0000077-project-add-config-only | Project add saves config only | 0000072 | minor | | pending | cli | |
+| 1 | 0000077-project-add-config-only | Project add saves config only | 0000072 | minor | 0.22.0 | merged | cli | |
 | 2 | 0000078-tui-project-actions | Project actions and two panes in the TUI | 0000073 | minor | | pending | tui | 1 |
 | 3 | 0000079-tui-character-per-project | A character for each project | 0000074 | minor | | pending | tui | 2 |
 | 4 | 0000080-colourful-tui | A more colourful TUI | 0000075 | minor | | pending | tui | 3 |
@@ -111,3 +111,4 @@ The merge queue adds one row for each step it merges. See the merge queue sectio
 
 | Step | PR | Merge commit | Version | Merged at |
 |------|----|--------------|---------|-----------|
+| 1 | #56 | tag v0.22.0 | 0.22.0 | 2026-11-30T07:44:33Z |
