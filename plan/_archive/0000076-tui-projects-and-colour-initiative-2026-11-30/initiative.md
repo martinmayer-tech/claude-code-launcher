@@ -1,7 +1,7 @@
 ---
 title: "Initiative: 0000076 - TUI projects and colour"
 summary: "Makes ccl project add save config only, adds project actions and a two-pane layout to the TUI, gives each project its own character, and adds colour."
-status: "charted"
+status: "delivered"
 ---
 # Initiative: 0000076 - TUI projects and colour
 
@@ -9,7 +9,7 @@ status: "charted"
 
 **Branch:** initiative/0000076-tui-projects-and-colour
 
-**Status:** charted
+**Status:** delivered
 
 **Position:** 5
 
