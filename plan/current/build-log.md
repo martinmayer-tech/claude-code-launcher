@@ -121,3 +121,6 @@ Complete: P1 (2026-11-30T08:17:20Z)
 - In progress: U-chars (2026-11-30T08:19:07Z)
 - RED: U-chars (2026-11-30T08:19:43Z)
   - Detail: REQ-001, REQ-002, REQ-004: `src/tui/sprites_test.go` fails to build because `pose`, `actionLen`, `spriteH`, `fallAsleep`, and `wakeUp` do not exist
+- In progress: U-model (2026-11-30T08:23:27Z)
+- RED: U-model (2026-11-30T08:23:27Z)
+  - Detail: REQ-002, REQ-003, REQ-005: `src/tui/animation_test.go` fails to build because `Model.burst`, `Model.trans`, and the sprite pane do not exist
