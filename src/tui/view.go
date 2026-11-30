@@ -62,19 +62,32 @@ func (m Model) step(n int) int {
 	return m.frame + n
 }
 
+// look returns the colour and the pose of a session row. A transition plays
+// first. A resting running session shows its first pose between bursts.
+func (m Model) look(s Session) (lipgloss.Style, pose) {
+	if tr, ok := m.trans[s.Name]; ok {
+		return tr.style(), tr.pose()
+	}
+	c := sessionCharacter(s.Status)
+	switch {
+	case !m.motion || s.Status == "exited":
+		return c.style, c.poses[0]
+	case s.Status == "running":
+		if m.burst == 0 {
+			return c.style, c.poses[0]
+		}
+		return c.style, c.burstAt(burstTicks-m.burst, seedOf(s.Name), m.beat)
+	}
+	return c.style, c.at(m.frame, seedOf(s.Name))
+}
+
 // face draws the character of a session in a column of fixed width.
 func (m Model) face(s Session) string {
 	if w, ok := m.waves[s.Name]; ok {
-		return padFace(waveFace(w), byeWave.frames[0])
+		return padFace(waveFace(w), byeWave.poses[0].face)
 	}
-	c, n := sessionCharacter(s.Status), m.step(0)
-	if s.Status == "running" {
-		n = 0
-		if m.blink {
-			n = 1
-		}
-	}
-	return padFace(c.render(n), c.frames[0])
+	style, p := m.look(s)
+	return padFace(style.Render(p.face), p.face)
 }
 
 // waveFace draws the bye wave for the ticks that remain. The last tick fades.

@@ -124,3 +124,12 @@ Complete: P1 (2026-11-30T08:17:20Z)
 - In progress: U-model (2026-11-30T08:23:27Z)
 - RED: U-model (2026-11-30T08:23:27Z)
   - Detail: REQ-002, REQ-003, REQ-005: `src/tui/animation_test.go` fails to build because `Model.burst`, `Model.trans`, and the sprite pane do not exist
+- GREEN: U-chars (2026-11-30T08:24:16Z)
+- Lint: U-chars: golangci-lint run, 0 issues (2026-11-30T08:24:16Z)
+- Tests run: REQ-001, REQ-002, REQ-004: src/tui/sprites_test.go (2026-11-30T08:24:16Z)
+- Done: U-chars (content, inline, none, 2026-11-30T08:24:16Z)
+- GREEN: U-model (2026-11-30T08:24:16Z)
+  - Detail: the happy Mochi burst replaces the blink flag. `BlinkInterval` rises from 3 to 8 seconds, because a burst lasts 2.8 seconds and the rows would otherwise never rest.
+- Lint: U-model: golangci-lint run, 0 issues (2026-11-30T08:24:16Z)
+- Tests run: REQ-002, REQ-003, REQ-005: src/tui/animation_test.go, src/tui/characters_test.go (2026-11-30T08:24:16Z)
+- Done: U-model (content, inline, none, 2026-11-30T08:24:16Z)

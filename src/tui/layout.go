@@ -91,6 +91,10 @@ func (m Model) rightContent() (lines []string, sessionLine []int) {
 	_, rw := m.paneWidths()
 	inner := rw - boxChrome
 	lines = []string{heading("Details", m.focus == focusSessions)}
+	if art := m.spriteLines(); art != nil {
+		lines = append(lines, art...)
+		lines = append(lines, "")
+	}
 	p, ok := m.current()
 	if ok {
 		lines = append(lines,
@@ -249,4 +253,54 @@ func (m Model) onWheel(ms tea.Mouse) Model {
 		m.sessionCursor = clamp(m.sessionCursor+d, len(list))
 	}
 	return m
+}
+
+// spriteMinRows is the smallest window height that shows a sprite.
+const spriteMinRows = 24
+
+// spriteLines draws the sprite at the top of the right pane. It returns nil
+// when the window is smaller than spriteMinRows rows or 80 columns, before the
+// first size message, or when no character has a turn.
+func (m Model) spriteLines() []string {
+	if m.height < spriteMinRows || !m.sideBySide() {
+		return nil
+	}
+	style, p, ok := m.spritePose()
+	if !ok || p.art == nil {
+		return nil
+	}
+	out := make([]string, len(p.art))
+	for i, l := range p.art {
+		out[i] = "  " + style.Render(l)
+	}
+	return out
+}
+
+// spritePose picks what the sprite shows. A running Hamu or Piyo comes first.
+// Otherwise the sprite follows the session under the cursor.
+func (m Model) spritePose() (lipgloss.Style, pose, bool) {
+	step := m.step(0)
+	action := func(c character) (lipgloss.Style, pose, bool) {
+		return c.style, c.poses[step%len(c.poses)], true
+	}
+	switch {
+	case m.updating:
+		return action(piyoEgg)
+	case m.hatch > 0:
+		return action(piyoChick)
+	case m.storing == 1:
+		return action(hamuStore)
+	case m.storing == 2:
+		return action(hamuFree)
+	}
+	list, _ := m.visibleSessions()
+	if m.sessionCursor < 0 || m.sessionCursor >= len(list) {
+		return lipgloss.Style{}, pose{}, false
+	}
+	s := list[m.sessionCursor]
+	if w, ok := m.waves[s.Name]; ok {
+		return byeWave.style, byeWave.poses[(waveTicks-w.left)%len(byeWave.poses)], true
+	}
+	style, p := m.look(s)
+	return style, p, true
 }
