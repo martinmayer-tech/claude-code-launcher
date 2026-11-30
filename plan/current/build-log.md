@@ -191,11 +191,31 @@ Complete: P3 (2026-11-30T08:05:40Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-30T08:05:44Z` |
-| End | `pending` |
-| Wall clock | `pending` |
+| End | `2026-11-30T08:08:13Z` |
+| Wall clock | `2` |
 | Model tier | primary |
 | Skills loaded | ravintio-ship |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
-| Notes | none |
+| Notes | Initiative step. The PR comes before the archive, and the merge queue sets the version. |
+
+CI duration: 79s (run 46378895949, 2026-11-30T08:08:13Z)
+
+Complete: P4 (2026-11-30T08:08:13Z)
+
+---
+
+## Summary
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | `5` |
+| Total wall clock | `20` |
+| Total agents spawned | `1` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `1` |
+| Primary tier agent calls | `1` |
+| Cheaper tier agent calls | `0` |
+| Self-corrections | `0` |
+| Phases skipped | `none` |
