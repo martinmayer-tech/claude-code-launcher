@@ -111,7 +111,7 @@ Complete: P1 (2026-11-30T08:48:37Z)
 |-------|-------|
 | Start | `2026-11-30T08:48:37Z` |
 | End | `2026-11-30T08:58:51Z` |
-| Wall clock | `13` |
+| Wall clock | `10` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -176,11 +176,29 @@ Complete: P3 (2026-11-30T08:59:51Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-30T08:59:51Z` |
-| End | `{{filled when the phase completes}}` |
-| Wall clock | `{{filled when the phase completes}}` |
+| End | `2026-11-30T09:00:04Z` |
+| Wall clock | `1` |
 | Model tier | primary |
 | Skills loaded | ravintio-ship |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | Initiative step. The PR comes before the archive, and the merge queue sets the version. |
+
+Complete: P4 (2026-11-30T09:00:04Z)
+
+---
+
+## Summary
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | `5` |
+| Total wall clock | `15` |
+| Total agents spawned | `1` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `0` |
+| Primary tier agent calls | `1` |
+| Cheaper tier agent calls | `0` |
+| Self-corrections | `0` |
+| Phases skipped | `none` |
