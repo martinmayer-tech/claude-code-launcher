@@ -2,7 +2,7 @@
 
 > Living document. Describes how to install, check, and recover `ccl`.
 
-Last updated: 0000078-tui-project-actions
+Last updated: 0000079-tui-character-per-project
 
 `ccl` opens Claude Code sessions in visible Terminal windows. Remote Control is off until you turn it on for a project. You then drive that project's sessions from the Claude phone app. This guide covers setup, health checks, the security model, and recovery.
 
@@ -115,16 +115,19 @@ Each session row starts with a character that shows its state.
 
 | Character | Shows |
 |-----------|-------|
-| Mochi smiles `(｡•ᴗ•｡)` and blinks every few seconds | The session runs |
-| Mochi sleeps `(－ω－) zZz` | The session waits for your input |
+| Mochi smiles `(｡•ᴗ•｡)` and every few seconds blinks, bounces, glances, yawns, or stretches | The session runs |
+| Mochi sleeps `(－ω－) zZz`, and now and then snores or dreams | The session waits for your input |
+| Mochi falls asleep, then wakes with `(｡•ᴗ•｡)!` | The session starts to wait, then runs again |
 | Mochi rests `(-_-)` | The session ended |
 | Mochi is dizzy `(×﹏×) ✦ ✧` | The session lost its window, or `ccl` can't tell its state |
 | Neko `ฅ^•ﻌ•^ฅ` trots along the project row | A session opens |
 | Hamu `(っ˘ω˘ς )` puffs its cheeks in the status line | A snapshot stores sessions, or a restore releases them |
 | Piyo `( ◯ )` rocks in the status line, then hatches `( •ө• )` | An update that you started with `u` runs, then ends |
-| Mochi waves `(｡•ᴗ•｡)ﾉ゛` and fades | A close ended the session |
+| Mochi waves `(｡•ᴗ•｡)ﾉ゛` and fades | A close ended the session, or it exited |
 
-Run `ccl --no-motion` or `ccl tui --no-motion` to show static faces. Run `ccl motion off` to keep them static every time, and `ccl motion on` to animate again. `ccl motion` prints the setting. The flag wins over the setting. The animation timer runs only while a character moves, and with motion off no timer runs.
+Each row moves on its own timing, so the rows don't move in step. A window of 24 rows and 80 columns or more adds a larger sprite to the right pane. It shows the selected session's character above the folder. The sprite shows Hamu or Piyo instead while a snapshot, a restore, or an update runs.
+
+Run `ccl --no-motion` or `ccl tui --no-motion` to show static faces. Run `ccl motion off` to keep them static every time, and `ccl motion on` to animate again. `ccl motion` prints the setting. The flag wins over the setting. The animation timer runs only while a character moves. With motion off, no timer runs.
 
 If you pipe the output, or you pass `--json`, `ccl` with no arguments prints the help. `ccl tui` needs a terminal and fails without one. `ccl --help` always prints the help. No `ccl` command waits on a terminal colour query. Only the TUI asks the terminal when it starts.
 

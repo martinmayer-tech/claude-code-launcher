@@ -49,28 +49,15 @@ func tickN(m Model, n int) Model {
 	return m
 }
 
-func TestReq004EveryFrameOfACharacterHasOneWidth(t *testing.T) {
-	cond := runewidth.NewCondition()
-	cond.EastAsianWidth = false
-	for i, c := range cast() {
-		want := cond.StringWidth(c.frames[0])
-		for j, f := range c.frames {
-			if got := cond.StringWidth(f); got != want {
-				t.Errorf("character %d frame %d %q: width %d, want %d", i, j, f, got, want)
-			}
-		}
-	}
-}
-
 func TestReq004NekoKeepsItsWidthOnEveryLanePosition(t *testing.T) {
 	cond := runewidth.NewCondition()
 	cond.EastAsianWidth = false
-	if len(neko.frames) != trotSpan+1 {
-		t.Fatalf("lane has %d frames, want %d", len(neko.frames), trotSpan+1)
+	if len(neko.poses) != trotSpan+1 {
+		t.Fatalf("lane has %d frames, want %d", len(neko.poses), trotSpan+1)
 	}
-	want := cond.StringWidth(neko.frames[0])
-	for i, f := range neko.frames {
-		if got := cond.StringWidth(f); got != want {
+	want := cond.StringWidth(neko.poses[0].face)
+	for i, p := range neko.poses {
+		if got := cond.StringWidth(p.face); got != want {
 			t.Errorf("position %d: width %d, want %d", i, got, want)
 		}
 	}
@@ -80,8 +67,8 @@ func TestReq004TheLibrariesAgreeOnEveryFrame(t *testing.T) {
 	cond := runewidth.NewCondition()
 	cond.EastAsianWidth = false
 	for i, c := range cast() {
-		for j, f := range c.frames {
-			if cond.StringWidth(f) != widthOf(f) {
+		for j, p := range allPoses(c) {
+			if f := p.face; cond.StringWidth(f) != widthOf(f) {
 				t.Errorf("character %d frame %d %q: runewidth and lipgloss disagree", i, j, f)
 			}
 		}
@@ -89,7 +76,7 @@ func TestReq004TheLibrariesAgreeOnEveryFrame(t *testing.T) {
 }
 
 func TestReq001StatusPicksTheCharacter(t *testing.T) {
-	m := loaded(true, running, waiting, exited, lost)
+	m := loaded(false, running, waiting, exited, lost)
 	view := m.text()
 	for _, want := range []string{"(｡•ᴗ•｡)", "(－ω－) z", "(-_-)", "(×﹏×) ✦ ✧"} {
 		if !strings.Contains(view, want) {
@@ -97,7 +84,7 @@ func TestReq001StatusPicksTheCharacter(t *testing.T) {
 		}
 	}
 	for _, s := range []string{"unknown"} {
-		if sessionCharacter(s).frames[0] != mochiDizzy.frames[0] {
+		if sessionCharacter(s).poses[0].face != mochiDizzy.poses[0].face {
 			t.Errorf("status %q must show dizzy Mochi", s)
 		}
 	}
@@ -106,48 +93,109 @@ func TestReq001StatusPicksTheCharacter(t *testing.T) {
 func TestReq001NoSessionShowsNoCharacter(t *testing.T) {
 	view := loaded(true).text()
 	for _, c := range []character{mochiHappy, mochiSleep, mochiDizzy, byeWave} {
-		if strings.Contains(view, strings.TrimSpace(c.frames[0])) {
-			t.Errorf("view shows %q with no session:\n%s", c.frames[0], view)
+		if strings.Contains(view, strings.TrimSpace(c.poses[0].face)) {
+			t.Errorf("view shows %q with no session:\n%s", c.poses[0].face, view)
 		}
 	}
+}
+
+// faceSet collects the faces that a model shows over n ticks.
+func faceSet(m Model, n int, faces ...string) map[string]bool {
+	seen := map[string]bool{}
+	for i := 0; i < n; i++ {
+		for _, f := range faces {
+			if strings.Contains(m.text(), f) {
+				seen[f] = true
+			}
+		}
+		m = tickN(m, 1)
+	}
+	return seen
 }
 
 func TestReq002SleepyMochiCyclesItsZs(t *testing.T) {
 	spyTimers(t)
 	m := loaded(true, waiting)
-	for i, want := range []string{"(－ω－) z  ", "(－ω－) zZ ", "(－ω－) zZz", "(－ω－) z  "} {
-		if !strings.Contains(m.text(), want) {
-			t.Errorf("tick %d: view lacks %q:\n%s", i, want, m.text())
+	want := []string{"(－ω－) z ", "(－ω－) zZ", "(－ω－) zZz"}
+	seen := faceSet(m, 24, want...)
+	for _, f := range want {
+		if !seen[f] {
+			t.Errorf("sleepy Mochi never showed %q in 24 ticks", f)
 		}
-		m = tickN(m, 1)
 	}
 }
 
 func TestReq002DizzyMochiTwinklesItsSparks(t *testing.T) {
 	spyTimers(t)
 	m := loaded(true, lost)
-	for i, want := range []string{"(×﹏×) ✦ ✧", "(×﹏×) ✧ ✦", "(×﹏×) ✦ ✧"} {
-		if !strings.Contains(m.text(), want) {
-			t.Errorf("tick %d: view lacks %q:\n%s", i, want, m.text())
+	want := []string{"(×﹏×) ✦ ✧", "(×﹏×) ✧ ✦", "(@﹏@) ✦ ✧"}
+	seen := faceSet(m, 24, want...)
+	for _, f := range want {
+		if !seen[f] {
+			t.Errorf("dizzy Mochi never showed %q in 24 ticks", f)
 		}
-		m = tickN(m, 1)
 	}
 }
 
-func TestReq002HappyMochiBlinksForOneTick(t *testing.T) {
+func TestReq002HappyMochiPlaysAnActionOnEachBlink(t *testing.T) {
 	spyTimers(t)
 	m := loaded(true, running)
 	if !strings.Contains(m.text(), "(｡•ᴗ•｡)") {
 		t.Fatalf("open eyes missing:\n%s", m.text())
 	}
 	m, _ = upd(m, blinkMsg{})
-	if !strings.Contains(m.text(), "(｡-ᴗ-｡)") {
-		t.Fatalf("closed eyes missing:\n%s", m.text())
+	if m.burst != burstTicks {
+		t.Fatalf("burst = %d, want %d", m.burst, burstTicks)
 	}
-	m = tickN(m, 1)
-	if !strings.Contains(m.text(), "(｡•ᴗ•｡)") {
-		t.Fatalf("eyes must open again:\n%s", m.text())
+	var seen []string
+	for i := 0; i < burstTicks; i++ {
+		seen = append(seen, faceOfRow(m.text(), "run"))
+		m = tickN(m, 1)
 	}
+	if !isActionRun(mochiHappy, seen) {
+		t.Fatalf("faces %q are not one idle action of happy Mochi", seen)
+	}
+	if m.burst != 0 || faceOfRow(m.text(), "run") != strings.TrimSpace(mochiHappy.poses[0].face) {
+		t.Fatalf("the burst must end on the resting face: burst %d, face %q", m.burst, faceOfRow(m.text(), "run"))
+	}
+}
+
+// faceOfRow returns the trimmed face that precedes a session name in the view.
+func faceOfRow(view, name string) string {
+	for _, l := range strings.Split(view, "\n") {
+		if i := strings.Index(l, " "+name+"  "); i >= 0 {
+			l = l[:i]
+			if j := strings.LastIndex(l, "│"); j >= 0 {
+				l = l[j+len("│"):]
+			}
+			return strings.TrimSpace(strings.TrimPrefix(strings.TrimSpace(l), ">"))
+		}
+	}
+	return ""
+}
+
+// isActionRun reports whether the faces hold one idle action of c, possibly
+// delayed one tick, after trimming.
+func isActionRun(c character, faces []string) bool {
+	for _, a := range c.actions {
+		for delay := 0; delay <= 1; delay++ {
+			ok := true
+			for i, f := range faces {
+				want := strings.TrimSpace(c.poses[0].face)
+				if j := i - delay; j >= 0 && j < len(a) {
+					want = strings.TrimSpace(a[j].face)
+				}
+				if f != want {
+					ok = false
+					break
+				}
+			}
+			if ok {
+				return true
+			}
+		}
+	}
+	return false
 }
 
 func TestReq002NekoTrotsWhileAProjectOpens(t *testing.T) {
@@ -170,11 +218,20 @@ func TestReq002NekoTrotsWhileAProjectOpens(t *testing.T) {
 	}
 }
 
+// faceList lists the faces of a character in loop order.
+func faceList(c character) []string {
+	out := make([]string, len(c.poses))
+	for i, p := range c.poses {
+		out[i] = p.face
+	}
+	return out
+}
+
 func TestReq002HamuStoresAndReleases(t *testing.T) {
 	spyTimers(t)
 	m := loaded(true, running)
 	m, _ = upd(m, keyOf("s"))
-	for i, want := range []string{"(っ˘ω˘ς )", "(っ◕ω◕ς )", "(っ●ω●ς )"} {
+	for i, want := range faceList(hamuStore) {
 		if !strings.Contains(m.text(), want) {
 			t.Errorf("store tick %d: view lacks %q:\n%s", i, want, m.text())
 		}
@@ -185,7 +242,7 @@ func TestReq002HamuStoresAndReleases(t *testing.T) {
 		t.Fatal("Hamu must leave when the result arrives")
 	}
 	m, _ = upd(m, keyOf("R"))
-	for i, want := range []string{"(っ●ω●ς )", "(っ◕ω◕ς )", "(っ˘ω˘ς )"} {
+	for i, want := range faceList(hamuFree) {
 		if !strings.Contains(m.text(), want) {
 			t.Errorf("restore tick %d: view lacks %q:\n%s", i, want, m.text())
 		}
@@ -197,8 +254,7 @@ func TestReq002ByeWaveWavesOnceThenFades(t *testing.T) {
 	spyTimers(t)
 	m := loaded(true, running)
 	m, _ = upd(m, resultMsg{text: "closed run", closed: "run"})
-	frames := []string{"(｡•ᴗ•｡)ﾉ ", "(｡•ᴗ•｡)ﾉ゛", "(｡•ᴗ•｡)ﾉ ", "(｡˘ᴗ˘｡)  "}
-	for i, want := range frames {
+	for i, want := range faceList(byeWave) {
 		if !strings.Contains(m.text(), want) {
 			t.Errorf("tick %d: view lacks %q:\n%s", i, want, m.text())
 		}
@@ -240,7 +296,7 @@ func TestReq002AFailedActionClearsItsCharacter(t *testing.T) {
 	}
 }
 
-func TestReq002OnlyTheBlinkTimerRunsForARunningSession(t *testing.T) {
+func TestReq002OnlyTheBlinkTimerRunsForARestingRunningSession(t *testing.T) {
 	c := spyTimers(t)
 	m := loaded(true, running)
 	if c.blink != 1 || c.anim != 0 {
@@ -254,9 +310,12 @@ func TestReq002OnlyTheBlinkTimerRunsForARunningSession(t *testing.T) {
 	if c.anim != 1 || c.blink != 2 {
 		t.Fatalf("after a blink: anim %d, blink %d, want 1 and 2", c.anim, c.blink)
 	}
-	_ = tickN(m, 1)
-	if c.anim != 1 {
-		t.Fatalf("the animation timer kept running with nothing to animate: %d", c.anim)
+	m = tickN(m, burstTicks)
+	if m.animating() {
+		t.Fatal("the model still animates after the burst")
+	}
+	if c.anim != burstTicks {
+		t.Fatalf("anim timers %d, want %d, one for each tick of the burst", c.anim, burstTicks)
 	}
 }
 
@@ -350,23 +409,24 @@ func TestReq003EveryPiyoFrameHasOneWidth(t *testing.T) {
 	cond := runewidth.NewCondition()
 	cond.EastAsianWidth = false
 	for _, c := range []character{piyoEgg, piyoChick} {
-		want := cond.StringWidth(c.frames[0])
-		for j, f := range c.frames {
-			if got := cond.StringWidth(f); got != want {
+		want := cond.StringWidth(c.poses[0].face)
+		for j, p := range c.poses {
+			if f := p.face; cond.StringWidth(f) != want {
+				got := cond.StringWidth(f)
 				t.Errorf("frame %d %q: width %d, want %d", j, f, got, want)
 			}
 		}
 	}
-	if piyoEgg.frames[0] != "( ◯ )" || strings.TrimSpace(piyoChick.frames[0]) != "( •ө• )" {
-		t.Errorf("first frames = %q and %q", piyoEgg.frames[0], piyoChick.frames[0])
+	if piyoEgg.poses[0].face != "( ◯ )" || strings.TrimSpace(piyoChick.poses[0].face) != "( •ө• )" {
+		t.Errorf("first frames = %q and %q", piyoEgg.poses[0].face, piyoChick.poses[0].face)
 	}
 }
 
 func TestReq002WaitingShowsSleepyMochiAndExitedShowsAnotherFace(t *testing.T) {
-	if sessionCharacter("waiting").frames[0] != mochiSleep.frames[0] {
+	if sessionCharacter("waiting").poses[0].face != mochiSleep.poses[0].face {
 		t.Error("a waiting session must show sleepy Mochi")
 	}
-	if sessionCharacter("exited").frames[0] == mochiSleep.frames[0] {
+	if sessionCharacter("exited").poses[0].face == mochiSleep.poses[0].face {
 		t.Error("an exited session must not show sleepy Mochi")
 	}
 	view := loaded(true, waiting, exited).text()

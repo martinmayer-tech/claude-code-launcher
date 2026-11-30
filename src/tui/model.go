@@ -16,8 +16,9 @@ const (
 	RefreshInterval = 2 * time.Second
 	// AnimInterval is the time between frames while a character animates.
 	AnimInterval = 400 * time.Millisecond
-	// BlinkInterval is the time between idle blinks of a running session.
-	BlinkInterval = 3 * time.Second
+	// BlinkInterval is the time between the idle bursts of the running sessions.
+	// Each burst plays one idle action on every running row.
+	BlinkInterval = 8 * time.Second
 )
 
 type focus int
@@ -120,7 +121,9 @@ type Model struct {
 	selectName string
 	status     string
 	width      int
-	quitting   bool
+	// height is the window height, or 0 before the first size message.
+	height   int
+	quitting bool
 	// loaded turns true after the first load ends, so the first frame
 	// shows loading and not an empty state.
 	loaded bool
@@ -129,8 +132,14 @@ type Model struct {
 	motion bool
 	// frame counts the animation ticks.
 	frame int
-	// blink is true for the one tick after a blink timer fires.
-	blink bool
+	// beat counts the blink timer firings. It picks each row's idle action.
+	beat int
+	// burst counts the animation ticks that the current burst still plays.
+	burst int
+	// trans holds the status transition that each session row still plays.
+	trans map[string]transition
+	// last holds the status of each session at the last refresh.
+	last map[string]string
 	// animOn and blinkOn are true while that timer is in flight.
 	animOn, blinkOn bool
 	// opening names the project whose open call is running.
@@ -251,7 +260,7 @@ func (m Model) withTimers(cmd tea.Cmd) (tea.Model, tea.Cmd) {
 
 // animating reports whether any character moves.
 func (m Model) animating() bool {
-	return m.blink || m.opening != "" || m.storing != 0 || len(m.waves) > 0 ||
+	return m.burst > 0 || len(m.trans) > 0 || m.opening != "" || m.storing != 0 || len(m.waves) > 0 ||
 		m.updating || m.hatch > 0 ||
 		m.hasStatus("waiting") || m.hasStatus("window-lost") || m.hasStatus("unknown")
 }
@@ -272,7 +281,8 @@ func (m Model) onAnim() Model {
 		return m
 	}
 	m.frame++
-	m.blink = false
+	m.burst = max(0, m.burst-1)
+	m.trans = m.agedTransitions()
 	waves := make(map[string]wave, len(m.waves))
 	for name, w := range m.waves {
 		if w.left--; w.left > 0 {
@@ -290,10 +300,13 @@ func (m Model) update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		return m.onAnim(), nil
 	case blinkMsg:
 		m.blinkOn = false
-		m.blink = m.motion && m.hasStatus("running")
+		if m.motion && m.hasStatus("running") {
+			m.beat++
+			m.burst = burstTicks
+		}
 		return m, nil
 	case tea.WindowSizeMsg:
-		m.width = msg.Width
+		m.width, m.height = msg.Width, msg.Height
 		m.help.SetWidth(msg.Width)
 	case tea.MouseClickMsg:
 		return m.onClick(msg.Mouse()), nil
@@ -379,6 +392,7 @@ func (m *Model) startWave(name string) {
 }
 
 func (m *Model) setSessions(s []Session) {
+	m.noteStatuses(s)
 	m.sessions = s
 	list, _ := m.visibleSessions()
 	m.sessionCursor = clamp(m.sessionCursor, len(list))
@@ -690,4 +704,46 @@ func (m Model) sessionCount(p Project) int {
 		}
 	}
 	return n
+}
+
+// noteStatuses starts a transition for each session whose status changed since
+// the last refresh. The first refresh, an unchanged status, and motion off
+// start none.
+func (m *Model) noteStatuses(next []Session) {
+	last := make(map[string]string, len(next))
+	var trans map[string]transition
+	for _, s := range next {
+		last[s.Name] = s.Status
+		prev, known := m.last[s.Name]
+		if !m.motion || !known || prev == s.Status {
+			continue
+		}
+		if tr, ok := newTransition(prev, s.Status); ok {
+			if trans == nil {
+				trans = make(map[string]transition, len(m.trans)+1)
+				for k, v := range m.trans {
+					trans[k] = v
+				}
+			}
+			trans[s.Name] = tr
+		}
+	}
+	m.last = last
+	if trans != nil {
+		m.trans = trans
+	}
+}
+
+// agedTransitions moves each transition one tick on and drops the finished ones.
+func (m Model) agedTransitions() map[string]transition {
+	if len(m.trans) == 0 {
+		return nil
+	}
+	out := make(map[string]transition, len(m.trans))
+	for name, tr := range m.trans {
+		if tr.left--; tr.left > 0 {
+			out[name] = tr
+		}
+	}
+	return out
 }

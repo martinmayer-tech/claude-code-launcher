@@ -2,7 +2,7 @@
 
 > Living document. Lists every component and links its purpose doc.
 
-Last updated: 0000078-tui-project-actions
+Last updated: 0000079-tui-character-per-project
 
 | Component | Purpose | Manifest | Docs |
 |-----------|---------|----------|------|
