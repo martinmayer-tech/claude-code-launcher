@@ -121,7 +121,7 @@ Complete: P1 (2026-11-30T07:51:23Z)
 |-------|-------|
 | Start | `2026-11-30T07:51:43Z` |
 | End | `2026-11-30T08:03:28Z` |
-| Wall clock | `14` |
+| Wall clock | `12` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
