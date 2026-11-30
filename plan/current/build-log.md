@@ -81,3 +81,17 @@ Scope Lock (cross-session continuity): The save is the only write, so an interru
 Scope Lock complete. All four scenario paths captured.
 
 Complete: P0 (2026-11-30T07:33:16Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-30T07:33:42Z` |
+| End | `{{timestamp, filled when the phase completes}}` |
+| Wall clock | `{{whole minutes from Start to End}}` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | The plan holds one requirement set. No ADR applies. |
