@@ -6,7 +6,7 @@
 
 ## What changed
 
-- Breaking: `ccl project add` no longer opens a session window. It checks trust, saves the project, and prints `Added project {name} ({path}). Run 'ccl open {name}' to start a session.` Run `ccl open {name}` to start a session.
+- Breaking: `ccl project add` no longer opens a session window. It checks trust, saves the project, and prints `Added project {name} ({path}). Run 'ccl open {name}' to start a session.`
 - Breaking: the `--json` output of `ccl project add` holds `name` and `path`. It no longer holds `sessionId` or `windowId`.
 - The `ccl --help` line, the `project` page, and the `project add` page say that add opens no window.
 - `src/projects/docs/interface-contract.md`, the `cli` docs, and the user guide match the new behaviour.
@@ -14,7 +14,7 @@
 
 ## Validation results
 
-- Filled in at P3.
+- `go vet`, `golangci-lint`, `govulncheck`, and `go test -race ./...` pass. A clean clone passes. Coverage is 91.3%.
 
 ## Skipped phases
 
