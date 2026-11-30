@@ -64,6 +64,7 @@ func newCharacter(style lipgloss.Style, poses []pose, actions ...[]pose) charact
 		out := make([]pose, len(in))
 		for i, p := range in {
 			p.face += strings.Repeat(" ", widest-lipgloss.Width(p.face))
+			p.art = plainArt(p.art)
 			out[i] = p
 		}
 		return out
@@ -73,6 +74,22 @@ func newCharacter(style lipgloss.Style, poses []pose, actions ...[]pose) charact
 		c.actions = append(c.actions, pad(a))
 	}
 	return c
+}
+
+// artGlyphs maps the kaomoji glyphs of a face to ASCII for the sprites, because
+// the font of the freeze images draws those glyphs as boxes.
+var artGlyphs = strings.NewReplacer("ᴗ", "u", "ω", "w", "●", "O", "◕", "o", "˘", "-", "✦", "*", "✧", "+", "♪", "~", "ө", "o")
+
+// plainArt returns the sprite lines with ASCII glyphs.
+func plainArt(lines []string) []string {
+	if lines == nil {
+		return nil
+	}
+	out := make([]string, len(lines))
+	for i, l := range lines {
+		out[i] = artGlyphs.Replace(l)
+	}
+	return out
 }
 
 // trotFrames builds Neko's lane. Frame i holds the cat after i columns.

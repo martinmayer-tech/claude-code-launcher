@@ -133,3 +133,17 @@ Complete: P1 (2026-11-30T08:17:20Z)
 - Lint: U-model: golangci-lint run, 0 issues (2026-11-30T08:24:16Z)
 - Tests run: REQ-002, REQ-003, REQ-005: src/tui/animation_test.go, src/tui/characters_test.go (2026-11-30T08:24:16Z)
 - Done: U-model (content, inline, none, 2026-11-30T08:24:16Z)
+- In progress: U-images (2026-11-30T08:26:03Z)
+- RED: U-images (2026-11-30T08:26:03Z)
+  - Detail: the unit writes images and test states. `TestCaptureStatesShowTheSprites` failed on the Hamu and Piyo states until the check matched their outlines.
+- GREEN: U-images (2026-11-30T08:26:03Z)
+  - Detail: 16 PNG images render with freeze v0.2.2 at 100 by 30 cells, and one at 100 by 23 that hides the sprite. The sprites use ASCII glyphs, because the freeze font draws `ᴗ` as a box. The one-line faces still hold `｡`, `ᴗ`, and `ω`, which the freeze font draws as boxes. The PR notes the gap.
+- Lint: U-images: golangci-lint run, 0 issues (2026-11-30T08:26:03Z)
+- Done: U-images (content, inline, none, 2026-11-30T08:26:03Z)
+- In progress: U-docs (2026-11-30T08:26:03Z)
+- RED: U-docs (2026-11-30T08:26:32Z)
+  - Detail: the unit changes prose only. The living docs lacked the idle actions, the transitions, the sprite pane, and the new stamp.
+- GREEN: U-docs (2026-11-30T08:26:32Z)
+  - Detail: the docs hold the new wording and `prose-check` passes
+- Lint: U-docs: golangci-lint run, 0 issues (2026-11-30T08:26:32Z)
+- Done: U-docs (content, inline, none, 2026-11-30T08:26:32Z)

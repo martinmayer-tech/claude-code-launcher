@@ -1,8 +1,8 @@
 # RAVINTIO Component Manifest
 id: "tui"
 name: "ccl terminal UI"
-feature: "0000078-tui-project-actions"
-version: "0.5.0"
+feature: "0000079-tui-character-per-project"
+version: "0.6.0"
 status: "active"
 type: "component-pack"
 domain: "session-launching"
@@ -19,6 +19,7 @@ responsibilities:
   - "Reload the sessions every 2 seconds through a timer command"
   - "Show backend errors and results in a status line and keep running"
   - "Draw one animated kaomoji character for each session and for open, snapshot, restore, update, and close, and run a timer only while a character animates"
+  - "Play idle actions and status transitions, offset each row, and draw the selected session's sprite in the detail pane"
 
 exceptions:
   - "Must not import another component of the repo"

@@ -2,6 +2,7 @@
 
 - The component schema has no library value for an input type. `component.yml` uses `http` and says so in the description.
 - Every frame of a character holds trailing spaces so that all frames share one width. A test measures them with `go-runewidth` under a non-East-Asian condition. A terminal in an East Asian locale can draw `×`, `•`, and `●` two columns wide and shift a row.
+- The sprites use ASCII glyphs. The `freeze` font draws `ᴗ`, `ω`, and `｡` as boxes, so the one-line faces show boxes in the freeze images. Terminal draws them.
 - Sleepy Mochi marks a `waiting` session. An `exited` session shows the still face `(-_-)`.
 - `UpdateStatus` counts only a job that started at or after the key press, so the file of an earlier job never ends the wait. A TUI that starts while a job runs shows no Piyo.
 - The footer shows the keys of the focused pane. When the line passes the window width, it drops keys from the end and keeps `? help` and `q quit`. The keys `s`, `R`, and `u` show only in the help view.
