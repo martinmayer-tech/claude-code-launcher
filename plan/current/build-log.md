@@ -168,3 +168,34 @@ Complete: P2 (2026-11-30T08:27:14Z)
 - Docs edit pass: 1 cycle, 3 edits in docs/user-guide.md, src/tui/docs/quirks.md, and src/tui/docs/interface-contract.md, prose-check exit 0 (2026-11-30T08:28:29Z)
 
 Complete: P3 (2026-11-30T08:28:29Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-30T08:28:29Z` |
+| End | `2026-11-30T08:28:46Z` |
+| Wall clock | `0` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | Initiative step. The PR comes before the archive, and the merge queue sets the version. The queue holds one item for step 3 and the step acted on it at P0. |
+
+
+---
+
+## Summary
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | `5` |
+| Total wall clock | `15` |
+| Total agents spawned | `1` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `0` |
+| Primary tier agent calls | `1` |
+| Cheaper tier agent calls | `0` |
+| Self-corrections | `0` |
+| Phases skipped | `none` |
