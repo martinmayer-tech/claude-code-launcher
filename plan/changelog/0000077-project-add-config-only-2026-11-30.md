@@ -2,7 +2,7 @@
 
 **Feature:** Project add saves config only
 **Version:** set by the merge queue at merge
-**PR:** pending
+**PR:** 56
 
 ## What changed
 
