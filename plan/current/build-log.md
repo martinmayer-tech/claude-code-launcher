@@ -88,3 +88,19 @@ Scope Lock (cross-session continuity): The TUI keeps no animation state across r
 Scope Lock complete. All four scenario paths captured.
 
 Complete: P0 (2026-11-30T08:16:25Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-30T08:17:13Z` |
+| End | `2026-11-30T08:17:20Z` |
+| Wall clock | `1` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | Five requirements. No ADR applies. |
+
+Complete: P1 (2026-11-30T08:17:20Z)
