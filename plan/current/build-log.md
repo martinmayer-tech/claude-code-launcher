@@ -1,0 +1,88 @@
+---
+title: "Build Log - 0000080-colourful-tui"
+summary: "Working record of the pipeline run, maintained by the orchestrator."
+---
+# Build Log - 0000080-colourful-tui
+
+> Created at discovery (P0). Appended by the orchestrator at each phase boundary. Survives session changes.
+
+## Header
+
+| Field | Value |
+|-------|-------|
+| Feature ID | `0000080-colourful-tui` |
+| Pipeline start | `2026-11-30T08:45:14Z` |
+| Tool | `claude-code` |
+| Primary model | `claude-sonnet-5-5` |
+| Cheaper model | `claude-haiku-5-5` |
+| Run speed | `standard` |
+
+---
+
+## Phase Log
+
+### P0: Discovery
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-30T08:45:14Z` |
+| End | `{{filled when the phase completes}}` |
+| Wall clock | `{{filled when the phase completes}}` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | Initiative 0000076 step 4, titled "A more colourful TUI". Run mode autonomous (initiative). |
+
+Run mode: autonomous (2026-11-30T08:45:14Z)
+
+Run speed: standard (2026-11-30T08:45:14Z)
+
+Adoption mode: standard-iterative (signal: source in `src/` beside an archive in `plan/_archive/`)
+
+Version: last known 0.24.0, step bump minor (planned 0.25.0). The merge queue sets the released version.
+
+Stale `plan/.feature-id`: it held 0000079-tui-character-per-project from step 3. Step 4 overwrote it with 0000080-colourful-tui.
+
+Queue: the folder `plan/.initiative-queue/` holds one item, `step-3-more-animation`. It names step 3, so step 4 leaves it alone.
+
+Migration pending: none applies. Resume detection lists no pending migration.
+
+Baseline: `go test ./...` on the base commit passes in every package (exit 0). The step skips the pack suite, as the chart row directs.
+
+Track: full
+
+Decision applied (initiative chart): The P0 baseline would run the pack suite, which CI doesn't run
+
+Decision applied (initiative chart): A step breaks a command that someone may use
+
+Decision applied (initiative chart): An inline unit has no `RED:` line
+
+Decision applied (initiative chart): Ship order
+
+Decision applied (initiative chart): Lint
+
+Decision applied (initiative chart): A `Blocked:` line
+
+Decision applied (initiative chart): Background colour
+
+Decision applied (initiative chart): `NO_COLOR`
+
+Decision applied (initiative chart): TUI images
+
+Decision applied (initiative chart): A glyph renders as a box in `freeze`
+
+Decision applied (initiative chart): Choosing glyphs
+
+P0 exchange (backlog): Q: Pull in entry 0000075? / A: The chart row for step 4 names it, so the step pulled it in and deleted its folder [source: draft-accepted (initiative)]
+
+Scope Lock (happy path): The human opens `ccl` in a dark terminal. The header shows the version and the counts. The focused pane has an accent border. The selected row has a highlight bar. Each status shows as a coloured badge [source: draft-accepted (initiative)]
+
+Scope Lock (first-run path): With no project, the header shows zero counts and the panes keep their borders and empty-state text [source: draft-accepted (initiative)]
+
+Scope Lock (error path): With `NO_COLOR` set, the TUI draws no colour and keeps the layout. With a failed background query or a light terminal, the TUI uses the light palette or the dark default [source: draft-accepted (initiative)]
+
+Scope Lock (cross-session continuity): The TUI keeps no colour state across runs. Each start asks for the background colour once, after it starts [source: draft-accepted (initiative)]
+
+Scope Lock complete. All four scenario paths captured.
