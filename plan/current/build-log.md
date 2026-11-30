@@ -150,3 +150,10 @@ Complete: P1 (2026-11-30T07:51:23Z)
 - Lint: U-cli: golangci-lint run, 0 issues (2026-11-30T07:59:47Z)
 - Tests run: REQ-005: src/cli/project_rename_test.go, src/cli/help_test.go (2026-11-30T07:59:47Z)
 - Done: U-cli (content, inline, none, 2026-11-30T07:59:47Z)
+- Finding: the freeze font Monaco draws the kaomoji glyph '｡' as a box and shifts a border on a wide character. freeze loads no .ttc file. Monaco.ttf, SFNSMono.ttf, and Apple Symbols.ttf all draw it as a box. The captured text is right. The PR notes the gap. (2026-11-30T08:00:52Z)
+- In progress: U-images (2026-11-30T08:01:27Z)
+- RED: U-images (2026-11-30T08:01:27Z)
+  - Detail: the unit writes images and no code. Its red check is that `plan/current/screenshots/` held no image of the new states before the unit ran
+- GREEN: U-images (2026-11-30T08:01:27Z)
+  - Detail: 8 PNG images render with freeze v0.2.2 at 100 by 30 cells: two-panes, stacked, add-path, add-name, rename, confirm-remove, filter, help
+- Done: U-images (content, inline, none, 2026-11-30T08:01:27Z)

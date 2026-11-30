@@ -1,0 +1,12 @@
+[1;94mccl[m
+
+╭───────────────────────────────╮╭─────────────────────────────────────────────────────────────────╮
+│ [90mProjects[m                      ││ [1;94mDetails[m                                                         │
+│   alpha                     1 ││   folder /p/alpha                                               │
+│   beta                      0 ││   remote-control on                                             │
+│                               ││                                                                 │
+│                               ││ [90mSessions[m                                                        │
+│                               ││ [1m> [38;5;218m(｡•ᴗ•｡)[m     alpha  running[m                                    │
+╰───────────────────────────────╯╰─────────────────────────────────────────────────────────────────╯
+[93mclose alpha? press c again to confirm, any other key cancels[m
+[90mup/down[m [90mmove[m[90m  [m[90mtab[m [90mpane[m[90m  [m[90mc[m [90mclose[m[90m  [m[90m?[m [90mhelp[m[90m  [m[90mq[m [90mquit[m

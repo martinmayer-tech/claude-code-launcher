@@ -1,0 +1,28 @@
+[1;94mccl[m
+
+╭────────────────────────╮
+│ [1;94mKeys (? or esc closes)[m │
+│   up/down   move       │
+│   tab       pane       │
+│   enter     open       │
+│   o         open       │
+│   r         resume     │
+│   enter     resume     │
+│                        │
+│   a         add        │
+│   d         remove     │
+│   e         rename     │
+│   t         remote     │
+│   /         filter     │
+│                        │
+│   c         close      │
+│   s         snapshot   │
+│   R         restore    │
+│   u         update     │
+│                        │
+│   ?         help       │
+│   esc       back       │
+│   q         quit       │
+╰────────────────────────╯
+[93m[m
+[90mup/down[m [90mmove[m[90m  [m[90mtab[m [90mpane[m[90m  [m[90mo[m [90mopen[m[90m  [m[90mr[m [90mresume[m[90m  [m[90ma[m [90madd[m[90m  [m[90m/[m [90mfilter[m[90m  [m[90me[m [90mrename[m[90m  [m[90md[m [90mremove[m[90m  [m[90m?[m [90mhelp[m[90m  [m[90mq[m [90mquit[m
