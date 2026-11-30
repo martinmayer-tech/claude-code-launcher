@@ -88,14 +88,14 @@ var helpPages = map[string]Help{
 			"ccl project set {name} remote-control on|off",
 		},
 		Description: "Adds, lists, removes, or sets up a project: a local folder that Claude Code trusts. Run ccl project {subcommand} --help for one page each.",
-		Changes:     "project add opens a new Terminal window with the first session. The other subcommands open no window.",
+		Changes:     "No subcommand opens a window. project add saves the project, and ccl open starts a session.",
 		Examples:    []string{"ccl project add ~/code/demo", "ccl project list"},
 		Subs: map[string]Help{
 			"add": {
 				Usage:       []string{"ccl project add {path} [--name {name}] [--json]"},
-				Description: "Checks that Claude Code trusts the folder, saves it as a project, and opens the first session.",
+				Description: "Checks that Claude Code trusts the folder and saves it as a project. Run ccl open {name} to start a session.",
 				Flags:       []HelpFlag{{"--name {name}", "Name the project. The default is the folder name."}, jsonFlag},
-				Changes:     "Saves the project and opens a new Terminal window with its first session. If the window fails to open, the project stays saved.",
+				Changes:     "Saves the project and opens no window.",
 				Examples:    []string{"ccl project add ~/code/demo", "ccl project add . --name demo"},
 			},
 			"list": {

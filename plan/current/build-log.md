@@ -111,3 +111,10 @@ Complete: P1 (2026-11-30T07:34:33Z)
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | Both units run inline. Batch 2 waits for batch 1, so nothing runs in parallel. |
+
+- In progress: U-code (2026-11-30T07:35:08Z)
+- RED: U-code, REQ-001 and REQ-002: TestReq001AddOpensNoWindow, TestReq002AddPrintsTheNextCommand, TestReq001AddJSONHoldsNameAndPathOnly, TestReq001ProjectAddPageSaysItOpensNoWindow fail on the old code (2026-11-30T07:35:08Z)
+- GREEN: U-code (2026-11-30T07:35:42Z)
+- Lint: U-code: golangci-lint run, 0 issues (2026-11-30T07:35:42Z)
+- Tests run: REQ-001, REQ-002: src/cli/project_test.go, src/cli/help_test.go (2026-11-30T07:35:42Z)
+- Done: U-code (content, inline, none, 2026-11-30T07:35:42Z)
