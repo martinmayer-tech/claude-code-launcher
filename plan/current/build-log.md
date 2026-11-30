@@ -98,3 +98,17 @@ Scope Lock (cross-session continuity): Each key writes through the `projects` st
 Scope Lock complete. All four scenario paths captured.
 
 Complete: P0 (2026-11-30T07:49:15Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-30T07:49:54Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | none |
