@@ -104,3 +104,18 @@ Complete: P0 (2026-11-30T08:16:25Z)
 | Notes | Five requirements. No ADR applies. |
 
 Complete: P1 (2026-11-30T08:17:20Z)
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-30T08:19:07Z` |
+| End | `{{filled when the phase completes}}` |
+| Wall clock | `{{filled when the phase completes}}` |
+| Model tier | primary |
+| Skills loaded | ravintio-implement |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | All units run inline, in turn. The units share one package, so no batch runs in parallel. |
+- In progress: U-chars (2026-11-30T08:19:07Z)
