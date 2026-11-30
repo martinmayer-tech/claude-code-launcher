@@ -167,6 +167,46 @@ func (tuiBackend) Restore() (string, error) {
 // oneLine joins the lines of s so the status line shows them on one row.
 func oneLine(s string) string { return strings.ReplaceAll(s, "\n", "; ") }
 
+// AddProject checks trust and saves the project, as ccl project add does. It
+// opens no window.
+func (tuiBackend) AddProject(path, name string) (string, error) {
+	name, folder, err := addProject(path, name)
+	if err != nil {
+		return "", err
+	}
+	return addedText(name, folder), nil
+}
+
+// RemoveProject deletes the project entry. It leaves the folder and every
+// session alone.
+func (tuiBackend) RemoveProject(name string) (string, error) {
+	store, err := projectStore()
+	if err != nil {
+		return "", err
+	}
+	if err := store.Remove(name); err != nil {
+		return "", err
+	}
+	return "Removed project " + name + ". The folder is untouched and its sessions keep running.", nil
+}
+
+// RenameProject renames a project in place, as ccl project rename does.
+func (tuiBackend) RenameProject(oldName, newName string) (string, error) {
+	return renameProject(oldName, newName)
+}
+
+// SetRemoteControl writes the Remote Control setting of a project.
+func (tuiBackend) SetRemoteControl(name string, on bool) (string, error) {
+	store, err := projectStore()
+	if err != nil {
+		return "", err
+	}
+	if err := store.SetRemoteControl(name, on); err != nil {
+		return "", err
+	}
+	return fmt.Sprintf("Project %s: remote-control %s. The next open or resume uses it.", name, onOff(on)), nil
+}
+
 // Update starts the update job, as ccl update does, and returns at once. The
 // job closes every session, upgrades Claude Code, and reopens the sessions.
 func (tuiBackend) Update() (string, error) {

@@ -84,10 +84,11 @@ var helpPages = map[string]Help{
 		Usage: []string{
 			"ccl project add {path} [--name {name}] [--json]",
 			"ccl project list [--json]",
+			"ccl project rename {old} {new} [--json]",
 			"ccl project remove {name}",
 			"ccl project set {name} remote-control on|off",
 		},
-		Description: "Adds, lists, removes, or sets up a project: a local folder that Claude Code trusts. Run ccl project {subcommand} --help for one page each.",
+		Description: "Adds, lists, renames, removes, or sets up a project: a local folder that Claude Code trusts. Run ccl project {subcommand} --help for one page each.",
 		Changes:     "No subcommand opens a window. project add saves the project, and ccl open starts a session.",
 		Examples:    []string{"ccl project add ~/code/demo", "ccl project list"},
 		Subs: map[string]Help{
@@ -104,6 +105,13 @@ var helpPages = map[string]Help{
 				Flags:       []HelpFlag{jsonFlag},
 				Changes:     "Changes nothing and opens no window.",
 				Examples:    []string{"ccl project list"},
+			},
+			"rename": {
+				Usage:       []string{"ccl project rename {old} {new} [--json]"},
+				Description: "Renames a project. The folder, the Remote Control setting, and the sessions stay as they are.",
+				Flags:       []HelpFlag{jsonFlag},
+				Changes:     "Renames the project entry. It opens no window and changes no session.",
+				Examples:    []string{"ccl project rename demo docs"},
 			},
 			"remove": {
 				Usage:       []string{"ccl project remove {name}"},

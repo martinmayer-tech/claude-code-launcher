@@ -2,7 +2,7 @@
 
 > Living document. Describes how to install, check, and recover `ccl`.
 
-Last updated: 0000077-project-add-config-only
+Last updated: 0000078-tui-project-actions
 
 `ccl` opens Claude Code sessions in visible Terminal windows. Remote Control is off until you turn it on for a project. You then drive that project's sessions from the Claude phone app. This guide covers setup, health checks, the security model, and recovery.
 
@@ -67,6 +67,7 @@ A `ccl` project is a local folder that Claude Code trusts. It differs from Proje
 |---------|--------------|
 | `ccl project add {path}` | Saves the folder as a project and opens no window. `--name {name}` sets another name. |
 | `ccl project list` | Lists each project and its folder. |
+| `ccl project rename {old} {new}` | Renames the project. The folder, the setting, and the sessions stay as they are. |
 | `ccl project remove {name}` | Forgets the project and leaves the folder alone. |
 | `ccl project set {name} remote-control on` | Turns Remote Control on for the project. Use `off` to turn it off again. |
 
@@ -88,14 +89,22 @@ A resume follows the project's current setting, not the setting of the old sessi
 
 ## The TUI
 
-Run `ccl` with no arguments, or `ccl tui`, in a terminal. The screen lists your projects with their Remote Control setting and your sessions with their status. The session list refreshes every 2 seconds.
+Run `ccl` with no arguments, or `ccl tui`, in a terminal. The screen has two panes. The left pane lists your projects, each with its session count. The right pane shows the selected project: its folder, its Remote Control setting, and its sessions with their status. Sessions that belong to no project follow under **Other sessions**. Below 80 columns, the panes stack. The session list refreshes every 2 seconds.
+
+You can also click a row to select it and focus its pane, and scroll with the mouse wheel.
 
 | Key | Action |
 |-----|--------|
-| up, down | Move the selection |
-| tab | Switch between the project list and the session list |
-| `o` | Open a session for the selected project |
+| up, down | Move the selection in the focused pane |
+| tab | Switch between the project pane and the session pane |
+| `enter`, `o` | Open a session for the selected project |
 | `r` | List the past sessions of the selected project. Enter resumes the selected one and esc returns. |
+| `a` | Add a project. Type the folder path and press enter. Then confirm or edit the name, which starts as the folder name, and press enter. Esc cancels. |
+| `d` | Remove the selected project. The status line asks first. Press `y` to confirm. Any other key cancels. Its sessions keep running. |
+| `e` | Rename the selected project |
+| `t` | Turn Remote Control on or off for the selected project |
+| `/` | Filter the projects by name as you type. Enter keeps the filter and esc clears it. |
+| `?` | Show every key. Press `?` or esc to close the view. |
 | `c` | Close the selected session. Press `c` again to confirm. Any other key cancels. |
 | `s` | Snapshot the running sessions |
 | `R` | Restore the snapshot |

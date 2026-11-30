@@ -1,17 +1,20 @@
 # RAVINTIO Component Manifest
 id: "tui"
 name: "ccl terminal UI"
-feature: "0000066-tui-piyo-and-waiting"
-version: "0.4.0"
+feature: "0000078-tui-project-actions"
+version: "0.5.0"
 status: "active"
 type: "component-pack"
 domain: "session-launching"
-summary: "Shows the projects and sessions in a terminal screen and opens, resumes, and closes sessions through a backend."
+summary: "Shows the projects and their sessions in two panes and acts on projects and sessions through a backend."
 systemContext: "The cli component starts it for ccl with no arguments and for ccl tui. It calls the cli component back through the Backend interface."
 
 responsibilities:
   - "Hold the Bubble Tea v2 model, its keys, and its views for the projects list, the sessions list, and the past-session list"
-  - "Call Backend.Open, Resume, Close, Snapshot, Restore, and Update for the matching keys"
+  - "Call Backend.Open, Resume, Close, Snapshot, Restore, Update, AddProject, RemoveProject, RenameProject, and SetRemoteControl for the matching keys"
+  - "Draw a project pane and a detail pane, side by side at 80 columns or more and stacked below"
+  - "Run the add, rename, and filter prompts on a text field of its own, ask before a remove, and show every key on ?"
+  - "Select a row on a click and scroll on the wheel"
   - "Ask before an update and poll Backend.UpdateStatus while it runs"
   - "Reload the sessions every 2 seconds through a timer command"
   - "Show backend errors and results in a status line and keep running"
@@ -59,10 +62,9 @@ data:
 
 scope:
   inScope:
-    - "The TUI model, keys, views, the cast of characters, and the Backend interface"
+    - "The TUI model, keys, views, the panes, the prompts, the mouse, the cast of characters, and the Backend interface"
   outOfScope:
     - "A Go module for spring motion"
-    - "Changing the Remote Control setting"
     - "Any data store"
   deferred: []
 
@@ -91,7 +93,7 @@ pipeline:
 
 metadata:
   createdAt: "2026-11-28T13:06:00Z"
-  updatedAt: "2026-11-29T19:46:55Z"
+  updatedAt: "2026-11-30T08:02:09Z"
   createdBy: "agent"
   lastModifiedBy: "agent"
   skill: "ravintio-implement"

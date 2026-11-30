@@ -15,6 +15,12 @@ func sizeMsg(w, h int) tea.Msg { return tea.WindowSizeMsg{Width: w, Height: h} }
 // frameText returns the text that the model draws.
 func frameText(m Model) string { return m.View().Content }
 
+// sizeTo gives a model a window of w by h cells.
+func sizeTo(m Model, w, h int) Model {
+	next, _ := m.Update(sizeMsg(w, h))
+	return next.(Model)
+}
+
 // captureStates builds one model for each TUI state that the images show.
 func captureStates(t *testing.T) map[string]Model {
 	t.Helper()
@@ -75,6 +81,26 @@ func captureStates(t *testing.T) map[string]Model {
 		{Name: "gamma", Repo: "/p/gamma", Status: "exited"},
 	}
 	states["waiting"] = motion(asking)
+
+	two := newFake()
+	two.projects = []Project{
+		{Name: "alpha", Path: "/Users/me/code/alpha", RemoteControl: true},
+		{Name: "alpine", Path: "/Users/me/code/alpine"},
+		{Name: "beta", Path: "/Users/me/code/beta"},
+	}
+	two.sessions = []Session{
+		{Name: "alpha", Repo: "/Users/me/code/alpha", Status: "running", RemoteControl: true},
+		{Name: "alpha-docs", Repo: "/Users/me/code/alpha", Status: "waiting"},
+		{Name: "scratch", Repo: "/tmp/scratch", Status: "running"},
+	}
+	states["two-panes"] = sized(started(t, two))
+	states["add-path"] = typeText(press(sized(started(t, two)), "a"), "~/code/gamma")
+	states["add-name"] = press(typeText(press(sized(started(t, two)), "a"), "~/code/gamma"), "enter")
+	states["rename"] = press(sized(started(t, two)), "e")
+	states["confirm-remove"] = press(sized(started(t, two)), "d")
+	states["filter"] = typeText(press(sized(started(t, two)), "/"), "alp")
+	states["help"] = press(sized(started(t, two)), "?")
+	states["stacked"] = press(sizeTo(started(t, two), 70, 30), "tab")
 
 	states["update-confirm"] = press(sized(started(t, newFake())), "u")
 

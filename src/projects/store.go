@@ -214,6 +214,28 @@ func (s *Store) List() ([]Project, error) {
 	return out, nil
 }
 
+// Rename moves the project folder from oldName to newName in place. It keeps the path
+// and the Remote Control setting. It fails with ErrInvalidName for a bad name,
+// ErrNotFound when oldName does not exist, and ErrExists when newName exists, and it
+// changes nothing on an error.
+func (s *Store) Rename(oldName, newName string) error {
+	from, err := s.folder(oldName)
+	if err != nil {
+		return err
+	}
+	to, err := s.folder(newName)
+	if err != nil {
+		return err
+	}
+	if _, err := os.Stat(from); errors.Is(err, fs.ErrNotExist) {
+		return fmt.Errorf("%w: %q", ErrNotFound, oldName)
+	}
+	if _, err := os.Stat(to); err == nil {
+		return fmt.Errorf("%w: %q", ErrExists, newName)
+	}
+	return os.Rename(from, to)
+}
+
 // Remove deletes the project folder. It never touches the project's own folder.
 func (s *Store) Remove(name string) error {
 	dir, err := s.folder(name)
