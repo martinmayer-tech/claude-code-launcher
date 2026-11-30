@@ -1,8 +1,8 @@
 # RAVINTIO Component Manifest
 id: "cli"
 name: "ccl command line"
-feature: "0000064-standard-cli-help"
-version: "0.5.0"
+feature: "0000080-colourful-tui"
+version: "0.7.1"
 status: "active"
 type: "component-pack"
 domain: "session-launching"
@@ -22,7 +22,7 @@ responsibilities:
   - "Run ccl update, ccl restart, and the hidden ccl job-run through the lifecycle component"
   - "Report each doctor check as ok, warn, or fail with a fix, and run the checks for Claude Code, auth, Remote Control, sleep, window restore, and the install"
   - "Run ccl install, ccl uninstall, and the hidden ccl probe through the install component"
-  - "Run ccl project add, list, remove, and set through the projects component, and open the first session after an add"
+  - "Run ccl project add, list, rename, remove, and set through the projects component, and open no window on an add"
   - "Look up the project setting for ccl open, resume, and restore, and pass Remote Control down only when it is on"
   - "Start the TUI for ccl with no arguments on a terminal and for ccl tui, and implement its Backend over the projects, registry, sessions, resume, and lifecycle packages"
 
@@ -100,7 +100,7 @@ pipeline:
 
 metadata:
   createdAt: "2026-11-22T22:10:00Z"
-  updatedAt: "2026-11-29T16:20:00Z"
+  updatedAt: "2026-11-30T08:02:09Z"
   createdBy: "agent"
   lastModifiedBy: "agent"
   skill: "ravintio-implement"

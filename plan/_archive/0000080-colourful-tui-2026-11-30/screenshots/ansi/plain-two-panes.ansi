@@ -1,0 +1,23 @@
+[1mccl 0.25.0[m · 3 projects · 2 running[m
+
+╭───────────────────────────────╮[m╭─────────────────────────────────────────────────────────────────╮[m
+│[m [1mProjects[m                      │[m│[m Details[m                                                         │[m
+│[m [1;7m> alpha                     2[m │[m│[m                  [m                                               │[m
+│[m   alpine                    0 │[m│[m      ^       ^   [m                                               │[m
+│[m   beta                      0 │[m│[m     .---------.  [m                                               │[m
+│[m                               │[m│[m     |  •   •  |  [m                                               │[m
+│[m                               │[m│[m    /|    u    |\ [m                                               │[m
+│[m                               │[m│[m     `---------'  [m                                               │[m
+│[m                               │[m│[m                                                                 │[m
+│[m                               │[m│[m   folder /Users/me/code/alpha                                   │[m
+│[m                               │[m│[m   remote-control on                                             │[m
+│[m                               │[m│[m                                                                 │[m
+│[m                               │[m│[m Sessions[m                                                        │[m
+│[m                               │[m│[m   (｡•ᴗ•｡)  [m   alpha  running [m                                   │[m
+│[m                               │[m│[m   (－ω－) z  [m alpha-docs  waiting [m                              │[m
+│[m                               │[m│[m                                                                 │[m
+│[m                               │[m│[m Other sessions[m                                                  │[m
+│[m                               │[m│[m   (｡•ᴗ•｡)  [m   scratch  running [m  /tmp/scratch                   │[m
+╰───────────────────────────────╯[m╰─────────────────────────────────────────────────────────────────╯[m
+[m
+up/down[m move[m  [mtab[m pane[m  [mo[m open[m  [mr[m resume[m  [ma[m add[m  [m/[m filter[m  [me[m rename[m  [md[m remove[m  [m?[m help[m  [mq[m quit[m

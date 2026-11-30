@@ -2,6 +2,8 @@ package tui
 
 import (
 	"fmt"
+	"os"
+	"strings"
 	"time"
 
 	"charm.land/bubbles/v2/help"
@@ -15,8 +17,9 @@ const (
 	RefreshInterval = 2 * time.Second
 	// AnimInterval is the time between frames while a character animates.
 	AnimInterval = 400 * time.Millisecond
-	// BlinkInterval is the time between idle blinks of a running session.
-	BlinkInterval = 3 * time.Second
+	// BlinkInterval is the time between the idle bursts of the running sessions.
+	// Each burst plays one idle action on every running row.
+	BlinkInterval = 8 * time.Second
 )
 
 type focus int
@@ -68,6 +71,13 @@ type (
 		state UpdateState
 		err   error
 	}
+	// projectResultMsg ends a project action. A success reloads both lists and
+	// moves the cursor to the project that selectName names.
+	projectResultMsg struct {
+		text       string
+		err        error
+		selectName string
+	}
 	resultMsg struct {
 		text string
 		err  error
@@ -82,6 +92,10 @@ type Model struct {
 	backend Backend
 	keys    keyMap
 	help    help.Model
+	// theme holds the styles of the palette variant.
+	theme theme
+	// version is the release version that the header shows.
+	version string
 
 	projects []Project
 	sessions []Session
@@ -95,9 +109,26 @@ type Model struct {
 
 	// confirmClose holds the session name while a close awaits its second press.
 	confirmClose string
-	status       string
-	width        int
-	quitting     bool
+	// confirmRemove holds the project name while a remove awaits its y.
+	confirmRemove string
+	// prompt is the open text prompt, and input is its text field.
+	prompt promptKind
+	input  field
+	// addPath holds the folder while the name prompt of an add is open.
+	addPath string
+	// renameFrom holds the project name while the rename prompt is open.
+	renameFrom string
+	// filter narrows the project list by name.
+	filter string
+	// showHelp is true while the full help view is open.
+	showHelp bool
+	// selectName names the project that the next load puts the cursor on.
+	selectName string
+	status     string
+	width      int
+	// height is the window height, or 0 before the first size message.
+	height   int
+	quitting bool
 	// loaded turns true after the first load ends, so the first frame
 	// shows loading and not an empty state.
 	loaded bool
@@ -106,8 +137,14 @@ type Model struct {
 	motion bool
 	// frame counts the animation ticks.
 	frame int
-	// blink is true for the one tick after a blink timer fires.
-	blink bool
+	// beat counts the blink timer firings. It picks each row's idle action.
+	beat int
+	// burst counts the animation ticks that the current burst still plays.
+	burst int
+	// trans holds the status transition that each session row still plays.
+	trans map[string]transition
+	// last holds the status of each session at the last refresh.
+	last map[string]string
 	// animOn and blinkOn are true while that timer is in flight.
 	animOn, blinkOn bool
 	// opening names the project whose open call is running.
@@ -141,36 +178,49 @@ func WithMotion(on bool) Option {
 	return func(m *Model) { m.motion = on }
 }
 
+// WithVersion sets the version that the header shows.
+func WithVersion(v string) Option {
+	return func(m *Model) { m.version = v }
+}
+
+// WithPlain turns plain mode on or off. In plain mode the screen holds no
+// colour code. New turns it on when NO_COLOR is set.
+func WithPlain(on bool) Option {
+	return func(m *Model) { m.theme = newTheme(m.theme.dark, on) }
+}
+
 // New builds the model around a backend.
 func New(b Backend, opts ...Option) Model {
-	m := Model{backend: b, keys: newKeyMap(), help: newHelp()}
+	m := Model{backend: b, keys: newKeyMap(), theme: newTheme(true, os.Getenv("NO_COLOR") != "")}
 	for _, o := range opts {
 		o(&m)
 	}
+	m.help = newHelp(m.theme)
 	return m
 }
 
-// newHelp builds the footer with fixed colours. The default help styles use
-// adaptive colours, which make the renderer query the terminal for its
-// background.
-func newHelp() help.Model {
+// newHelp builds the footer. Key names take the accent colour and labels the
+// muted colour. The colours are fixed numbers, because the default help
+// styles use adaptive colours, which make the renderer query the terminal.
+func newHelp(th theme) help.Model {
 	h := help.New()
-	dim := lipgloss.NewStyle().Foreground(lipgloss.Color("8"))
+	key := lipgloss.NewStyle().Foreground(accent.colour(th.dark))
+	h.ShortSeparator = "  "
 	h.Styles = help.Styles{
-		Ellipsis:       dim,
-		ShortKey:       dim,
-		ShortDesc:      dim,
-		ShortSeparator: dim,
-		FullKey:        dim,
-		FullDesc:       dim,
-		FullSeparator:  dim,
+		Ellipsis:       th.dim,
+		ShortKey:       key,
+		ShortDesc:      th.dim,
+		ShortSeparator: th.dim,
+		FullKey:        key,
+		FullDesc:       th.dim,
+		FullSeparator:  th.dim,
 	}
 	return h
 }
 
 // Init loads both lists and starts the refresh timer.
 func (m Model) Init() tea.Cmd {
-	return tea.Batch(m.loadAll(), scheduleTick(RefreshInterval))
+	return tea.Batch(m.loadAll(), scheduleTick(RefreshInterval), tea.RequestBackgroundColor)
 }
 
 func (m Model) loadAll() tea.Cmd {
@@ -227,7 +277,7 @@ func (m Model) withTimers(cmd tea.Cmd) (tea.Model, tea.Cmd) {
 
 // animating reports whether any character moves.
 func (m Model) animating() bool {
-	return m.blink || m.opening != "" || m.storing != 0 || len(m.waves) > 0 ||
+	return m.burst > 0 || len(m.trans) > 0 || m.opening != "" || m.storing != 0 || len(m.waves) > 0 ||
 		m.updating || m.hatch > 0 ||
 		m.hasStatus("waiting") || m.hasStatus("window-lost") || m.hasStatus("unknown")
 }
@@ -248,7 +298,8 @@ func (m Model) onAnim() Model {
 		return m
 	}
 	m.frame++
-	m.blink = false
+	m.burst = max(0, m.burst-1)
+	m.trans = m.agedTransitions()
 	waves := make(map[string]wave, len(m.waves))
 	for name, w := range m.waves {
 		if w.left--; w.left > 0 {
@@ -266,11 +317,29 @@ func (m Model) update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		return m.onAnim(), nil
 	case blinkMsg:
 		m.blinkOn = false
-		m.blink = m.motion && m.hasStatus("running")
+		if m.motion && m.hasStatus("running") {
+			m.beat++
+			m.burst = burstTicks
+		}
 		return m, nil
 	case tea.WindowSizeMsg:
-		m.width = msg.Width
+		m.width, m.height = msg.Width, msg.Height
 		m.help.SetWidth(msg.Width)
+	case tea.BackgroundColorMsg:
+		m.theme = newTheme(msg.IsDark(), m.theme.plain)
+		m.help = newHelp(m.theme)
+		m.help.SetWidth(m.width)
+	case tea.MouseClickMsg:
+		return m.onClick(msg.Mouse()), nil
+	case tea.MouseWheelMsg:
+		return m.onWheel(msg.Mouse()), nil
+	case projectResultMsg:
+		if msg.err != nil {
+			m.status = "error: " + msg.err.Error()
+			return m, nil
+		}
+		m.status, m.selectName = msg.text, msg.selectName
+		return m, m.loadAll()
 	case tickMsg:
 		if m.quitting {
 			return m, nil
@@ -296,8 +365,8 @@ func (m Model) update(msg tea.Msg) (tea.Model, tea.Cmd) {
 			return m, nil
 		}
 		m.projects = msg.projects
+		m.selectProject()
 		m.setSessions(msg.sessions)
-		m.projectCursor = clamp(m.projectCursor, len(m.projects))
 	case sessionsMsg:
 		if msg.err != nil {
 			m.status = "error: " + msg.err.Error()
@@ -344,8 +413,25 @@ func (m *Model) startWave(name string) {
 }
 
 func (m *Model) setSessions(s []Session) {
+	m.noteStatuses(s)
 	m.sessions = s
-	m.sessionCursor = clamp(m.sessionCursor, len(s))
+	list, _ := m.visibleSessions()
+	m.sessionCursor = clamp(m.sessionCursor, len(list))
+}
+
+// selectProject keeps the project cursor on the list. It moves the cursor to
+// the project that selectName names, once.
+func (m *Model) selectProject() {
+	list := m.visibleProjects()
+	if m.selectName != "" {
+		for i, p := range list {
+			if p.Name == m.selectName {
+				m.projectCursor = i
+			}
+		}
+		m.selectName = ""
+	}
+	m.projectCursor = clamp(m.projectCursor, len(list))
 }
 
 func clamp(i, n int) int {
@@ -359,9 +445,32 @@ func clamp(i, n int) int {
 }
 
 func (m Model) onKey(msg tea.KeyPressMsg) (tea.Model, tea.Cmd) {
+	if msg.String() == "ctrl+c" {
+		m.quitting = true
+		return m, tea.Quit
+	}
+	if m.prompt != promptNone {
+		return m.onPromptKey(msg)
+	}
 	if key.Matches(msg, m.keys.Quit) {
 		m.quitting = true
 		return m, tea.Quit
+	}
+	if m.showHelp {
+		if key.Matches(msg, m.keys.Help, m.keys.Back) {
+			m.showHelp = false
+		}
+		return m, nil
+	}
+	if m.confirmRemove != "" {
+		name := m.confirmRemove
+		m.confirmRemove = ""
+		if msg.String() == "y" {
+			b := m.backend
+			return m, m.projectAct(func() (string, error) { return b.RemoveProject(name) }, "")
+		}
+		m.status = "remove cancelled"
+		return m, nil
 	}
 	if m.confirmClose != "" {
 		name := m.confirmClose
@@ -396,16 +505,32 @@ func (m Model) onKey(msg tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 		} else {
 			m.focus = focusProjects
 		}
+	case key.Matches(msg, m.keys.Help):
+		m.showHelp = true
+	case key.Matches(msg, m.keys.Back):
+		m.filter = ""
+		m.selectProject()
+	case key.Matches(msg, m.keys.Filter):
+		m.startPrompt(promptFilter, m.filter)
+	case key.Matches(msg, m.keys.Add):
+		m.startPrompt(promptPath, "")
+	case key.Matches(msg, m.keys.Remove):
+		return m.onRemoveKey()
+	case key.Matches(msg, m.keys.Rename):
+		return m.onRenameKey()
+	case key.Matches(msg, m.keys.Remote):
+		return m.onRemoteKey()
 	case key.Matches(msg, m.keys.Open):
 		return m.onProjectKey(func(b Backend, p Project) (string, error) { return b.Open(p.Name) })
 	case key.Matches(msg, m.keys.Resume):
 		return m.onResumeKey()
 	case key.Matches(msg, m.keys.Close):
-		if len(m.sessions) == 0 {
+		list, _ := m.visibleSessions()
+		if len(list) == 0 {
 			m.status = "no session to close"
 			return m, nil
 		}
-		name := m.sessions[m.sessionCursor].Name
+		name := list[m.sessionCursor].Name
 		m.confirmClose = name
 		m.status = fmt.Sprintf("close %s? press c again to confirm, any other key cancels", name)
 	case key.Matches(msg, m.keys.Update):
@@ -470,21 +595,23 @@ func (m Model) onUpdateState(msg updateStateMsg) Model {
 }
 
 func (m Model) onProjectKey(f func(Backend, Project) (string, error)) (tea.Model, tea.Cmd) {
-	if len(m.projects) == 0 {
-		m.status = "no project selected. Run ccl project add {path}"
+	p, ok := m.current()
+	if !ok {
+		m.status = noProject
 		return m, nil
 	}
-	b, p := m.backend, m.projects[m.projectCursor]
+	b := m.backend
 	m.opening = p.Name
 	return m, m.act(func() (string, error) { return f(b, p) })
 }
 
 func (m Model) onResumeKey() (tea.Model, tea.Cmd) {
-	if len(m.projects) == 0 {
-		m.status = "no project selected. Run ccl project add {path}"
+	p, ok := m.current()
+	if !ok {
+		m.status = noProject
 		return m, nil
 	}
-	b, name := m.backend, m.projects[m.projectCursor].Name
+	b, name := m.backend, p.Name
 	return m, func() tea.Msg {
 		items, err := b.PastSessions(name)
 		return pastMsg{project: name, items: items, err: err}
@@ -517,8 +644,127 @@ func (m *Model) move(k string) {
 		d = -1
 	}
 	if m.focus == focusSessions {
-		m.sessionCursor = clamp(m.sessionCursor+d, len(m.sessions))
+		list, _ := m.visibleSessions()
+		m.sessionCursor = clamp(m.sessionCursor+d, len(list))
 		return
 	}
-	m.projectCursor = clamp(m.projectCursor+d, len(m.projects))
+	m.moveProject(d)
+}
+
+// noProject is the status text of a project key with no project under the
+// cursor.
+const noProject = "no project selected. Press a to add one"
+
+// moveProject moves the project cursor and resets the session cursor, because
+// the right pane then shows another project.
+func (m *Model) moveProject(d int) {
+	next := clamp(m.projectCursor+d, len(m.visibleProjects()))
+	if next != m.projectCursor {
+		m.sessionCursor = 0
+	}
+	m.projectCursor = next
+}
+
+// current returns the project under the cursor of the filtered list.
+func (m Model) current() (Project, bool) {
+	list := m.visibleProjects()
+	if len(list) == 0 {
+		return Project{}, false
+	}
+	return list[clamp(m.projectCursor, len(list))], true
+}
+
+// visibleProjects is the project list that the filter leaves.
+func (m Model) visibleProjects() []Project {
+	if m.filter == "" {
+		return m.projects
+	}
+	want := strings.ToLower(m.filter)
+	var out []Project
+	for _, p := range m.projects {
+		if strings.Contains(strings.ToLower(p.Name), want) {
+			out = append(out, p)
+		}
+	}
+	return out
+}
+
+// visibleSessions lists the sessions of the selected project, then the
+// sessions that match no project. The count is how many belong to the project.
+func (m Model) visibleSessions() ([]Session, int) {
+	var own, other []Session
+	p, ok := m.current()
+	for _, s := range m.sessions {
+		switch {
+		case ok && s.Repo == p.Path:
+			own = append(own, s)
+		case !m.isProjectFolder(s.Repo):
+			other = append(other, s)
+		}
+	}
+	return append(own, other...), len(own)
+}
+
+// isProjectFolder reports whether any project, filtered out or not, has this
+// folder.
+func (m Model) isProjectFolder(path string) bool {
+	for _, p := range m.projects {
+		if p.Path == path {
+			return true
+		}
+	}
+	return false
+}
+
+// sessionCount is the number of sessions in the folder of a project.
+func (m Model) sessionCount(p Project) int {
+	n := 0
+	for _, s := range m.sessions {
+		if s.Repo == p.Path {
+			n++
+		}
+	}
+	return n
+}
+
+// noteStatuses starts a transition for each session whose status changed since
+// the last refresh. The first refresh, an unchanged status, and motion off
+// start none.
+func (m *Model) noteStatuses(next []Session) {
+	last := make(map[string]string, len(next))
+	var trans map[string]transition
+	for _, s := range next {
+		last[s.Name] = s.Status
+		prev, known := m.last[s.Name]
+		if !m.motion || !known || prev == s.Status {
+			continue
+		}
+		if tr, ok := newTransition(prev, s.Status); ok {
+			if trans == nil {
+				trans = make(map[string]transition, len(m.trans)+1)
+				for k, v := range m.trans {
+					trans[k] = v
+				}
+			}
+			trans[s.Name] = tr
+		}
+	}
+	m.last = last
+	if trans != nil {
+		m.trans = trans
+	}
+}
+
+// agedTransitions moves each transition one tick on and drops the finished ones.
+func (m Model) agedTransitions() map[string]transition {
+	if len(m.trans) == 0 {
+		return nil
+	}
+	out := make(map[string]transition, len(m.trans))
+	for name, tr := range m.trans {
+		if tr.left--; tr.left > 0 {
+			out[name] = tr
+		}
+	}
+	return out
 }

@@ -53,7 +53,7 @@ func defaultStartTUI(ctx *Context) error {
 	if !isTerminal(os.Stdin) {
 		return errNoTerminal
 	}
-	return tui.Run(tuiBackend{}, os.Stdin, ctx.Stdout, motionOn(ctx))
+	return tui.Run(tuiBackend{}, os.Stdin, ctx.Stdout, motionOn(ctx), Version)
 }
 
 // motionOn reports whether the characters animate. The flag wins over the

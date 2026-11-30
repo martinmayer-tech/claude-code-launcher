@@ -3,7 +3,7 @@
 > Living document. Reflects current system state. Updated after every pipeline run.
 > Do not archive this file. Update it in place.
 
-Last updated: 0000066-tui-piyo-and-waiting
+Last updated: 0000080-colourful-tui
 
 ## System Summary
 
@@ -16,7 +16,7 @@ Last updated: 0000066-tui-piyo-and-waiting
 - The snapshot job that closes every session and reopens each one once.
 - The update and restart job that runs in launchd, upgrades Claude Code, and reopens every session.
 - The projects component, which adds, lists, and removes the folders that `ccl` opens, and stores the Remote Control setting of each and the motion setting.
-- The tui component, which shows the projects and sessions in one terminal screen and opens, resumes, and closes sessions. Animated characters show each state.
+- The tui component, which shows the projects and sessions in one terminal screen and opens, resumes, and closes sessions. Animated characters show each state, and a theme gives the screen a dark and a light palette.
 
 ## Components
 
@@ -29,7 +29,7 @@ Last updated: 0000066-tui-piyo-and-waiting
 | resume | component-pack | Reads transcripts, lists past sessions, and reopens one | active |
 | sessions | component-pack | Opens a session in a window, with Remote Control only on request, records it, and closes sessions with a checked timeline | active |
 | lifecycle | component-pack | Owns the job file, lock, and update status file. Closes and reopens the sessions exactly once, and runs the update and restart as a launchd job | active |
-| tui | component-pack | The terminal screen that lists projects and sessions and calls a backend to open, resume, close, and update them | active |
+| tui | component-pack | The terminal screen with a project pane and a detail pane. It calls a backend to add, remove, rename, open, resume, close, and update | active |
 | install | component-pack | Copies and signs the binary at a fixed path, removes files left by an earlier hub install, and probes the Terminal Automation grant | active |
 
 ## Communication Patterns

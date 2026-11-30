@@ -12,13 +12,13 @@ import (
 	"github.com/martinmayer-tech/claude-code-launcher/src/projects"
 	"github.com/martinmayer-tech/claude-code-launcher/src/registry"
 	"github.com/martinmayer-tech/claude-code-launcher/src/resume"
-	"github.com/martinmayer-tech/claude-code-launcher/src/sessions"
 )
 
 const (
-	projectUsage       = "usage: ccl project add {path} [--name {name}] | list | remove {name} | set {name} remote-control on|off"
+	projectUsage       = "usage: ccl project add {path} [--name {name}] | list | rename {old} {new} | remove {name} | set {name} remote-control on|off"
 	projectAddUsage    = "usage: ccl project add {path} [--name {name}]"
 	projectListUsage   = "usage: ccl project list [--json]"
+	projectRenameUsage = "usage: ccl project rename {old} {new}"
 	projectRemoveUsage = "usage: ccl project remove {name}"
 	projectSetUsage    = "usage: ccl project set {name} remote-control on|off"
 )
@@ -32,7 +32,7 @@ var (
 func init() {
 	Register(Command{
 		Name:    "project",
-		Summary: "Add, list, remove, or set up a project. Adding one opens a Terminal window",
+		Summary: "Add, list, rename, remove, or set up a project. Adding one opens no window",
 		Run:     runProject,
 	})
 }
@@ -54,6 +54,8 @@ func runProject(ctx *Context, args []string) error {
 		return runProjectAdd(ctx, args[1:])
 	case "list":
 		return runProjectList(ctx, args[1:])
+	case "rename":
+		return runProjectRename(ctx, args[1:])
 	case "remove":
 		return runProjectRemove(ctx, args[1:])
 	case "set":
@@ -110,55 +112,86 @@ func projectFolder(arg, home string) (string, error) {
 	return abs, nil
 }
 
-func runProjectAdd(ctx *Context, args []string) error {
-	arg, name, err := parseProjectAddArgs(args)
-	if err != nil {
-		return err
-	}
+// addProject turns a folder argument into a trusted project and saves it. An
+// empty name means the folder's name. It opens no window. It returns the name
+// and the folder that it saved.
+func addProject(arg, name string) (string, string, error) {
 	home, err := projectHome()
 	if err != nil {
-		return err
+		return "", "", err
 	}
 	folder, err := projectFolder(arg, home)
 	if err != nil {
-		return err
+		return "", "", err
 	}
 	if name == "" {
 		name = filepath.Base(folder)
 	}
 	if !projects.ValidName(name) {
-		return UsageErrorf("invalid project name %q. Pass --name with letters, digits, dot, underscore, or hyphen. %s", name, projectAddUsage)
+		return "", "", fmt.Errorf("%w %q, use letters, digits, dot, underscore, or hyphen", projects.ErrInvalidName, name)
 	}
 	if err := projects.CheckTrusted(projects.ClaudeJSONPath(home), folder); err != nil {
-		return err
+		return "", "", err
 	}
 	store, err := projectStore()
 	if err != nil {
-		return err
+		return "", "", err
 	}
 	if err := store.Add(name, folder); err != nil {
+		return "", "", err
+	}
+	return name, folder, nil
+}
+
+// addedText is the success line of a project add.
+func addedText(name, folder string) string {
+	return fmt.Sprintf("Added project %s (%s). Run 'ccl open %s' to start a session.", name, folder, name)
+}
+
+func runProjectAdd(ctx *Context, args []string) error {
+	arg, name, err := parseProjectAddArgs(args)
+	if err != nil {
 		return err
 	}
-	o, err := newOpener()
-	if err != nil {
-		return openFailed(name, err)
+	name, folder, err := addProject(arg, name)
+	if errors.Is(err, projects.ErrInvalidName) {
+		return UsageErrorf("%s. Pass --name to choose another. %s", err.Error(), projectAddUsage)
 	}
-	res, err := o.Open(context.Background(), sessions.Request{Repo: folder, Name: name})
 	if err != nil {
-		return openFailed(name, err)
+		return err
 	}
-	text := fmt.Sprintf("Added project %s (%s). Opened session %s (%s) in window %s.", name, folder, res.Name, res.SessionID, res.Window.ID)
-	return ctx.Print(text, map[string]any{
-		"name":      name,
-		"path":      folder,
-		"sessionId": res.SessionID,
-		"windowId":  res.Window.ID,
+	return ctx.Print(addedText(name, folder), map[string]any{
+		"name": name,
+		"path": folder,
 	})
 }
 
-// openFailed reports an open failure. The project stays on disk.
-func openFailed(name string, err error) error {
-	return fmt.Errorf("project %q is added, but the first session did not open: %w", name, err)
+// renameProject renames a project in place and returns the result line.
+func renameProject(oldName, newName string) (string, error) {
+	store, err := projectStore()
+	if err != nil {
+		return "", err
+	}
+	if err := store.Rename(oldName, newName); err != nil {
+		return "", err
+	}
+	return fmt.Sprintf("Renamed project %s to %s.", oldName, newName), nil
+}
+
+func runProjectRename(ctx *Context, args []string) error {
+	if len(args) != 2 {
+		return UsageErrorf("%s", projectRenameUsage)
+	}
+	text, err := renameProject(args[0], args[1])
+	switch {
+	case errors.Is(err, projects.ErrInvalidName):
+		return UsageErrorf("%s", err.Error())
+	case errors.Is(err, projects.ErrNotFound):
+		return fmt.Errorf("%w. Run ccl project list", err)
+	case err != nil:
+		return err
+	}
+	return ctx.Print(text, map[string]any{"renamed": args[0], "name": args[1]})
 }
 
 func runProjectList(ctx *Context, args []string) error {

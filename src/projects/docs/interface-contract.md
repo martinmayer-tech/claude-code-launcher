@@ -14,6 +14,7 @@
 | `Store.SetMotion(on)` | Writes `on` or `off` to the `motion` file through a temp file and a rename, and creates the data folder if it is missing. |
 | `Store.ByPath(path)` | Returns the project whose folder is `path`. It compares the given and the resolved path. The bool is false when none matches. |
 | `Store.List()` | Returns the projects sorted by name. A missing folder gives an empty list. |
+| `Store.Rename(oldName, newName)` | Moves the project folder in place and keeps its path and setting. Returns `ErrInvalidName`, `ErrNotFound`, or `ErrExists`, and changes nothing on an error. |
 | `Store.Remove(name)` | Deletes the project folder. Returns `ErrInvalidName` or `ErrNotFound`. |
 | `ValidName(s)` | Reports whether `s` matches `^[A-Za-z0-9._-]+$` and holds 255 characters or fewer. |
 
@@ -32,11 +33,12 @@
 
 | Call | Result |
 |------|--------|
-| `ccl project add {path} [--name {name}]` | Checks trust, writes the project, opens the first session. Exit 1 if the trust check, the name, or the open fails. An open failure keeps the project. Exit 2 for a usage error. |
+| `ccl project add {path} [--name {name}]` | Checks trust and writes the project. It opens no window and starts no session. Run `ccl open {name}` for that. Prints `Added project {name} ({path}). Run 'ccl open {name}' to start a session.` With `--json`, prints `{"name","path"}`. Exit 1 if the trust check or the name fails. Exit 2 for a usage error. |
 | `ccl project list` | One `name  path  remote-control on\|off` line per project. Exit 0. |
 | `ccl project list --json` | `{"projects":[{"name","path","remoteControl"}]}`. Exit 0. |
 | `ccl project set {name} remote-control on\|off` | Writes the setting. Exit 1 for an unknown name. Exit 2 for a bad name, key, or value. |
 | `ccl motion [on\|off]` | Prints or writes the `motion` setting. Exit 2 for another argument. |
+| `ccl project rename {old} {new}` | Renames the project folder in place. Exit 1 for an unknown or taken name. Exit 2 for a bad name or the wrong argument count. |
 | `ccl project remove {name}` | Deletes the project folder and keeps the repo. Exit 1 for an unknown name. Exit 2 for a bad name. |
 
 ## Motion rule

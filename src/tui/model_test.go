@@ -2,6 +2,7 @@ package tui
 
 import (
 	"errors"
+	"fmt"
 	"regexp"
 	"strings"
 	"sync"
@@ -28,6 +29,7 @@ type fakeBackend struct {
 	openErr     error
 	updateErr   error
 	updateState UpdateState
+	projectErr  error
 	calls       []string
 }
 
@@ -96,6 +98,26 @@ func (f *fakeBackend) UpdateStatus(time.Time) (UpdateState, error) {
 	return f.updateState, nil
 }
 
+func (f *fakeBackend) AddProject(path, name string) (string, error) {
+	f.record("add " + path + " " + name)
+	return "added " + name, f.projectErr
+}
+
+func (f *fakeBackend) RemoveProject(name string) (string, error) {
+	f.record("remove " + name)
+	return "removed " + name, f.projectErr
+}
+
+func (f *fakeBackend) RenameProject(oldName, newName string) (string, error) {
+	f.record("rename " + oldName + " " + newName)
+	return "renamed " + oldName + " to " + newName, f.projectErr
+}
+
+func (f *fakeBackend) SetRemoteControl(name string, on bool) (string, error) {
+	f.record(fmt.Sprintf("remote %s %t", name, on))
+	return "remote control set for " + name, f.projectErr
+}
+
 func newFake() *fakeBackend {
 	return &fakeBackend{
 		projects: []Project{
@@ -156,6 +178,8 @@ func keyOf(s string) tea.KeyPressMsg {
 		return tea.KeyPressMsg{Code: tea.KeyDown}
 	case "up":
 		return tea.KeyPressMsg{Code: tea.KeyUp}
+	case "backspace":
+		return tea.KeyPressMsg{Code: tea.KeyBackspace}
 	case "ctrl+c":
 		return tea.KeyPressMsg{Code: 'c', Mod: tea.ModCtrl}
 	}
@@ -181,9 +205,15 @@ func started(t *testing.T, b Backend) Model {
 func TestReq001ListsShowProjectsAndSessions(t *testing.T) {
 	m := started(t, newFake())
 	v := m.text()
-	for _, want := range []string{"alpha", "beta", "/p/beta", "running", "remote-control on", "remote-control off"} {
+	for _, want := range []string{"alpha", "beta", "/p/alpha", "running", "remote-control on"} {
 		if !strings.Contains(v, want) {
 			t.Errorf("view lacks %q:\n%s", want, v)
+		}
+	}
+	m = press(m, "down")
+	for _, want := range []string{"/p/beta", "remote-control off"} {
+		if !strings.Contains(m.text(), want) {
+			t.Errorf("the detail pane lacks %q for the second project:\n%s", want, m.text())
 		}
 	}
 }
@@ -191,8 +221,8 @@ func TestReq001ListsShowProjectsAndSessions(t *testing.T) {
 func TestReq001EmptyStateNamesProjectAdd(t *testing.T) {
 	f := &fakeBackend{}
 	v := started(t, f).text()
-	if !strings.Contains(v, "ccl project add") {
-		t.Errorf("empty view lacks the project add hint:\n%s", v)
+	if !strings.Contains(v, "Press a to add one") {
+		t.Errorf("empty view lacks the add hint:\n%s", v)
 	}
 	if !strings.Contains(v, "no sessions") {
 		t.Errorf("empty view lacks the no sessions line:\n%s", v)
@@ -433,7 +463,7 @@ func TestSessionSelectionClampsAfterAReload(t *testing.T) {
 func TestRunQuitsOnQ(t *testing.T) {
 	noTick(t)
 	var out strings.Builder
-	if err := Run(newFake(), strings.NewReader("q"), &out, false); err != nil {
+	if err := Run(newFake(), strings.NewReader("q"), &out, false, "test"); err != nil {
 		t.Fatalf("Run: %v", err)
 	}
 }
@@ -442,15 +472,23 @@ func TestRunQuitsOnQWithMotion(t *testing.T) {
 	noTick(t)
 	spyTimers(t)
 	var out strings.Builder
-	if err := Run(newFake(), strings.NewReader("q"), &out, true); err != nil {
+	if err := Run(newFake(), strings.NewReader("q"), &out, true, "test"); err != nil {
 		t.Fatalf("Run: %v", err)
 	}
 }
 
-func TestFullHelpMatchesShortHelp(t *testing.T) {
+func TestFullHelpHoldsEveryShortHelpKey(t *testing.T) {
 	k := newKeyMap()
-	if len(k.FullHelp()) != 1 || len(k.FullHelp()[0]) != len(k.ShortHelp()) {
-		t.Error("FullHelp differs from ShortHelp")
+	full := map[string]bool{}
+	for _, group := range k.FullHelp() {
+		for _, b := range group {
+			full[b.Help().Key] = true
+		}
+	}
+	for _, b := range append(append(k.projectKeys(), k.sessionKeys()...), k.pastKeys()...) {
+		if !full[b.Help().Key] {
+			t.Errorf("FullHelp lacks %q", b.Help().Key)
+		}
 	}
 }
 
@@ -560,11 +598,12 @@ func TestReq001NoPollWithoutAnUpdate(t *testing.T) {
 	}
 }
 
-func TestReq001UpdateKeyAppearsInTheFooter(t *testing.T) {
+func TestReq001UpdateKeyAppearsInTheHelpView(t *testing.T) {
 	m := started(t, newFake())
 	m, _ = upd(m, tea.WindowSizeMsg{Width: 200, Height: 30})
-	if !strings.Contains(m.text(), "u update") {
-		t.Errorf("the footer lacks the update key:\n%s", m.text())
+	m = press(m, "?")
+	if !strings.Contains(m.text(), "u") || !strings.Contains(m.text(), "update") {
+		t.Errorf("the help view lacks the update key:\n%s", m.text())
 	}
 }
 

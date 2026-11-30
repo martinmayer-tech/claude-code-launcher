@@ -48,6 +48,16 @@ type Backend interface {
 	Close(name string) (string, error)
 	Snapshot() (string, error)
 	Restore() (string, error)
+	// AddProject checks that Claude Code trusts the folder at path and saves it
+	// as a project of that name. It opens no window.
+	AddProject(path, name string) (string, error)
+	// RemoveProject deletes the project entry. It leaves the folder and every
+	// session alone.
+	RemoveProject(name string) (string, error)
+	// RenameProject renames a project in place.
+	RenameProject(oldName, newName string) (string, error)
+	// SetRemoteControl turns the Remote Control setting of a project on or off.
+	SetRemoteControl(name string, on bool) (string, error)
 	// Update starts the update job and returns at once.
 	Update() (string, error)
 	// UpdateStatus reports the job that started at or after since.
