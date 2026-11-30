@@ -26,8 +26,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-30T07:31:49Z` |
-| End | `{{timestamp, filled when the phase completes}}` |
-| Wall clock | `{{whole minutes from Start to End}}` |
+| End | `2026-11-30T07:33:16Z` |
+| Wall clock | `2` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -79,3 +79,5 @@ Scope Lock (error path): A trust, name, or store failure exits as before and sav
 Scope Lock (cross-session continuity): The save is the only write, so an interruption leaves no project or a whole one [source: draft-accepted (initiative)]
 
 Scope Lock complete. All four scenario paths captured.
+
+Complete: P0 (2026-11-30T07:33:16Z)
