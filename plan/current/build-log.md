@@ -1,0 +1,69 @@
+---
+title: "Build Log - 0000077-project-add-config-only"
+summary: "Working record of the pipeline run, maintained by the orchestrator."
+---
+# Build Log - 0000077-project-add-config-only
+
+> Created at discovery (P0). Appended by the orchestrator at each phase boundary. Survives session changes.
+
+## Header
+
+| Field | Value |
+|-------|-------|
+| Feature ID | `0000077-project-add-config-only` |
+| Pipeline start | `2026-11-30T07:31:49Z` |
+| Tool | `claude-code` |
+| Primary model | `claude-sonnet-5-5` |
+| Cheaper model | `claude-haiku-5-5` |
+| Run speed | `standard` |
+
+---
+
+## Phase Log
+
+### P0: Discovery
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-30T07:31:49Z` |
+| End | `{{timestamp, filled when the phase completes}}` |
+| Wall clock | `{{whole minutes from Start to End}}` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | Initiative 0000076 step 1. Run mode autonomous (initiative). |
+
+Run mode: autonomous (2026-11-30T07:31:49Z)
+
+Run speed: standard (2026-11-30T07:31:49Z)
+
+Adoption mode: standard-iterative (signal: source in `src/` beside an archive in `plan/_archive/`)
+
+Version: last known 0.21.0, step bump minor (planned 0.22.0). The merge queue sets the released version.
+
+Queue: no item names step 1.
+
+Migration pending: none applies. Files 0004 to 0009 sit outside `_done/`, and the ledger in `plan/state/migrations.md` lists each as done.
+
+Track: full
+
+Baseline: `go test ./...` on the base commit passed in every package. The chart skips the pack suite.
+
+Decision applied (initiative chart): The P0 baseline would run the pack suite, which CI doesn't run
+
+Decision applied (initiative chart): A step breaks a command that someone may use
+
+Decision applied (initiative chart): An inline unit has no `RED:` line
+
+Decision applied (initiative chart): Ship order
+
+Decision applied (initiative chart): Lint
+
+Decision applied (initiative chart): A `Blocked:` line
+
+Decision applied (initiative chart): The `project add` success line
+
+Decision applied (initiative chart): Help and contract
+
