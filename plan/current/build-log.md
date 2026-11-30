@@ -148,3 +148,17 @@ Docs edit pass: 1 cycle, 1 edit in the changelog, prose-check exit 0 (2026-11-30
 Self-corrections: 0
 
 Complete: P3 (2026-11-30T07:37:18Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-30T07:37:28Z` |
+| End | `{{timestamp, filled when the phase completes}}` |
+| Wall clock | `{{whole minutes from Start to End}}` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | Initiative step. The PR comes before the archive, and the merge queue sets the version. |
