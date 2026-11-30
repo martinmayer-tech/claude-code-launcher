@@ -103,8 +103,8 @@ Complete: P1 (2026-11-30T07:34:33Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-30T07:34:42Z` |
-| End | `{{timestamp, filled when the phase completes}}` |
-| Wall clock | `{{whole minutes from Start to End}}` |
+| End | `2026-11-30T07:36:30Z` |
+| Wall clock | `2` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -124,3 +124,5 @@ Complete: P1 (2026-11-30T07:34:33Z)
 - Lint: U-docs: golangci-lint run, 0 issues (2026-11-30T07:36:24Z)
 - Tests run: full suite: all packages passed, 0 failed, coverage 91.3% (2026-11-30T07:36:24Z)
 - Done: U-docs (content, inline, none, 2026-11-30T07:36:24Z)
+
+Complete: P2 (2026-11-30T07:36:30Z)
