@@ -185,6 +185,8 @@ Complete: P3 (2026-11-30T08:59:51Z)
 | Parallel task batches | `0` |
 | Notes | Initiative step. The PR comes before the archive, and the merge queue sets the version. |
 
+CI duration: 115s (run 46386635782, 2026-11-30T09:02:53Z)
+
 Complete: P4 (2026-11-30T09:00:04Z)
 
 ---
