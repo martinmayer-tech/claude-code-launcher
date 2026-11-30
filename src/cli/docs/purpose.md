@@ -8,7 +8,7 @@ The `cli` component provides the `ccl` entry point. It parses the global flags, 
 - Hold the command registry and the doctor check registry.
 - Report each doctor check as `ok`, `warn`, or `fail`, with a fix (ADR-0000018).
 - Run the doctor checks for Claude Code, auth, Remote Control, sleep, window restore, and the install.
-- Run `ccl project add`, `list`, `remove`, and `set` through the `projects` component.
+- Run `ccl project add`, `list`, `rename`, `remove`, and `set` through the `projects` component.
 - Look up the Remote Control setting of a folder for `ccl open`, `ccl resume`, and `ccl restore`, and pass it down.
 - Start the TUI for `ccl` with no arguments on a terminal and for `ccl tui`, and implement its `Backend` over the existing packages.
 - Run `ccl install`, `ccl uninstall`, and the hidden `ccl probe` through the `install` component.

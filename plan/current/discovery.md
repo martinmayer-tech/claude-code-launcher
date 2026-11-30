@@ -31,7 +31,7 @@ summary: "Raw discovery-pass findings: what the orchestrator knew before coachin
 - `tui.Backend` in `src/tui/backend.go` has no add, remove, rename, or Remote Control call. The `cli` component implements it in `src/cli/tui_backend.go`.
 - `projects.Store` has `Add`, `Get`, `List`, `Remove`, and `SetRemoteControl`. It has no rename call.
 - `ccl project` has `add`, `list`, `remove`, and `set`. It has no `rename`.
-- Charm modules already in `go.mod`: `bubbletea/v2`, `bubbles/v2`, `lipgloss/v2`. The `textinput` package of `bubbles/v2` needs no new module.
+- Charm modules already in `go.mod`: `bubbletea/v2`, `bubbles/v2`, `lipgloss/v2`. The `textinput` package of `bubbles/v2` imports `github.com/atotto/clipboard`, which `go.sum` lacks. The step builds its own text field instead.
 - `~/go/bin/freeze` renders captured frames to PNG for the PR.
 - The chart fixes the layout, keys, rename, filter, mouse, and image decisions in `## Decisions`.
 - The baseline `go test ./...` runs in the background. The result goes to `plan/current/baseline-failures.md`.

@@ -3,7 +3,7 @@
 > Living document. Reflects current system state. Updated after every pipeline run.
 > Do not archive this file. Update it in place.
 
-Last updated: 0000077-project-add-config-only
+Last updated: 0000078-tui-project-actions
 
 ## System Summary
 
@@ -29,7 +29,7 @@ Last updated: 0000077-project-add-config-only
 | resume | component-pack | Reads transcripts, lists past sessions, and reopens one | active |
 | sessions | component-pack | Opens a session in a window, with Remote Control only on request, records it, and closes sessions with a checked timeline | active |
 | lifecycle | component-pack | Owns the job file, lock, and update status file. Closes and reopens the sessions exactly once, and runs the update and restart as a launchd job | active |
-| tui | component-pack | The terminal screen that lists projects and sessions and calls a backend to open, resume, close, and update them | active |
+| tui | component-pack | The terminal screen with a project pane and a detail pane. It calls a backend to add, remove, rename, open, resume, close, and update | active |
 | install | component-pack | Copies and signs the binary at a fixed path, removes files left by an earlier hub install, and probes the Terminal Automation grant | active |
 
 ## Communication Patterns

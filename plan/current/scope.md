@@ -14,7 +14,7 @@ version: "0.1.0"
 
 - The two-pane layout, which stacks below 80 columns.
 - The keys `enter`, `o`, `r`, `a`, `d`, `e`, `t`, `/`, and `?` on the project pane.
-- Path and name prompts built on `textinput`.
+- Path and name prompts built on a small `field` type.
 - `Store.Rename` and `ccl project rename`.
 - Mouse click and wheel support.
 - A status-line result for each action.

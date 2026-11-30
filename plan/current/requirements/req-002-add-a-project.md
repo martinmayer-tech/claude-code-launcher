@@ -16,7 +16,7 @@ version: "0.1.0"
 As a launcher user, I add a project with one key, so that I never leave the TUI.
 
 ## Functional Requirements
-- `a` opens a path prompt built on `textinput`. `enter` moves to a name prompt that holds the folder's base name.
+- `a` opens a path prompt built on the `field` type. `enter` moves to a name prompt that holds the folder's base name.
 - `enter` on the name prompt calls `Backend.AddProject(path, name)`. The status line shows the result and the list reloads.
 - `esc` cancels either prompt and writes nothing. A backend error shows as `error:` in the status line.
 - `tilde` expansion and the trust check stay in the backend, as in `ccl project add`.

@@ -73,7 +73,7 @@ The TUI lists projects and sessions, but only `o` and `r` act on a project. To a
 ### In Scope
 - The two-pane layout, which stacks below 80 columns.
 - The keys `enter`, `o`, `r`, `a`, `d`, `e`, `t`, `/`, and `?` on the project pane.
-- Path and name prompts built on the `textinput` package of `bubbles/v2`.
+- Path and name prompts built on a small text field of the `tui` component.
 - `Store.Rename` and `ccl project rename`.
 - Mouse click and wheel support.
 - A status-line result for each action.

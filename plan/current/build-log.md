@@ -157,3 +157,11 @@ Complete: P1 (2026-11-30T07:51:23Z)
 - GREEN: U-images (2026-11-30T08:01:27Z)
   - Detail: 8 PNG images render with freeze v0.2.2 at 100 by 30 cells: two-panes, stacked, add-path, add-name, rename, confirm-remove, filter, help
 - Done: U-images (content, inline, none, 2026-11-30T08:01:27Z)
+- In progress: U-docs (2026-11-30T08:02:49Z)
+- RED: U-docs (2026-11-30T08:02:49Z)
+  - Detail: the unit changes prose only. The red state is the diff against HEAD. The living docs lacked `rename`, the new keys, and the new `Last updated` stamp.
+- GREEN: U-docs (2026-11-30T08:03:06Z)
+  - Detail: the grep finds the new wording, `prose-check` diff exits 0, and `go test ./src/...` passes
+- Lint: U-docs: golangci-lint run, 0 issues (2026-11-30T08:03:06Z)
+- Tests run: full suite: all packages passed, 0 failed, coverage 91.8% (2026-11-30T08:03:08Z)
+- Done: U-docs (content, inline, none, 2026-11-30T08:03:08Z)

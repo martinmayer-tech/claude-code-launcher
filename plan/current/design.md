@@ -29,7 +29,7 @@
 ## Engineering Layer
 - Stack: Go 1.27 / none / none / none / none / none / none / GitHub Actions / local build
 - Components:
-  - `tui` (existing): `Backend` gains `AddProject(path, name)`, `RemoveProject(name)`, `RenameProject(old, new)`, and `SetRemoteControl(name, on)`. Each returns a one-line result. The model gains two panes, a prompt mode that uses `textinput`, a remove confirmation, a filter, a help view, and mouse handling. The footer shows the keys of the focused pane.
+  - `tui` (existing): `Backend` gains `AddProject(path, name)`, `RemoveProject(name)`, `RenameProject(old, new)`, and `SetRemoteControl(name, on)`. Each returns a one-line result. The model gains two panes, a prompt mode that uses a small `field` type, a remove confirmation, a filter, a help view, and mouse handling. The footer shows the keys of the focused pane.
   - `projects` (existing): `Store.Rename(old, new)` renames the project folder in place. It returns `ErrNotFound`, `ErrExists`, or `ErrInvalidName`.
   - `cli` (existing): `ccl project rename {old} {new}`, its help page, and the four new `tuiBackend` methods.
 - Data ownership: `projects` owns the project folders. The step owns no new data.
@@ -48,6 +48,7 @@
 - `/` starts a filter prompt. Each key narrows the list, matching the name by case-insensitive substring. `enter` keeps the filter and returns to the list. `esc` clears it.
 - `?` toggles the full help view. It lists every key, including `s`, `R`, and `u`.
 - The mouse mode is cell motion. A left click inside a pane focuses it, and a click on a row selects that row. The wheel moves the cursor of the pane under the pointer. Hit tests use the same row geometry as the view.
+- Deviation: the prompt uses a `field` type in `src/tui/field.go`. `charm.land/bubbles/v2/textinput` imports `github.com/atotto/clipboard`, a module that `go.sum` lacks. The step takes no unlisted module. The chart row for `textinput` stays unused.
 - `ccl project rename` prints `Renamed project {old} to {new}.` and returns `{"renamed": ..., "name": ...}` in JSON mode.
 - `Store.Rename` uses `os.Rename` on the folder. Registry entries hold the project path and not its name, so a rename leaves sessions intact.
 - `freeze` renders the captured frames at 100 by 30 cells. `captureStates` in `capture_test.go` gains the new states.
@@ -75,13 +76,13 @@
 
 ## Risks
 - R-001: Click rows drift from the drawn rows. Likelihood medium, impact low. Mitigation: one geometry function serves the view and the hit test, and a test clicks each row.
-- R-002: The `textinput` cursor blink adds a timer. Likelihood low, impact low. Mitigation: the model ignores its blink messages when no prompt is open.
+- R-002: The `textinput` package would add a module that the chart does not list. Likelihood high, impact low. Mitigation: the step uses a small `field` type and starts no blink timer.
 - R-003: A glyph draws as a box in `freeze`. Likelihood medium, impact low. Mitigation: pass a `--font.file` that holds the glyph, or note the gap in the PR.
 
 ## Dependencies
 - Upstream: step 1 (`project add` saves config only), merged.
 - Downstream: steps 3 and 4 build on the two-pane layout.
-- Approved dependencies: `charm.land/bubbles/v2` `textinput` (already a module dependency), `freeze` v0.2.2 at `~/go/bin/freeze` (dev tool, not linked into `ccl`)
+- Approved dependencies: `freeze` v0.2.2 at `~/go/bin/freeze` (dev tool, not linked into `ccl`)
 
 ## Active Skills
 None
