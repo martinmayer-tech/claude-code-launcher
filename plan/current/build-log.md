@@ -128,3 +128,10 @@ Complete: P1 (2026-11-30T07:51:23Z)
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | none |
+- In progress: U-store (2026-11-30T07:52:00Z)
+- RED: U-store (2026-11-30T07:51:53Z)
+  - Detail: REQ-005: TestReq005RenameMovesTheFolder, TestReq005RenameErrorsChangeNothing, TestReq005RenameToItselfFails fail to build because `Store.Rename` does not exist
+- GREEN: U-store (2026-11-30T07:52:11Z)
+- Lint: U-store: golangci-lint run, 0 issues (2026-11-30T07:52:11Z)
+- Tests run: REQ-005: src/projects/store_test.go (2026-11-30T07:52:11Z)
+- Done: U-store (content, inline, none, 2026-11-30T07:52:11Z)
