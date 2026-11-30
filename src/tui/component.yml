@@ -1,8 +1,8 @@
 # RAVINTIO Component Manifest
 id: "tui"
 name: "ccl terminal UI"
-feature: "0000079-tui-character-per-project"
-version: "0.6.0"
+feature: "0000080-colourful-tui"
+version: "0.7.0"
 status: "active"
 type: "component-pack"
 domain: "session-launching"
@@ -20,6 +20,7 @@ responsibilities:
   - "Show backend errors and results in a status line and keep running"
   - "Draw one animated kaomoji character for each session and for open, snapshot, restore, update, and close, and run a timer only while a character animates"
   - "Play idle actions and status transitions, offset each row, and draw the selected session's sprite in the detail pane"
+  - "Draw one theme in a dark and a light variant, with a header, focus borders, a highlight bar, and status badges, and draw no colour when NO_COLOR is set"
 
 exceptions:
   - "Must not import another component of the repo"
@@ -43,7 +44,7 @@ stack:
 contract:
   apiSpec: "none"
   inputs:
-    - name: "tui.Run(backend, in, out, motion)"
+    - name: "tui.Run(backend, in, out, motion, version)"
       type: "http"
       description: "A Go package call. The type field reads http because the schema has no library value."
   outputs:
@@ -63,7 +64,7 @@ data:
 
 scope:
   inScope:
-    - "The TUI model, keys, views, the panes, the prompts, the mouse, the cast of characters, and the Backend interface"
+    - "The TUI model, keys, views, the panes, the prompts, the mouse, the cast of characters, the theme, and the Backend interface"
   outOfScope:
     - "A Go module for spring motion"
     - "Any data store"

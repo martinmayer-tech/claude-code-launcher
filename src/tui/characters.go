@@ -22,17 +22,8 @@ type character struct {
 	poses []pose
 	// actions are the idle actions. Each one holds actionLen poses.
 	actions [][]pose
-	style   lipgloss.Style
+	tone    tone
 }
-
-// pastel colours with fixed values, so the renderer never queries the terminal.
-var (
-	pink  = lipgloss.NewStyle().Foreground(lipgloss.Color("218"))
-	lilac = lipgloss.NewStyle().Foreground(lipgloss.Color("183"))
-	mint  = lipgloss.NewStyle().Foreground(lipgloss.Color("158"))
-	peach = lipgloss.NewStyle().Foreground(lipgloss.Color("216"))
-	faded = lipgloss.NewStyle().Foreground(lipgloss.Color("8"))
-)
 
 const (
 	// trotSpan is the number of columns Neko trots across.
@@ -50,7 +41,7 @@ const (
 
 // newCharacter builds a character and pads every face to the widest one, loop
 // and actions together.
-func newCharacter(style lipgloss.Style, poses []pose, actions ...[]pose) character {
+func newCharacter(tone tone, poses []pose, actions ...[]pose) character {
 	widest := 0
 	for _, p := range poses {
 		widest = max(widest, lipgloss.Width(p.face))
@@ -69,7 +60,7 @@ func newCharacter(style lipgloss.Style, poses []pose, actions ...[]pose) charact
 		}
 		return out
 	}
-	c := character{poses: pad(poses), style: style}
+	c := character{poses: pad(poses), tone: tone}
 	for _, a := range actions {
 		c.actions = append(c.actions, pad(a))
 	}
@@ -153,8 +144,8 @@ func (c character) frame(n int) string {
 }
 
 // render draws the face at step n in the character's colour.
-func (c character) render(n int) string {
-	return c.style.Render(c.frame(n))
+func (c character) render(th theme, n int) string {
+	return th.tone(c.tone).Render(c.frame(n))
 }
 
 func mo(change func(*mochiArt)) []string { return newMochiArt(change) }
@@ -452,10 +443,10 @@ func newTransition(from, to string) (transition, bool) {
 // pose is the pose to show now.
 func (t transition) pose() pose { return t.char.poses[len(t.char.poses)-t.left] }
 
-// style is the colour to show now.
-func (t transition) style() lipgloss.Style {
+// tone is the colour to show now.
+func (t transition) tone() tone {
 	if t.fades && t.left == 1 {
 		return faded
 	}
-	return t.char.style
+	return t.char.tone
 }

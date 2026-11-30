@@ -17,3 +17,7 @@
 - The footer uses fixed colours. The default help styles use adaptive colours, which make the renderer query the terminal again.
 - The refresh reconciles the registry and prunes no launcher. `ccl list` and `ccl close` prune.
 - A resume waits up to 10 seconds to confirm that the session stays up. The status line says so while it waits.
+- The theme uses fixed 256-colour numbers, so building a style never queries the terminal. Only the background request after the program starts does.
+- Lip Gloss v2 writes colour codes for every style. Plain mode strips them from the screen text, because `NO_COLOR` changes no style.
+- The highlight bar sets its background again after each reset code from a face or a badge. A new styled part in a selected row needs the same care.
+- The `freeze` default text colour is light. The light images use `--theme github` and a white background. `freeze` draws no reverse video, so the plain image shows no bar. Read stdin from `/dev/null` when a script runs `freeze`.

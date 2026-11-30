@@ -1,8 +1,8 @@
 # RAVINTIO Component Manifest
 id: "cli"
 name: "ccl command line"
-feature: "0000078-tui-project-actions"
-version: "0.7.0"
+feature: "0000080-colourful-tui"
+version: "0.7.1"
 status: "active"
 type: "component-pack"
 domain: "session-launching"

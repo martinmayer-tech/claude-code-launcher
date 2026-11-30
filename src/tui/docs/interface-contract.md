@@ -4,9 +4,11 @@
 
 | Name | Use |
 |------|-----|
-| `Run(b Backend, in io.Reader, out io.Writer, motion bool) error` | Starts the program on the alternate screen and returns when the human quits. With motion false, the characters show static faces and no animation timer runs. |
+| `Run(b Backend, in io.Reader, out io.Writer, motion bool, version string) error` | Starts the program on the alternate screen and returns when the human quits. With motion false, the characters show static faces and no animation timer runs. The version goes into the header. |
 | `New(b Backend, opts ...Option) Model` | Builds the model. Tests call it with a fake backend. Motion is off unless `WithMotion(true)` is passed. |
 | `WithMotion(on bool) Option` | Lets the characters animate. |
+| `WithVersion(v string) Option` | Sets the version that the header shows. |
+| `WithPlain(on bool) Option` | Turns plain mode on or off. `New` turns it on when `NO_COLOR` holds any value. |
 | `AnimInterval`, `BlinkInterval` | The animation interval of 400 ms and the idle burst interval of 8 seconds. |
 | `Backend` | The calls that the model makes. The `cli` component implements it. |
 | `Project`, `Session`, `PastSession`, `UpdateState` | The row types that the backend returns. `UpdateState` holds `Done`, `Failed`, and a one-line `Text`. |
@@ -58,6 +60,17 @@
 - The detail pane shows the selected project's folder, Remote Control setting, and sessions. Sessions that match no project follow under `Other sessions`.
 - The footer shows the keys of the focused pane. The help view shows every key.
 - The view sets the cell-motion mouse mode. A left click selects the row under the pointer and focuses its pane. A click inside a pane focuses it. The wheel moves the cursor of the pane under the pointer.
+
+## Colour
+
+- The theme in `theme.go` holds every colour as a dark and a light value. The model starts with the dark theme.
+- After the program starts, `Init` asks the terminal for its background colour. A light answer switches the theme. A terminal that does not answer keeps the dark theme.
+- The header reads `ccl {version} · {n} projects · {k} running`. The counts ignore the filter.
+- The focused pane draws its border in the accent colour. The other pane draws it muted.
+- The selected row draws as a bar across the pane.
+- A status draws as a badge. `running` draws on green, `waiting` on amber, and `exited` on grey. Any other status draws muted.
+- The footer draws key names in the accent colour and labels muted.
+- If `NO_COLOR` holds any value, the screen holds no colour code and keeps its layout. Bold and reverse stay, and the bar draws in reverse.
 
 ## Characters
 
