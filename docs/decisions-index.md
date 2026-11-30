@@ -3,7 +3,7 @@
 > Living document. Index of all ADRs across all features. Updated after every pipeline run.
 > Do not archive this file. Update it in place.
 
-Last updated: 0000077-project-add-config-only
+Last updated: 0000078-tui-project-actions
 
 ## All Architecture Decision Records
 

@@ -148,3 +148,60 @@ func TestReq004RemoveDeletesOnlyTheProject(t *testing.T) {
 		t.Fatalf("got %v", err)
 	}
 }
+
+func TestReq005RenameMovesTheFolder(t *testing.T) {
+	s := &Store{Dir: filepath.Join(t.TempDir(), "projects")}
+	if err := s.Add("alpha", "/work/alpha"); err != nil {
+		t.Fatal(err)
+	}
+	if err := s.SetRemoteControl("alpha", true); err != nil {
+		t.Fatal(err)
+	}
+	if err := s.Rename("alpha", "beta"); err != nil {
+		t.Fatal(err)
+	}
+	p, err := s.Get("beta")
+	if err != nil || p.Path != "/work/alpha" || !p.RemoteControl || p.Name != "beta" {
+		t.Fatalf("got %+v, %v", p, err)
+	}
+	if _, err := s.Get("alpha"); !errors.Is(err, ErrNotFound) {
+		t.Fatalf("the old name still resolves: %v", err)
+	}
+}
+
+func TestReq005RenameErrorsChangeNothing(t *testing.T) {
+	s := &Store{Dir: filepath.Join(t.TempDir(), "projects")}
+	for _, n := range []string{"alpha", "beta"} {
+		if err := s.Add(n, "/work/"+n); err != nil {
+			t.Fatal(err)
+		}
+	}
+	cases := []struct {
+		old, new string
+		want     error
+	}{
+		{"alpha", "beta", ErrExists},
+		{"zz", "gamma", ErrNotFound},
+		{"alpha", "bad name", ErrInvalidName},
+		{"../x", "gamma", ErrInvalidName},
+	}
+	for _, c := range cases {
+		if err := s.Rename(c.old, c.new); !errors.Is(err, c.want) {
+			t.Errorf("Rename(%q, %q) = %v, want %v", c.old, c.new, err, c.want)
+		}
+	}
+	list, err := s.List()
+	if err != nil || len(list) != 2 || list[0].Name != "alpha" || list[1].Name != "beta" {
+		t.Fatalf("the list changed: %+v, %v", list, err)
+	}
+}
+
+func TestReq005RenameToItselfFails(t *testing.T) {
+	s := &Store{Dir: filepath.Join(t.TempDir(), "projects")}
+	if err := s.Add("alpha", "/work/alpha"); err != nil {
+		t.Fatal(err)
+	}
+	if err := s.Rename("alpha", "alpha"); !errors.Is(err, ErrExists) {
+		t.Fatalf("got %v", err)
+	}
+}

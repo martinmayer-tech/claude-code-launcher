@@ -1,0 +1,16 @@
+[1;94mccl[m
+
+╭───────────────────────────────╮╭─────────────────────────────────────────────────────────────────╮
+│ [1;94mProjects[m                      ││ [90mDetails[m                                                         │
+│ [1m> alpha                     2[m ││   folder /Users/me/code/alpha                                   │
+│   alpine                    0 ││   remote-control on                                             │
+│   beta                      0 ││                                                                 │
+│                               ││ [90mSessions[m                                                        │
+│                               ││   [38;5;218m(｡•ᴗ•｡)[m     alpha  running                                    │
+│                               ││   [38;5;183m(－ω－) z  [m alpha-docs  waiting                               │
+│                               ││                                                                 │
+│                               ││ [90mOther sessions[m                                                  │
+│                               ││   [38;5;218m(｡•ᴗ•｡)[m     scratch  running  /tmp/scratch                    │
+╰───────────────────────────────╯╰─────────────────────────────────────────────────────────────────╯
+[1;94mrename alpha to: [malpha[7m [m
+[90mup/down[m [90mmove[m[90m  [m[90mtab[m [90mpane[m[90m  [m[90mo[m [90mopen[m[90m  [m[90mr[m [90mresume[m[90m  [m[90ma[m [90madd[m[90m  [m[90m/[m [90mfilter[m[90m  [m[90me[m [90mrename[m[90m  [m[90md[m [90mremove[m[90m  [m[90m?[m [90mhelp[m[90m  [m[90mq[m [90mquit[m
