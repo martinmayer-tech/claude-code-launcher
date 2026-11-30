@@ -127,7 +127,7 @@ Each session row starts with a character that shows its state.
 
 Each row moves on its own timing, so the rows don't move in step. A window of 24 rows and 80 columns or more adds a larger sprite to the right pane. It shows the selected session's character above the folder. The sprite shows Hamu or Piyo instead while a snapshot, a restore, or an update runs.
 
-Run `ccl --no-motion` or `ccl tui --no-motion` to show static faces. Run `ccl motion off` to keep them static every time, and `ccl motion on` to animate again. `ccl motion` prints the setting. The flag wins over the setting. The animation timer runs only while a character moves, and with motion off no timer runs.
+Run `ccl --no-motion` or `ccl tui --no-motion` to show static faces. Run `ccl motion off` to keep them static every time, and `ccl motion on` to animate again. `ccl motion` prints the setting. The flag wins over the setting. The animation timer runs only while a character moves. With motion off, no timer runs.
 
 If you pipe the output, or you pass `--json`, `ccl` with no arguments prints the help. `ccl tui` needs a terminal and fails without one. `ccl --help` always prints the help. No `ccl` command waits on a terminal colour query. Only the TUI asks the terminal when it starts.
 

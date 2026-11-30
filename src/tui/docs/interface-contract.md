@@ -86,5 +86,9 @@ Each pose pairs the one-line face with a sprite of 6 lines by 15 columns. The sp
 ## Timers
 
 - The blink timer fires every 8 seconds while a session runs. Each firing starts a burst of 7 animation ticks.
-- The animation timer fires every 400 ms while a character needs it. That covers a dizzy or waiting session, an update, a chick, an open, a snapshot, a restore, a wave, a transition, or a burst. At most one runs.
+- The animation timer fires every 400 ms while a character needs it. At most one runs. A character needs it during any of these:
+  - A dizzy or waiting session.
+  - An update, a chick, or an open.
+  - A snapshot or a restore.
+  - A wave, a transition, or a burst.
 - With motion off, neither timer starts. The 2-second refresh stays.
