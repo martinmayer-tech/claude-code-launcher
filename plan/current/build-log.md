@@ -120,14 +120,14 @@ Complete: P1 (2026-11-30T07:51:23Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-30T07:51:43Z` |
-| End | `pending` |
-| Wall clock | `pending` |
+| End | `2026-11-30T08:03:28Z` |
+| Wall clock | `14` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
-| Notes | none |
+| Notes | All units run inline. Batch 1 ran U-store, then U-tui. The units share no files, but one session ran them in turn. U-images and U-docs ran in turn in batch 3. |
 - In progress: U-store (2026-11-30T07:52:00Z)
 - RED: U-store (2026-11-30T07:51:53Z)
   - Detail: REQ-005: TestReq005RenameMovesTheFolder, TestReq005RenameErrorsChangeNothing, TestReq005RenameToItselfFails fail to build because `Store.Rename` does not exist
@@ -165,3 +165,5 @@ Complete: P1 (2026-11-30T07:51:23Z)
 - Lint: U-docs: golangci-lint run, 0 issues (2026-11-30T08:03:06Z)
 - Tests run: full suite: all packages passed, 0 failed, coverage 91.8% (2026-11-30T08:03:08Z)
 - Done: U-docs (content, inline, none, 2026-11-30T08:03:08Z)
+
+Complete: P2 (2026-11-30T08:03:28Z)
