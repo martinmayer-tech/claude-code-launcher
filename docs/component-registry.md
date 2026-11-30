@@ -2,7 +2,7 @@
 
 > Living document. Lists every component and links its purpose doc.
 
-Last updated: 0000066-tui-piyo-and-waiting
+Last updated: 0000077-project-add-config-only
 
 | Component | Purpose | Manifest | Docs |
 |-----------|---------|----------|------|

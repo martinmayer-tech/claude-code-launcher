@@ -32,7 +32,7 @@
 
 | Call | Result |
 |------|--------|
-| `ccl project add {path} [--name {name}]` | Checks trust, writes the project, opens the first session. Exit 1 if the trust check, the name, or the open fails. An open failure keeps the project. Exit 2 for a usage error. |
+| `ccl project add {path} [--name {name}]` | Checks trust and writes the project. It opens no window and starts no session. Run `ccl open {name}` for that. Prints `Added project {name} ({path}). Run 'ccl open {name}' to start a session.` With `--json`, prints `{"name","path"}`. Exit 1 if the trust check or the name fails. Exit 2 for a usage error. |
 | `ccl project list` | One `name  path  remote-control on\|off` line per project. Exit 0. |
 | `ccl project list --json` | `{"projects":[{"name","path","remoteControl"}]}`. Exit 0. |
 | `ccl project set {name} remote-control on\|off` | Writes the setting. Exit 1 for an unknown name. Exit 2 for a bad name, key, or value. |
