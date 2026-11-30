@@ -110,8 +110,8 @@ Complete: P1 (2026-11-30T08:48:37Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-30T08:48:37Z` |
-| End | `{{filled when the phase completes}}` |
-| Wall clock | `{{filled when the phase completes}}` |
+| End | `2026-11-30T08:58:51Z` |
+| Wall clock | `13` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -148,3 +148,21 @@ Complete: P1 (2026-11-30T08:48:37Z)
   - Detail: the docs hold the new wording and `prose-check` passes
 - Lint: U-docs: golangci-lint run, 0 issues (2026-11-30T08:58:22Z)
 - Done: U-docs (content, inline, none, 2026-11-30T08:58:22Z)
+- Tests run: full suite: go test -race ./... all packages passed, 0 failed, coverage 92.1% (2026-11-30T08:58:51Z)
+- Timing: ccl --help slowest 0.192 s, project list slowest 0.007 s, limit 0.5 s (2026-11-30T08:58:51Z)
+
+Complete: P2 (2026-11-30T08:58:51Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-30T08:58:51Z` |
+| End | `{{filled when the phase completes}}` |
+| Wall clock | `{{filled when the phase completes}}` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | none |
