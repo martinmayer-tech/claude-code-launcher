@@ -26,8 +26,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-30T08:13:31Z` |
-| End | `{{filled when the phase completes}}` |
-| Wall clock | `{{filled when the phase completes}}` |
+| End | `2026-11-30T08:16:25Z` |
+| Wall clock | `3` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -75,3 +75,16 @@ Decision applied (initiative chart): A glyph renders as a box in `freeze`
 
 Decision applied (initiative chart): Choosing glyphs
 
+P0 exchange (backlog): Q: Pull in entry 0000074? / A: The chart row for step 3 names it, so the step pulled it in and deleted its folder [source: draft-accepted (initiative)]
+
+Scope Lock (happy path): The human opens `ccl` with running sessions. Each row blinks and bounces on its own offset, and the right pane shows the selected session's sprite [source: draft-accepted (initiative)]
+
+Scope Lock (first-run path): With no session, the right pane shows no sprite [source: draft-accepted (initiative)]
+
+Scope Lock (error path): A dizzy session shows the dizzy sprite. Below 24 rows or 80 columns, no sprite shows and the one-line faces stay [source: draft-accepted (initiative)]
+
+Scope Lock (cross-session continuity): The TUI keeps no animation state across runs, and `ccl motion off` keeps every face on its first frame [source: draft-accepted (initiative)]
+
+Scope Lock complete. All four scenario paths captured.
+
+Complete: P0 (2026-11-30T08:16:25Z)
