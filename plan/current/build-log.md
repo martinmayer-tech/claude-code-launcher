@@ -110,8 +110,8 @@ Complete: P1 (2026-11-30T08:17:20Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-30T08:19:07Z` |
-| End | `{{filled when the phase completes}}` |
-| Wall clock | `{{filled when the phase completes}}` |
+| End | `2026-11-30T08:27:14Z` |
+| Wall clock | `8` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -147,3 +147,6 @@ Complete: P1 (2026-11-30T08:17:20Z)
   - Detail: the docs hold the new wording and `prose-check` passes
 - Lint: U-docs: golangci-lint run, 0 issues (2026-11-30T08:26:32Z)
 - Done: U-docs (content, inline, none, 2026-11-30T08:26:32Z)
+- Tests run: full suite: all packages passed, 0 failed, coverage 92.1% (2026-11-30T08:27:14Z)
+
+Complete: P2 (2026-11-30T08:27:14Z)
