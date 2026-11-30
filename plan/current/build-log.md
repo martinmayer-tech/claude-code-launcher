@@ -158,11 +158,29 @@ Complete: P2 (2026-11-30T08:58:51Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-30T08:58:51Z` |
+| End | `2026-11-30T08:59:51Z` |
+| Wall clock | `2` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `1` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | The docs edit pass ran on one subagent. The rest ran inline. |
+- Tests run: full suite: clean clone passed, 0 failed, 0 new against the baseline (2026-11-30T08:59:51Z)
+- Docs edit pass: 1 cycle, 0 edits in docs/user-guide.md, docs/architecture-overview.md, and the changelog, prose-check exit 0 (2026-11-30T08:59:51Z)
+
+Complete: P3 (2026-11-30T08:59:51Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-30T08:59:51Z` |
 | End | `{{filled when the phase completes}}` |
 | Wall clock | `{{filled when the phase completes}}` |
 | Model tier | primary |
-| Skills loaded | ravintio-validate-and-accept |
+| Skills loaded | ravintio-ship |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
-| Notes | none |
+| Notes | Initiative step. The PR comes before the archive, and the merge queue sets the version. |
