@@ -104,11 +104,13 @@ Complete: P0 (2026-11-30T07:49:15Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-30T07:49:54Z` |
-| End | `pending` |
-| Wall clock | `pending` |
+| End | `2026-11-30T07:51:23Z` |
+| Wall clock | `2` |
 | Model tier | primary |
 | Skills loaded | ravintio-plan |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
-| Notes | none |
+| Notes | Eight requirements. No ADR applies. |
+
+Complete: P1 (2026-11-30T07:51:23Z)
