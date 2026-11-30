@@ -11,7 +11,7 @@ status: "charted"
 
 **Status:** charted
 
-**Position:** 3
+**Position:** 4
 
 **Speed:** standard
 
@@ -62,8 +62,8 @@ status: "charted"
 | 2 | Rename | Rename in place through the `projects` component. If it has no rename call, add one. The `cli` gains `ccl project rename {old} {new}`. | none |
 | 2 | Filter and help | `/` filters projects by name as the human types, and `esc` clears it. `?` shows the full help. The footer shows only the focused pane's keys. | none |
 | 2 | Mouse | A click selects a row and focuses its pane. The wheel scrolls. | none |
-| 3 | Cast | At least six characters, each with a face for `running`, `waiting`, and `exited`, and a colour of its own. A stable hash of the project name picks the character. Hamu, Piyo, and the wave stay with their actions. | none |
-| 3 | Animation | Each row animates on its own frame offset. `ccl motion off` still stops every animation. | none |
+| 3 | Cast | Keep the existing characters and add none. The human changed this row on 2026-11-30, through queue item `step-3-more-animation`. | none |
+| 3 | Animation | Give each character longer loops, idle actions, status transitions, and a sprite of 4 to 6 lines in the right pane. Each row animates on its own frame offset. `ccl motion off` still stops every animation. | none |
 | 4 | Background colour | Ask for it only after the TUI starts, through Bubble Tea v2. No package `init` may query the terminal. | none |
 | 4 | `NO_COLOR` | If the environment holds `NO_COLOR`, draw no colour and keep the layout | none |
 | 2-4 | TUI images | Render each new TUI state at 100 by 30 cells to PNG with `~/go/bin/freeze`. Save the images in `screenshots/` of the run archive, and show them in the PR body with links to the files. | none |
@@ -83,7 +83,7 @@ status: "charted"
 |------|-----------|------------------|------------|
 | 1 | A test runs `project add` with a fake session backend and sees no `Open` call | No noise | local |
 | 2 | A model test covers each project key, the filter, and the help view with a fake backend | No noise | local |
-| 3 | One project name always maps to the same character, and every frame has the width of its first frame | No noise | local |
+| 3 | Every frame has the width of its first frame, and a status change plays its transition frames in order | No noise | local |
 | 4 | With `NO_COLOR` set, the TUI output holds no colour codes | No noise | local |
 | 4 | `ccl --help` finishes in under 0.5 seconds in a silent pseudo terminal | Runs vary by under 0.01 seconds | local |
 
@@ -102,7 +102,7 @@ status: "charted"
 |------|------------|-------|-----------------|------|---------|--------|------|-------|
 | 1 | 0000077-project-add-config-only | Project add saves config only | 0000072 | minor | 0.22.0 | merged | cli | |
 | 2 | 0000078-tui-project-actions | Project actions and two panes in the TUI | 0000073 | minor | 0.23.0 | merged | tui | 1 |
-| 3 | 0000079-tui-character-per-project | A character for each project | 0000074 | minor | | pending | tui | 2 |
+| 3 | 0000079-tui-character-per-project | More animation for the TUI characters | 0000074 | minor | 0.24.0 | merged | tui | 2 |
 | 4 | 0000080-colourful-tui | A more colourful TUI | 0000075 | minor | | pending | tui | 3 |
 
 ## Merges
@@ -113,3 +113,4 @@ The merge queue adds one row for each step it merges. See the merge queue sectio
 |------|----|--------------|---------|-----------|
 | 1 | #56 | tag v0.22.0 | 0.22.0 | 2026-11-30T07:44:33Z |
 | 2 | #57 | tag v0.23.0 | 0.23.0 | 2026-11-30T08:10:49Z |
+| 3 | #58 | tag v0.24.0 | 0.24.0 | 2026-11-30T08:42:45Z |

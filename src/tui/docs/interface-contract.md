@@ -7,7 +7,7 @@
 | `Run(b Backend, in io.Reader, out io.Writer, motion bool) error` | Starts the program on the alternate screen and returns when the human quits. With motion false, the characters show static faces and no animation timer runs. |
 | `New(b Backend, opts ...Option) Model` | Builds the model. Tests call it with a fake backend. Motion is off unless `WithMotion(true)` is passed. |
 | `WithMotion(on bool) Option` | Lets the characters animate. |
-| `AnimInterval`, `BlinkInterval` | The animation interval of 400 ms and the idle blink interval of 3 seconds. |
+| `AnimInterval`, `BlinkInterval` | The animation interval of 400 ms and the idle burst interval of 8 seconds. |
 | `Backend` | The calls that the model makes. The `cli` component implements it. |
 | `Project`, `Session`, `PastSession`, `UpdateState` | The row types that the backend returns. `UpdateState` holds `Done`, `Failed`, and a one-line `Text`. |
 | `RefreshInterval` | The refresh interval, 2 seconds. |
@@ -63,18 +63,32 @@
 
 | Character | Shows | Frames |
 |-----------|-------|--------|
-| Mochi, happy | A `running` session | `(｡•ᴗ•｡)`, and `(｡-ᴗ-｡)` for one tick every 3 seconds |
-| Mochi, sleepy | A `waiting` session | `(－ω－) z`, `zZ`, `zZz` |
+| Mochi, happy | A `running` session | `(｡•ᴗ•｡)` at rest. Each burst plays one idle action of 6 poses: blink, bounce, glance, yawn, or stretch. |
+| Mochi, sleepy | A `waiting` session | A loop of 6 poses from `(－ω－) z` to `zZz`. Each pass ends with a snore, a dream, or a twitch. |
 | Mochi, still | An `exited` session | `(-_-)`, dimmed, one frame |
-| Mochi, dizzy | A `window-lost` or `unknown` session | `(×﹏×) ✦ ✧` and `(×﹏×) ✧ ✦` |
+| Mochi, dizzy | A `window-lost` or `unknown` session | A loop of 4 poses with twinkling sparks and spinning eyes. Each pass ends with a stagger, a spin, or a flop. |
 | Neko | A project that opens | `ฅ^•ﻌ•^ฅ` trots one column each tick along a lane of 8 columns, in place of the session count |
-| Hamu | A snapshot (storing) or a restore (releasing) | `(っ˘ω˘ς )`, `(っ◕ω◕ς )`, `(っ●ω●ς )`, in reverse for a restore |
-| Piyo, egg | An update job that the model started and that still runs | `( ◯ )` rocks through `(◯  )`, `( ◯ )`, `(  ◯)` in the status line |
-| Piyo, chick | An update job that finished with no failure | `( •ө• )` and `( •ө• )♪` for 4 animation ticks. With motion off, no chick shows. |
-| Bye wave | A session that a close just ended | `(｡•ᴗ•｡)ﾉ`, `ﾉ゛`, `ﾉ`, then `(｡˘ᴗ˘｡)` dimmed, on a ghost row if the session left the list |
+| Hamu | A snapshot (storing) or a restore (releasing) | 6 poses from `(っ˘ω˘ς )` to `(っ●ω●ς )` with growing cheeks, in reverse for a restore |
+| Piyo, egg | An update job that the model started and that still runs | `( ◯ )` rocks through 6 poses and cracks more each time, in the status line |
+| Piyo, chick | An update job that finished with no failure | 6 poses from `( •ө• )` to `( -ө- )` with a hop and a note, for 6 animation ticks. With motion off, no chick shows. |
+| Bye wave | A session that a close just ended, or that changed to `exited` | 6 poses of `(｡•ᴗ•｡)ﾉ` with a raised arm, then `(｡˘ᴗ˘｡)` dimmed, on a ghost row if the session left the list |
+| Falling asleep | A session that changed from `running` to `waiting` | 5 poses from `(｡•ᴗ•｡)` to `(－ω－) z` |
+| Waking | A session that changed from `waiting` to `running` | 5 poses from `(－ω－) zZz` to `(｡•ᴗ•｡)` |
+
+Each pose pairs the one-line face with a sprite of 6 lines by 15 columns. The sprites use ASCII glyphs. A row picks its pose with a hash of the session name, so rows move out of step. A transition plays on a row once, when a refresh changes its status. The first refresh and motion off play none.
+
+## Sprite
+
+- The detail pane shows one sprite above the folder line. It shows the pose of the session under the cursor.
+- While Hamu stores or releases, or Piyo rocks or hatches, the pane shows that sprite instead.
+- The pane shows no sprite below 24 rows or 80 columns, before the first size message, or with no session under the cursor.
 
 ## Timers
 
-- The blink timer fires every 3 seconds while a session runs. The blink lasts one animation tick.
-- The animation timer fires every 400 ms while a character needs it. That covers a dizzy or waiting session, an update, a chick, an open, a snapshot, a restore, a wave, or a blink. At most one runs.
+- The blink timer fires every 8 seconds while a session runs. Each firing starts a burst of 7 animation ticks.
+- The animation timer fires every 400 ms while a character needs it. At most one runs. A character needs it during any of these:
+  - A dizzy or waiting session.
+  - An update, a chick, or an open.
+  - A snapshot or a restore.
+  - A wave, a transition, or a burst.
 - With motion off, neither timer starts. The 2-second refresh stays.
