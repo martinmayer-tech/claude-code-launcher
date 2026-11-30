@@ -5,6 +5,7 @@ import (
 	"sort"
 	"strings"
 
+	"charm.land/bubbles/v2/key"
 	tea "charm.land/bubbletea/v2"
 	"charm.land/lipgloss/v2"
 )
@@ -21,6 +22,7 @@ var (
 func (m Model) View() tea.View {
 	v := tea.NewView(m.screen())
 	v.AltScreen = true
+	v.MouseMode = tea.MouseModeCellMotion
 	return v
 }
 
@@ -31,13 +33,16 @@ func (m Model) screen() string {
 	}
 	var b strings.Builder
 	b.WriteString(titleStyle.Render("ccl") + "\n\n")
-	if m.focus == focusPast {
+	switch {
+	case m.focus == focusPast:
 		b.WriteString(m.pastView())
-	} else {
-		b.WriteString(m.projectsView() + "\n" + m.sessionsView())
+	case m.showHelp:
+		b.WriteString(m.helpView())
+	default:
+		b.WriteString(m.panes())
 	}
-	b.WriteString("\n" + m.statusLine() + "\n")
-	b.WriteString(m.help.View(m.keys) + "\n")
+	b.WriteString("\n" + m.bottomLine() + "\n")
+	b.WriteString(m.footerText() + "\n")
 	return b.String()
 }
 
@@ -46,40 +51,6 @@ func row(selected bool, text string) string {
 		return activeStyle.Render("> " + text)
 	}
 	return "  " + text
-}
-
-func (m Model) projectsView() string {
-	lines := []string{heading("Projects", m.focus == focusProjects)}
-	switch {
-	case !m.loaded:
-		lines = append(lines, dimStyle.Render("  loading"))
-	case len(m.projects) == 0:
-		lines = append(lines, dimStyle.Render("  no projects. Run ccl project add {path} to add one"))
-	}
-	for i, p := range m.projects {
-		text := fmt.Sprintf("%s  %s  %s", p.Name, p.Path, rcText(p.RemoteControl))
-		if p.Name == m.opening {
-			text += "  " + neko.render(m.step(0))
-		}
-		lines = append(lines, row(m.focus == focusProjects && i == m.projectCursor, text))
-	}
-	return boxStyle.Render(strings.Join(lines, "\n"))
-}
-
-func (m Model) sessionsView() string {
-	lines := []string{heading("Sessions", m.focus == focusSessions)}
-	switch {
-	case !m.loaded:
-		lines = append(lines, dimStyle.Render("  loading"))
-	case len(m.sessions) == 0:
-		lines = append(lines, dimStyle.Render("  no sessions"))
-	}
-	for i, s := range m.sessions {
-		lines = append(lines, row(m.focus == focusSessions && i == m.sessionCursor,
-			fmt.Sprintf("%s %s  %s  %s  %s", m.face(s), s.Name, s.Status, rcText(s.RemoteControl), s.Repo)))
-	}
-	lines = append(lines, m.ghostRows()...)
-	return boxStyle.Render(strings.Join(lines, "\n"))
 }
 
 // step is the frame index for a character. With motion off it stays at the
@@ -189,9 +160,54 @@ func heading(text string, active bool) string {
 	return dimStyle.Render(text)
 }
 
-func rcText(on bool) string {
-	if on {
-		return "remote-control on"
+// bottomLine is the open prompt, or the status line when no prompt is open.
+func (m Model) bottomLine() string {
+	if m.prompt == promptNone {
+		return m.statusLine()
 	}
-	return "remote-control off"
+	return titleStyle.Render(m.promptLabel()+": ") + m.input.view()
+}
+
+// footerBindings are the keys of the focused pane.
+func (m Model) footerBindings() []key.Binding {
+	switch m.focus {
+	case focusPast:
+		return m.keys.pastKeys()
+	case focusSessions:
+		return m.keys.sessionKeys()
+	case focusProjects:
+	}
+	return m.keys.projectKeys()
+}
+
+// footerText draws the keys of the focused pane on one line. When the line
+// would pass the window width, it drops keys from the end of the list, and it
+// keeps the last two, help and quit.
+func (m Model) footerText() string {
+	keys := m.footerBindings()
+	width := m.totalWidth()
+	size := func(bs []key.Binding) int {
+		n := 0
+		for _, b := range bs {
+			n += lipgloss.Width(b.Help().Key+" "+b.Help().Desc) + 2
+		}
+		return n
+	}
+	for len(keys) > 2 && size(keys) > width {
+		keys = append(keys[:len(keys)-3], keys[len(keys)-2:]...)
+	}
+	return m.help.ShortHelpView(keys)
+}
+
+// helpView lists every key in a box.
+func (m Model) helpView() string {
+	var lines []string
+	lines = append(lines, heading("Keys (? or esc closes)", true))
+	for _, group := range m.keys.FullHelp() {
+		for _, b := range group {
+			lines = append(lines, fmt.Sprintf("  %-9s %s", b.Help().Key, b.Help().Desc))
+		}
+		lines = append(lines, "")
+	}
+	return boxStyle.Render(strings.Join(lines[:len(lines)-1], "\n"))
 }

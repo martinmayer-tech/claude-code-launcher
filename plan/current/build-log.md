@@ -135,3 +135,11 @@ Complete: P1 (2026-11-30T07:51:23Z)
 - Lint: U-store: golangci-lint run, 0 issues (2026-11-30T07:52:11Z)
 - Tests run: REQ-005: src/projects/store_test.go (2026-11-30T07:52:11Z)
 - Done: U-store (content, inline, none, 2026-11-30T07:52:11Z)
+- In progress: U-tui (2026-11-30T07:54:27Z)
+- RED: U-tui (2026-11-30T07:54:27Z)
+  - Detail: REQ-001 to REQ-004 and REQ-006 to REQ-008: `src/tui/projects_test.go` fails to build because `footerText`, `projectRowY`, and `sessionRowY` do not exist
+- GREEN: U-tui (2026-11-30T07:58:35Z)
+  - Detail: the prompt uses a small `field` type in `src/tui/field.go`. `charm.land/bubbles/v2/textinput` imports `github.com/atotto/clipboard`, a module that is not in `go.sum` and that the chart does not list. The design records the deviation.
+- Lint: U-tui: golangci-lint run, 0 issues (2026-11-30T07:58:35Z)
+- Tests run: REQ-001, REQ-002, REQ-003, REQ-004, REQ-006, REQ-007, REQ-008: src/tui/projects_test.go, src/tui/model_test.go (2026-11-30T07:58:35Z)
+- Done: U-tui (content, inline, none, 2026-11-30T07:58:35Z)
