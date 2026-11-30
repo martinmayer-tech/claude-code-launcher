@@ -28,7 +28,7 @@ The step removed the open call from `ccl project add` and updated the help, the 
 
 ## Keep
 
-- Chart rows that pre-approve the success text and the baseline command (`## Decisions` in `plan/current-initiative/initiative.md`).
+- Chart rows that pre-approve the success text and the baseline command (`## Decisions` in `plan/_archive/0000076-tui-projects-and-colour-initiative-2026-11-30/initiative.md`).
 
 ## Change
 

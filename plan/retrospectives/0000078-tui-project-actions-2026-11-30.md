@@ -29,7 +29,7 @@ The step added two panes, six project keys, a filter, a help view, mouse support
 
 ## Keep
 
-- Chart rows that pre-approve layout, keys, and image rules (`## Decisions` in `plan/current-initiative/initiative.md`).
+- Chart rows that pre-approve layout, keys, and image rules (`## Decisions` in `plan/_archive/0000076-tui-projects-and-colour-initiative-2026-11-30/initiative.md`).
 - A pseudo-terminal check of keys and mouse beside the model tests (`verification-report.md`).
 
 ## Change
