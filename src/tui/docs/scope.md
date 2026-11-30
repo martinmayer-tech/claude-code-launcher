@@ -11,10 +11,12 @@
 - The project keys `enter`, `o`, `r`, `a`, `d`, `e`, `t`, `/`, and `?`, the prompts, and the remove confirmation.
 - Mouse click and wheel support.
 - The blink timer, the animation timer, and the motion option.
+- The theme, the header, the focus borders, the highlight bar, the status badges, the coloured footer, and `NO_COLOR`.
 
 ## Out of scope
 
 - A character for each project.
+- A setting for the palette.
 - A Go module for spring motion, such as `harmonica`.
 - Any data store.
 

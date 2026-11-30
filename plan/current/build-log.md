@@ -141,3 +141,10 @@ Complete: P1 (2026-11-30T08:48:37Z)
   - Detail: 13 PNG images render with freeze v0.2.2 at 100 by 30 cells, with `< /dev/null` on stdin because freeze waits on it. The light images use `--theme github` and a white background. No font in `/System/Library/Fonts/` holds `ᴗ`, `ω`, and `｡`, so the one-line faces still draw as boxes. The freeze font also draws no reverse video, so the plain image shows no bar. The PR notes both gaps.
 - Lint: U-images: golangci-lint run, 0 issues (2026-11-30T08:55:26Z)
 - Done: U-images (content, inline, none, 2026-11-30T08:55:26Z)
+- In progress: U-docs (2026-11-30T08:58:22Z)
+- RED: U-docs (2026-11-30T08:58:22Z)
+  - Detail: the unit changes prose only. The living docs lacked the theme, the header, the badges, `NO_COLOR`, and the new `Run` signature.
+- GREEN: U-docs (2026-11-30T08:58:22Z)
+  - Detail: the docs hold the new wording and `prose-check` passes
+- Lint: U-docs: golangci-lint run, 0 issues (2026-11-30T08:58:22Z)
+- Done: U-docs (content, inline, none, 2026-11-30T08:58:22Z)
