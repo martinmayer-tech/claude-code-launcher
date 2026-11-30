@@ -113,14 +113,17 @@ Complete: P1 (2026-11-30T07:34:33Z)
 | Notes | Both units run inline. Batch 2 waits for batch 1, so nothing runs in parallel. |
 
 - In progress: U-code (2026-11-30T07:35:08Z)
-- RED: U-code, REQ-001 and REQ-002: TestReq001AddOpensNoWindow, TestReq002AddPrintsTheNextCommand, TestReq001AddJSONHoldsNameAndPathOnly, TestReq001ProjectAddPageSaysItOpensNoWindow fail on the old code (2026-11-30T07:35:08Z)
+- RED: U-code (2026-11-30T07:35:08Z)
+  - Detail: REQ-001 and REQ-002: TestReq001AddOpensNoWindow, TestReq002AddPrintsTheNextCommand, TestReq001AddJSONHoldsNameAndPathOnly, TestReq001ProjectAddPageSaysItOpensNoWindow fail on the old code
 - GREEN: U-code (2026-11-30T07:35:42Z)
 - Lint: U-code: golangci-lint run, 0 issues (2026-11-30T07:35:42Z)
 - Tests run: REQ-001, REQ-002: src/cli/project_test.go, src/cli/help_test.go (2026-11-30T07:35:42Z)
 - Done: U-code (content, inline, none, 2026-11-30T07:35:42Z)
 - In progress: U-docs (2026-11-30T07:36:08Z)
-- RED: U-docs: the existing test `TestReq001ProjectAddPageSaysItOpensNoWindow` covers the help text. The docs unit changes prose only, so the grep for old wording is its red check (2026-11-30T07:36:08Z)
-- GREEN: U-docs: the grep finds no old wording, `prose-check` passes, and the CI gates pass (2026-11-30T07:36:24Z)
+- RED: U-docs (2026-11-30T07:36:08Z)
+  - Detail: the existing test `TestReq001ProjectAddPageSaysItOpensNoWindow` covers the help text. The docs unit changes prose only, so the grep for old wording is its red check
+- GREEN: U-docs (2026-11-30T07:36:24Z)
+  - Detail: the grep finds no old wording, `prose-check` passes, and the CI gates pass
 - Lint: U-docs: golangci-lint run, 0 issues (2026-11-30T07:36:24Z)
 - Tests run: full suite: all packages passed, 0 failed, coverage 91.3% (2026-11-30T07:36:24Z)
 - Done: U-docs (content, inline, none, 2026-11-30T07:36:24Z)
