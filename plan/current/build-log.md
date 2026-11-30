@@ -87,11 +87,13 @@ Complete: P0 (2026-11-30T07:33:16Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-30T07:33:42Z` |
-| End | `{{timestamp, filled when the phase completes}}` |
-| Wall clock | `{{whole minutes from Start to End}}` |
+| End | `2026-11-30T07:34:33Z` |
+| Wall clock | `1` |
 | Model tier | primary |
 | Skills loaded | ravintio-plan |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | The plan holds one requirement set. No ADR applies. |
+
+Complete: P1 (2026-11-30T07:34:33Z)
