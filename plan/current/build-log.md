@@ -97,3 +97,17 @@ Complete: P0 (2026-11-30T07:33:16Z)
 | Notes | The plan holds one requirement set. No ADR applies. |
 
 Complete: P1 (2026-11-30T07:34:33Z)
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-30T07:34:42Z` |
+| End | `{{timestamp, filled when the phase completes}}` |
+| Wall clock | `{{whole minutes from Start to End}}` |
+| Model tier | primary |
+| Skills loaded | ravintio-implement |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | Both units run inline. Batch 2 waits for batch 1, so nothing runs in parallel. |
