@@ -1,6 +1,7 @@
 package tui
 
 import (
+	"image/color"
 	"os"
 	"path/filepath"
 	"strings"
@@ -116,7 +117,25 @@ func captureStates(t *testing.T) map[string]Model {
 	states["update-done"] = chick
 
 	addSpriteStates(states, motion)
+	addColourStates(states)
 	return states
+}
+
+// addColourStates adds the dark and light variants of the main screens, and
+// one plain screen for NO_COLOR.
+func addColourStates(states map[string]Model) {
+	for _, name := range []string{"two-panes", "sessions-focus", "statuses", "help", "past", "filter"} {
+		m := states[name]
+		m.version = "0.25.0"
+		dark, _ := m.Update(tea.BackgroundColorMsg{Color: color.Black})
+		light, _ := m.Update(tea.BackgroundColorMsg{Color: color.White})
+		states["dark-"+name] = dark.(Model)
+		states["light-"+name] = light.(Model)
+	}
+	plain := states["two-panes"]
+	plain.version = "0.25.0"
+	plain.theme = newTheme(true, true)
+	states["plain-two-panes"] = plain
 }
 
 // addSpriteStates adds the sprite pane, each character pose, and the rows out
@@ -232,5 +251,22 @@ func TestCaptureStatesShowTheSprites(t *testing.T) {
 	}
 	if strings.Contains(states["sprite-hidden-short"].text(), ".---------.") {
 		t.Error("the short window must hide the sprite")
+	}
+}
+
+func TestCaptureStatesShowBothVariants(t *testing.T) {
+	states := captureStates(t)
+	for _, name := range []string{"two-panes", "sessions-focus", "statuses", "help", "past", "filter"} {
+		dark, light := frameText(states["dark-"+name]), frameText(states["light-"+name])
+		if dark == light {
+			t.Errorf("%s draws the same in both variants", name)
+		}
+		if !strings.Contains(states["dark-"+name].text(), "ccl 0.25.0") {
+			t.Errorf("%s shows no version in the header", name)
+		}
+	}
+	plain := frameText(states["plain-two-panes"])
+	if stripColour(plain) != plain {
+		t.Error("the plain state holds a colour code")
 	}
 }

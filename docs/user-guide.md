@@ -2,7 +2,7 @@
 
 > Living document. Describes how to install, check, and recover `ccl`.
 
-Last updated: 0000079-tui-character-per-project
+Last updated: 0000080-colourful-tui
 
 `ccl` opens Claude Code sessions in visible Terminal windows. Remote Control is off until you turn it on for a project. You then drive that project's sessions from the Claude phone app. This guide covers setup, health checks, the security model, and recovery.
 
@@ -92,6 +92,8 @@ A resume follows the project's current setting, not the setting of the old sessi
 Run `ccl` with no arguments, or `ccl tui`, in a terminal. The screen has two panes. The left pane lists your projects, each with its session count. The right pane shows the selected project: its folder, its Remote Control setting, and its sessions with their status. Sessions that belong to no project follow under **Other sessions**. Below 80 columns, the panes stack. The session list refreshes every 2 seconds.
 
 You can also click a row to select it and focus its pane, and scroll with the mouse wheel.
+
+The TUI uses one palette. After it starts, it asks your terminal for its background colour and picks a dark or light variant. The top line shows the version, the number of projects, and the number of running sessions. The focused pane has an accent border, and the selected row is a bar. Each session status shows as a badge: green for `running`, amber for `waiting`, and grey for `exited`. Set `NO_COLOR` to any value to draw no colour. The layout stays the same.
 
 | Key | Action |
 |-----|--------|

@@ -2,6 +2,7 @@ package tui
 
 import (
 	"fmt"
+	"os"
 	"strings"
 	"time"
 
@@ -91,6 +92,10 @@ type Model struct {
 	backend Backend
 	keys    keyMap
 	help    help.Model
+	// theme holds the styles of the palette variant.
+	theme theme
+	// version is the release version that the header shows.
+	version string
 
 	projects []Project
 	sessions []Session
@@ -173,37 +178,49 @@ func WithMotion(on bool) Option {
 	return func(m *Model) { m.motion = on }
 }
 
+// WithVersion sets the version that the header shows.
+func WithVersion(v string) Option {
+	return func(m *Model) { m.version = v }
+}
+
+// WithPlain turns plain mode on or off. In plain mode the screen holds no
+// colour code. New turns it on when NO_COLOR is set.
+func WithPlain(on bool) Option {
+	return func(m *Model) { m.theme = newTheme(m.theme.dark, on) }
+}
+
 // New builds the model around a backend.
 func New(b Backend, opts ...Option) Model {
-	m := Model{backend: b, keys: newKeyMap(), help: newHelp()}
+	m := Model{backend: b, keys: newKeyMap(), theme: newTheme(true, os.Getenv("NO_COLOR") != "")}
 	for _, o := range opts {
 		o(&m)
 	}
+	m.help = newHelp(m.theme)
 	return m
 }
 
-// newHelp builds the footer with fixed colours. The default help styles use
-// adaptive colours, which make the renderer query the terminal for its
-// background.
-func newHelp() help.Model {
+// newHelp builds the footer. Key names take the accent colour and labels the
+// muted colour. The colours are fixed numbers, because the default help
+// styles use adaptive colours, which make the renderer query the terminal.
+func newHelp(th theme) help.Model {
 	h := help.New()
-	dim := lipgloss.NewStyle().Foreground(lipgloss.Color("8"))
+	key := lipgloss.NewStyle().Foreground(accent.colour(th.dark))
 	h.ShortSeparator = "  "
 	h.Styles = help.Styles{
-		Ellipsis:       dim,
-		ShortKey:       dim,
-		ShortDesc:      dim,
-		ShortSeparator: dim,
-		FullKey:        dim,
-		FullDesc:       dim,
-		FullSeparator:  dim,
+		Ellipsis:       th.dim,
+		ShortKey:       key,
+		ShortDesc:      th.dim,
+		ShortSeparator: th.dim,
+		FullKey:        key,
+		FullDesc:       th.dim,
+		FullSeparator:  th.dim,
 	}
 	return h
 }
 
 // Init loads both lists and starts the refresh timer.
 func (m Model) Init() tea.Cmd {
-	return tea.Batch(m.loadAll(), scheduleTick(RefreshInterval))
+	return tea.Batch(m.loadAll(), scheduleTick(RefreshInterval), tea.RequestBackgroundColor)
 }
 
 func (m Model) loadAll() tea.Cmd {
@@ -308,6 +325,10 @@ func (m Model) update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	case tea.WindowSizeMsg:
 		m.width, m.height = msg.Width, msg.Height
 		m.help.SetWidth(msg.Width)
+	case tea.BackgroundColorMsg:
+		m.theme = newTheme(msg.IsDark(), m.theme.plain)
+		m.help = newHelp(m.theme)
+		m.help.SetWidth(m.width)
 	case tea.MouseClickMsg:
 		return m.onClick(msg.Mouse()), nil
 	case tea.MouseWheelMsg:

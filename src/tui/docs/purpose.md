@@ -15,6 +15,8 @@ The `tui` component draws a terminal screen with two panes. The left pane lists 
 - Draw one animated kaomoji character for each session and for each open, snapshot, restore, update, and close.
 - Run an animation timer only while a character animates, and none with motion off.
 - Show backend errors and results in a status line.
+- Draw one theme in a dark and a light variant, with a header, focus borders, a highlight bar, and status badges.
+- Draw no colour when the environment holds `NO_COLOR`.
 
 ## Not responsible for
 
@@ -33,5 +35,6 @@ The `tui` component draws a terminal screen with two panes. The left pane lists 
 | `src/tui/prompt.go` | The path, name, rename, and filter prompts, and the project actions |
 | `src/tui/field.go` | The one-line text field |
 | `src/tui/keys.go` | The key bindings, the footer lists, and the help groups |
+| `src/tui/theme.go` | The palette, the theme styles, the badges, the highlight bar, and the colour stripper for plain mode |
 | `src/tui/characters.go` | The cast as frame lists, padded to one width for each character |
 | `src/tui/run.go` | `Run`, which starts the program |

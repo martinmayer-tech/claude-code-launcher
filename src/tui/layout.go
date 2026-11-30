@@ -54,24 +54,24 @@ func fit(s string, w int) string {
 func (m Model) leftContent() (lines []string, rowLine []int) {
 	lw, _ := m.paneWidths()
 	inner := lw - boxChrome
-	lines = []string{heading("Projects", m.focus == focusProjects)}
+	lines = []string{m.heading("Projects", m.focus == focusProjects)}
 	if m.filter != "" || m.prompt == promptFilter {
-		lines = append(lines, dimStyle.Render(fit("  filter: "+m.filter, inner)))
+		lines = append(lines, m.theme.dim.Render(fit("  filter: "+m.filter, inner)))
 	}
 	list := m.visibleProjects()
 	switch {
 	case !m.loaded:
-		lines = append(lines, dimStyle.Render("  loading"))
+		lines = append(lines, m.theme.dim.Render("  loading"))
 	case len(m.projects) == 0:
-		lines = append(lines, dimStyle.Render("  no projects yet"), dimStyle.Render("  Press a to add one"))
+		lines = append(lines, m.theme.dim.Render("  no projects yet"), m.theme.dim.Render("  Press a to add one"))
 	case len(list) == 0:
-		lines = append(lines, dimStyle.Render("  no project matches"))
+		lines = append(lines, m.theme.dim.Render("  no project matches"))
 	}
 	for i, p := range list {
 		// While a project opens, Neko takes the place of its session count.
 		count, tail := fmt.Sprint(m.sessionCount(p)), ""
 		if p.Name == m.opening {
-			count, tail = "", "  "+neko.render(m.step(0))
+			count, tail = "", "  "+neko.render(m.theme, m.step(0))
 		}
 		room := inner - 2 - len(count) - lipgloss.Width(tail) - 1
 		name := fit(p.Name, room)
@@ -80,7 +80,7 @@ func (m Model) leftContent() (lines []string, rowLine []int) {
 			pad = ""
 		}
 		rowLine = append(rowLine, len(lines))
-		lines = append(lines, row(m.focus == focusProjects && i == m.projectCursor, name+pad+count+tail))
+		lines = append(lines, m.row(m.focus == focusProjects && i == m.projectCursor, name+pad+count+tail, inner))
 	}
 	return lines, rowLine
 }
@@ -90,7 +90,7 @@ func (m Model) leftContent() (lines []string, rowLine []int) {
 func (m Model) rightContent() (lines []string, sessionLine []int) {
 	_, rw := m.paneWidths()
 	inner := rw - boxChrome
-	lines = []string{heading("Details", m.focus == focusSessions)}
+	lines = []string{m.heading("Details", m.focus == focusSessions)}
 	if art := m.spriteLines(); art != nil {
 		lines = append(lines, art...)
 		lines = append(lines, "")
@@ -102,25 +102,25 @@ func (m Model) rightContent() (lines []string, sessionLine []int) {
 			"  remote-control "+onOff(p.RemoteControl),
 		)
 	} else {
-		lines = append(lines, dimStyle.Render("  select a project"))
+		lines = append(lines, m.theme.dim.Render("  select a project"))
 	}
 	list, own := m.visibleSessions()
-	lines = append(lines, "", dimStyle.Render("Sessions"))
+	lines = append(lines, "", m.theme.dim.Render("Sessions"))
 	if !m.loaded {
-		lines = append(lines, dimStyle.Render("  loading"))
+		lines = append(lines, m.theme.dim.Render("  loading"))
 	} else if own == 0 {
-		lines = append(lines, dimStyle.Render("  no sessions"))
+		lines = append(lines, m.theme.dim.Render("  no sessions"))
 	}
 	for i, s := range list {
 		if i == own && own < len(list) {
-			lines = append(lines, "", dimStyle.Render("Other sessions"))
+			lines = append(lines, "", m.theme.dim.Render("Other sessions"))
 		}
-		text := fmt.Sprintf("%s %s  %s", m.face(s), s.Name, s.Status)
+		text := fmt.Sprintf("%s %s %s", m.face(s), s.Name, m.theme.badge(s.Status))
 		if i >= own {
 			text += "  " + fit(s.Repo, max(8, inner-lipgloss.Width(text)-4))
 		}
 		sessionLine = append(sessionLine, len(lines))
-		lines = append(lines, row(m.focus == focusSessions && i == m.sessionCursor, text))
+		lines = append(lines, m.row(m.focus == focusSessions && i == m.sessionCursor, text, inner))
 	}
 	lines = append(lines, m.ghostRows()...)
 	return lines, sessionLine
@@ -140,13 +140,13 @@ func (m Model) panes() string {
 	lw, rw := m.paneWidths()
 	if !m.sideBySide() {
 		return lipgloss.JoinVertical(lipgloss.Left,
-			boxStyle.Width(lw).Render(strings.Join(ll, "\n")),
-			boxStyle.Width(rw).Render(strings.Join(rl, "\n")))
+			m.theme.box(m.focus == focusProjects).Width(lw).Render(strings.Join(ll, "\n")),
+			m.theme.box(m.focus == focusSessions).Width(rw).Render(strings.Join(rl, "\n")))
 	}
 	h := max(len(ll), len(rl)) + 2
 	return lipgloss.JoinHorizontal(lipgloss.Top,
-		boxStyle.Width(lw).Height(h).Render(strings.Join(ll, "\n")),
-		boxStyle.Width(rw).Height(h).Render(strings.Join(rl, "\n")))
+		m.theme.box(m.focus == focusProjects).Width(lw).Height(h).Render(strings.Join(ll, "\n")),
+		m.theme.box(m.focus == focusSessions).Width(rw).Height(h).Render(strings.Join(rl, "\n")))
 }
 
 // rightTop is the screen row of the top border of the detail box.
@@ -265,23 +265,23 @@ func (m Model) spriteLines() []string {
 	if m.height < spriteMinRows || !m.sideBySide() {
 		return nil
 	}
-	style, p, ok := m.spritePose()
+	t, p, ok := m.spritePose()
 	if !ok || p.art == nil {
 		return nil
 	}
 	out := make([]string, len(p.art))
 	for i, l := range p.art {
-		out[i] = "  " + style.Render(l)
+		out[i] = "  " + m.theme.tone(t).Render(l)
 	}
 	return out
 }
 
 // spritePose picks what the sprite shows. A running Hamu or Piyo comes first.
 // Otherwise the sprite follows the session under the cursor.
-func (m Model) spritePose() (lipgloss.Style, pose, bool) {
+func (m Model) spritePose() (tone, pose, bool) {
 	step := m.step(0)
-	action := func(c character) (lipgloss.Style, pose, bool) {
-		return c.style, c.poses[step%len(c.poses)], true
+	action := func(c character) (tone, pose, bool) {
+		return c.tone, c.poses[step%len(c.poses)], true
 	}
 	switch {
 	case m.updating:
@@ -295,12 +295,12 @@ func (m Model) spritePose() (lipgloss.Style, pose, bool) {
 	}
 	list, _ := m.visibleSessions()
 	if m.sessionCursor < 0 || m.sessionCursor >= len(list) {
-		return lipgloss.Style{}, pose{}, false
+		return tone{}, pose{}, false
 	}
 	s := list[m.sessionCursor]
 	if w, ok := m.waves[s.Name]; ok {
-		return byeWave.style, byeWave.poses[(waveTicks-w.left)%len(byeWave.poses)], true
+		return byeWave.tone, byeWave.poses[(waveTicks-w.left)%len(byeWave.poses)], true
 	}
-	style, p := m.look(s)
-	return style, p, true
+	t, p := m.look(s)
+	return t, p, true
 }
