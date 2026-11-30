@@ -67,3 +67,15 @@ Decision applied (initiative chart): The `project add` success line
 
 Decision applied (initiative chart): Help and contract
 
+
+P0 exchange (backlog): Q: Pull in entry 0000072? / A: The chart row for step 1 names it, so the step pulled it in and deleted its folder [source: draft-accepted (initiative)]
+
+Scope Lock (happy path): `project add` saves the project, prints the next-command hint, and opens no window [source: draft-accepted (initiative)]
+
+Scope Lock (first-run path): The store creates its folder on the first write, as before, and no window opens [source: draft-accepted (initiative)]
+
+Scope Lock (error path): A trust, name, or store failure exits as before and saves nothing. The open-failure message no longer applies [source: draft-accepted (initiative)]
+
+Scope Lock (cross-session continuity): The save is the only write, so an interruption leaves no project or a whole one [source: draft-accepted (initiative)]
+
+Scope Lock complete. All four scenario paths captured.
