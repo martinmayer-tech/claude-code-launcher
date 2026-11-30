@@ -14,9 +14,10 @@ import (
 )
 
 type projectEnv struct {
-	home string
-	data string
-	term *terminal.Fake
+	home   string
+	data   string
+	term   *terminal.Fake
+	opened int // calls to newOpener
 }
 
 // newProjectEnv points the project commands at a temporary home, a temporary
@@ -37,6 +38,7 @@ func newProjectEnv(t *testing.T, claudeJSON string) *projectEnv {
 	projectHome = func() (string, error) { return e.home, nil }
 	projectDataDir = func() (string, error) { return e.data, nil }
 	newOpener = func() (*sessions.Opener, error) {
+		e.opened++
 		return &sessions.Opener{Terminal: e.term, Registry: registry.Open(e.data)}, nil
 	}
 	t.Cleanup(func() { projectHome, projectDataDir, newOpener = savedHome, savedDir, savedOpener })
@@ -77,6 +79,48 @@ func TestReq001AddFailsWithoutProjectsKey(t *testing.T) {
 	}
 }
 
+func TestReq001AddOpensNoWindow(t *testing.T) {
+	repo := gitRepo(t, t.TempDir(), "app")
+	e := newProjectEnv(t, trustJSON(repo))
+	_, errOut, code := run("project", "add", repo)
+	if code != 0 || errOut != "" {
+		t.Fatalf("code %d, stderr %q", code, errOut)
+	}
+	if e.opened != 0 || len(e.term.Windows()) != 0 {
+		t.Errorf("add called the opener %d times and opened %d windows", e.opened, len(e.term.Windows()))
+	}
+	store, err := projectStore()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if list, err := store.List(); err != nil || len(list) != 1 || list[0].Path != repo {
+		t.Errorf("projects after add = %v, %v", list, err)
+	}
+}
+
+func TestReq002AddPrintsTheNextCommand(t *testing.T) {
+	repo := gitRepo(t, t.TempDir(), "demo")
+	newProjectEnv(t, trustJSON(repo))
+	out, _, code := run("project", "add", repo)
+	want := "Added project demo (" + repo + "). Run 'ccl open demo' to start a session."
+	if code != 0 || strings.TrimSpace(out) != want {
+		t.Fatalf("code %d, stdout %q, want %q", code, out, want)
+	}
+}
+
+func TestReq001AddJSONHoldsNameAndPathOnly(t *testing.T) {
+	repo := gitRepo(t, t.TempDir(), "demo")
+	newProjectEnv(t, trustJSON(repo))
+	out, _, code := run("--json", "project", "add", repo)
+	var got map[string]any
+	if code != 0 || json.Unmarshal([]byte(out), &got) != nil {
+		t.Fatalf("code %d, stdout %q", code, out)
+	}
+	if got["name"] != "demo" || got["path"] != repo || len(got) != 2 {
+		t.Errorf("json = %v", got)
+	}
+}
+
 func TestReq002AddThenListInNewCall(t *testing.T) {
 	repo := gitRepo(t, t.TempDir(), "app")
 	e := newProjectEnv(t, trustJSON(repo))
@@ -84,7 +128,7 @@ func TestReq002AddThenListInNewCall(t *testing.T) {
 	if code != 0 || errOut != "" || !strings.Contains(out, "app") {
 		t.Fatalf("code %d, stdout %q, stderr %q", code, out, errOut)
 	}
-	if len(e.term.Windows()) != 1 {
+	if len(e.term.Windows()) != 0 {
 		t.Fatalf("%d windows", len(e.term.Windows()))
 	}
 	out, _, code = run("project", "list")
@@ -153,32 +197,18 @@ func TestReq002AddExpandsTilde(t *testing.T) {
 	}
 }
 
-func TestReq002FailedOpenKeepsProject(t *testing.T) {
-	repo := gitRepo(t, t.TempDir(), "app")
-	e := newProjectEnv(t, trustJSON(repo))
-	e.term.ListErr = nil
-	saved := newOpener
-	newOpener = func() (*sessions.Opener, error) { return nil, os.ErrPermission }
-	t.Cleanup(func() { newOpener = saved })
-	_, errOut, code := run("project", "add", repo)
-	if code != 1 || !strings.Contains(errOut, "permission") {
+func TestReq001AddOfNonGitFolderSavesProject(t *testing.T) {
+	dir := t.TempDir()
+	e := newProjectEnv(t, trustJSON(dir))
+	_, errOut, code := run("project", "add", dir, "--name", "plain")
+	if code != 0 || errOut != "" {
 		t.Fatalf("code %d, stderr %q", code, errOut)
 	}
-	out, _, _ := run("project", "list")
-	if !strings.Contains(out, "app") {
-		t.Fatalf("project gone after a failed open: %q", out)
-	}
-}
-
-func TestReq002FailedOpenOfNonGitFolderKeepsProject(t *testing.T) {
-	dir := t.TempDir()
-	newProjectEnv(t, trustJSON(dir))
-	_, _, code := run("project", "add", dir, "--name", "plain")
-	if code != 1 {
-		t.Fatalf("code %d", code)
-	}
 	if out, _, _ := run("project", "list"); !strings.Contains(out, "plain") {
-		t.Fatalf("project gone: %q", out)
+		t.Fatalf("project missing: %q", out)
+	}
+	if e.opened != 0 {
+		t.Errorf("add called the opener %d times", e.opened)
 	}
 }
 

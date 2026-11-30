@@ -12,7 +12,6 @@ import (
 	"github.com/martinmayer-tech/claude-code-launcher/src/projects"
 	"github.com/martinmayer-tech/claude-code-launcher/src/registry"
 	"github.com/martinmayer-tech/claude-code-launcher/src/resume"
-	"github.com/martinmayer-tech/claude-code-launcher/src/sessions"
 )
 
 const (
@@ -32,7 +31,7 @@ var (
 func init() {
 	Register(Command{
 		Name:    "project",
-		Summary: "Add, list, remove, or set up a project. Adding one opens a Terminal window",
+		Summary: "Add, list, remove, or set up a project. Adding one opens no window",
 		Run:     runProject,
 	})
 }
@@ -139,26 +138,11 @@ func runProjectAdd(ctx *Context, args []string) error {
 	if err := store.Add(name, folder); err != nil {
 		return err
 	}
-	o, err := newOpener()
-	if err != nil {
-		return openFailed(name, err)
-	}
-	res, err := o.Open(context.Background(), sessions.Request{Repo: folder, Name: name})
-	if err != nil {
-		return openFailed(name, err)
-	}
-	text := fmt.Sprintf("Added project %s (%s). Opened session %s (%s) in window %s.", name, folder, res.Name, res.SessionID, res.Window.ID)
+	text := fmt.Sprintf("Added project %s (%s). Run 'ccl open %s' to start a session.", name, folder, name)
 	return ctx.Print(text, map[string]any{
-		"name":      name,
-		"path":      folder,
-		"sessionId": res.SessionID,
-		"windowId":  res.Window.ID,
+		"name": name,
+		"path": folder,
 	})
-}
-
-// openFailed reports an open failure. The project stays on disk.
-func openFailed(name string, err error) error {
-	return fmt.Errorf("project %q is added, but the first session did not open: %w", name, err)
 }
 
 func runProjectList(ctx *Context, args []string) error {

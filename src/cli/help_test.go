@@ -111,14 +111,18 @@ func TestReq001HelpPageJSON(t *testing.T) {
 	}
 }
 
-func TestReq002ProjectAddPageNamesTheWindow(t *testing.T) {
+func TestReq001ProjectAddPageSaysItOpensNoWindow(t *testing.T) {
 	out, _, _ := run("project", "add", "--help")
-	if !strings.Contains(out, "Terminal window") {
-		t.Errorf("project add page does not name the Terminal window:\n%s", out)
+	if !strings.Contains(out, "opens no window") || strings.Contains(out, "Terminal window") {
+		t.Errorf("project add page should say it opens no window:\n%s", out)
+	}
+	page, _, _ := run("project", "--help")
+	if strings.Contains(page, "opens a new Terminal window") {
+		t.Errorf("project page still says add opens a window:\n%s", page)
 	}
 	list, _, _ := run("--help")
-	if !strings.Contains(list, "window") {
-		t.Errorf("the command list does not mention the window:\n%s", list)
+	if strings.Contains(list, "opens a Terminal window") {
+		t.Errorf("the command list still says add opens a window:\n%s", list)
 	}
 }
 
