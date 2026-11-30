@@ -134,3 +134,10 @@ Complete: P1 (2026-11-30T08:48:37Z)
 - Lint: U-views: golangci-lint run, 0 issues (2026-11-30T08:51:43Z)
 - Tests run: REQ-001 to REQ-007: src/tui/colour_test.go, src/tui/theme_test.go (2026-11-30T08:51:43Z)
 - Done: U-views (content, inline, none, 2026-11-30T08:51:43Z)
+- In progress: U-images (2026-11-30T08:55:26Z)
+- RED: U-images (2026-11-30T08:55:26Z)
+  - Detail: REQ-001 to REQ-006: `TestCaptureStatesShowBothVariants` failed to build until `captureStates` held the dark, light, and plain states
+- GREEN: U-images (2026-11-30T08:55:26Z)
+  - Detail: 13 PNG images render with freeze v0.2.2 at 100 by 30 cells, with `< /dev/null` on stdin because freeze waits on it. The light images use `--theme github` and a white background. No font in `/System/Library/Fonts/` holds `ᴗ`, `ω`, and `｡`, so the one-line faces still draw as boxes. The freeze font also draws no reverse video, so the plain image shows no bar. The PR notes both gaps.
+- Lint: U-images: golangci-lint run, 0 issues (2026-11-30T08:55:26Z)
+- Done: U-images (content, inline, none, 2026-11-30T08:55:26Z)
