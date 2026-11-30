@@ -26,8 +26,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-30T08:45:14Z` |
-| End | `{{filled when the phase completes}}` |
-| Wall clock | `{{filled when the phase completes}}` |
+| End | `2026-11-30T08:47:23Z` |
+| Wall clock | `2` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -86,3 +86,19 @@ Scope Lock (error path): With `NO_COLOR` set, the TUI draws no colour and keeps 
 Scope Lock (cross-session continuity): The TUI keeps no colour state across runs. Each start asks for the background colour once, after it starts [source: draft-accepted (initiative)]
 
 Scope Lock complete. All four scenario paths captured.
+
+Complete: P0 (2026-11-30T08:47:23Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-30T08:47:23Z` |
+| End | `{{filled when the phase completes}}` |
+| Wall clock | `{{filled when the phase completes}}` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | Seven requirements. No ADR applies. |
