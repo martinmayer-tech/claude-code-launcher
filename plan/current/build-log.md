@@ -185,3 +185,17 @@ Complete: P2 (2026-11-30T08:03:28Z)
 - Docs edit pass: 1 cycle, 1 edit in docs/component-registry.md, prose-check exit 0 (2026-11-30T08:05:33Z)
 
 Complete: P3 (2026-11-30T08:05:40Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-30T08:05:44Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | none |
