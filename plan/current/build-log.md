@@ -126,3 +126,17 @@ Complete: P1 (2026-11-30T07:34:33Z)
 - Done: U-docs (content, inline, none, 2026-11-30T07:36:24Z)
 
 Complete: P2 (2026-11-30T07:36:30Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-30T07:36:39Z` |
+| End | `{{timestamp, filled when the phase completes}}` |
+| Wall clock | `{{whole minutes from Start to End}}` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `1` |
+| MCP calls | `0` |
+| Parallel task batches | `1` |
+| Notes | Docs edit pass runs on a subagent. The rest runs inline. |
