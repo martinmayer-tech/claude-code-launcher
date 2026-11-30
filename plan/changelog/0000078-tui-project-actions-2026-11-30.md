@@ -2,7 +2,7 @@
 
 **Feature:** Project actions and two panes in the TUI
 **Version:** set by the merge queue at merge
-**PR:** pending
+**PR:** 57
 
 ## What changed
 
