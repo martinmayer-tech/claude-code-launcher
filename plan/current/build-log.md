@@ -119,3 +119,5 @@ Complete: P1 (2026-11-30T08:17:20Z)
 | Parallel task batches | `0` |
 | Notes | All units run inline, in turn. The units share one package, so no batch runs in parallel. |
 - In progress: U-chars (2026-11-30T08:19:07Z)
+- RED: U-chars (2026-11-30T08:19:43Z)
+  - Detail: REQ-001, REQ-002, REQ-004: `src/tui/sprites_test.go` fails to build because `pose`, `actionLen`, `spriteH`, `fallAsleep`, and `wakeUp` do not exist
