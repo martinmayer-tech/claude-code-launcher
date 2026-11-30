@@ -1,0 +1,100 @@
+---
+title: "Build Log - 0000078-tui-project-actions"
+summary: "Working record of the pipeline run, maintained by the orchestrator."
+---
+# Build Log - 0000078-tui-project-actions
+
+> Created at discovery (P0). Appended by the orchestrator at each phase boundary. Survives session changes.
+
+## Header
+
+| Field | Value |
+|-------|-------|
+| Feature ID | `0000078-tui-project-actions` |
+| Pipeline start | `2026-11-30T07:47:45Z` |
+| Tool | `claude-code` |
+| Primary model | `claude-sonnet-5-5` |
+| Cheaper model | `claude-haiku-5-5` |
+| Run speed | `standard` |
+
+---
+
+## Phase Log
+
+### P0: Discovery
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-30T07:47:45Z` |
+| End | `2026-11-30T07:49:15Z` |
+| Wall clock | `2` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | Initiative 0000076 step 2. Run mode autonomous (initiative). |
+
+Run mode: autonomous (2026-11-30T07:47:45Z)
+
+Run speed: standard (2026-11-30T07:47:45Z)
+
+Adoption mode: standard-iterative (signal: source in `src/` beside an archive in `plan/_archive/`)
+
+Version: last known 0.22.0, step bump minor (planned 0.23.0). The merge queue sets the released version.
+
+Stale `plan/.feature-id`: it held 0000077-project-add-config-only from step 1. Step 2 overwrote it with 0000078-tui-project-actions.
+
+Queue: no item names step 2.
+
+Migration pending: none applies. Resume detection lists no pending migration.
+
+Track: full
+
+Baseline: `go test ./...` on the base commit passed in every package. The chart skips the pack suite.
+
+Decision applied (initiative chart): The P0 baseline would run the pack suite, which CI doesn't run
+
+Decision applied (initiative chart): A step breaks a command that someone may use
+
+Decision applied (initiative chart): An inline unit has no `RED:` line
+
+Decision applied (initiative chart): Ship order
+
+Decision applied (initiative chart): Lint
+
+Decision applied (initiative chart): A `Blocked:` line
+
+Decision applied (initiative chart): Layout
+
+Decision applied (initiative chart): Project keys
+
+Decision applied (initiative chart): Remove a project with running sessions
+
+Decision applied (initiative chart): Rename
+
+Decision applied (initiative chart): Filter and help
+
+Decision applied (initiative chart): Mouse
+
+Decision applied (initiative chart): TUI images
+
+Decision applied (initiative chart): A glyph renders as a box in `freeze`
+
+Decision not applicable (initiative chart): The `project add` success line: the row names step 1 only
+
+Decision not applicable (initiative chart): Help and contract: the row names step 1 only
+
+P0 exchange (backlog): Q: Pull in entry 0000073? / A: The chart row for step 2 names it, so the step pulled it in and deleted its folder [source: draft-accepted (initiative)]
+
+Scope Lock (happy path): The human opens `ccl` and sees two panes. One key adds, renames, removes, or toggles Remote Control. The status line reports each result [source: draft-accepted (initiative)]
+
+Scope Lock (first-run path): With no project, the left pane says so and `a` starts the add prompt [source: draft-accepted (initiative)]
+
+Scope Lock (error path): A bad path, a bad name, an untrusted folder, or a taken name shows `error:` in the status line. Nothing changes [source: draft-accepted (initiative)]
+
+Scope Lock (cross-session continuity): Each key writes through the `projects` store once, and the next refresh reloads the list. A quit mid-prompt writes nothing [source: draft-accepted (initiative)]
+
+Scope Lock complete. All four scenario paths captured.
+
+Complete: P0 (2026-11-30T07:49:15Z)
