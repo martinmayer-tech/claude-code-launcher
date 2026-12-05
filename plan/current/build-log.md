@@ -230,3 +230,7 @@ Complete: P4 (2026-12-05T01:55:05Z)
 | Cheaper tier agent calls | `0` |
 | Self-corrections | `0` |
 | Phases skipped | `none` |
+
+CI duration: 109s (run 47464402031, 2026-12-05T01:57:42Z)
+Queue: read again before the archive. No item names step 1.
+Pack gap filed: `~/d/ravintio/zero/plan/backlog/0000755-step-session-strict-ack/entry.md`, uncommitted (2026-12-05T01:57:42Z)

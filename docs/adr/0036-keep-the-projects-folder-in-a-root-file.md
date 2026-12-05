@@ -1,7 +1,7 @@
 ---
 title: "ADR 0000036: Keep the projects folder in a root file that projects owns"
 summary: "The projects component stores the projects folder path in a root file beside the motion file."
-status: "proposed"
+status: "accepted"
 component: "projects"
 version: "0.1.0"
 ---
