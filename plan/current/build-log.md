@@ -135,3 +135,12 @@ Complete: P1 (2026-12-05T01:48:04Z)
 - Tests run: REQ-002: src/cli/project_root_test.go (2026-12-05T01:49:38Z)
 - Done: U-cmd (content, inline, none, 2026-12-05T01:49:38Z)
 - In progress: U-help (2026-12-05T01:49:38Z)
+- RED: U-help (2026-12-05T01:49:49Z)
+  - Detail: REQ-001, REQ-002: no `project root` page exists, and the `add` page states the old default
+- GREEN: U-help (2026-12-05T01:50:05Z)
+  - Detail: the `cli` tests pass
+- Lint: U-help: golangci-lint run, 0 issues (2026-12-05T01:50:05Z)
+- Tests run: REQ-001: src/cli/help_root_test.go (2026-12-05T01:50:05Z)
+- Tests run: REQ-002: src/cli/help_root_test.go (2026-12-05T01:50:05Z)
+- Done: U-help (content, inline, none, 2026-12-05T01:50:05Z)
+- In progress: U-backend (2026-12-05T01:50:05Z)

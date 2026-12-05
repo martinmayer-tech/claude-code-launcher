@@ -83,21 +83,29 @@ var helpPages = map[string]Help{
 	"project": {
 		Usage: []string{
 			"ccl project add {path} [--name {name}] [--json]",
+			"ccl project root [path] [--json]",
 			"ccl project list [--json]",
 			"ccl project rename {old} {new} [--json]",
 			"ccl project remove {name}",
 			"ccl project set {name} remote-control on|off",
 		},
-		Description: "Adds, lists, renames, removes, or sets up a project: a local folder that Claude Code trusts. Run ccl project {subcommand} --help for one page each.",
+		Description: "Adds, lists, renames, removes, or sets up a project: a local folder that Claude Code trusts. root shows or sets the projects folder. Run ccl project {subcommand} --help for one page each.",
 		Changes:     "No subcommand opens a window. project add saves the project, and ccl open starts a session.",
 		Examples:    []string{"ccl project add ~/code/demo", "ccl project list"},
 		Subs: map[string]Help{
 			"add": {
 				Usage:       []string{"ccl project add {path} [--name {name}] [--json]"},
 				Description: "Checks that Claude Code trusts the folder and saves it as a project. Run ccl open {name} to start a session.",
-				Flags:       []HelpFlag{{"--name {name}", "Name the project. The default is the folder name."}, jsonFlag},
+				Flags:       []HelpFlag{{"--name {name}", "Name the project. Under the projects folder, the default joins the relative path with hyphens. Elsewhere it is the folder name."}, jsonFlag},
 				Changes:     "Saves the project and opens no window.",
 				Examples:    []string{"ccl project add ~/code/demo", "ccl project add . --name demo"},
+			},
+			"root": {
+				Usage:       []string{"ccl project root [path] [--json]"},
+				Description: "Prints the projects folder, or sets it to an existing folder. Default project names start from it. It is ~/d until you set it.",
+				Flags:       []HelpFlag{jsonFlag},
+				Changes:     "With a path, saves the setting. It renames no project and opens no window.",
+				Examples:    []string{"ccl project root", "ccl project root ~/code"},
 			},
 			"list": {
 				Usage:       []string{"ccl project list [--json]"},
