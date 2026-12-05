@@ -1,7 +1,7 @@
 ---
 title: "ADR 0000036: stamp the version from the newest tag"
 summary: "A repo script reads the newest git tag and passes it to the Go linker before it runs ccl install."
-status: "proposed"
+status: "accepted"
 component: "cli"
 version: "0.1.0"
 ---
