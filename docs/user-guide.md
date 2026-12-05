@@ -2,7 +2,7 @@
 
 > Living document. Describes how to install, check, and recover `ccl`.
 
-Last updated: 0000080-colourful-tui
+Last updated: 0000091-install-stamps-the-version
 
 `ccl` opens Claude Code sessions in visible Terminal windows. Remote Control is off until you turn it on for a project. You then drive that project's sessions from the Claude phone app. This guide covers setup, health checks, the security model, and recovery.
 
@@ -16,12 +16,21 @@ A help flag among other arguments shows the page and runs nothing. `ccl project 
 
 ## Install
 
-Build the binary, then run it once with `install`.
+Run the install script from the repo.
 
 ```sh
-go build -o ccl ./src/cli/cmd/ccl
-./ccl install
+scripts/install.sh
 ```
+
+The script does these steps:
+
+1. Reads the newest tag with `git describe --tags --abbrev=0`.
+2. Drops the leading `v` and builds `ccl` with the result as its version.
+3. Runs `ccl install` and passes on your flags.
+
+If the checkout has no tag, the script stops. Run `git fetch --tags`, then run it again. If the newest tag is not a version such as `v1.2.3`, the script also stops.
+
+A plain `go build` gives a binary that reports `ccl dev`. `ccl install` still installs that binary, and it prints a warning that names the script.
 
 Install does these steps:
 
@@ -43,7 +52,7 @@ Install signs the binary ad hoc by default. An ad-hoc signature names no certifi
 To keep one identity, set `CCL_SIGN_ID` to the name of a signing certificate in your keychain.
 
 ```sh
-CCL_SIGN_ID="Developer ID Application: Your Name (TEAMID)" ./ccl install
+CCL_SIGN_ID="Developer ID Application: Your Name (TEAMID)" scripts/install.sh
 ```
 
 Install accepts letters, digits, spaces, and `. _ ( ) @ : -` in the identity. It stops with exit code 2 on any other character.

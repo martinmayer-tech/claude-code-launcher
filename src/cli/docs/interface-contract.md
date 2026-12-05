@@ -21,6 +21,8 @@
 | `ccl list`, `ccl close` | After the command, remove the launchers of ended sessions. A prune failure never fails the command. |
 | `ccl doctor --json` | Prints `{"checks":[{"name","ok","status","detail","fix"}]}`. The `status` field reads `ok`, `warn`, or `fail`. The `ok` field is false only for `fail`. |
 | `ccl install`, `ccl uninstall` | Place and sign the binary and remove files from an old hub install, or remove the binary and the data. See `src/install/docs/interface-contract.md`. |
+| `ccl install` from a `dev` binary | Installs, prints a warning that names `scripts/install.sh`, and exits 0. |
+| `scripts/install.sh [flags]` | Builds `ccl` with the newest tag as its version, then runs `ccl install {flags}`. Exit 1 when no tag exists or the tag is not a version. |
 | `ccl probe terminal --out {file}` | Hidden. Writes the Automation probe result. See `src/install/docs/interface-contract.md`. |
 | `ccl resume {project} [{id}]` | Lists past sessions, or resumes one. `{project}` is a project name and nothing else. A name with no project fails and names `ccl project add`. It follows the project's current Remote Control setting. See `src/resume/docs/interface-contract.md`. |
 | `ccl open {project} [--name {name}]` | Opens a session in the project's folder. A name with no project fails and names `ccl project add`. Passes `--remote-control` only when the project has the setting on. See `src/sessions/docs/interface-contract.md`. |

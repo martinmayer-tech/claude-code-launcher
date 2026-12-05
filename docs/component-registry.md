@@ -2,7 +2,7 @@
 
 > Living document. Lists every component and links its purpose doc.
 
-Last updated: 0000080-colourful-tui
+Last updated: 0000091-install-stamps-the-version
 
 | Component | Purpose | Manifest | Docs |
 |-----------|---------|----------|------|
