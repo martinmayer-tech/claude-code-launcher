@@ -50,3 +50,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - P0 exchange (acceptance): Q: what is the acceptance check? / A: `grep -rn "plan/current-initiative" src` finds no match (`## Criteria`)
 - P0 exchange (version): Q: which bump? / A: patch (chart row 4)
 - Blocked: the pre-approved link target is wrong. The chart row names the 0000076 archive, but the cited schema row is in the 0000063 archive. No `## Decisions` row covers another target. (2026-12-05T01:46:37Z)
+- Resolved: the human approved the corrected target on 2026-12-05 in the initiative session with "go". Point the link at `plan/_archive/0000063-cli-help-and-tui-v2-initiative-2026-11-29/initiative.md`, which holds schema row 3. This line replaces the target in chart row 4. Continue P0. (2026-12-05T02:04:01Z)
