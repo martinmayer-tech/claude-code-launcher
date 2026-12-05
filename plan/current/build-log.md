@@ -26,8 +26,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-05T01:47:16Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-12-05T01:47:35Z` |
+| Wall clock | `0` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -76,3 +76,19 @@ P0 exchange (acceptance check): Q: How is it checked? / A: A test sees the `dev`
 P0 exchange (version): Q: Which bump? / A: minor, from the chart row [source: draft-accepted (initiative)]
 
 Design confirmation: draft-accepted (initiative) (2026-12-05T01:47:16Z)
+
+Complete: P0 (2026-12-05T01:47:35Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-05T01:47:35Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | Artifacts written inline: two small requirements. |
