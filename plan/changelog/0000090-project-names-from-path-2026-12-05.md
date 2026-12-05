@@ -2,7 +2,7 @@
 
 **Feature:** Project names from the path
 **Version:** set by the merge queue at merge
-**PR:** pending
+**PR:** 69
 
 ## What changed
 
