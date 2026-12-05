@@ -7,7 +7,7 @@
 ## What changed
 
 - `ccl project add` names a folder under the projects folder after its relative path, joined with hyphens. `~/d/ravintio/zero` becomes `ravintio-zero`.
-- A folder directly under the projects folder, and a folder outside it, keep their folder name. `--name` still overrides the default.
+- Folders directly under the projects folder, or outside it, keep their folder name. `--name` still overrides the default.
 - The new `ccl project root [path]` command prints or sets the projects folder. The default is `~/d`.
 - The `projects` component owns a new `root` file in the `ccl` data folder (ADR-0000036).
 - The TUI add prompt offers the same default name. `tui.Backend` gains `DefaultName`.

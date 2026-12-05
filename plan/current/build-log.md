@@ -184,11 +184,17 @@ Complete: P2 (2026-12-05T01:52:41Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-05T01:52:53Z` |
-| End | `pending-3` |
-| Wall clock | `wall-3` |
+| End | `2026-12-05T01:54:39Z` |
+| Wall clock | `1` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
-| Agents spawned | `0` |
+| Agents spawned | `1` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | The docs edit pass runs on one subagent. The rest runs inline. |
+- Tests run: full suite: clean clone passed, 0 failed, 0 new against the baseline (2026-12-05T01:54:39Z)
+- Docs edit pass: 1 cycle, 4 changed lines in docs/component-registry.md, docs/user-guide.md, and the changelog, prose-check exit 0 (2026-12-05T01:54:39Z)
+- Dispatch: docs edit pass on one subagent, primary tier (sonnet) (2026-12-05T01:54:39Z)
+- Security review: 0 critical, 0 high, 1 low, 1 informational (2026-12-05T01:54:39Z)
+
+Complete: P3 (2026-12-05T01:54:39Z)

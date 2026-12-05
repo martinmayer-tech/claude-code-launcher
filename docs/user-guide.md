@@ -74,7 +74,7 @@ A `ccl` project is a local folder that Claude Code trusts. It differs from Proje
 
 `ccl project add` reads `~/.claude.json`. It refuses a folder whose own entry lacks `hasTrustDialogAccepted: true`. A trusted parent folder does not count. If the file or the `projects` key is missing, the command fails and names both.
 
-Without `--name`, the project name comes from the folder's path. A folder under the projects folder takes its relative path, joined with hyphens. With the default projects folder, `~/d/ravintio/zero` becomes `ravintio-zero`. A folder directly under it keeps its own name, and so does a folder outside it. The projects folder is `~/d` until you run `ccl project root {path}`. A change renames no existing project. If a path part holds a space or another character that a name can't hold, pass `--name`.
+Without `--name`, the project name comes from the folder's path. A folder under the projects folder takes its relative path, joined with hyphens. With the default projects folder, `~/d/ravintio/zero` becomes `ravintio-zero`. A folder directly under the projects folder, or outside it, keeps its own name. The projects folder is `~/d` until you run `ccl project root {path}`. A change renames no existing project. Some characters, such as a space, aren't valid in a name. If the default name would hold one, pass `--name`.
 
 The command prints `ccl open {name}` as the next step. Each project lives in `~/Library/Application Support/ccl/projects/{name}/`.
 
@@ -104,7 +104,7 @@ The TUI uses one palette. After it starts, it asks your terminal for its backgro
 | tab | Switch between the project pane and the session pane |
 | `enter`, `o` | Open a session for the selected project |
 | `r` | List the past sessions of the selected project. Enter resumes the selected one and esc returns. |
-| `a` | Add a project. Type the folder path and press enter. Then confirm or edit the name, which starts as the same default name that `ccl project add` uses, and press enter. Esc cancels. |
+| `a` | Add a project. Type the folder path and press enter. Then confirm or edit the name and press enter. The name starts as the `ccl project add` default. Esc cancels. |
 | `d` | Remove the selected project. The status line asks first. Press `y` to confirm. Any other key cancels. Its sessions keep running. |
 | `e` | Rename the selected project |
 | `t` | Turn Remote Control on or off for the selected project |
