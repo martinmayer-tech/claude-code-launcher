@@ -152,3 +152,11 @@ Complete: P1 (2026-12-05T01:48:04Z)
 - Tests run: REQ-003: src/cli/tui_default_test.go (2026-12-05T01:50:28Z)
 - Done: U-backend (content, inline, none, 2026-12-05T01:50:28Z)
 - In progress: U-iface (2026-12-05T01:50:28Z)
+- RED: U-iface (2026-12-05T01:50:35Z)
+  - Detail: REQ-003: `model_test.go` fails to build because `Backend` has no `DefaultName`
+- GREEN: U-iface (2026-12-05T01:50:48Z)
+  - Detail: every package passes
+- Lint: U-iface: golangci-lint run, 0 issues (2026-12-05T01:50:48Z)
+- Tests run: REQ-003: src/tui/model_test.go (2026-12-05T01:50:48Z)
+- Done: U-iface (content, inline, none, 2026-12-05T01:50:48Z)
+- In progress: U-prompt (2026-12-05T01:50:48Z)
