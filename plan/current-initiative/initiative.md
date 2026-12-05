@@ -97,7 +97,7 @@ status: "active"
 | Step | Feature id | Title | Backlog entries | Bump | Version | Status | Lane | After |
 |------|------------|-------|-----------------|------|---------|--------|------|-------|
 | 1 | 0000090-project-names-from-path | Project names from the path | 0000086 | minor | 0.26.0 | pending | cli | |
-| 2 | 0000091-install-stamps-the-version | Install stamps the release version | 0000087 | minor | 0.27.0 | pending | scripts | |
+| 2 | 0000091-install-stamps-the-version | Install stamps the release version | 0000087 | minor | 0.26.0 | merged | scripts | |
 | 3 | 0000092-script-renders-the-tui-images | A script renders the TUI images | 0000085 | patch | 0.27.1 | pending | scripts | |
 | 4 | 0000093-fix-the-stale-initiative-link | Fix a stale initiative link | 0000088 | patch | 0.27.2 | pending | docs | |
 
@@ -107,3 +107,4 @@ The merge queue adds one row for each step it merges. See the merge queue sectio
 
 | Step | PR | Merge commit | Version | Merged at |
 |------|----|--------------|---------|-----------|
+| 2 | #68 | tag v0.26.0 | 0.26.0 | 2026-12-05T01:58:48Z |
