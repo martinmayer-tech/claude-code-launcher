@@ -116,3 +116,13 @@ Complete: P1 (2026-12-05T01:48:04Z)
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | One-file units run inline, in turn. |
+- In progress: U-root (2026-12-05T01:48:49Z)
+- RED: U-root (2026-12-05T01:48:49Z)
+  - Detail: REQ-001, REQ-002: `root_test.go` fails to build because `Root`, `SetRoot`, and `DefaultName` do not exist
+- GREEN: U-root (2026-12-05T01:49:15Z)
+  - Detail: the `projects` tests pass
+- Lint: U-root: golangci-lint run, 0 issues (2026-12-05T01:49:15Z)
+- Tests run: REQ-001: src/projects/root_test.go (2026-12-05T01:49:15Z)
+- Tests run: REQ-002: src/projects/root_test.go (2026-12-05T01:49:15Z)
+- Done: U-root (content, inline, none, 2026-12-05T01:49:15Z)
+- In progress: U-cmd (2026-12-05T01:49:15Z)
