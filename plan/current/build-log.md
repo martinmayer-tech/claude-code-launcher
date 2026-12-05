@@ -108,8 +108,8 @@ Complete: P1 (2026-12-05T01:48:04Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-05T01:48:47Z` |
-| End | `pending-2` |
-| Wall clock | `wall-2` |
+| End | `2026-12-05T01:52:41Z` |
+| Wall clock | `3` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -174,3 +174,7 @@ Complete: P1 (2026-12-05T01:48:04Z)
   - Detail: the docs hold the new wording and `prose-check` passes
 - Lint: U-docs: golangci-lint run, 0 issues (2026-12-05T01:52:15Z)
 - Done: U-docs (content, inline, none, 2026-12-05T01:52:15Z)
+- Tests run: full suite: 680 passed, 0 failed (2026-12-05T01:52:41Z)
+- Timing: ccl --help slowest 0.191 s, limit 0.5 s (2026-12-05T01:52:41Z)
+
+Complete: P2 (2026-12-05T01:52:41Z)
