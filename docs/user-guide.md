@@ -25,10 +25,10 @@ scripts/install.sh
 The script does these steps:
 
 1. Reads the newest tag with `git describe --tags --abbrev=0`.
-2. Builds `ccl` with that tag as its version.
+2. Drops the leading `v` and builds `ccl` with the result as its version.
 3. Runs `ccl install` and passes on your flags.
 
-If the checkout has no tag, the script stops. Run `git fetch --tags`, then run it again. It also stops if the newest tag is not a version such as `v1.2.3`.
+If the checkout has no tag, the script stops. Run `git fetch --tags`, then run it again. If the newest tag is not a version such as `v1.2.3`, the script also stops.
 
 A plain `go build` gives a binary that reports `ccl dev`. `ccl install` still installs that binary, and it prints a warning that names the script.
 

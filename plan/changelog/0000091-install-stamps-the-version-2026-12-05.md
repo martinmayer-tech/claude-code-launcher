@@ -28,7 +28,7 @@ None.
 
 ## Quirks
 
-The script test builds a stand-in `ccl`. A real install runs `launchctl` and `codesign`, so P3 checks the real script once by hand.
+The script test builds a stand-in `ccl`, because a real install runs `launchctl` and `codesign`. The real script needs one check by hand in P3.
 
 ## Recommended Improvements
 

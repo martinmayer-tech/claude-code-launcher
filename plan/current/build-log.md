@@ -136,11 +136,15 @@ Complete: P2 (2026-12-05T01:50:33Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-05T01:50:33Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-12-05T01:51:55Z` |
+| Wall clock | `1` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
 | Agents spawned | `1` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | One subagent runs the docs edit pass. |
+- Docs edit pass: 1 cycle. The subagent (sonnet) reworded two lines of `docs/user-guide.md`, one line of ADR 0000036, and the Quirks text of the changelog. `prose-check` exit 0 (2026-12-05T01:51:55Z)
+- CI checks: every gate passes in a clean clone. Self-corrections: 0 (2026-12-05T01:51:55Z)
+
+Complete: P3 (2026-12-05T01:51:55Z)

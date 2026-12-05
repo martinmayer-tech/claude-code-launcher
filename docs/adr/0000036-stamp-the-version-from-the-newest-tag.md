@@ -25,7 +25,7 @@ version: "0.1.0"
 | Alternative | Pros | Cons | Why Rejected |
 |-------------|------|------|-------------|
 | A `make install` target | A familiar command | Adds a second build tool | The repo keeps its tools in `scripts/` |
-| Read the version from `debug.ReadBuildInfo` | No script | A local build carries no release tag in that data on every checkout | The result depends on how the developer built |
+| Read the version from `debug.ReadBuildInfo` | No script | Not every local build carries a release tag in that data | The result depends on how the developer built |
 | Commit the version in a Go file | No git call | Each release must edit the file | The merge queue sets versions, and the file would drift |
 
 ## Affected Components
