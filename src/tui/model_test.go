@@ -31,6 +31,8 @@ type fakeBackend struct {
 	updateState UpdateState
 	projectErr  error
 	calls       []string
+	// defaultName is the name DefaultName returns for any path.
+	defaultName string
 }
 
 func (f *fakeBackend) record(s string) {
@@ -96,6 +98,20 @@ func (f *fakeBackend) Update() (string, error) {
 func (f *fakeBackend) UpdateStatus(time.Time) (UpdateState, error) {
 	f.record("update-status")
 	return f.updateState, nil
+}
+
+func (f *fakeBackend) DefaultName(path string) string {
+	f.record("default " + path)
+	return f.defaultName
+}
+
+func TestReq003BackendOffersADefaultName(t *testing.T) {
+	f := newFake()
+	f.defaultName = "ravintio-zero"
+	var b Backend = f
+	if got := b.DefaultName("/p/ravintio/zero"); got != "ravintio-zero" {
+		t.Errorf("DefaultName = %q", got)
+	}
 }
 
 func (f *fakeBackend) AddProject(path, name string) (string, error) {

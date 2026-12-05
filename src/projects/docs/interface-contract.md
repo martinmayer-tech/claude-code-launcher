@@ -12,6 +12,9 @@
 | `Store.SetRemoteControl(name, on)` | Writes `on` or `off` to the project's `remote-control` file through a temp file and a rename. Returns `ErrInvalidName` or `ErrNotFound`. |
 | `Store.Motion()` | Returns false only when the `motion` file beside the projects folder holds `off`. A missing or unreadable file means on. |
 | `Store.SetMotion(on)` | Writes `on` or `off` to the `motion` file through a temp file and a rename, and creates the data folder if it is missing. |
+| `Store.Root(home)` | Returns the projects folder from the `root` file. A missing or unreadable file, or any text but an absolute path, means `{home}/d`. |
+| `Store.SetRoot(path)` | Writes an absolute path to the `root` file through a temp file and a rename. Fails for a relative path. |
+| `DefaultName(root, folder)` | Returns the default project name. See the default name rule. |
 | `Store.ByPath(path)` | Returns the project whose folder is `path`. It compares the given and the resolved path. The bool is false when none matches. |
 | `Store.List()` | Returns the projects sorted by name. A missing folder gives an empty list. |
 | `Store.Rename(oldName, newName)` | Moves the project folder in place and keeps its path and setting. Returns `ErrInvalidName`, `ErrNotFound`, or `ErrExists`, and changes nothing on an error. |
@@ -34,6 +37,7 @@
 | Call | Result |
 |------|--------|
 | `ccl project add {path} [--name {name}]` | Checks trust and writes the project. It opens no window and starts no session. Run `ccl open {name}` for that. Prints `Added project {name} ({path}). Run 'ccl open {name}' to start a session.` With `--json`, prints `{"name","path"}`. Exit 1 if the trust check or the name fails. Exit 2 for a usage error. |
+| `ccl project root [path]` | Prints the projects folder, or saves an existing folder as it. With `--json`, prints `{"root"}`. Exit 1 if the path is not an existing folder. Exit 2 for a usage error. |
 | `ccl project list` | One `name  path  remote-control on\|off` line per project. Exit 0. |
 | `ccl project list --json` | `{"projects":[{"name","path","remoteControl"}]}`. Exit 0. |
 | `ccl project set {name} remote-control on\|off` | Writes the setting. Exit 1 for an unknown name. Exit 2 for a bad name, key, or value. |
@@ -44,3 +48,10 @@
 ## Motion rule
 
 `Store.Motion` returns false only when the `motion` file holds the text `off`. A missing file, an unreadable file, or any other text means on. The file sits beside the `projects/` folder, so no project name can collide with it.
+
+## Default name rule
+
+- A folder under the projects folder gets the parts of its relative path, joined with hyphens. A folder directly under it keeps its own name.
+- The projects folder itself and any other folder get their folder name.
+- The rule compares the given forms of both paths, and then their symlink-resolved forms.
+- The result must still pass the name rule.

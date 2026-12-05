@@ -84,6 +84,7 @@ func TestReq001PanesStackBelow80Columns(t *testing.T) {
 
 func TestReq002AddFlowCallsTheBackend(t *testing.T) {
 	f := newFake()
+	f.defaultName = "demo"
 	m := sizedAt(t, f, 100)
 	m = typeText(press(m, "a"), "/p/demo")
 	if !strings.Contains(m.text(), "path") {
@@ -114,6 +115,7 @@ func TestReq002NameCanBeEdited(t *testing.T) {
 
 func TestReq002EscCancelsAndErrorsShow(t *testing.T) {
 	f := newFake()
+	f.defaultName = "demo"
 	m := sizedAt(t, f, 100)
 	m = press(typeText(press(m, "a"), "/p/demo"), "esc")
 	if f.count("add /p/demo demo") != 0 || strings.Contains(m.text(), "path") {
@@ -362,11 +364,15 @@ func TestReq002EmptyPathShowsAnError(t *testing.T) {
 	}
 }
 
-func TestReq002DefaultNameFollowsTheFolder(t *testing.T) {
-	for path, want := range map[string]string{"/p/demo": "demo", "/p/demo/": "demo", ".": "", "~": "", "/": ""} {
-		if got := defaultName(path); got != want {
-			t.Errorf("defaultName(%q) = %q, want %q", path, got, want)
-		}
+func TestReq003NamePromptHoldsTheBackendDefault(t *testing.T) {
+	f := newFake()
+	f.defaultName = "ravintio-zero"
+	m := press(typeText(press(sizedAt(t, f, 100), "a"), "/p/ravintio/zero"), "enter")
+	if got := m.input.value(); got != "ravintio-zero" {
+		t.Errorf("name prompt holds %q", got)
+	}
+	if f.count("default /p/ravintio/zero") != 1 {
+		t.Errorf("calls %v", f.calls)
 	}
 }
 

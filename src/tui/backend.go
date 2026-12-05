@@ -48,6 +48,9 @@ type Backend interface {
 	Close(name string) (string, error)
 	Snapshot() (string, error)
 	Restore() (string, error)
+	// DefaultName is the name that the add prompt offers for the folder at
+	// path. It is empty when the path gives none.
+	DefaultName(path string) string
 	// AddProject checks that Claude Code trusts the folder at path and saves it
 	// as a project of that name. It opens no window.
 	AddProject(path, name string) (string, error)

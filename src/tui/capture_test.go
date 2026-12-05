@@ -95,6 +95,7 @@ func captureStates(t *testing.T) map[string]Model {
 		{Name: "alpha-docs", Repo: "/Users/me/code/alpha", Status: "waiting"},
 		{Name: "scratch", Repo: "/tmp/scratch", Status: "running"},
 	}
+	two.defaultName = "gamma"
 	states["two-panes"] = sized(started(t, two))
 	states["add-path"] = typeText(press(sized(started(t, two)), "a"), "~/code/gamma")
 	states["add-name"] = press(typeText(press(sized(started(t, two)), "a"), "~/code/gamma"), "enter")
