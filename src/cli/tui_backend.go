@@ -4,10 +4,12 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"path/filepath"
 	"strings"
 	"time"
 
 	"github.com/martinmayer-tech/claude-code-launcher/src/lifecycle"
+	"github.com/martinmayer-tech/claude-code-launcher/src/projects"
 	"github.com/martinmayer-tech/claude-code-launcher/src/resume"
 	"github.com/martinmayer-tech/claude-code-launcher/src/sessions"
 	"github.com/martinmayer-tech/claude-code-launcher/src/tui"
@@ -175,6 +177,27 @@ func (tuiBackend) AddProject(path, name string) (string, error) {
 		return "", err
 	}
 	return addedText(name, folder), nil
+}
+
+// DefaultName is the name that ccl project add gives the folder at path. It is
+// empty for an empty path, for the filesystem root, and when a lookup fails.
+func (tuiBackend) DefaultName(path string) string {
+	if path == "" {
+		return ""
+	}
+	home, err := projectHome()
+	if err != nil {
+		return ""
+	}
+	folder, err := absolutePath(path, home)
+	if err != nil || folder == filepath.Dir(folder) {
+		return ""
+	}
+	store, err := projectStore()
+	if err != nil {
+		return ""
+	}
+	return projects.DefaultName(store.Root(home), folder)
 }
 
 // RemoveProject deletes the project entry. It leaves the folder and every

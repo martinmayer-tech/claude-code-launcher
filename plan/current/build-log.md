@@ -144,3 +144,11 @@ Complete: P1 (2026-12-05T01:48:04Z)
 - Tests run: REQ-002: src/cli/help_root_test.go (2026-12-05T01:50:05Z)
 - Done: U-help (content, inline, none, 2026-12-05T01:50:05Z)
 - In progress: U-backend (2026-12-05T01:50:05Z)
+- RED: U-backend (2026-12-05T01:50:08Z)
+  - Detail: REQ-003: `tui_default_test.go` fails to build because `tuiBackend.DefaultName` does not exist
+- GREEN: U-backend (2026-12-05T01:50:28Z)
+  - Detail: the `cli` tests pass
+- Lint: U-backend: golangci-lint run, 0 issues (2026-12-05T01:50:28Z)
+- Tests run: REQ-003: src/cli/tui_default_test.go (2026-12-05T01:50:28Z)
+- Done: U-backend (content, inline, none, 2026-12-05T01:50:28Z)
+- In progress: U-iface (2026-12-05T01:50:28Z)
