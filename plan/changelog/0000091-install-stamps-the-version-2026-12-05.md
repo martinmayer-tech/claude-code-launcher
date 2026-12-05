@@ -2,7 +2,7 @@
 
 **Feature:** Install stamps the release version
 **Version:** set by the merge queue at merge
-**PR:** pending
+**PR:** #68
 
 ## What changed
 
