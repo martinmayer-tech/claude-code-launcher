@@ -78,6 +78,7 @@ flowchart LR
 | src/tui/prompt.go | 5d9433f | U-prompt |
 | src/tui/model_test.go | f3aed55 | U-iface |
 | src/tui/projects_test.go | 5d9433f | U-prompt |
+| src/tui/capture_test.go | f3aed55 | U-prompt |
 | src/projects/component.yml | 5d9433f | U-docs |
 | src/cli/component.yml | f3aed55 | U-docs |
 | src/tui/component.yml | f3aed55 | U-docs |
@@ -95,7 +96,7 @@ flowchart LR
 | U-help | U-cmd | `src/cli/help.go`, `src/cli/help_root_test.go` | 3 | Shares the `cli` package build with U-cmd and U-backend | none |
 | U-backend | U-help | `src/cli/tui_backend.go`, `src/cli/tui_default_test.go` | 4 | Shares the `cli` package build and adds the method before the interface needs it | none |
 | U-iface | U-backend | `src/tui/backend.go`, `src/tui/model_test.go` | 5 | The new interface call breaks the build until U-backend lands | none |
-| U-prompt | U-iface | `src/tui/prompt.go`, `src/tui/projects_test.go` | 6 | Calls the method that U-iface declares | none |
+| U-prompt | U-iface | `src/tui/prompt.go`, `src/tui/projects_test.go`, `src/tui/capture_test.go` | 6 | Calls the method that U-iface declares | none |
 | U-docs | U-prompt | `src/*/docs/*`, `src/*/component.yml`, `docs/user-guide.md`, `docs/architecture-overview.md`, `docs/component-registry.md`, `docs/decisions-index.md`, `plan/changelog/*` | 7 | Describes the finished code | none |
 
 Each code unit changes one production file, so it runs inline.

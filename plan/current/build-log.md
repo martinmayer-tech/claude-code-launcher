@@ -160,3 +160,11 @@ Complete: P1 (2026-12-05T01:48:04Z)
 - Tests run: REQ-003: src/tui/model_test.go (2026-12-05T01:50:48Z)
 - Done: U-iface (content, inline, none, 2026-12-05T01:50:48Z)
 - In progress: U-prompt (2026-12-05T01:50:48Z)
+- RED: U-prompt (2026-12-05T01:50:54Z)
+  - Detail: REQ-003: the name prompt holds the last path part and calls no backend
+- GREEN: U-prompt (2026-12-05T01:51:26Z)
+  - Detail: every package passes. Two older add tests and the capture states now set the fake default name.
+- Lint: U-prompt: golangci-lint run, 0 issues (2026-12-05T01:51:26Z)
+- Tests run: REQ-003: src/tui/projects_test.go, src/tui/capture_test.go (2026-12-05T01:51:26Z)
+- Done: U-prompt (content, inline, none, 2026-12-05T01:51:26Z)
+- In progress: U-docs (2026-12-05T01:51:26Z)
