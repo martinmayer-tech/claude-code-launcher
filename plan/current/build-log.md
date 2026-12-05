@@ -126,3 +126,12 @@ Complete: P1 (2026-12-05T01:48:04Z)
 - Tests run: REQ-002: src/projects/root_test.go (2026-12-05T01:49:15Z)
 - Done: U-root (content, inline, none, 2026-12-05T01:49:15Z)
 - In progress: U-cmd (2026-12-05T01:49:15Z)
+- RED: U-cmd (2026-12-05T01:49:29Z)
+  - Detail: REQ-001, REQ-002: `ccl project root` is unknown, and a nested folder gets its last part as its name
+- GREEN: U-cmd (2026-12-05T01:49:38Z)
+  - Detail: the `cli` tests pass
+- Lint: U-cmd: golangci-lint run, 0 issues (2026-12-05T01:49:38Z)
+- Tests run: REQ-001: src/cli/project_root_test.go (2026-12-05T01:49:38Z)
+- Tests run: REQ-002: src/cli/project_root_test.go (2026-12-05T01:49:38Z)
+- Done: U-cmd (content, inline, none, 2026-12-05T01:49:38Z)
+- In progress: U-help (2026-12-05T01:49:38Z)
