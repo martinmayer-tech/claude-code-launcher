@@ -1,35 +1,27 @@
----
-title: "Iteration Log - 0000091-install-stamps-the-version"
-summary: "Execution log for step 2 of initiative 0000089."
-status: "active"
-version: "0.1.0"
----
-# Iteration Log - 0000091-install-stamps-the-version
+# Changelog (0000091-install-stamps-the-version, 05 Dec 2026)
 
-**Date:** 2026-12-05T01:49:47Z
+**Feature:** Install stamps the release version
+**Version:** set by the merge queue at merge
+**PR:** pending
 
-## Iteration Steps Completed
+## What changed
 
-| Phase | Status | Gate Result | Notes |
-|-------|--------|-------------|-------|
-| P0 - Discovery | pass | Design confirmed: yes | Draft accepted by the initiative |
-| P1 - Plan | pass | All artifacts produced: yes | 1 ADR |
-| P2 - Implement | pass | Implementation complete: yes | No deviations from the design |
+- `scripts/install.sh` builds `ccl` with the newest tag as its version, then runs `ccl install`.
+- `ccl install` warns when the binary reports `dev`. With `--json`, it adds a `warning` field.
+- The user guide installs through the script.
 
-## Requirement Changes During Run
+## Why
 
-| Change | Phase Active | Classification | Action Taken |
-|--------|-------------|----------------|-------------|
-| none | | | |
+A plain `go build` gave a binary that reported `ccl dev`, and `ccl install` copied it with no warning.
 
-## Self-Correct Log
+## Deviations
 
-None.
+None from the design.
 
-## Quirks
+## Validation results
 
-The script test builds a stand-in `ccl`, because a real install runs `launchctl` and `codesign`. The real script needs one check by hand in P3.
+Every CI gate passed in a clean clone. The real script, run with a temporary `HOME`, installed a binary that printed the newest tag.
 
-## Recommended Improvements
+## Skipped phases
 
-None.
+None
