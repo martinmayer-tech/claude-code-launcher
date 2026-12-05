@@ -1,0 +1,51 @@
+---
+title: "Build Log - 0000093-fix-the-stale-initiative-link"
+summary: "Working record of the pipeline run, maintained by the orchestrator."
+---
+# Build Log - 0000093-fix-the-stale-initiative-link
+
+## Header
+
+| Field | Value |
+|-------|-------|
+| Feature ID | `0000093-fix-the-stale-initiative-link` |
+| Pipeline start | `2026-12-05T01:46:36Z` |
+| Tool | `claude-code` |
+| Primary model | `claude-sonnet-5-5` |
+| Cheaper model | `claude-haiku-5-5` |
+| Run speed | `standard` |
+
+---
+
+## Phase Log
+
+### P0: Discovery
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-05T01:46:36Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `initiative step 4, light track` |
+
+- Run mode: autonomous (2026-12-05T01:46:36Z)
+- Adoption mode: standard-iterative (source in `src/` beside an archive)
+- Decision applied (initiative chart): The P0 baseline would run the pack suite, which CI doesn't run
+- Decision applied (initiative chart): An inline unit has no `RED:` line
+- Decision applied (initiative chart): Ship order
+- Decision applied (initiative chart): Lint
+- Decision applied (initiative chart): A `Blocked:` line
+- Decision applied (initiative chart): A step finds a pack gap
+- Decision not applicable (initiative chart): The link target: the 0000076 chart holds no registry schema row. The cited row is in the 0000063 chart.
+- Baseline: every CI gate passes on the base commit. Coverage is 92.1%.
+- Backlog pull-in: 0000088
+- Queue: no item names step 4
+- Version planned: 0.25.1 (patch on 0.25.0). The merge queue sets the released version.
+- P0 exchange (behaviour): Q: what is the expected behaviour? / A: the registry proposal points at the archived chart (entry 0000088)
+- P0 exchange (acceptance): Q: what is the acceptance check? / A: `grep -rn "plan/current-initiative" src` finds no match (`## Criteria`)
+- P0 exchange (version): Q: which bump? / A: patch (chart row 4)
