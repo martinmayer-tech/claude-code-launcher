@@ -49,3 +49,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - P0 exchange (behaviour): Q: what is the expected behaviour? / A: the registry proposal points at the archived chart (entry 0000088)
 - P0 exchange (acceptance): Q: what is the acceptance check? / A: `grep -rn "plan/current-initiative" src` finds no match (`## Criteria`)
 - P0 exchange (version): Q: which bump? / A: patch (chart row 4)
+- Blocked: the pre-approved link target is wrong. The chart row names the 0000076 archive, but the cited schema row is in the 0000063 archive. No `## Decisions` row covers another target. (2026-12-05T01:46:37Z)
