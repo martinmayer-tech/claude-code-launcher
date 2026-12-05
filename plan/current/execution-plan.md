@@ -60,25 +60,24 @@ flowchart LR
 | Cause | Test | Unit |
 |-------|------|------|
 | Backlog entry id 0000086 | none found | none |
-| New `Backend` call | `src/tui/model_test.go` fake backend needs `DefaultName` | U-tui |
-| Removed `defaultName` function | `src/tui/projects_test.go` `TestReq002DefaultNameFollowsTheFolder` | U-tui |
-| Usage line and help pages | `src/cli/help_test.go` reads the `project` pages | U-cli |
-| New test file | none found for repo style tests | U-projects, U-cli |
+| New `Backend` call | `src/tui/model_test.go` fake backend needs `DefaultName` | U-iface |
+| Removed `defaultName` function | `src/tui/projects_test.go` `TestReq002DefaultNameFollowsTheFolder` | U-prompt |
+| Usage line and help pages | `src/cli/help_test.go` reads the `project` pages | U-help |
+| New test file | none found for repo style tests | U-root, U-cmd, U-help, U-backend |
 | Skill count, skill-text budget, size cap, workflow edit | none found | none |
 
 ## Branch-point reads
 
 | File | Commit read | Unit |
 |------|-------------|------|
-| src/projects/store.go | 5d9433f | U-projects |
-| src/projects/root.go | new | U-projects |
-| src/cli/project.go | 5d9433f | U-cli |
-| src/cli/help.go | 5d9433f | U-cli |
-| src/cli/tui_backend.go | 5d9433f | U-cli |
-| src/tui/backend.go | 5d9433f | U-tui |
-| src/tui/prompt.go | 5d9433f | U-tui |
-| src/tui/model_test.go | f3aed55 | U-tui |
-| src/tui/projects_test.go | 5d9433f | U-tui |
+| src/projects/root.go | new | U-root |
+| src/cli/project.go | 5d9433f | U-cmd |
+| src/cli/help.go | 5d9433f | U-help |
+| src/cli/tui_backend.go | 5d9433f | U-backend |
+| src/tui/backend.go | 5d9433f | U-iface |
+| src/tui/prompt.go | 5d9433f | U-prompt |
+| src/tui/model_test.go | f3aed55 | U-iface |
+| src/tui/projects_test.go | 5d9433f | U-prompt |
 | src/projects/component.yml | 5d9433f | U-docs |
 | src/cli/component.yml | f3aed55 | U-docs |
 | src/tui/component.yml | f3aed55 | U-docs |
@@ -91,10 +90,15 @@ flowchart LR
 
 | Unit | Depends on | Writes | Batch | Sequential reason | Shared resources |
 |------|-----------|--------|-------|-------------------|------------------|
-| U-projects | none | `src/projects/root.go`, `src/projects/root_test.go`, `src/projects/store.go` | 1 | The other units call its API | none |
-| U-cli | U-projects | `src/cli/project.go`, `src/cli/project_root_test.go`, `src/cli/help.go`, `src/cli/tui_backend.go` | 2 | Adds the backend method before the interface requires it | none |
-| U-tui | U-cli | `src/tui/backend.go`, `src/tui/prompt.go`, `src/tui/model_test.go`, `src/tui/projects_test.go` | 3 | The new interface call breaks the build until U-cli lands | none |
-| U-docs | U-tui | `src/*/docs/*`, `src/*/component.yml`, `docs/user-guide.md`, `docs/architecture-overview.md`, `docs/component-registry.md`, `docs/decisions-index.md`, `plan/changelog/*` | 4 | Describes the finished code | none |
+| U-root | none | `src/projects/root.go`, `src/projects/root_test.go` | 1 | The other units call its API | none |
+| U-cmd | U-root | `src/cli/project.go`, `src/cli/project_root_test.go` | 2 | The other cli units call its helper | none |
+| U-help | U-cmd | `src/cli/help.go`, `src/cli/help_root_test.go` | 3 | Shares the `cli` package build with U-cmd and U-backend | none |
+| U-backend | U-help | `src/cli/tui_backend.go`, `src/cli/tui_default_test.go` | 4 | Shares the `cli` package build and adds the method before the interface needs it | none |
+| U-iface | U-backend | `src/tui/backend.go`, `src/tui/model_test.go` | 5 | The new interface call breaks the build until U-backend lands | none |
+| U-prompt | U-iface | `src/tui/prompt.go`, `src/tui/projects_test.go` | 6 | Calls the method that U-iface declares | none |
+| U-docs | U-prompt | `src/*/docs/*`, `src/*/component.yml`, `docs/user-guide.md`, `docs/architecture-overview.md`, `docs/component-registry.md`, `docs/decisions-index.md`, `plan/changelog/*` | 7 | Describes the finished code | none |
+
+Each code unit changes one production file, so it runs inline.
 
 ## Assumptions
 

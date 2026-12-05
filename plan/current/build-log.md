@@ -102,3 +102,17 @@ Complete: P0 (2026-12-05T01:46:45Z)
 Schema change approved (initiative chart): src/projects/docs/migrations/proposed-root-file.md
 
 Complete: P1 (2026-12-05T01:48:04Z)
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-05T01:48:47Z` |
+| End | `pending-2` |
+| Wall clock | `wall-2` |
+| Model tier | primary |
+| Skills loaded | ravintio-implement |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | One-file units run inline, in turn. |
