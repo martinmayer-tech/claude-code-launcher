@@ -198,3 +198,35 @@ Complete: P2 (2026-12-05T01:52:41Z)
 - Security review: 0 critical, 0 high, 1 low, 1 informational (2026-12-05T01:54:39Z)
 
 Complete: P3 (2026-12-05T01:54:39Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-05T01:55:05Z` |
+| End | `2026-12-05T01:55:05Z` |
+| Wall clock | `1` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | Initiative step. The PR comes before the archive, and the merge queue sets the version. |
+
+Complete: P4 (2026-12-05T01:55:05Z)
+
+---
+
+## Summary
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | `5` |
+| Total wall clock | `9` |
+| Total agents spawned | `1` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `0` |
+| Primary tier agent calls | `1` |
+| Cheaper tier agent calls | `0` |
+| Self-corrections | `0` |
+| Phases skipped | `none` |

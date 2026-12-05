@@ -20,10 +20,13 @@ On 2026-12-01 the human renamed eight projects by hand, because nested folders g
 ## Deviations
 
 - The step split the planned units so that each code unit changes one production file.
+- In the TUI add prompt, the path `~` now offers the home folder name. Before, it offered an empty name.
 
 ## Validation results
 
-- `go test ./...` and `golangci-lint run` pass.
+- The repo quality gates pass in a clean clone. Coverage is 92.1% of statements.
+- A built binary with a temporary home folder met all eight acceptance criteria.
+- The security review found no critical or high issue.
 
 ## Skipped phases
 
