@@ -26,8 +26,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-05T01:45:55Z` |
-| End | `pending` |
-| Wall clock | `pending` |
+| End | `2026-12-05T01:46:45Z` |
+| Wall clock | `1` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -70,3 +70,17 @@ Decision applied (initiative chart): Existing projects
 Decision applied (initiative chart): The TUI add prompt
 
 P0 exchange (backlog): Q: Pull in entry 0000086? / A: The chart row for step 1 names it, so the step pulled it in and deleted its folder [source: draft-accepted (initiative)]
+
+Scope Lock (happy path): The human runs `ccl project add` on a folder nested under the projects folder. The command saves it under the joined path name [source: draft-accepted (initiative)]
+
+Scope Lock (first-run path): With no `root` file, the projects folder is `~/d` [source: draft-accepted (initiative)]
+
+Scope Lock (error path): The add fails if the joined name breaks the name rule. A name that another project holds also fails. The human then passes `--name` [source: draft-accepted (initiative)]
+
+Scope Lock (cross-session continuity): The `root` file persists across runs. An atomic rename writes it, so a stopped write leaves the old value [source: draft-accepted (initiative)]
+
+Scope Lock complete. All four scenario paths captured.
+
+Design confirmed: draft-accepted (initiative) (2026-12-05T01:46:45Z)
+
+Complete: P0 (2026-12-05T01:46:45Z)
