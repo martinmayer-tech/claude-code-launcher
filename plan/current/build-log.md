@@ -110,3 +110,8 @@ Complete: P1 (2026-12-05T01:48:25Z)
 | Notes | Every unit changes one source file or applies agreed text, so every unit runs inline. The units run in plan order. |
 
 - In progress: u1-dev-warning (2026-12-05T01:48:25Z)
+- RED: u1-dev-warning (2026-12-05T01:48:33Z)
+- GREEN: u1-dev-warning (2026-12-05T01:49:03Z)
+- Lint: u1-dev-warning `golangci-lint run ./...` 0 issues (2026-12-05T01:49:03Z)
+- Tests run: REQ-002: src/cli (2026-12-05T01:49:03Z)
+- Done: u1-dev-warning (content, inline, none, 2026-12-05T01:49:03Z)
