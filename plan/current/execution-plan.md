@@ -56,7 +56,7 @@ flowchart LR
 |------|-----------|--------|-------|-------------------|------------------|
 | u1 | none | `src/cli/install.go`, `src/cli/help.go`, `src/cli/warning_test.go` | 1 | the script test needs the same package build | none |
 | u2 | u1 | `scripts/install.sh`, `src/cli/install_script_test.go` | 2 | it shares the `cli` test package | none |
-| u3 | u1, u2 | living docs: `docs/user-guide.md`, `src/cli/component.yml`, `src/cli/docs/interface-contract.md`, `src/cli/docs/test-coverage.md`, `src/install/docs/interface-contract.md` | 3 | it describes the finished behaviour | none |
+| u3 | u1, u2 | `docs/user-guide.md`, `src/cli/component.yml`, `src/cli/docs/interface-contract.md`, `src/cli/docs/test-coverage.md`, `src/install/docs/interface-contract.md` | 3 | it describes the finished behaviour | none |
 
 ## Assumptions
 
