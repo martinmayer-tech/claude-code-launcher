@@ -84,11 +84,29 @@ Complete: P0 (2026-12-05T01:47:35Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-05T01:47:35Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-12-05T01:48:25Z` |
+| Wall clock | `1` |
 | Model tier | primary |
 | Skills loaded | ravintio-plan |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | Artifacts written inline: two small requirements. |
+
+Complete: P1 (2026-12-05T01:48:25Z)
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-05T01:48:25Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-implement |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | Every unit changes one source file or applies agreed text, so every unit runs inline. The units run in plan order. |
+
+- In progress: u1-dev-warning (2026-12-05T01:48:25Z)

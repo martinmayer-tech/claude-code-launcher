@@ -41,7 +41,6 @@ flowchart LR
 | File | Commit read | Unit |
 |------|-------------|------|
 | `src/cli/install.go` | ee22f29 | u1 |
-| `src/cli/help.go` | 5d9433f | u1 |
 | `src/cli/warning_test.go` | new | u1 |
 | `scripts/install.sh` | new | u2 |
 | `src/cli/install_script_test.go` | new | u2 |
@@ -54,7 +53,7 @@ flowchart LR
 
 | Unit | Depends on | Writes | Batch | Sequential reason | Shared resources |
 |------|-----------|--------|-------|-------------------|------------------|
-| u1 | none | `src/cli/install.go`, `src/cli/help.go`, `src/cli/warning_test.go` | 1 | the script test needs the same package build | none |
+| u1 | none | `src/cli/install.go`, `src/cli/warning_test.go` | 1 | the script test needs the same package build | none |
 | u2 | u1 | `scripts/install.sh`, `src/cli/install_script_test.go` | 2 | it shares the `cli` test package | none |
 | u3 | u1, u2 | `docs/user-guide.md`, `src/cli/component.yml`, `src/cli/docs/interface-contract.md`, `src/cli/docs/test-coverage.md`, `src/install/docs/interface-contract.md` | 3 | it describes the finished behaviour | none |
 
