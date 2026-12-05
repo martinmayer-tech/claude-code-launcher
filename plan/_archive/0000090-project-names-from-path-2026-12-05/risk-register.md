@@ -6,7 +6,7 @@ version: "0.1.0"
 ---
 # Risk Register - Project names from the path
 
-**Skill:** [plan](../../ravintio-zero/skills/ravintio-plan/SKILL.md)
+**Skill:** [plan](../../../ravintio-zero/skills/ravintio-plan/SKILL.md)
 **Feature:** 0000090-project-names-from-path
 **Version:** 0.26.0
 **Overall Risk Level:** low

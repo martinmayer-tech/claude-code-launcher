@@ -1,6 +1,6 @@
 # Security Report - Project names from the path
 
-**Skill:** [validate-and-accept](../../ravintio-zero/skills/ravintio-validate-and-accept/SKILL.md)
+**Skill:** [validate-and-accept](../../../ravintio-zero/skills/ravintio-validate-and-accept/SKILL.md)
 **Feature:** 0000090-project-names-from-path
 **Version:** 0.26.0
 

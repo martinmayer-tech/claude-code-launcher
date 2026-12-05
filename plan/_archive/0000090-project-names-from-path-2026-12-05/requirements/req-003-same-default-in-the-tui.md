@@ -6,7 +6,7 @@ version: "0.1.0"
 ---
 # Requirement: REQ-003 - Same default in the TUI
 
-**Skill:** [plan](../../../ravintio-zero/skills/ravintio-plan/SKILL.md)
+**Skill:** [plan](../../../../ravintio-zero/skills/ravintio-plan/SKILL.md)
 **Feature:** 0000090-project-names-from-path
 **Source:** US-003
 **Priority:** must-have

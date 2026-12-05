@@ -2,7 +2,7 @@
 
 > Every requirement traces to a user story or acceptance criterion.
 
-**Skill:** [plan](../../ravintio-zero/skills/ravintio-plan/SKILL.md)
+**Skill:** [plan](../../../ravintio-zero/skills/ravintio-plan/SKILL.md)
 **Feature:** 0000090-project-names-from-path
 **Version:** 0.26.0
 **Status:** active
@@ -53,7 +53,7 @@ flowchart LR
 
 ## ADR decisions
 
-[ADR-0000036](../../docs/adr/0036-keep-the-projects-folder-in-a-root-file.md) records the data ownership of the `root` file.
+[ADR-0000036](../../../docs/adr/0036-keep-the-projects-folder-in-a-root-file.md) records the data ownership of the `root` file.
 
 ## Test impact
 
