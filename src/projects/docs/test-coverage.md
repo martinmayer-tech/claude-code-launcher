@@ -1,6 +1,6 @@
 # Test coverage: projects
 
-Statement coverage of the package is 94.7%. The gate fails below 80%.
+Statement coverage of the package is 94.6%. The gate fails below 80%.
 
 | Requirement | Tests |
 |-------------|-------|
@@ -10,3 +10,4 @@ Statement coverage of the package is 94.7%. The gate fails below 80%.
 | REQ-004 | `TestReq004*` in `store_test.go` |
 | `Store.Rename`, feature 0000078 REQ-005 | `TestReq005*` in `store_test.go` |
 | Remote Control setting, step 2 REQ-001 | `TestReq001*` in `remote_test.go` |
+| Projects folder and default name, feature 0000090 REQ-001 and REQ-002 | `TestReq001*` and `TestReq002*` in `root_test.go` |

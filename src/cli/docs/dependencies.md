@@ -16,7 +16,7 @@ The Go standard library, and the `tui` component. The `tui` component links `bub
 
 | Component | Use |
 |-----------|-----|
-| `projects` | `src/cli/project.go` calls `CheckTrusted`, `ClaudeJSONPath`, `ValidName`, and the `Store` methods for `ccl project`. `src/cli/open.go` and `src/cli/resume.go` call `Store.Get` to turn a project name into a folder. |
+| `projects` | `src/cli/project.go` calls `CheckTrusted`, `ClaudeJSONPath`, `ValidName`, `DefaultName`, and the `Store` methods for `ccl project`. `src/cli/tui_backend.go` calls `DefaultName` and `Store.Root`. `src/cli/open.go` and `src/cli/resume.go` call `Store.Get` to turn a project name into a folder. |
 | `sessions` | `src/cli/open.go` calls `Opener.Open` for `ccl open`. `src/cli/close.go` calls `Closer.Close` and `CloseAll`. `src/cli/list.go` calls `WindowSource`. |
 | `registry` | `src/cli/list.go` calls `Reconcile`. |
 | `lifecycle` | `src/cli/snapshot.go` calls `Job.Snapshot`, and `src/cli/restore.go` calls `Job.Restore`. `src/cli/update.go` calls `Launcher.Start`, `Updater.Run`, and `Bootout`. |

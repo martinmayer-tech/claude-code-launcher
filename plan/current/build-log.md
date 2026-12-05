@@ -168,3 +168,9 @@ Complete: P1 (2026-12-05T01:48:04Z)
 - Tests run: REQ-003: src/tui/projects_test.go, src/tui/capture_test.go (2026-12-05T01:51:26Z)
 - Done: U-prompt (content, inline, none, 2026-12-05T01:51:26Z)
 - In progress: U-docs (2026-12-05T01:51:26Z)
+- RED: U-docs (2026-12-05T01:52:14Z)
+  - Detail: the unit changes prose only. The living docs lacked the projects folder and the new default name.
+- GREEN: U-docs (2026-12-05T01:52:14Z)
+  - Detail: the docs hold the new wording and `prose-check` passes
+- Lint: U-docs: golangci-lint run, 0 issues (2026-12-05T01:52:15Z)
+- Done: U-docs (content, inline, none, 2026-12-05T01:52:15Z)

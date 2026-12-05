@@ -2,7 +2,7 @@
 
 > Living document. Shows which component calls which.
 
-Last updated: 0000052-session-tui
+Last updated: 0000090-project-names-from-path
 
 ```mermaid
 flowchart LR

@@ -3,7 +3,7 @@
 > Living document. Reflects current system state. Updated after every pipeline run.
 > Do not archive this file. Update it in place.
 
-Last updated: 0000080-colourful-tui
+Last updated: 0000090-project-names-from-path
 
 ## System Summary
 
@@ -15,7 +15,7 @@ Last updated: 0000080-colourful-tui
 - The session list and the checked close.
 - The snapshot job that closes every session and reopens each one once.
 - The update and restart job that runs in launchd, upgrades Claude Code, and reopens every session.
-- The projects component, which adds, lists, and removes the folders that `ccl` opens, and stores the Remote Control setting of each and the motion setting.
+- The projects component, which adds, lists, and removes the folders that `ccl` opens, and stores the Remote Control setting of each and the motion setting. It also stores the projects folder that default names start from.
 - The tui component, which shows the projects and sessions in one terminal screen and opens, resumes, and closes sessions. Animated characters show each state, and a theme gives the screen a dark and a light palette.
 
 ## Components
@@ -78,6 +78,7 @@ flowchart LR
 |------------|-------|-----------|
 | `~/Library/Application Support/ccl/projects/` | projects | cli, through the `projects` API |
 | `~/Library/Application Support/ccl/motion` | projects | cli, through the `projects` API |
+| `~/Library/Application Support/ccl/root` | projects | cli, through the `projects` API |
 | `~/.claude.json` | Claude Code (external) | projects reads only |
 | `~/Library/Application Support/ccl/sessions.json` | registry | none. Other components use the registry API. |
 | `~/Library/Application Support/ccl/job.json`, `job.lock`, and `update.json` | lifecycle | none |
@@ -128,3 +129,4 @@ flowchart LR
 - ADR-0000016: `ccl install` copies the binary to `~/.local/bin/ccl` and signs it ad hoc, or with the identity in `CCL_SIGN_ID`.
 - ADR-0000017: Two probes test the Automation grant, from a Terminal window and a launchd job. Each runs `ccl probe terminal`.
 - ADR-0000018: Each doctor check reports `ok`, `warn`, or `fail` with a fix, and only a `fail` exits 1.
+- ADR-0000036: The `projects` component owns the `root` file that holds the projects folder.
