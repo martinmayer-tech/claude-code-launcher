@@ -122,3 +122,8 @@ Complete: P1 (2026-12-05T01:48:25Z)
 - Tests run: REQ-001: src/cli (2026-12-05T01:49:29Z)
 - Done: u2-install-script (content, inline, none, 2026-12-05T01:49:29Z)
 - In progress: u3-living-docs (2026-12-05T01:49:57Z)
+- RED: u3-living-docs (2026-12-05T01:50:07Z)
+- GREEN: u3-living-docs (2026-12-05T01:50:07Z)
+- Note: the u3 check ran after the edit. `grep scripts/install.sh docs/user-guide.md` matches nothing in the previous commit and matches in this one.
+- Lint: u3-living-docs `prose-check.mjs check` ok. The unit changes no Go file (2026-12-05T01:50:07Z)
+- Done: u3-living-docs (content, inline, none, 2026-12-05T01:50:07Z)
