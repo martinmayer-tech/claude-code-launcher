@@ -18,3 +18,11 @@ A nested folder got a generic name such as `app`, so the human renamed projects 
 ## Deviations
 
 - The TUI shows a failed default name on a new line above the open prompt. The design named the status line, which an open prompt hides.
+
+## Validation results
+
+Every CI gate passed in a clean clone. A run of the built `ccl` with a temporary `HOME` verified all eight acceptance criteria.
+
+## Skipped phases
+
+None

@@ -176,3 +176,37 @@ Complete: P2 (2026-12-06T02:30:35Z)
 CI checks: every gate passes in a clean clone. Self-corrections: 0 (2026-12-06T02:32:25Z)
 
 Complete: P3 (2026-12-06T02:32:25Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-06T02:32:38Z` |
+| End | `2026-12-06T02:32:38Z` |
+| Wall clock | `0` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | Initiative step: the version bump is skipped, and the archive follows green CI. |
+
+Queue: no item names step 1 at P4.
+
+Complete: P4 (2026-12-06T02:32:38Z)
+
+---
+
+## Summary (filled at ship, P4)
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | `5` |
+| Total wall clock | `9` |
+| Total agents spawned | `5` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `0` |
+| Primary tier agent calls | `2` |
+| Cheaper tier agent calls | `3` |
+| Self-corrections | `0` |
+| Phases skipped | `none` |
