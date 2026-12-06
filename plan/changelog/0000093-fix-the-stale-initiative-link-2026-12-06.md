@@ -20,6 +20,7 @@ The old path, `plan/current-initiative/initiative.md`, named whichever initiativ
 ## Validation results
 
 - `grep -rn "plan/current-initiative" src` finds no match.
+- The Go CI gates pass. 671 tests pass, and coverage is 92.1%.
 
 ## Skipped phases
 

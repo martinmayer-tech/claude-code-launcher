@@ -108,11 +108,28 @@ Skipped: P1 (chart row: step 4, The step changes one docs link, with the exact t
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-06T02:26:00Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-12-06T02:26:09Z` |
+| Wall clock | `0` |
 | Model tier | primary |
 | Skills loaded | ravintio-ship |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `initiative step` |
+- Complete: P4 (2026-12-06T02:26:09Z)
+
+---
+
+## Summary (filled at ship, P4)
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | `4` |
+| Total wall clock | `1480` |
+| Total agents spawned | `1` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `0` |
+| Primary tier agent calls | `1` |
+| Cheaper tier agent calls | `0` |
+| Self-corrections | `0` |
+| Phases skipped | `P1` |
