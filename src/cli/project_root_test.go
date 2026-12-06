@@ -110,3 +110,14 @@ func TestReq002AddWithABadRootFile(t *testing.T) {
 		t.Errorf("--name must not read the root file: code %d, stderr %q", code, errOut)
 	}
 }
+
+func TestReq001ProjectRootHasAHelpPage(t *testing.T) {
+	out, errOut, code := run("project", "root", "--help")
+	if code != 0 || errOut != "" || !strings.Contains(out, "ccl project root [path]") || !strings.Contains(out, "~/d") {
+		t.Errorf("root page: code %d, stdout %q, stderr %q", code, out, errOut)
+	}
+	out, _, _ = run("project", "add", "--help")
+	if !strings.Contains(out, "ccl project root") {
+		t.Errorf("the add page must explain the default name:\n%s", out)
+	}
+}
