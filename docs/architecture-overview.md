@@ -3,7 +3,7 @@
 > Living document. Reflects current system state. Updated after every pipeline run.
 > Do not archive this file. Update it in place.
 
-Last updated: 0000091-install-stamps-the-version
+Last updated: 0000090-project-names-from-path
 
 ## System Summary
 
@@ -15,7 +15,7 @@ Last updated: 0000091-install-stamps-the-version
 - The session list and the checked close.
 - The snapshot job that closes every session and reopens each one once.
 - The update and restart job that runs in launchd, upgrades Claude Code, and reopens every session.
-- The projects component, which adds, lists, and removes the folders that `ccl` opens, and stores the Remote Control setting of each and the motion setting.
+- The projects component, which adds, lists, and removes the folders that `ccl` opens, and stores the Remote Control setting of each and the motion setting. It also stores the projects folder. A new project below that folder takes its default name from its relative path.
 - The tui component, which shows the projects and sessions in one terminal screen and opens, resumes, and closes sessions. Animated characters show each state, and a theme gives the screen a dark and a light palette.
 
 ## Components
@@ -105,6 +105,7 @@ flowchart LR
 - ADR-0000027: The `tui` component calls a `Backend` interface and imports no other component. The `cli` component implements it.
 - ADR-0000029: The `tui` component draws characters from frame lists and runs a timer only while a character animates.
 - ADR-0000030: The `projects` component owns the motion setting file.
+- ADR-0000037: The `projects` component owns the projects folder setting and the default name rule.
 - ADR-0000036: `scripts/install.sh` builds `ccl` with the newest tag as its version, and `ccl install` warns on a `dev` binary.
 - ADR-0000031: `ccl hub` and the `hub` component go, and `ccl install` and `ccl uninstall` delete the old supervisor job, plist, and hub files.
 - ADR-0000028: The build links the three Charm modules of the TUI, and `THIRD_PARTY_LICENSES.md` lists every linked module.

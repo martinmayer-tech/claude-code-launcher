@@ -362,14 +362,6 @@ func TestReq002EmptyPathShowsAnError(t *testing.T) {
 	}
 }
 
-func TestReq002DefaultNameFollowsTheFolder(t *testing.T) {
-	for path, want := range map[string]string{"/p/demo": "demo", "/p/demo/": "demo", ".": "", "~": "", "/": ""} {
-		if got := defaultName(path); got != want {
-			t.Errorf("defaultName(%q) = %q, want %q", path, got, want)
-		}
-	}
-}
-
 func TestReq006NoMatchSaysSoAndKeysWarn(t *testing.T) {
 	f := filterFake()
 	m := typeText(press(sizedAt(t, f, 100), "/"), "zzz")

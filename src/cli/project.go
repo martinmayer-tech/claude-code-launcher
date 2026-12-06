@@ -15,12 +15,13 @@ import (
 )
 
 const (
-	projectUsage       = "usage: ccl project add {path} [--name {name}] | list | rename {old} {new} | remove {name} | set {name} remote-control on|off"
+	projectUsage       = "usage: ccl project add {path} [--name {name}] | list | rename {old} {new} | remove {name} | set {name} remote-control on|off | root [path]"
 	projectAddUsage    = "usage: ccl project add {path} [--name {name}]"
 	projectListUsage   = "usage: ccl project list [--json]"
 	projectRenameUsage = "usage: ccl project rename {old} {new}"
 	projectRemoveUsage = "usage: ccl project remove {name}"
 	projectSetUsage    = "usage: ccl project set {name} remote-control on|off"
+	projectRootUsage   = "usage: ccl project root [path]"
 )
 
 // projectHome and projectDataDir are variables so tests can replace them.
@@ -60,6 +61,8 @@ func runProject(ctx *Context, args []string) error {
 		return runProjectRemove(ctx, args[1:])
 	case "set":
 		return runProjectSet(ctx, args[1:])
+	case "root":
+		return runProjectRoot(ctx, args[1:])
 	}
 	return UsageErrorf("unknown project command %q. %s", args[0], projectUsage)
 }
@@ -90,15 +93,20 @@ func parseProjectAddArgs(args []string) (path, name string, err error) {
 	return pos[0], name, nil
 }
 
-// projectFolder turns the path argument into an absolute folder that exists.
-func projectFolder(arg, home string) (string, error) {
+// absPath expands a leading ~ and makes the path absolute.
+func absPath(arg, home string) (string, error) {
 	switch {
 	case arg == "~":
 		arg = home
 	case strings.HasPrefix(arg, "~/"):
 		arg = filepath.Join(home, arg[2:])
 	}
-	abs, err := filepath.Abs(arg)
+	return filepath.Abs(arg)
+}
+
+// projectFolder turns the path argument into an absolute folder that exists.
+func projectFolder(arg, home string) (string, error) {
+	abs, err := absPath(arg, home)
 	if err != nil {
 		return "", err
 	}
@@ -112,8 +120,22 @@ func projectFolder(arg, home string) (string, error) {
 	return abs, nil
 }
 
+// defaultProjectName is the name a project at folder takes when the user
+// passes none. It depends on the projects folder.
+func defaultProjectName(folder, home string) (string, error) {
+	store, err := projectStore()
+	if err != nil {
+		return "", err
+	}
+	root, err := store.Root(home)
+	if err != nil {
+		return "", err
+	}
+	return projects.DefaultName(root, folder), nil
+}
+
 // addProject turns a folder argument into a trusted project and saves it. An
-// empty name means the folder's name. It opens no window. It returns the name
+// empty name means the default name of the folder. It opens no window. It returns the name
 // and the folder that it saved.
 func addProject(arg, name string) (string, string, error) {
 	home, err := projectHome()
@@ -125,7 +147,9 @@ func addProject(arg, name string) (string, string, error) {
 		return "", "", err
 	}
 	if name == "" {
-		name = filepath.Base(folder)
+		if name, err = defaultProjectName(folder, home); err != nil {
+			return "", "", err
+		}
 	}
 	if !projects.ValidName(name) {
 		return "", "", fmt.Errorf("%w %q, use letters, digits, dot, underscore, or hyphen", projects.ErrInvalidName, name)
@@ -164,6 +188,35 @@ func runProjectAdd(ctx *Context, args []string) error {
 		"name": name,
 		"path": folder,
 	})
+}
+
+// runProjectRoot prints the projects folder, or saves a new one first.
+func runProjectRoot(ctx *Context, args []string) error {
+	if len(args) > 1 || (len(args) == 1 && (args[0] == "" || strings.HasPrefix(args[0], "-"))) {
+		return UsageErrorf("%s", projectRootUsage)
+	}
+	home, err := projectHome()
+	if err != nil {
+		return err
+	}
+	store, err := projectStore()
+	if err != nil {
+		return err
+	}
+	if len(args) == 1 {
+		folder, err := projectFolder(args[0], home)
+		if err != nil {
+			return err
+		}
+		if err := store.SetRoot(folder); err != nil {
+			return err
+		}
+	}
+	root, err := store.Root(home)
+	if err != nil {
+		return err
+	}
+	return ctx.Print(root, map[string]string{"root": root})
 }
 
 // renameProject renames a project in place and returns the result line.
