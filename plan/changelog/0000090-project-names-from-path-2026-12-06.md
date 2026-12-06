@@ -6,7 +6,7 @@
 
 ## What changed
 
-- `ccl project add` names a folder below the projects folder after its relative path, joined with hyphens.
+- `ccl project add` names a folder below the projects folder after its relative path, with hyphens between the parts.
 - `ccl project root [path]` prints or sets the projects folder. The default is `~/d`.
 - The TUI name prompt offers the same default name.
 - Existing projects keep their names.

@@ -164,11 +164,15 @@ Complete: P2 (2026-12-06T02:30:35Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-06T02:30:58Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-12-06T02:32:25Z` |
+| Wall clock | `1` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
 | Agents spawned | `1` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | One subagent runs the docs edit pass. |
+- Docs edit pass: 1 cycle. The subagent (sonnet) reworded one line in the architecture overview, component registry, decisions index, ADR 0000037, and changelog, and two in the user guide. `prose-check` exit 0 (2026-12-06T02:32:25Z)
+CI checks: every gate passes in a clean clone. Self-corrections: 0 (2026-12-06T02:32:25Z)
+
+Complete: P3 (2026-12-06T02:32:25Z)

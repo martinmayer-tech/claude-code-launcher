@@ -95,9 +95,9 @@ The projects folder is `~/d` until you set another with `ccl project root {path}
 | `~/d/solo` | `solo` |
 | `~/code/app`, outside the projects folder | `app` |
 
-Pass `--name {name}` to choose another name. If the joined name holds a space or another unsafe character, the add fails until you pass `--name`. It also fails if another project holds the name. Projects that you added earlier keep their names.
+Pass `--name {name}` to choose another name. If the default name holds a space or another unsafe character, the add fails until you pass `--name`. The add also fails if another project holds the name. Projects that you added earlier keep their names.
 
-`ccl` keeps the setting in `~/Library/Application Support/ccl/root`. If that file holds no absolute path, a command that needs it fails and names the file. Run `ccl project root {path}` to replace it, or delete the file.
+`ccl` keeps the setting in `~/Library/Application Support/ccl/root`. If that file doesn't hold exactly one absolute path, a command that needs it fails and names the file. Run `ccl project root {path}` to replace it, or delete the file.
 
 ### Open a project
 

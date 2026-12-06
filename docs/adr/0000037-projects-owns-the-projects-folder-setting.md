@@ -25,7 +25,7 @@ The `projects` component owns `~/Library/Application Support/ccl/root`, a siblin
 
 | Alternative | Pros | Cons | Why Rejected |
 |-------------|------|------|-------------|
-| Fall back to `~/d` for a bad file | No error | A wrong name with no warning | A name is hard to notice and fix later |
+| Fall back to `~/d` for a bad file | No error | A wrong name with no warning | A wrong name is hard to notice and fix later |
 | A copy of the rule in `tui` | No new call | Two rules, and `tui` would read data | ADR-0000027 |
 
 ## Affected Components
