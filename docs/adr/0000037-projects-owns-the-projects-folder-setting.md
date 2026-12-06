@@ -1,7 +1,7 @@
 ---
 title: "ADR 0000037: The projects component owns the projects folder setting"
 summary: "The projects component stores the projects folder in a root file and computes the default project name."
-status: "proposed"
+status: "accepted"
 component: "projects"
 version: "0.1.0"
 ---

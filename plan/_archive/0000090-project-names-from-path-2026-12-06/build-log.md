@@ -208,5 +208,9 @@ Complete: P4 (2026-12-06T02:32:38Z)
 | Phases using parallelism | `0` |
 | Primary tier agent calls | `2` |
 | Cheaper tier agent calls | `3` |
-| Self-corrections | `0` |
+| Self-corrections | `1` |
 | Phases skipped | `none` |
+Rework: REQ-003: the first GREEN attempt stayed RED because an open prompt hides the status line. The second attempt changed `src/tui/view.go`. The agent logs the marker late, at P4 (2026-12-06T02:37:15Z)
+CI duration: 121s (run 47598811773, 2026-12-06T02:37:15Z)
+Postmortem: plan/postmortems/2026-12-06-hidden-status-line.md REQ-003 (2026-12-06T02:37:32Z)
+Decision applied (initiative chart): A step finds a pack gap, filed as RAVINTIO Zero backlog entry 0000796 (2026-12-06T02:37:32Z)
