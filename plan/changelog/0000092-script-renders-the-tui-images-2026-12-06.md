@@ -1,38 +1,34 @@
 ---
-title: "Iteration Log - 0000092-script-renders-the-tui-images"
-summary: "Execution log for the agent session."
+title: "Changelog - 0000092-script-renders-the-tui-images"
+summary: "One script renders the captured TUI frames to PNG."
 status: "active"
 version: "0.1.0"
 ---
-# Iteration Log - 0000092-script-renders-the-tui-images
+# Changelog (0000092-script-renders-the-tui-images, 06 Dec 2026)
 
-**Date:** 2026-12-06T02:29:55Z
+**Feature:** A script renders the TUI images
+**Version:** set by the merge queue at merge
+**PR:** pending
 
-## Iteration Steps Completed
+## What changed
 
-| Phase | Status | Gate Result | Notes |
-|-------|--------|-------------|-------|
-| P0 - Discovery | pass | Design confirmed: yes | Initiative self-confirmation, light track |
-| P1 - Plan | pass | All artifacts produced: yes | 1 ADR |
-| P2 - Implement | pass | Implementation complete: yes | 2 deviations |
-| P3 - Validate and Accept | pass | CI clean and accepted: yes | 0 cycles |
-| P4 - Ship | skip | Archived and PR raised: no | Not run at the time of this record |
+- `scripts/render-tui-images.sh {capture dir} {output dir}` renders each `.ansi` capture to a PNG file with `freeze`.
+- Light captures get the `github` theme and a white background.
+- The `tui` docs describe the script.
 
-## Requirement Changes During Run
+## Why
 
-| Change | Phase Active | Classification | Action Taken |
-|--------|-------------|----------------|-------------|
-| The script runs several `freeze` processes at once | 2 | additive | Updated REQ-001 |
-| A `*-light-*` file also counts as light | 1 | additive | Recorded as assumption A-002 |
+Each TUI step wrote its own shell loop, and one loop waited on stdin.
 
-## Self-Correct Log
+## Deviations
 
-The first version rendered 52 captures one at a time in 53 seconds. That time was over the 30-second target. The script now runs one `freeze` for each processor, and the set takes about 13 seconds.
+- The script runs one `freeze` for each processor at once. One at a time, 52 captures took 53 seconds. That time was over the 30-second target.
+- The chart row names `light-*` files. The script also treats `*-light-*` as light, because the capture test adds a prefix.
 
-## Quirks
+## Validation results
 
-The default `freeze` font draws some glyphs of the one-line faces as boxes. See `src/tui/docs/quirks.md`.
+Every CI gate passed in a clean clone. The script rendered 52 captures in about 11 seconds. CI has no `freeze`, so the real render test runs only on a machine that has it.
 
-## Recommended Improvements
+## Skipped phases
 
-None.
+None

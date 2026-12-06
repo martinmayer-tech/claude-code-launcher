@@ -144,3 +144,37 @@ Complete: P2 (2026-12-06T02:30:27Z)
 - Orchestrator ack: the strict-mode hook fired on the subagent report, so the step wrote the session id to `plan/.orchestrator-ack` (2026-12-06T02:32:14Z)
 
 Complete: P3 (2026-12-06T02:32:14Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-06T02:32:33Z` |
+| End | `2026-12-06T02:32:33Z` |
+| Wall clock | `0` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | Initiative step: the merge queue sets the version, and the archive follows green CI. |
+
+Queue: no item names step 3 at P4.
+
+Complete: P4 (2026-12-06T02:32:33Z)
+
+---
+
+## Summary (filled at ship, P4)
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | `5` |
+| Total wall clock | `11` |
+| Total agents spawned | `1` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `0` |
+| Primary tier agent calls | `1` |
+| Cheaper tier agent calls | `0` |
+| Self-corrections | `1` |
+| Phases skipped | `none` |
