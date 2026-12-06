@@ -11,6 +11,8 @@ Statement coverage of the package is 90.2%. The gate fails below 80%.
 | Step 12 REQ-001, REQ-002, REQ-004 | `TestReq001*`, `TestReq002*`, and `TestReq004*` in `install_test.go` |
 | Step 12 REQ-005 | `TestReq005*` in `guide_test.go` |
 | REQ-004 | `TestReq004*` in `gates_test.go` |
+| 0000091 REQ-001 | `TestReq001InstallScript*` in `install_script_test.go`, which builds a stand-in `ccl` |
+| 0000091 REQ-002 | `TestReq002Install*` in `warning_test.go` |
 | `ccl project` | `TestReq001*`, `TestReq002*`, `TestReq003*`, and `TestReq004*` in `project_test.go`. `TestReq001AddOpensNoWindow` checks that add never calls the opener. |
 | `ccl project rename`, and the `tuiBackend` project calls | `TestReq005*` in `project_rename_test.go` |
 | `ccl project set`, and the setting in `open`, `resume`, `restore`, and `list` | `TestReq002*`, `TestReq003*`, and `TestReq004*` in `remote_test.go` |

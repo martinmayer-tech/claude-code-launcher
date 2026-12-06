@@ -20,6 +20,7 @@ const (
 	uninstallUsage = "usage: ccl uninstall [--keep-data] [--json]"
 	probeUsage     = "usage: ccl probe terminal --out {file}"
 	signIDVar      = "CCL_SIGN_ID"
+	devWarning     = "ccl reports the version dev. To install a release version, run scripts/install.sh from the repo."
 )
 
 // The next four variables let tests swap the real wiring.
@@ -166,9 +167,12 @@ func runInstall(ctx *Context, args []string) error {
 	for _, l := range lines {
 		text = append(text, probeText(l))
 	}
-	return ctx.Print(strings.Join(text, "\n"), map[string]any{
-		"binary": res.Binary, "identity": res.Identity, "probes": lines,
-	})
+	data := map[string]any{"binary": res.Binary, "identity": res.Identity, "probes": lines}
+	if Version == "dev" {
+		text = append(text, "warn "+devWarning)
+		data["warning"] = devWarning
+	}
+	return ctx.Print(strings.Join(text, "\n"), data)
 }
 
 func runUninstall(ctx *Context, args []string) error {
