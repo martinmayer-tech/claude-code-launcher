@@ -1,5 +1,5 @@
 ---
-title: "ADR 0000037: render TUI captures with a Bash script"
+title: "ADR 0000038: render TUI captures with a Bash script"
 summary: "A repo script calls freeze once for each capture and holds the flags."
 status: "accepted"
 component: "tui"

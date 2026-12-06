@@ -24,7 +24,7 @@ One, in P2. The first script rendered one capture at a time and missed the 30-se
 
 - P1: measure a time target on the full input set before you plan the unit.
 
-Postmortems: none
+Postmortems: plan/postmortems/2026-12-06-stale-backlog-index-stop-in-step-3.md
 
 Inherited failures: none
 
@@ -35,7 +35,7 @@ The run reserved id 0000094 and used it for no entry.
 | Metric | Value | Threshold | Result |
 |--------|-------|-----------|--------|
 | Rework loops per requirement (highest) | 0 | 2 | ok |
-| `Blocked:` stops | 0 | 1 | ok |
+| `Blocked:` stops | 1 | 1 | ok |
 | Mid-pipeline design changes | 0 | 1 | ok |
 | Human corrections at gates | 0 | 2 | ok |
 | Longest CI run (seconds) | 116 (run 47598797177) | 420 | ok |

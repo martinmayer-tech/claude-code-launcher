@@ -11,7 +11,7 @@ status: "open"
 
 ## Summary
 
-The step shipped a script that renders captured TUI frames. It met no `Blocked:` stop. One change followed a missed time target.
+The step shipped a script that renders captured TUI frames. One change followed a missed time target. A stale backlog index later failed CI on the closing push and stopped the step once. See the [postmortem](../postmortems/2026-12-06-stale-backlog-index-stop-in-step-3.md).
 
 ## What helped
 
