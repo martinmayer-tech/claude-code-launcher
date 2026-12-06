@@ -78,3 +78,17 @@ P0 exchange (version): Q: Which bump? / A: patch, from the chart row [source: dr
 Design confirmation: draft-accepted (initiative) (2026-12-06T02:23:43Z)
 
 Complete: P0 (2026-12-06T02:23:43Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-06T02:24:07Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | Artifacts written inline: one small requirement. |
