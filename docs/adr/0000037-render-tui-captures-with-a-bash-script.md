@@ -1,7 +1,7 @@
 ---
 title: "ADR 0000037: render TUI captures with a Bash script"
 summary: "A repo script calls freeze once for each capture and holds the flags."
-status: "proposed"
+status: "accepted"
 component: "tui"
 version: "0.1.0"
 ---
