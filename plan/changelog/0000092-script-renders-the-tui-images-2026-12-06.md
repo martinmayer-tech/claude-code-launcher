@@ -15,7 +15,7 @@ version: "0.1.0"
 | P0 - Discovery | pass | Design confirmed: yes | Initiative self-confirmation, light track |
 | P1 - Plan | pass | All artifacts produced: yes | 1 ADR |
 | P2 - Implement | pass | Implementation complete: yes | 2 deviations |
-| P3 - Validate and Accept | skip | CI clean and accepted: no | Not run at the time of this record |
+| P3 - Validate and Accept | pass | CI clean and accepted: yes | 0 cycles |
 | P4 - Ship | skip | Archived and PR raised: no | Not run at the time of this record |
 
 ## Requirement Changes During Run

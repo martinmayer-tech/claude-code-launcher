@@ -131,11 +131,16 @@ Complete: P2 (2026-12-06T02:30:27Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-06T02:30:27Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-12-06T02:32:14Z` |
+| Wall clock | `2` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
-| Agents spawned | `0` |
+| Agents spawned | `1` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | none |
+- Docs edit pass: 1 cycle. The subagent (primary tier, sonnet) reworded two lines of ADR 0000037 and one line of the changelog. `prose-check` exit 0 (2026-12-06T02:32:14Z)
+- CI checks: every gate passes in a clean clone of b621738. Self-corrections: 0 (2026-12-06T02:32:14Z)
+- Orchestrator ack: the strict-mode hook fired on the subagent report, so the step wrote the session id to `plan/.orchestrator-ack` (2026-12-06T02:32:14Z)
+
+Complete: P3 (2026-12-06T02:32:14Z)
