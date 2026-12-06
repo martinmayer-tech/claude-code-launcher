@@ -1,8 +1,8 @@
 # RAVINTIO Component Manifest
 id: "projects"
 name: "ccl projects"
-feature: "0000078-tui-project-actions"
-version: "0.3.0"
+feature: "0000090-project-names-from-path"
+version: "0.4.0"
 status: "active"
 type: "component-pack"
 domain: "session-launching"
@@ -10,6 +10,7 @@ summary: "Checks that Claude Code trusts a folder and owns the project folders u
 systemContext: "The cli component calls it for ccl project. Later steps read the project list before they open a session."
 
 responsibilities:
+  - "Read and set the projects folder in the root file beside the projects folder, and compute the default name of a new project"
   - "Read ~/.claude.json and pass a folder only when its own projects entry has hasTrustDialogAccepted true"
   - "Add, get, list, rename, and remove a project as one folder with a path file"
   - "Read and set the Remote Control setting in the remote-control file, with off as the default"
@@ -89,7 +90,7 @@ pipeline:
 
 metadata:
   createdAt: "2026-11-27T02:12:00Z"
-  updatedAt: "2026-11-30T08:02:09Z"
+  updatedAt: "2026-12-06T02:30:02Z"
   createdBy: "agent"
   lastModifiedBy: "agent"
   skill: "ravintio-plan"

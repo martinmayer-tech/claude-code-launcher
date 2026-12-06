@@ -75,7 +75,7 @@ func TestReq001CommandListForms(t *testing.T) {
 }
 
 func TestReq001ProjectSubcommandPages(t *testing.T) {
-	for _, sub := range []string{"add", "list", "rename", "remove", "set"} {
+	for _, sub := range []string{"add", "list", "rename", "remove", "set", "root"} {
 		a, errA, codeA := run("project", sub, "--help")
 		b, _, codeB := run("help", "project", sub)
 		if codeA != 0 || codeB != 0 || errA != "" || a != b {

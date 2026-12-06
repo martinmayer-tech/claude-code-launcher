@@ -181,3 +181,4 @@ Complete: P4 (2026-12-06T02:32:33Z)
 CI duration: 116s (run 47598797177, 2026-12-06T02:35:10Z)
 
 Blocked: CI failed on PR #71. `validate-branch` reports a stale `plan/backlog/index.md` after step 4 merged. (2026-12-06T02:37:30Z)
+Resolved: the human approved the fix on 2026-12-06 in the initiative session with "Go". The coordinator merged the initiative branch, which holds steps 1 and 4. It renumbered this step's ADR from 0000037 to 0000038 after a collision with step 1, and rebuilt the backlog index. (2026-12-06T03:16:10Z)

@@ -5,11 +5,11 @@ status: "accepted"
 component: "tui"
 version: "0.1.0"
 ---
-# ADR-0000037 - Render TUI captures with a Bash script
+# ADR-0000038 - Render TUI captures with a Bash script
 
 **Feature:** 0000092-script-renders-the-tui-images
 **Component:** tui
-**File:** `docs/adr/0000037-render-tui-captures-with-a-bash-script.md`
+**File:** `docs/adr/0000038-render-tui-captures-with-a-bash-script.md`
 **Date:** 2026-12-06
 Oldest shell: Bash 3.2
 

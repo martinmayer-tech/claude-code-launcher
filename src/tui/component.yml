@@ -2,7 +2,7 @@
 id: "tui"
 name: "ccl terminal UI"
 feature: "0000092-script-renders-the-tui-images"
-version: "0.7.1"
+version: "0.8.1"
 status: "active"
 type: "component-pack"
 domain: "session-launching"
@@ -10,6 +10,7 @@ summary: "Shows the projects and their sessions in two panes and acts on project
 systemContext: "The cli component starts it for ccl with no arguments and for ccl tui. It calls the cli component back through the Backend interface."
 
 responsibilities:
+  - "Fill the name prompt of an add with the default name that the backend returns"
   - "Hold the Bubble Tea v2 model, its keys, and its views for the projects list, the sessions list, and the past-session list"
   - "Call Backend.Open, Resume, Close, Snapshot, Restore, Update, AddProject, RemoveProject, RenameProject, and SetRemoteControl for the matching keys"
   - "Draw a project pane and a detail pane, side by side at 80 columns or more and stacked below"
@@ -97,7 +98,7 @@ pipeline:
 
 metadata:
   createdAt: "2026-11-28T13:06:00Z"
-  updatedAt: "2026-12-06T02:29:55Z"
+  updatedAt: "2026-12-06T02:30:02Z"
   createdBy: "agent"
   lastModifiedBy: "agent"
   skill: "ravintio-implement"
