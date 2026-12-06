@@ -9,6 +9,7 @@ Statement coverage of the repo is 92.1%. The gate fails below 80%.
 | REQ-003 | `TestReq003*` in `model_test.go` |
 | REQ-004 | `TestReq004*` in `model_test.go` |
 | REQ-001 to REQ-004 of feature 0000055 (characters) | `TestReq001*` to `TestReq004*` in `characters_test.go` |
+| 0000090 REQ-003 | `TestReq003*` in `default_name_test.go` and `src/cli/tui_default_name_test.go` |
 | REQ-005 | `TestReq005*` in `src/cli/tui_test.go` |
 | REQ-006 | `TestReq006*` in `model_test.go` |
 | REQ-007 | `TestReq007*` in `src/cli/licence_test.go` |

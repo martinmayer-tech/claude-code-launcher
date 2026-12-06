@@ -106,11 +106,11 @@ Complete: P1 (2026-12-06T02:24:20Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-06T02:24:59Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-12-06T02:30:35Z` |
+| Wall clock | `5` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
-| Agents spawned | `0` |
+| Agents spawned | `4` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | One-file units run inline. The TUI prompt unit changes two files, so subagents run it. The units run in plan order, split into one-file parts where possible. |
@@ -147,3 +147,14 @@ Note: u3b: the implementer reported that the status line hides behind an open pr
 - GREEN: u3b-tui-prompt (2026-12-06T02:28:59Z)
 - Lint: u3b-tui-prompt `golangci-lint run` 0 issues (2026-12-06T02:28:59Z)
 - Tests run: REQ-003: src/tui, src/cli (2026-12-06T02:28:59Z)
+Improve: REQ-003: cycle 1: no change worth making (2026-12-06T02:30:02Z)
+- Done: u3b-tui-prompt (content, cheaper, low, 2026-12-06T02:30:02Z)
+- In progress: u4-living-docs (2026-12-06T02:30:02Z)
+- RED: u4-living-docs (2026-12-06T02:30:35Z)
+- GREEN: u4-living-docs (2026-12-06T02:30:35Z)
+Note: u4 changes no code. Its check ran after the edit: `grep "ccl project root" docs/user-guide.md` matches nothing in the previous commit and 3 lines now.
+- Lint: u4-living-docs `prose-check.mjs check` ok, `golangci-lint run` 0 issues (2026-12-06T02:30:35Z)
+- Done: u4-living-docs (content, inline, none, 2026-12-06T02:30:35Z)
+Tests run: full suite: 688 passed, 0 failed (2026-12-06T02:30:35Z)
+
+Complete: P2 (2026-12-06T02:30:35Z)

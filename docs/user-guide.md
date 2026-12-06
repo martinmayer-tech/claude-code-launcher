@@ -2,7 +2,7 @@
 
 > Living document. Describes how to install, check, and recover `ccl`.
 
-Last updated: 0000091-install-stamps-the-version
+Last updated: 0000090-project-names-from-path
 
 `ccl` opens Claude Code sessions in visible Terminal windows. Remote Control is off until you turn it on for a project. You then drive that project's sessions from the Claude phone app. This guide covers setup, health checks, the security model, and recovery.
 
@@ -75,6 +75,7 @@ A `ccl` project is a local folder that Claude Code trusts. It differs from Proje
 | Command | What it does |
 |---------|--------------|
 | `ccl project add {path}` | Saves the folder as a project and opens no window. `--name {name}` sets another name. |
+| `ccl project root [path]` | Prints the projects folder. With a path, saves that folder first. |
 | `ccl project list` | Lists each project and its folder. |
 | `ccl project rename {old} {new}` | Renames the project. The folder, the setting, and the sessions stay as they are. |
 | `ccl project remove {name}` | Forgets the project and leaves the folder alone. |
@@ -83,6 +84,20 @@ A `ccl` project is a local folder that Claude Code trusts. It differs from Proje
 `ccl project add` reads `~/.claude.json`. It refuses a folder whose own entry lacks `hasTrustDialogAccepted: true`. A trusted parent folder does not count. If the file or the `projects` key is missing, the command fails and names both.
 
 The command prints `ccl open {name}` as the next step. Each project lives in `~/Library/Application Support/ccl/projects/{name}/`.
+
+### Default project names
+
+The projects folder is `~/d` until you set another with `ccl project root {path}`. The path must be a folder that exists.
+
+| Folder you add | Default name |
+|----------------|--------------|
+| `~/d/ravintio/zero` | `ravintio-zero` |
+| `~/d/solo` | `solo` |
+| `~/code/app`, outside the projects folder | `app` |
+
+Pass `--name {name}` to choose another name. If the joined name holds a space or another unsafe character, the add fails until you pass `--name`. It also fails if another project holds the name. Projects that you added earlier keep their names.
+
+`ccl` keeps the setting in `~/Library/Application Support/ccl/root`. If that file holds no absolute path, a command that needs it fails and names the file. Run `ccl project root {path}` to replace it, or delete the file.
 
 ### Open a project
 
@@ -110,7 +125,7 @@ The TUI uses one palette. After it starts, it asks your terminal for its backgro
 | tab | Switch between the project pane and the session pane |
 | `enter`, `o` | Open a session for the selected project |
 | `r` | List the past sessions of the selected project. Enter resumes the selected one and esc returns. |
-| `a` | Add a project. Type the folder path and press enter. Then confirm or edit the name, which starts as the folder name, and press enter. Esc cancels. |
+| `a` | Add a project. Type the folder path and press enter. Then confirm or edit the name, which starts as the default name of `ccl project add`, and press enter. Esc cancels. |
 | `d` | Remove the selected project. The status line asks first. Press `y` to confirm. Any other key cancels. Its sessions keep running. |
 | `e` | Rename the selected project |
 | `t` | Turn Remote Control on or off for the selected project |
