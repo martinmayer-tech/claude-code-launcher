@@ -117,6 +117,7 @@ Skipped: P1 (chart row: step 4, The step changes one docs link, with the exact t
 | Parallel task batches | `0` |
 | Notes | `initiative step` |
 - Complete: P4 (2026-12-06T02:26:09Z)
+- CI duration: 114s (run 47598262082, 2026-12-06T02:28:56Z)
 
 ---
 
