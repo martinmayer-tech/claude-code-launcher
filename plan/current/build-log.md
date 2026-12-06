@@ -82,3 +82,19 @@ Scope Lock (cross-session continuity): an atomic write of the `root` file keeps 
 Design confirmation: draft-accepted (initiative) (2026-12-06T02:23:21Z)
 
 Complete: P0 (2026-12-06T02:23:21Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-06T02:24:13Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | Artifacts written inline: three small requirements. |
+
+Schema change approved (initiative chart): src/projects/docs/migrations/proposed-projects-root-setting.md
