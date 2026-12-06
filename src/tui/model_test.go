@@ -3,6 +3,7 @@ package tui
 import (
 	"errors"
 	"fmt"
+	"path/filepath"
 	"regexp"
 	"strings"
 	"sync"
@@ -21,16 +22,18 @@ var styleCodes = regexp.MustCompile(`\x1b\[[0-9;]*m`)
 
 // fakeBackend records each call and returns canned data.
 type fakeBackend struct {
-	mu          sync.Mutex
-	projects    []Project
-	sessions    []Session
-	past        []PastSession
-	sessionsErr error
-	openErr     error
-	updateErr   error
-	updateState UpdateState
-	projectErr  error
-	calls       []string
+	mu             sync.Mutex
+	projects       []Project
+	sessions       []Session
+	past           []PastSession
+	sessionsErr    error
+	openErr        error
+	updateErr      error
+	updateState    UpdateState
+	projectErr     error
+	defaultName    string
+	defaultNameErr error
+	calls          []string
 }
 
 func (f *fakeBackend) record(s string) {
@@ -101,6 +104,14 @@ func (f *fakeBackend) UpdateStatus(time.Time) (UpdateState, error) {
 func (f *fakeBackend) AddProject(path, name string) (string, error) {
 	f.record("add " + path + " " + name)
 	return "added " + name, f.projectErr
+}
+
+func (f *fakeBackend) DefaultName(path string) (string, error) {
+	f.record("defaultname " + path)
+	if f.defaultName == "" && f.defaultNameErr == nil {
+		return filepath.Base(path), nil
+	}
+	return f.defaultName, f.defaultNameErr
 }
 
 func (f *fakeBackend) RemoveProject(name string) (string, error) {

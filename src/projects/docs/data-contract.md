@@ -39,13 +39,21 @@ One file for the whole install. It sits beside the `projects/` folder, outside e
 |------|------|----------|---------|------------|
 | `motion` | text, one line | yes | missing means on | `off` means off. Any other text means on. |
 
+### `~/Library/Application Support/ccl/root`
+
+One file for the whole install. It sits beside the `motion` file.
+
+| File | Type | Nullable | Default | Constraints |
+|------|------|----------|---------|------------|
+| `root` | text, one line | yes | missing means `~/d` | One absolute folder path. Any other content is an error. |
+
 ## Invariants
 
 - The folder name matches `^[A-Za-z0-9._-]+$`, holds 255 characters or fewer, and is neither `.` nor `..`.
 - No file holds config for more than one project.
 - A missing `projects/` folder means no projects.
 - The `motion` file holds no project data, and no project name can collide with it.
-- The component alone writes the folders and the `motion` file. It never writes `~/.claude.json`.
+- The component alone writes the folders, the `motion` file, and the `root` file. It never writes `~/.claude.json`.
 
 ## Migration History
 
@@ -54,3 +62,4 @@ One file for the whole install. It sits beside the `projects/` folder, outside e
 | M-001 | 1 | Initial layout with the path file | approved (initiative chart) | no |
 | M-002 | 1 | Optional `remote-control` file | approved (initiative chart) | no |
 | M-003 | 1 | Optional `motion` file beside `projects/` | approved (initiative chart) | no |
+| M-004 | 1 | Optional `root` file beside `projects/` | approved (initiative chart) | no |
