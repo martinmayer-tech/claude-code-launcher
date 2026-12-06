@@ -3,7 +3,7 @@
 > Living document. Reflects current system state. Updated after every pipeline run.
 > Do not archive this file. Update it in place.
 
-Last updated: 0000090-project-names-from-path
+Last updated: 0000092-script-renders-the-tui-images
 
 ## System Summary
 
@@ -17,6 +17,7 @@ Last updated: 0000090-project-names-from-path
 - The update and restart job that runs in launchd, upgrades Claude Code, and reopens every session.
 - The projects component, which adds, lists, and removes the folders that `ccl` opens, and stores the Remote Control setting of each and the motion setting. It also stores the projects folder. A new project below that folder takes its default name from its relative path.
 - The tui component, which shows the projects and sessions in one terminal screen and opens, resumes, and closes sessions. Animated characters show each state, and a theme gives the screen a dark and a light palette.
+- `scripts/render-tui-images.sh`, a dev tool that renders captured TUI frames to PNG with `freeze`.
 
 ## Components
 
