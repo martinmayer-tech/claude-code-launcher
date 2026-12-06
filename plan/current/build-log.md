@@ -142,3 +142,8 @@ Complete: P1 (2026-12-06T02:24:20Z)
 - Tests run: REQ-003: src/cli (2026-12-06T02:26:51Z)
 - Done: u3a-backend-name (content, inline, none, 2026-12-06T02:26:51Z)
 - In progress: u3b-tui-prompt (2026-12-06T02:26:51Z)
+- RED: u3b-tui-prompt (2026-12-06T02:27:26Z)
+Note: u3b: the implementer reported that the status line hides behind an open prompt. The agent added `promptNote` in `src/tui/view.go`, `model.go`, and `prompt.go`.
+- GREEN: u3b-tui-prompt (2026-12-06T02:28:59Z)
+- Lint: u3b-tui-prompt `golangci-lint run` 0 issues (2026-12-06T02:28:59Z)
+- Tests run: REQ-003: src/tui, src/cli (2026-12-06T02:28:59Z)
