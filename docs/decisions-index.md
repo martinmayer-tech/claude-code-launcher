@@ -3,7 +3,7 @@
 > Living document. Index of all ADRs across all features. Updated after every pipeline run.
 > Do not archive this file. Update it in place.
 
-Last updated: 0000091-install-stamps-the-version
+Last updated: 0000092-script-renders-the-tui-images
 
 ## All Architecture Decision Records
 
@@ -45,6 +45,7 @@ Last updated: 0000091-install-stamps-the-version
 | ADR-0000034 | Move the TUI to Bubble Tea v2 | 0000065-tui-bubbletea-v2 | active | The `tui` component imports `charm.land/bubbletea/v2`, `lipgloss/v2`, and `bubbles/v2`, so no `ccl` command queries the terminal at start-up. |
 | ADR-0000035 | Read the waiting status from the Claude Code session files | 0000066-tui-piyo-and-waiting | active | The registry reads `status` for each session from `~/.claude/sessions/{pid}.json`, adds the `waiting` status, and falls back to `running` on any failure. |
 | ADR-0000036 | Stamp the version from the newest tag | 0000091-install-stamps-the-version | active | `scripts/install.sh` builds `ccl` with the newest tag as its version, and `ccl install` warns on a `dev` binary. |
+| ADR-0000037 | Render TUI captures with a Bash script | 0000092-script-renders-the-tui-images | active | `scripts/render-tui-images.sh` holds the `freeze` flags and the stdin fix. |
 
 ## Status Definitions
 
