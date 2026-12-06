@@ -27,7 +27,7 @@ version: "0.1.0"
 
 ## Self-Correct Log
 
-The first version rendered 52 captures one at a time in 53 seconds, over the 30-second target. The script now runs one `freeze` for each processor, and the set takes about 13 seconds.
+The first version rendered 52 captures one at a time in 53 seconds. That time was over the 30-second target. The script now runs one `freeze` for each processor, and the set takes about 13 seconds.
 
 ## Quirks
 

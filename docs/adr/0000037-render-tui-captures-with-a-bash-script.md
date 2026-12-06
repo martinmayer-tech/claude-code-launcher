@@ -15,11 +15,11 @@ Oldest shell: Bash 3.2
 
 ## Context
 
-Each TUI step wrote its own loop to render captured frames with `freeze`. The flags and the stdin fix got lost between steps.
+Each TUI step wrote its own loop to render captured frames with `freeze`. Later steps did not keep the flags or the stdin fix.
 
 ## Decision
 
-`scripts/render-tui-images.sh` calls `freeze` once for each capture. It reads stdin from `/dev/null` and holds the size and light flags. The stack stays Bash and Go, as `design.md` declares.
+`scripts/render-tui-images.sh` calls `freeze` once for each capture. Each call reads stdin from `/dev/null`. The script also holds the size and light flags. The stack stays Bash and Go, as `design.md` declares.
 
 ## Alternatives Considered
 
