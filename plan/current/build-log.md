@@ -110,3 +110,10 @@ Complete: P1 (2026-12-06T02:25:11Z)
 | Notes | Each unit changes one source file or applies agreed text, so each unit runs inline. The units run in plan order. |
 
 - In progress: u1-render-script (2026-12-06T02:25:11Z)
+- RED: u1-render-script (2026-12-06T02:25:19Z)
+- Note: the first GREEN run rendered the 52 captures of the capture test one at a time in 53 seconds. The script now runs one `freeze` for each processor at once, and the same set takes about 13 seconds.
+- Note: the chart row names `light-*` files. The capture test writes `{prefix}-light-{state}.ansi`, so the script also treats `*-light-*` as light.
+- GREEN: u1-render-script (2026-12-06T02:27:20Z)
+- Lint: u1-render-script `golangci-lint run ./...` 0 issues, and `gofumpt -l .` lists no file (2026-12-06T02:27:20Z)
+- Tests run: REQ-001: src/tui/render_script_test.go (2026-12-06T02:27:20Z)
+- Done: u1-render-script (content, inline, none, 2026-12-06T02:27:20Z)

@@ -22,6 +22,7 @@ As a developer of `ccl`, I run one script, so that every captured frame becomes 
 - The script reads stdin from `/dev/null`.
 - A file named `light-*` or `*-light-*` uses `--theme github` and a white background.
 - The script finds `freeze` on `PATH`, then at `~/go/bin/freeze`.
+- The script runs one `freeze` for each processor at once. After a failure it starts no further batch.
 - `--help` prints the usage and notes that `freeze` draws some glyphs as boxes.
 
 ## Acceptance Criteria
