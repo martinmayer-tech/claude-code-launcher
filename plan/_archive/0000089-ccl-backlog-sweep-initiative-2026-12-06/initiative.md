@@ -1,7 +1,7 @@
 ---
 title: "Initiative: 0000089 - ccl backlog sweep"
 summary: "Names projects after their path, stamps the version at install, adds a TUI image script, and fixes a stale docs link."
-status: "active"
+status: "delivered"
 ---
 # Initiative: 0000089 - ccl backlog sweep
 
@@ -9,7 +9,7 @@ status: "active"
 
 **Branch:** initiative/0000089-ccl-backlog-sweep
 
-**Status:** active
+**Status:** delivered
 
 **Position:** 5
 

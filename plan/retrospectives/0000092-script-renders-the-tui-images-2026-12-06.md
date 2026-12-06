@@ -20,7 +20,7 @@ The step shipped a script that renders captured TUI frames. One change followed 
 
 ## What slowed the work
 
-- The first script took 53 seconds for 52 captures, over the 30-second target. The chart row for the criterion expected a few seconds and named no set size (`plan/current-initiative/initiative.md`, Criteria).
+- The first script took 53 seconds for 52 captures, over the 30-second target. The chart row for the criterion expected a few seconds and named no set size (`plan/_archive/0000089-ccl-backlog-sweep-initiative-2026-12-06/initiative.md`, Criteria).
 - The `gate-write` hook rejected two P0 commands that wrote files before the sentinel or the design existed. The log holds no line, so this record is the only trace.
 - One shell command read from an open stdin and ran for about two minutes before the agent stopped it. The log holds no line.
 - The prose hook rejected the P3 evidence commit for passive phrases. The log holds no line.

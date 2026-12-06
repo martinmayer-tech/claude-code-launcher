@@ -19,7 +19,7 @@ CI failed on the closing push of PR 71 because the merged backlog index was stal
 
 | Time | Event | Evidence |
 |------|-------|----------|
-| 2026-12-06T02:32:14Z | Step 4 merged into the initiative branch | `## Merges` table in `plan/current-initiative/initiative.md` |
+| 2026-12-06T02:32:14Z | Step 4 merged into the initiative branch | `## Merges` table in `plan/_archive/0000089-ccl-backlog-sweep-initiative-2026-12-06/initiative.md` |
 | 2026-12-06T02:36:29Z | CI started on the closing push, commit `b3ae6f3` | CI run 47599097203 |
 | 2026-12-06T02:36:34Z | `validate-branch` reported a stale `plan/backlog/index.md` | CI run 47599097203, step `Check the backlog index` |
 | 2026-12-06T02:37:30Z | The step stopped | build log line `Blocked: CI failed on PR #71` |
