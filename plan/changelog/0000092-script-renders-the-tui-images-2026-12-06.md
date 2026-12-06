@@ -8,7 +8,7 @@ version: "0.1.0"
 
 **Feature:** A script renders the TUI images
 **Version:** set by the merge queue at merge
-**PR:** pending
+**PR:** #71
 
 ## What changed
 
