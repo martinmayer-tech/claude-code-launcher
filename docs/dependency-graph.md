@@ -2,7 +2,7 @@
 
 > Living document. Shows which component calls which.
 
-Last updated: 0000091-install-stamps-the-version
+Last updated: 0000092-script-renders-the-tui-images
 
 ```mermaid
 flowchart LR

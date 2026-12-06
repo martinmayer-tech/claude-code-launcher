@@ -14,6 +14,13 @@
 | `Project`, `Session`, `PastSession`, `UpdateState` | The row types that the backend returns. `UpdateState` holds `Done`, `Failed`, and a one-line `Text`. |
 | `RefreshInterval` | The refresh interval, 2 seconds. |
 
+## Dev tools
+
+| Name | Use |
+|------|-----|
+| `TestCaptureFrames` | Writes each TUI state as `{prefix}-{state}.ansi` when `CCL_CAPTURE_DIR` and `CCL_CAPTURE_PREFIX` are set. |
+| `scripts/render-tui-images.sh {capture dir} {output dir}` | Renders each `.ansi` capture to a PNG file of 900 by 560 pixels. A `light-*` or `*-light-*` file gets the `github` theme and a white background. It exits 1 on a failure and 2 on wrong arguments. `--help` shows the usage and the known glyph gap. |
+
 ## Backend
 
 | Call | Use |

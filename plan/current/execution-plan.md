@@ -47,13 +47,15 @@ flowchart LR
 | `src/tui/docs/quirks.md` | f3aed55 | u2 |
 | `src/tui/docs/dependencies.md` | 1aa1ca5 | u2 |
 | `docs/component-registry.md` | 5e516e6 | u2 |
+| `docs/dependency-graph.md` | 5e516e6 | u2 |
+| `docs/architecture-overview.md` | 5e516e6 | u2 |
 
 ## Concurrency plan
 
 | Unit | Depends on | Writes | Batch | Sequential reason | Shared resources |
 |------|-----------|--------|-------|-------------------|------------------|
 | u1 | none | `scripts/render-tui-images.sh`, `src/tui/render_script_test.go` | 1 | the docs describe its behaviour | none |
-| u2 | u1 | `src/tui/component.yml`, `src/tui/docs/interface-contract.md`, `src/tui/docs/test-coverage.md`, `src/tui/docs/quirks.md`, `src/tui/docs/dependencies.md`, `docs/component-registry.md` | 2 | it describes the finished script | none |
+| u2 | u1 | `src/tui/component.yml`, `src/tui/docs/interface-contract.md`, `src/tui/docs/test-coverage.md`, `src/tui/docs/quirks.md`, `src/tui/docs/dependencies.md`, `docs/component-registry.md`, `docs/dependency-graph.md`, `docs/architecture-overview.md`, `plan/changelog/` | 2 | it describes the finished script | none |
 
 ## Assumptions
 

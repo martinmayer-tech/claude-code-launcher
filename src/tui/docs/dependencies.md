@@ -12,6 +12,10 @@
 
 ADR-0000028 records the approval of the three modules. ADR-0000034 moved them to their v2 paths. `THIRD_PARTY_LICENSES.md` lists the modules that these three require.
 
+## Dev tools
+
+`scripts/render-tui-images.sh` calls `freeze` v0.2.2. It looks on `PATH`, then at `~/go/bin/freeze`. `ccl` does not link it.
+
 ## Other components
 
 None. The `cli` component imports `tui` and implements its `Backend`.
