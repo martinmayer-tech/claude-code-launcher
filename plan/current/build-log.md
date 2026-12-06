@@ -24,8 +24,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-05T01:46:36Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-12-06T02:23:18Z` |
+| Wall clock | `1477` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -52,3 +52,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Blocked: the pre-approved link target is wrong. The chart row names the 0000076 archive, but the cited schema row is in the 0000063 archive. No `## Decisions` row covers another target. (2026-12-05T01:46:37Z)
 - Resolved: the human approved the corrected target on 2026-12-05 in the initiative session with "go". Point the link at `plan/_archive/0000063-cli-help-and-tui-v2-initiative-2026-11-29/initiative.md`, which holds schema row 3. This line replaces the target in chart row 4. Continue P0. (2026-12-05T02:04:01Z)
 - Postmortem: plan/postmortems/2026-12-05-wrong-link-target-stop-in-step-4.md (2026-12-06T02:23:00Z)
+- Design confirmation: draft-accepted (initiative) (2026-12-06T02:23:18Z)
+- Complete: P0 (2026-12-06T02:23:18Z)
+
+---
+
+Skipped: P1 (chart row: step 4, The step changes one docs link, with the exact target in `## Decisions`.)
