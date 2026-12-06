@@ -39,6 +39,6 @@ First missed chance to catch it: I-A Chart wrote the `## Decisions` row. A read 
 
 | Type | Action | Status | Owner | Lives in | Verified by | Ref |
 |------|--------|--------|-------|----------|-------------|-----|
-| corrective | Record the approved target for step 4 | done | step 4 | `plan/current/build-log.md` | the `Resolved:` line | e595109 |
+| corrective | Record the approved target for step 4 | done | step 4 | `plan/_archive/0000093-fix-the-stale-initiative-link-2026-12-06/build-log.md` | the `Resolved:` line | e595109 |
 | preventive | Add a chart check for file paths in pre-approved answers | filed | pack maintainer | `ravintio-zero/standards/roadmap-standards.md` in the pack repo | review of the pack change | 0000794 |
 | detective | none, because the P0 link target check found the error before any edit | none | none | none | none | none |
