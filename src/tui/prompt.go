@@ -1,7 +1,6 @@
 package tui
 
 import (
-	"path/filepath"
 	"strings"
 
 	tea "charm.land/bubbletea/v2"
@@ -25,12 +24,14 @@ const (
 // startPrompt opens a prompt with its text field set to value.
 func (m *Model) startPrompt(k promptKind, value string) {
 	m.prompt = k
+	m.promptNote = ""
 	m.input.set(value)
 }
 
 // closePrompt closes the prompt and drops its text.
 func (m *Model) closePrompt() {
 	m.prompt = promptNone
+	m.promptNote = ""
 	m.input.set("")
 }
 
@@ -47,16 +48,6 @@ func (m Model) promptLabel() string {
 		return "filter"
 	}
 	return ""
-}
-
-// defaultName is the project name that the name prompt offers for a folder.
-func defaultName(path string) string {
-	base := filepath.Base(strings.TrimRight(path, "/"))
-	switch base {
-	case ".", "/", "~", "":
-		return ""
-	}
-	return base
 }
 
 // onPromptKey sends a key to the open prompt. enter submits, esc cancels, and
@@ -93,7 +84,14 @@ func (m Model) submitPrompt() (tea.Model, tea.Cmd) {
 			return m, nil
 		}
 		m.addPath = text
-		m.startPrompt(promptName, defaultName(text))
+		name, err := b.DefaultName(text)
+		if err != nil {
+			m.startPrompt(promptName, "")
+			m.status = "error: " + err.Error()
+			m.promptNote = m.status
+			return m, nil
+		}
+		m.startPrompt(promptName, name)
 		return m, nil
 	case promptName:
 		path := m.addPath

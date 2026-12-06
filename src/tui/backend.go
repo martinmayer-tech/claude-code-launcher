@@ -51,6 +51,8 @@ type Backend interface {
 	// AddProject checks that Claude Code trusts the folder at path and saves it
 	// as a project of that name. It opens no window.
 	AddProject(path, name string) (string, error)
+	// DefaultName returns the name that ccl project add gives the folder at path.
+	DefaultName(path string) (string, error)
 	// RemoveProject deletes the project entry. It leaves the folder and every
 	// session alone.
 	RemoveProject(name string) (string, error)

@@ -14,6 +14,13 @@
 | `Project`, `Session`, `PastSession`, `UpdateState` | The row types that the backend returns. `UpdateState` holds `Done`, `Failed`, and a one-line `Text`. |
 | `RefreshInterval` | The refresh interval, 2 seconds. |
 
+## Dev tools
+
+| Name | Use |
+|------|-----|
+| `TestCaptureFrames` | Writes each TUI state as `{prefix}-{state}.ansi` when `CCL_CAPTURE_DIR` and `CCL_CAPTURE_PREFIX` are set. |
+| `scripts/render-tui-images.sh {capture dir} {output dir}` | Renders each `.ansi` capture to a PNG file of 900 by 560 pixels. A `light-*` or `*-light-*` file gets the `github` theme and a white background. It exits 1 on a failure and 2 on wrong arguments. `--help` shows the usage and the known glyph gap. |
+
 ## Backend
 
 | Call | Use |
@@ -27,6 +34,7 @@
 | `Snapshot()` | Records and closes the running sessions and returns a result line. |
 | `Restore()` | Reopens the recorded sessions and returns a result line. |
 | `AddProject(path, name)` | Checks that Claude Code trusts the folder and saves the project. Opens no window. Returns a result line. |
+| `DefaultName(path)` | Returns the name that `ccl project add` gives the folder at `path`. |
 | `RemoveProject(name)` | Deletes the project entry. Leaves the folder and every session alone. |
 | `RenameProject(oldName, newName)` | Renames a project in place. |
 | `SetRemoteControl(name, on)` | Writes the Remote Control setting of a project. |
@@ -41,7 +49,7 @@
 | tab | Switch between the project pane and the session pane |
 | `enter`, `o` | Open a session for the selected project |
 | `r` | List the past sessions of the selected project, then enter resumes one |
-| `a` | Add a project. A path prompt comes first, then a name prompt filled with the folder name. `esc` cancels. |
+| `a` | Add a project. A path prompt comes first, then a name prompt filled by `DefaultName`. If that call fails, the prompt opens empty below the error. `esc` cancels. |
 | `d` | Remove the selected project. The status line asks first. `y` confirms and any other key cancels. The project's sessions keep running. |
 | `e` | Rename the selected project from a name prompt filled with its name |
 | `t` | Turn Remote Control on or off for the selected project |

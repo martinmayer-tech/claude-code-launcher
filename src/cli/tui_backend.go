@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"path/filepath"
 	"strings"
 	"time"
 
@@ -166,6 +167,23 @@ func (tuiBackend) Restore() (string, error) {
 
 // oneLine joins the lines of s so the status line shows them on one row.
 func oneLine(s string) string { return strings.ReplaceAll(s, "\n", "; ") }
+
+// DefaultName is the name that ccl project add gives the folder at path. It
+// is empty for the file system root, which has no name.
+func (tuiBackend) DefaultName(path string) (string, error) {
+	home, err := projectHome()
+	if err != nil {
+		return "", err
+	}
+	folder, err := absPath(path, home)
+	if err != nil {
+		return "", err
+	}
+	if filepath.Dir(folder) == folder {
+		return "", nil
+	}
+	return defaultProjectName(folder, home)
+}
 
 // AddProject checks trust and saves the project, as ccl project add does. It
 // opens no window.

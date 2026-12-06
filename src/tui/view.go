@@ -190,7 +190,11 @@ func (m Model) bottomLine() string {
 	if m.prompt == promptNone {
 		return m.statusLine()
 	}
-	return m.theme.title.Render(m.promptLabel()+": ") + m.input.view()
+	line := m.theme.title.Render(m.promptLabel()+": ") + m.input.view()
+	if m.promptNote != "" {
+		return m.theme.status.Render(m.promptNote) + "\n" + line
+	}
+	return line
 }
 
 // footerBindings are the keys of the focused pane.

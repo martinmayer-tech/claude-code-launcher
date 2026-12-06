@@ -114,6 +114,9 @@ type Model struct {
 	// prompt is the open text prompt, and input is its text field.
 	prompt promptKind
 	input  field
+	// promptNote is a line shown above the open prompt, such as why it
+	// offers no default name.
+	promptNote string
 	// addPath holds the folder while the name prompt of an add is open.
 	addPath string
 	// renameFrom holds the project name while the rename prompt is open.

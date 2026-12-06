@@ -14,13 +14,15 @@
 | `ccl motion [on\|off]` | Prints the motion setting, or sets it. The `--no-motion` flag wins over the setting. Exit 2 for another argument. See `src/projects/docs/interface-contract.md`. |
 | `ccl --help`, `ccl -h`, `ccl help` | Prints the sorted command list. Exit 0. |
 | `ccl {command} --help`, `ccl {command} -h`, `ccl help {command}` | Prints the page of the command: usage, description, flags, what it changes, and examples. Runs nothing. Exit 0. A help flag anywhere after the command name has the same effect, as in `ccl project add . --help`. |
-| `ccl project add --help`, `ccl help project add` | Prints the page of the subcommand. The same holds for `list`, `rename`, `remove`, and `set`. |
+| `ccl project add --help`, `ccl help project add` | Prints the page of the subcommand. The same holds for `list`, `rename`, `remove`, `set`, and `root`. |
 | `ccl project` | Prints the `project` page. Exit 0. |
 | `ccl help {topic}` | Prints a usage error for a topic that names no command. Exit 2. |
 | `ccl doctor` | Prints one line per check with its level and a fix. Exit 0, or exit 1 if a check fails. A warning exits 0. |
 | `ccl list`, `ccl close` | After the command, remove the launchers of ended sessions. A prune failure never fails the command. |
 | `ccl doctor --json` | Prints `{"checks":[{"name","ok","status","detail","fix"}]}`. The `status` field reads `ok`, `warn`, or `fail`. The `ok` field is false only for `fail`. |
 | `ccl install`, `ccl uninstall` | Place and sign the binary and remove files from an old hub install, or remove the binary and the data. See `src/install/docs/interface-contract.md`. |
+| `ccl install` from a `dev` binary | Installs, prints a warning that names `scripts/install.sh`, and exits 0. |
+| `scripts/install.sh [flags]` | Builds `ccl` with the newest tag as its version, then runs `ccl install {flags}`. Exit 1 when no tag exists or the tag is not a version. |
 | `ccl probe terminal --out {file}` | Hidden. Writes the Automation probe result. See `src/install/docs/interface-contract.md`. |
 | `ccl resume {project} [{id}]` | Lists past sessions, or resumes one. `{project}` is a project name and nothing else. A name with no project fails and names `ccl project add`. It follows the project's current Remote Control setting. See `src/resume/docs/interface-contract.md`. |
 | `ccl open {project} [--name {name}]` | Opens a session in the project's folder. A name with no project fails and names `ccl project add`. Passes `--remote-control` only when the project has the setting on. See `src/sessions/docs/interface-contract.md`. |
@@ -29,7 +31,7 @@
 | `ccl snapshot`, `ccl restore` | Records and closes the running sessions, then reopens each one once. See `src/lifecycle/docs/interface-contract.md`. |
 | `ccl update`, `ccl restart` | Start a launchd job that closes every session, upgrades Claude Code for `update`, and reopens the sessions in list order. Print the job id. See `src/lifecycle/docs/interface-contract.md`. |
 | `ccl hub` | Removed. The command prints the unknown command error. |
-| `ccl project add {path} [--name {name}]`, `ccl project list`, `ccl project rename {old} {new}`, `ccl project remove {name}`, `ccl project set {name} remote-control on|off` | Adds, lists, renames, removes, or sets up a project: a local folder that Claude Code trusts. `add` saves the project and opens no window. Run `ccl open {name}` to start a session. See `src/projects/docs/interface-contract.md`. |
+| `ccl project add {path} [--name {name}]`, `ccl project list`, `ccl project rename {old} {new}`, `ccl project remove {name}`, `ccl project set {name} remote-control on|off`, `ccl project root [path]` | Adds, lists, renames, removes, or sets up a project: a local folder that Claude Code trusts. `add` saves the project and opens no window. Its default name joins the path below the projects folder with hyphens. `root` prints or saves that folder. Run `ccl open {name}` to start a session. See `src/projects/docs/interface-contract.md`. |
 | `ccl repos` | Removed. `ccl project list` replaces it. The command prints the unknown command error. |
 | `ccl nope` | Prints a usage error and `Run 'ccl --help'` to stderr. Exit 2. |
 

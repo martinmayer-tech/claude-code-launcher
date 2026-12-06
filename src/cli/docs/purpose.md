@@ -39,3 +39,4 @@ The `cli` component provides the `ccl` entry point. It parses the global flags, 
 | `src/cli/tui.go` | `ccl tui`, the terminal check, and the no-argument start |
 | `src/cli/tui_backend.go` | The `Backend` that maps the `tui` calls to the existing packages |
 | `src/cli/cmd/ccl/main.go` | The `main` function |
+| `scripts/install.sh` | Builds `ccl` with the newest tag as its version and runs `ccl install` |

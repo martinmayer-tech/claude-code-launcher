@@ -2,7 +2,7 @@
 
 > Living document. Shows which component calls which.
 
-Last updated: 0000052-session-tui
+Last updated: 0000092-script-renders-the-tui-images
 
 ```mermaid
 flowchart LR
