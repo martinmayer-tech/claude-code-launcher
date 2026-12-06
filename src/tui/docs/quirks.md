@@ -20,4 +20,6 @@
 - The theme uses fixed 256-colour numbers, so building a style never queries the terminal. Only the background request after the program starts does.
 - Lip Gloss v2 writes colour codes for every style. Plain mode strips them from the screen text, because `NO_COLOR` changes no style.
 - The highlight bar sets its background again after each reset code from a face or a badge. A new styled part in a selected row needs the same care.
-- The `freeze` default text colour is light. The light images use `--theme github` and a white background. `freeze` draws no reverse video, so the plain image shows no bar. Read stdin from `/dev/null` when a script runs `freeze`.
+- The `freeze` default text colour is light. The light images use `--theme github` and a white background. `freeze` draws no reverse video, so the plain image shows no bar. `scripts/render-tui-images.sh` sets these flags and reads stdin from `/dev/null`.
+- One `freeze` run takes about a second. The render script runs one for each processor at once, so 52 captures take about 13 seconds on 10 processors.
+- CI has no `freeze`. CI tests the render script with a stand-in, and the real render test skips.
