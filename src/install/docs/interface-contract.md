@@ -8,7 +8,7 @@ The package path is `github.com/martinmayer-tech/claude-code-launcher/src/instal
 |------|--------|
 | `ccl install` | Places and signs the binary, removes files from an old hub install, and runs the two probes. |
 | `ccl install --no-probe` | Skips the probes. |
-| `ccl install --json` | Prints `{"binary","identity","probes":[{"name","status","detail","fix"}]}`. |
+| `ccl install --json` | Prints `{"binary","identity","probes":[{"name","status","detail","fix"}]}`. A `dev` binary adds a `warning` field. |
 | `ccl uninstall` | Removes the old hub job and files, the binary, the data folder, and the empty folders. |
 | `ccl uninstall --keep-data` | Leaves the data folder. |
 | `ccl uninstall --json` | Prints `{"removed":[...]}`. |
