@@ -23,4 +23,4 @@ The old path, `plan/current-initiative/initiative.md`, named whichever initiativ
 
 ## Skipped phases
 
-- P1, by chart row for step 4.
+- P1, by chart row for step 4
