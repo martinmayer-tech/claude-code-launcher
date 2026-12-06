@@ -26,8 +26,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-06T02:22:56Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-12-06T02:23:21Z` |
+| Wall clock | `0` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -68,3 +68,17 @@ Decision applied (initiative chart): Existing projects
 Decision applied (initiative chart): The TUI add prompt
 
 Baseline: on base commit 5e516e6 in a clean clone, these gates pass: `go test -race ./...`, the 80% coverage gate (92.1%), `gofumpt`, `golangci-lint`, `govulncheck`, and `scripts/file-gates.sh`. The step skips the pack suite, as the chart row directs.
+
+P0 exchange (backlog): Q: Pull in entry 0000086? / A: The chart row for step 1 names it, so the step pulled it in and deleted its folder [source: draft-accepted (initiative)]
+
+Scope Lock (happy path): adding `~/d/ravintio/zero` saves `ravintio-zero` [source: draft-accepted (initiative)]
+
+Scope Lock (first-run path): with no `root` file, the projects folder is `~/d` [source: draft-accepted (initiative)]
+
+Scope Lock (error path): a joined name that is invalid or taken fails the add and saves nothing, and `--name` fixes it [source: draft-accepted (initiative)]
+
+Scope Lock (cross-session continuity): an atomic write of the `root` file keeps the old value after an interruption [source: draft-accepted (initiative)]
+
+Design confirmation: draft-accepted (initiative) (2026-12-06T02:23:21Z)
+
+Complete: P0 (2026-12-06T02:23:21Z)
