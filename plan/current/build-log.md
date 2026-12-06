@@ -1,0 +1,80 @@
+---
+title: "Build Log - 0000092-script-renders-the-tui-images"
+summary: "Working record of the pipeline run, maintained by the orchestrator."
+---
+# Build Log - 0000092-script-renders-the-tui-images
+
+> Created at discovery (P0). Appended by the orchestrator at each phase boundary. Survives session changes.
+
+## Header
+
+| Field | Value |
+|-------|-------|
+| Feature ID | `0000092-script-renders-the-tui-images` |
+| Pipeline start | `2026-12-06T02:23:43Z` |
+| Tool | `claude-code` |
+| Primary model | `claude-sonnet-5-5` |
+| Cheaper model | `claude-haiku-5-5` |
+| Run speed | `standard` |
+
+---
+
+## Phase Log
+
+### P0: Discovery
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-06T02:23:43Z` |
+| End | `2026-12-06T02:23:43Z` |
+| Wall clock | `1` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | Initiative 0000089 step 3, titled "A script renders the TUI images". Run mode autonomous (initiative). |
+
+Run mode: autonomous (2026-12-06T02:23:43Z)
+
+Run speed: standard (2026-12-06T02:23:43Z)
+
+Adoption mode: standard-iterative (signal: source in `src/` beside an archive in `plan/_archive/`)
+
+Track: light (accepted by the chart: a small change)
+
+Version: last known 0.26.0, step bump patch (planned 0.26.1). The merge queue sets the released version.
+
+Migration pending: none. Resume detection lists no pending migration.
+
+Queue: no item names step 3.
+
+Decision applied (initiative chart): The P0 baseline would run the pack suite, which CI doesn't run
+
+Decision applied (initiative chart): An inline unit has no `RED:` line
+
+Decision applied (initiative chart): Ship order
+
+Decision applied (initiative chart): Lint
+
+Decision applied (initiative chart): A `Blocked:` line
+
+Decision applied (initiative chart): A step finds a pack gap
+
+Decision applied (initiative chart): Script flags
+
+Decision applied (initiative chart): A glyph renders as a box in `freeze`
+
+Baseline: on base commit 5e516e6 in a clean clone, `go test -race ./...`, the 80% coverage gate (92.1%), `gofumpt`, `golangci-lint`, `govulncheck`, and `scripts/file-gates.sh` all pass. The step skips the pack suite, as the chart row directs.
+
+P0 exchange (backlog): Q: Pull in entry 0000085? / A: The chart row for step 3 names it, so the step pulled it in and deleted its folder [source: draft-accepted (initiative)]
+
+P0 exchange (expected behaviour): Q: What should happen? / A: One command renders every `.ansi` capture to PNG, with the chart's flags [source: draft-accepted (initiative)]
+
+P0 exchange (acceptance check): Q: How is it checked? / A: The script renders every `.ansi` file in a test folder to PNG and exits 0 in under 30 seconds [source: draft-accepted (initiative)]
+
+P0 exchange (version): Q: Which bump? / A: patch, from the chart row [source: draft-accepted (initiative)]
+
+Design confirmation: draft-accepted (initiative) (2026-12-06T02:23:43Z)
+
+Complete: P0 (2026-12-06T02:23:43Z)
