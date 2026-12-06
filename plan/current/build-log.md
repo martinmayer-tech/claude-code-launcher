@@ -1,0 +1,70 @@
+---
+title: "Build Log - 0000090-project-names-from-path"
+summary: "Working record of the pipeline run, maintained by the orchestrator."
+---
+# Build Log - 0000090-project-names-from-path
+
+> Created at discovery (P0). Appended by the orchestrator at each phase boundary. Survives session changes.
+
+## Header
+
+| Field | Value |
+|-------|-------|
+| Feature ID | `0000090-project-names-from-path` |
+| Pipeline start | `2026-12-06T02:22:56Z` |
+| Tool | `claude-code` |
+| Primary model | `claude-sonnet-5-5` |
+| Cheaper model | `claude-haiku-5-5` |
+| Run speed | `standard` |
+
+---
+
+## Phase Log
+
+### P0: Discovery
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-06T02:22:56Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | Initiative 0000089 step 1, titled "Project names from the path". |
+
+Run mode: autonomous (2026-12-06T02:22:56Z)
+
+Run speed: standard (2026-12-06T02:22:56Z)
+
+Adoption mode: standard-iterative (signal: source in `src/` beside an archive in `plan/_archive/`)
+
+Track: full
+
+Version: last known 0.26.0, step bump minor (planned 0.27.0). The merge queue sets the released version.
+
+Queue: no item names step 1.
+
+Decision applied (initiative chart): The P0 baseline would run the pack suite, which CI doesn't run
+
+Decision applied (initiative chart): An inline unit has no `RED:` line
+
+Decision applied (initiative chart): Ship order
+
+Decision applied (initiative chart): Lint
+
+Decision applied (initiative chart): A `Blocked:` line
+
+Decision applied (initiative chart): A step finds a pack gap
+
+Decision applied (initiative chart): The projects folder setting
+
+Decision applied (initiative chart): The default name
+
+Decision applied (initiative chart): Existing projects
+
+Decision applied (initiative chart): The TUI add prompt
+
+Baseline: on base commit 5e516e6 in a clean clone, these gates pass: `go test -race ./...`, the 80% coverage gate (92.1%), `gofumpt`, `golangci-lint`, `govulncheck`, and `scripts/file-gates.sh`. The step skips the pack suite, as the chart row directs.
