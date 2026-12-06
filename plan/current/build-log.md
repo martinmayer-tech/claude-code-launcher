@@ -88,11 +88,31 @@ Skipped: P1 (chart row: step 4, The step changes one docs link, with the exact t
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-06T02:24:29Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-12-06T02:26:00Z` |
+| Wall clock | `2` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
 | Agents spawned | `1` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `docs edit pass in one subagent, primary tier` |
+
+- OS gap: local macos, CI ubuntu
+- Docs edit pass: removed one full stop from a list item in the changelog. prose-check exit 0.
+- Merged origin/initiative/0000089-ccl-backlog-sweep at 5e516e6 and regenerated plan/backlog/index.md (2026-12-06T02:26:00Z)
+- Tests run: full suite: 671 passed, 0 failed (2026-12-06T02:26:00Z)
+- Complete: P3 (2026-12-06T02:26:00Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-06T02:26:00Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `initiative step` |
