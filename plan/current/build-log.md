@@ -88,8 +88,8 @@ Complete: P0 (2026-12-06T02:23:21Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-06T02:24:13Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-12-06T02:24:20Z` |
+| Wall clock | `0` |
 | Model tier | primary |
 | Skills loaded | ravintio-plan |
 | Agents spawned | `0` |
@@ -98,3 +98,5 @@ Complete: P0 (2026-12-06T02:23:21Z)
 | Notes | Artifacts written inline: three small requirements. |
 
 Schema change approved (initiative chart): src/projects/docs/migrations/proposed-projects-root-setting.md
+
+Complete: P1 (2026-12-06T02:24:20Z)
