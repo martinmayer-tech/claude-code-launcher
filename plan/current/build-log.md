@@ -104,8 +104,8 @@ Complete: P1 (2026-12-07T13:23:43Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-07T13:23:56Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-12-07T13:26:33Z` |
+| Wall clock | `3` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -132,3 +132,11 @@ Complete: P1 (2026-12-07T13:23:43Z)
 - Tests run: REQ-003: src/install, src/cli (2026-12-07T13:25:39Z)
 - Done: u3-install-drops-hub-entry (code, inline, none, 2026-12-07T13:25:39Z)
 - In progress: u4-living-docs (2026-12-07T13:25:39Z)
+- RED: u4-living-docs (2026-12-07T13:26:16Z)
+- Note: the u4 check ran after the edit. `grep -c RemoveByRepoPath src/registry/docs/interface-contract.md src/install/docs/interface-contract.md` finds no match in the previous commit and one in each file in this one.
+- GREEN: u4-living-docs (2026-12-07T13:26:16Z)
+- Lint: u4-living-docs `prose-check.mjs check` ok. The unit changes no Go file (2026-12-07T13:26:33Z)
+- Done: u4-living-docs (content, inline, none, 2026-12-07T13:26:33Z)
+Tests run: full suite: 705 passed, 0 failed (2026-12-07T13:26:33Z)
+
+Complete: P2 (2026-12-07T13:26:33Z)

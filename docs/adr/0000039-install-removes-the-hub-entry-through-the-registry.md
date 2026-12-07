@@ -1,7 +1,7 @@
 ---
 title: "ADR 0000039: install removes the hub entry through the registry"
 summary: "ccl install calls a registry function to drop the old hub entry, so the registry keeps sole write access to sessions.json."
-status: "proposed"
+status: "accepted"
 component: "registry"
 version: "0.1.0"
 ---

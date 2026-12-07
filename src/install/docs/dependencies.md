@@ -13,6 +13,7 @@ The component adds no tool.
 | Component | Use |
 |-----------|-----|
 | lifecycle | `Runner`, `Cmd`, and `ExecRunner`. The `JobOpen` call arrives as a function from the `cli` wiring. |
+| registry | `Registry.RemoveByRepoPath`, through the optional `Installer.Registry` field. `install` never writes `sessions.json` itself. |
 | terminal | `Terminal`, `Lister`, `OpenRequest`, `ErrPermission`, and `Fake` in tests |
 | cli | The `install`, `uninstall`, `probe`, and doctor code call this component |
 

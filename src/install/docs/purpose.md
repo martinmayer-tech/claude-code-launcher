@@ -8,6 +8,7 @@ The `install` component places the `ccl` binary at a fixed path and signs it. It
 - Sign the copy with `/usr/bin/codesign`, ad hoc or with the identity in `CCL_SIGN_ID` (ADR-0000016).
 - Check the identity against a fixed pattern before any write.
 - Boot out the old hub supervisor job and delete its plist, hub folder, health file, and log (ADR-0000031).
+- Drop the old hub session entry through the registry API (ADR-0000039).
 - Remove the binary, the data folder, and the empty folders that install made.
 - Refuse install and uninstall while an update or restart job is open.
 - Probe the Automation grant from a Terminal window and a launchd job (ADR-0000017, amended by ADR-0000031).
@@ -17,7 +18,7 @@ The `install` component places the `ccl` binary at a fixed path and signs it. It
 - The doctor checks for Claude Code, auth, sleep, and window restore. The `cli` component owns them (ADR-0000018).
 - Homebrew packaging and notarisation.
 - Keeping the Mac awake.
-- Writing `sessions.json`, `job.json`, or `update.json`.
+- Writing `sessions.json` (the registry does that), `job.json`, or `update.json`.
 
 ## Layout
 
