@@ -81,3 +81,20 @@ Scope Lock Challenge: skipped on the light track.
 Backlog entry 0000098 pulled in and deleted. Index regenerated.
 
 Complete: P0 (2026-12-07T18:43:00Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-07T18:43:30Z` |
+| End | `2026-12-07T18:44:12Z` |
+| Wall clock | `1` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | Artifacts written inline: three requirements and one ADR. |
+
+Complete: P1 (2026-12-07T18:44:12Z)
+

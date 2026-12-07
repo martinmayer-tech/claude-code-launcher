@@ -33,6 +33,7 @@ As a `ccl` user, I drag over any text on screen, so that it reaches the clipboar
   - Given the project pane shows a project path
   - When a press, motion, and release cover that text
   - Then the backend receives exactly that text and the status line shows its count
+  - And the selected cells carry the reverse attribute while the drag lasts, with the plain text the same
 - [ ] AC-2: a drag works in every view
   - Given the help view, the past-session view, and a prompt
   - When a drag covers text in each
@@ -41,10 +42,6 @@ As a `ccl` user, I drag over any text on screen, so that it reaches the clipboar
   - Given the project pane lists two projects
   - When a press and a release land on the second row
   - Then the row selection moves and the backend gets no copy
-- [ ] AC-4: the selection shows in reverse video
-  - Given a drag is in progress
-  - When the screen draws
-  - Then the selected cells carry the reverse attribute and the plain text stays the same
 
 ## Input Validation
 
