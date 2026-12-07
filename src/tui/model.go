@@ -78,6 +78,11 @@ type (
 		err        error
 		selectName string
 	}
+	// pasteReadMsg carries the clipboard text that ctrl+v read.
+	pasteReadMsg struct {
+		text string
+		err  error
+	}
 	resultMsg struct {
 		text string
 		err  error
@@ -162,6 +167,8 @@ type Model struct {
 	updateSince time.Time
 	// hatch counts the animation ticks that the chick still shows.
 	hatch int
+	// sel is the text that a mouse drag selects.
+	sel selection
 	// waves holds the sessions whose bye wave still plays.
 	waves map[string]wave
 }
@@ -332,8 +339,22 @@ func (m Model) update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		m.theme = newTheme(msg.IsDark(), m.theme.plain)
 		m.help = newHelp(m.theme)
 		m.help.SetWidth(m.width)
+	case tea.PasteMsg:
+		return m.pasteText(msg.Content), nil
+	case pasteReadMsg:
+		if msg.err != nil {
+			m.status = "error: " + msg.err.Error()
+			return m, nil
+		}
+		return m.pasteText(msg.text), nil
 	case tea.MouseClickMsg:
-		return m.onClick(msg.Mouse()), nil
+		return m.onPress(msg.Mouse()), nil
+	case tea.MouseMotionMsg:
+		return m.onDrag(msg.Mouse()), nil
+	case tea.MouseReleaseMsg:
+		return m.onRelease(msg.Mouse())
+	case copiedMsg:
+		return m.onCopied(msg), nil
 	case tea.MouseWheelMsg:
 		return m.onWheel(msg.Mouse()), nil
 	case projectResultMsg:
@@ -448,6 +469,7 @@ func clamp(i, n int) int {
 }
 
 func (m Model) onKey(msg tea.KeyPressMsg) (tea.Model, tea.Cmd) {
+	m.sel = selection{}
 	if msg.String() == "ctrl+c" {
 		m.quitting = true
 		return m, tea.Quit

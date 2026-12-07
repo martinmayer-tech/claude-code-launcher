@@ -23,3 +23,8 @@
 - The `freeze` default text colour is light. The light images use `--theme github` and a white background. `freeze` draws no reverse video, so the plain image shows no bar. `scripts/render-tui-images.sh` sets these flags and reads stdin from `/dev/null`.
 - One `freeze` run takes about a second. The render script runs one for each processor at once, so 52 captures take about 13 seconds on 10 processors.
 - CI has no `freeze`. CI tests the render script with a stand-in, and the real render test skips.
+- Terminal.app ignores OSC 52, so the model never writes the clipboard through the terminal. The backend runs `pbcopy` and `pbpaste`.
+- The selection runs in reading order over the whole screen, like a terminal selection. A drag across the two panes copies the text of both, and it includes the border characters.
+- The selection cuts text by cell with `go-runewidth` and a local escape-code scanner. `github.com/charmbracelet/x/ansi` would work, but `TestReq004GoModDirectRequiresAreApproved` blocks a new direct require.
+- A drag restores the pane focus and the row cursors from before the press. The footer then keeps its keys while the human drags over it.
+- The 2-second refresh and the animation redraw the screen under a selection. The copy reads the screen at the release.

@@ -11,7 +11,7 @@ status: "active"
 
 **Status:** active
 
-**Position:** 2
+**Position:** 4
 
 **Speed:** standard
 
@@ -58,9 +58,9 @@ status: "active"
 | 1 | An entry with no session id | Keep the current rule for it: any `claude` command line on its tty counts | none |
 | 1 | Where the `hub` entry goes | `ccl install` calls `Registry.Remove` for an entry whose repo path is the old hub folder under `~/Library/Application Support/ccl/hub`, next to the other legacy hub cleanup in `src/install/legacy.go`. The `registry` component keeps ownership of the file. | none |
 | 1 | The `hub` cleanup needs a registry function that does not exist | Add it in `src/registry` with its test and docs | none |
-| 2 | How a paste reaches a prompt | Handle the Bubble Tea v2 paste event and insert its text at the field cursor. Drop newlines from pasted text. | none |
+| 2 | How a paste reaches a prompt | Cmd+V pastes. Handle the Bubble Tea v2 paste event and insert its text at the field cursor. Drop newlines from pasted text. Outside a prompt, the TUI ignores a paste. | none |
 | 2 | A paste event does not reach a prompt in Terminal.app | Also bind `ctrl+v` in a prompt to read the clipboard through the `Backend` with `pbpaste` | none |
-| 2 | The copy key | `c` copies the selected project's path in the projects pane, or the selected session's id in the sessions pane. The status line shows the copied text. The footer and the help view list the key. | none |
+| 2 | How text gets copied | Copy on select, as in the Claude Code TUI. A left-button drag selects any text the screen shows, in every view, pane, prompt, footer, and help screen. The selection shows in reverse video and may span lines. On release, the TUI copies the selected text through the `Backend` clipboard method. A message `{n} characters copied` pops up with the count of copied characters. A click with no drag still selects a row. No key copies text, and `c` keeps closing a session. | none |
 | 2 | How the clipboard gets written | Add a clipboard method to the `Backend` interface. The `cli` backend runs `/usr/bin/pbcopy`, and `/usr/bin/pbpaste` for a read. Both ship with macOS, so neither is a new dependency. The `tui` component runs no process itself. | none |
 | 3 | The link target | Point the link on line 18 of `src/projects/docs/migrations/proposed-projects-root-setting.md` at `plan/_archive/0000089-ccl-backlog-sweep-initiative-2026-12-06/initiative.md` | none |
 
@@ -79,7 +79,8 @@ status: "active"
 | 1 | A test gives two entries one tty, with `claude --session-id {b}` on it. The entry with id `b` reads `running` and the other reads `exited`. | No noise | local |
 | 1 | A test runs the install cleanup on a registry with a `hub` entry, and the entry is gone after it | No noise | local |
 | 2 | A test sends a paste event to each prompt and sees the text in the field | No noise | local |
-| 2 | A test presses `c` on a project and on a session, and the fake backend receives the path and the id | No noise | local |
+| 2 | A test sends a mouse press, motion, and release over text in each view, and the fake backend receives exactly the text under the selection | No noise | local |
+| 2 | A test sends a click with no motion, and the row selection moves with no clipboard write | No noise | local |
 | 3 | `grep -rn "plan/current-initiative" src` finds no match | No noise | local |
 
 ## P1 skips
@@ -95,7 +96,7 @@ status: "active"
 | Step | Feature id | Title | Backlog entries | Bump | Version | Status | Lane | After |
 |------|------------|-------|-----------------|------|---------|--------|------|-------|
 | 1 | 0000099-sessions-match-by-session-id | Sessions match by session id | 0000097 | patch | 0.27.3 | merged | cli | |
-| 2 | 0000100-copy-and-paste-in-the-tui | Copy and paste in the TUI | 0000098 | minor | | pending | cli | |
+| 2 | 0000100-copy-and-paste-in-the-tui | Copy and paste in the TUI | 0000098 | minor | 0.28.0 | merged | cli | |
 | 3 | 0000101-fix-the-stale-chart-link | Fix the stale chart link in the projects proposal | 0000095 | patch | 0.27.2 | merged | docs | |
 
 ## Merges
@@ -106,3 +107,4 @@ The merge queue adds one row for each step it merges. See the merge queue sectio
 |------|----|--------------|---------|-----------|
 | 3 | #76 | tag v0.27.2 | 0.27.2 | 2026-12-07T13:41:14Z |
 | 1 | #77 | tag v0.27.3 | 0.27.3 | 2026-12-07T13:58:59Z |
+| 2 | #78 | tag v0.28.0 | 0.28.0 | 2026-12-07T19:11:56Z |
