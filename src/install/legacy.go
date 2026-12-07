@@ -46,3 +46,15 @@ func (i *Installer) removeLegacy(ctx context.Context) ([]string, error) {
 	}
 	return removed, nil
 }
+
+// removeHubEntry drops the registry entry of the old hub folder through the
+// registry API. It does nothing when the installer has no registry.
+func (i *Installer) removeHubEntry() error {
+	if i.Registry == nil {
+		return nil
+	}
+	if _, err := i.Registry.RemoveByRepoPath(filepath.Join(i.DataDir, "hub")); err != nil {
+		return fmt.Errorf("install: remove the hub entry: %w", err)
+	}
+	return nil
+}

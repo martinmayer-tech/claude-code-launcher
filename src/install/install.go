@@ -14,6 +14,7 @@ import (
 	"strings"
 
 	"github.com/martinmayer-tech/claude-code-launcher/src/lifecycle"
+	"github.com/martinmayer-tech/claude-code-launcher/src/registry"
 )
 
 const codesign = "/usr/bin/codesign"
@@ -49,6 +50,9 @@ type Installer struct {
 	Runner lifecycle.Runner
 	// JobOpen reports an open update or restart job.
 	JobOpen func() (bool, error)
+	// Registry, when set, lets Install drop the registry entry of the old hub
+	// folder. Install writes no session file itself.
+	Registry *registry.Registry
 }
 
 // Result lists what Install placed.
@@ -100,6 +104,9 @@ func (i *Installer) Install(ctx context.Context) (Result, error) {
 		return Result{}, fmt.Errorf("install: codesign failed: %w: %s", err, strings.TrimSpace(out))
 	}
 	if _, err := i.removeLegacy(ctx); err != nil {
+		return Result{}, err
+	}
+	if err := i.removeHubEntry(); err != nil {
 		return Result{}, err
 	}
 	return Result{Binary: bin, Identity: id}, nil

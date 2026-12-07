@@ -24,8 +24,8 @@ The package path is `github.com/martinmayer-tech/claude-code-launcher/src/instal
 
 | Name | Use |
 |------|-----|
-| `Installer{Home, DataDir, Exe, SignID, Runner, UID, JobOpen}` | The install logic. `UID` names the launchd domain `gui/{uid}` for the legacy bootout. |
-| `Installer.Install(ctx)` | Boots out and deletes the old hub job and files, then returns a `Result{Binary, Identity}`. |
+| `Installer{Home, DataDir, Exe, SignID, Runner, UID, JobOpen, Registry}` | The install logic. `UID` names the launchd domain `gui/{uid}` for the legacy bootout. `Registry` is optional. |
+| `Installer.Install(ctx)` | Boots out and deletes the old hub job and files, drops the hub entry through `Registry`, then returns a `Result{Binary, Identity}`. |
 | `Installer.Uninstall(ctx, keepData)` | Returns an `UninstallResult{Removed}`. |
 | `LegacyPlist(home)` | The path of `com.ccl.hub-supervisor.plist` in `~/Library/LaunchAgents`. |
 | `BinaryPath(home)` | The fixed path of the binary. |
@@ -45,6 +45,8 @@ The package path is `github.com/martinmayer-tech/claude-code-launcher/src/instal
 - `{data}/hub`
 - `{data}/hub-health.json`
 - `{data}/logs/hub-supervisor.log`
+
+When `Installer.Registry` has a handle, `Install` then calls `RemoveByRepoPath` for `{data}/hub`. It removes the `hub` session entry and no other. `Uninstall` does not, because it deletes the data folder.
 
 ## Errors
 

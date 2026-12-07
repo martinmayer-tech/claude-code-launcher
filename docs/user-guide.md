@@ -36,7 +36,7 @@ Install does these steps:
 
 1. Copies the binary to `~/.local/bin/ccl`.
 2. Signs the copy with `codesign`.
-3. Removes files from an earlier hub install, if any exist.
+3. Removes files and the session entry of an earlier hub install, if any exist.
 4. Tests the Terminal Automation grant from two places.
 
 Add `~/.local/bin` to your `PATH` if it is not there. Add this line to `~/.zshrc`:
@@ -241,7 +241,7 @@ If an Automation prompt never appeared, run `ccl install` again. If you clicked 
 
 ### An old hub window or agent remains
 
-The hub no longer exists. Run `ccl install` or `ccl uninstall` to stop the old supervisor and delete its files. A hub window that stays open appears in the next snapshot as an ordinary session.
+The hub no longer exists. Run `ccl install` or `ccl uninstall` to stop the old supervisor and delete its files and its session entry. A hub window that stays open appears in the next snapshot as an ordinary session.
 
 ### Sessions did not come back after an update
 

@@ -12,6 +12,7 @@ The package path is `github.com/martinmayer-tech/claude-code-launcher/src/regist
 | `Add(Entry)` | Adds an entry. Fails with `ErrInvalidName` or `ErrExists`. Sets both timestamps and defaults the status to `unknown`. |
 | `Update(name, fn)` | Applies `fn` to the entry. Name and `createdAt` stay fixed. Fails with `ErrNotFound`. |
 | `Remove(name)` | Deletes the entry. Fails with `ErrNotFound`. |
+| `RemoveByRepoPath(path)` | Deletes every entry whose repo path equals `path` and returns the count. A path with no entry deletes nothing and gives no error. |
 | `Reconcile()` | Sets each status from live windows and processes, stores it, and returns the entries. Fails with `ErrNoWindowLister` if no lister is set. |
 
 ## Options
@@ -42,6 +43,8 @@ The package path is `github.com/martinmayer-tech/claude-code-launcher/src/regist
 | yes | yes, and the Claude Code file for the entry's session id reports `waiting` | `waiting` |
 
 `Status.Live()` is true for `running` and `waiting`. A caller that means "alive" uses it.
+
+A process counts for an entry with a session id only when its command line runs `claude` with that id. The forms are `--session-id {id}`, `--session-id={id}`, `--resume {id}`, `--resume={id}`, and `-r {id}`. The id must match a whole token. If the tty holds `claude` with another id, the entry reads `exited`. An entry with no session id counts any command line that contains `claude`.
 
 A window matches an entry by tty, then by window id, then by a title that contains the entry name.
 

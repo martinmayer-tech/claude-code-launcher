@@ -173,3 +173,22 @@ func (r *Registry) Remove(name string) error {
 		return true, nil
 	})
 }
+
+// RemoveByRepoPath deletes every entry whose repo path equals path and returns
+// how many it deleted. A path with no entry deletes nothing and gives no error.
+func (r *Registry) RemoveByRepoPath(path string) (int, error) {
+	removed := 0
+	err := r.change(func(f *file) (bool, error) {
+		kept := f.Sessions[:0]
+		for _, e := range f.Sessions {
+			if e.RepoPath == path {
+				removed++
+				continue
+			}
+			kept = append(kept, e)
+		}
+		f.Sessions = kept
+		return removed > 0, nil
+	})
+	return removed, err
+}

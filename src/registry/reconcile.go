@@ -4,6 +4,7 @@ import (
 	"errors"
 	"fmt"
 	"os/exec"
+	"path/filepath"
 	"strings"
 )
 
@@ -138,7 +139,7 @@ func (r *Registry) judge(e Entry, windows []Window, werr error) verdict {
 	}
 	alive := false
 	for _, c := range cmds {
-		if strings.Contains(c, processMarker) {
+		if runsSession(c, e.SessionID) {
 			alive = true
 			break
 		}
@@ -152,6 +153,51 @@ func (r *Registry) judge(e Entry, windows []Window, werr error) verdict {
 		v.status = StatusExited
 	}
 	return v
+}
+
+// runsSession reports whether a command line shows the entry's session. An
+// entry with no session id counts any claude command line.
+func runsSession(command, id string) bool {
+	if id == "" {
+		return strings.Contains(command, processMarker)
+	}
+	return namesSession(command, id)
+}
+
+// namesSession reports whether a command line runs claude on the session id.
+// It compares whole tokens, so an id never matches one that starts like it.
+func namesSession(command, id string) bool {
+	tokens := strings.Fields(command)
+	if !runsClaude(tokens) {
+		return false
+	}
+	for i, tok := range tokens {
+		switch {
+		case tok == "--resume="+id || tok == "--session-id="+id:
+			return true
+		case tok == id && i > 0:
+			switch tokens[i-1] {
+			case "--resume", "-r", "--session-id":
+				return true
+			}
+		}
+	}
+	return false
+}
+
+// runsClaude reports whether the first word names claude, or node runs a
+// script whose path names it.
+func runsClaude(tokens []string) bool {
+	if len(tokens) == 0 {
+		return false
+	}
+	switch filepath.Base(tokens[0]) {
+	case processMarker:
+		return true
+	case "node":
+		return len(tokens) > 1 && strings.Contains(tokens[1], processMarker)
+	}
+	return false
 }
 
 // matchWindow finds the window of an entry by tty, then window id, then title.

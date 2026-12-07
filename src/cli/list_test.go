@@ -14,10 +14,20 @@ import (
 	"github.com/martinmayer-tech/claude-code-launcher/src/terminal"
 )
 
-// claudeEverywhere reports a claude process on every tty.
-type claudeEverywhere struct{}
+// claudeEverywhere reports a claude process for every entry on every tty.
+type claudeEverywhere struct{ dir string }
 
-func (claudeEverywhere) Commands(string) ([]string, error) { return []string{"claude"}, nil }
+func (c claudeEverywhere) Commands(string) ([]string, error) {
+	entries, err := registry.Open(c.dir).List()
+	if err != nil {
+		return nil, err
+	}
+	var cmds []string
+	for _, e := range entries {
+		cmds = append(cmds, "claude --session-id "+e.SessionID)
+	}
+	return cmds, nil
+}
 
 type listEnv struct {
 	term *terminal.Fake
@@ -33,7 +43,7 @@ func newListEnv(t *testing.T) *listEnv {
 	}
 	saved := newLister
 	newLister = func() (*registry.Registry, error) {
-		return registry.Open(e.dir, registry.WithWindowLister(sessions.WindowSource(e.term)), registry.WithProcessLister(claudeEverywhere{})), nil
+		return registry.Open(e.dir, registry.WithWindowLister(sessions.WindowSource(e.term)), registry.WithProcessLister(claudeEverywhere{e.dir})), nil
 	}
 	t.Cleanup(func() { newLister = saved })
 	return e
@@ -154,7 +164,7 @@ func TestReq001ListRemovesTheLauncherOfAnEndedSession(t *testing.T) {
 	}
 	t.Cleanup(func() { pruneLaunchers = saved })
 	// The fake process lister reports claude on every tty, so mark the entry exited by hand.
-	reg := registry.Open(e.dir, registry.WithWindowLister(sessions.WindowSource(e.term)), registry.WithProcessLister(exitedOn{ended.TTY}))
+	reg := registry.Open(e.dir, registry.WithWindowLister(sessions.WindowSource(e.term)), registry.WithProcessLister(exitedOn{ended.TTY, e.dir}))
 	newLister = func() (*registry.Registry, error) { return reg, nil }
 	if _, errOut, code := run("list", "--json"); code != 0 {
 		t.Fatalf("code %d, %s", code, errOut)
@@ -172,11 +182,11 @@ func TestReq001ListRemovesTheLauncherOfAnEndedSession(t *testing.T) {
 }
 
 // exitedOn reports claude on every tty except one.
-type exitedOn struct{ tty string }
+type exitedOn struct{ tty, dir string }
 
 func (x exitedOn) Commands(tty string) ([]string, error) {
 	if tty == x.tty {
 		return []string{"-zsh"}, nil
 	}
-	return []string{"claude"}, nil
+	return claudeEverywhere{x.dir}.Commands(tty)
 }
