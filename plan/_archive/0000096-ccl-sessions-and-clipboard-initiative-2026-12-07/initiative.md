@@ -1,7 +1,7 @@
 ---
 title: "Initiative: 0000096 - ccl sessions and clipboard"
 summary: "Matches registry sessions by session id, adds copy and paste to the TUI, and fixes a stale docs link."
-status: "active"
+status: "delivered"
 ---
 # Initiative: 0000096 - ccl sessions and clipboard
 
@@ -9,7 +9,7 @@ status: "active"
 
 **Branch:** initiative/0000096-ccl-sessions-and-clipboard
 
-**Status:** active
+**Status:** delivered
 
 **Position:** 4
 
