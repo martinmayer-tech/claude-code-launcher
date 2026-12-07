@@ -50,3 +50,5 @@ Queue: no item names step 2.
 Decisions applied: not logged yet. The step stopped on a fork no row covers, before the baseline.
 
 14:01 P0 Discovery: Blocked: the chart binds `c` to copy in both panes, but `c` already closes a session in both panes. No `## Decisions` row covers the clash. Options: keep `c` for close and copy on another key such as `y`, or move close to another key and keep `c` for copy. The human must pick one and add a `## Decisions` row. The `Session` struct also needs an id field to carry the session id, which the agent will add under the copy row.
+
+18:41 P0 Discovery: Resolved: the human chose copy on select, as in the Claude Code TUI. A mouse drag selects any text on screen and copies it on release. A message `{n} characters copied` pops up. Cmd+V pastes into a prompt. No key copies, and `c` keeps closing a session. The chart's step 2 `## Decisions` and `## Criteria` rows now say so (2026-12-07T18:41:04Z).
