@@ -96,7 +96,7 @@ status: "active"
 |------|------------|-------|-----------------|------|---------|--------|------|-------|
 | 1 | 0000099-sessions-match-by-session-id | Sessions match by session id | 0000097 | patch | | pending | cli | |
 | 2 | 0000100-copy-and-paste-in-the-tui | Copy and paste in the TUI | 0000098 | minor | | pending | cli | |
-| 3 | 0000101-fix-the-stale-chart-link | Fix the stale chart link in the projects proposal | 0000095 | patch | | pending | docs | |
+| 3 | 0000101-fix-the-stale-chart-link | Fix the stale chart link in the projects proposal | 0000095 | patch | 0.27.2 | merged | docs | |
 
 ## Merges
 
@@ -104,3 +104,4 @@ The merge queue adds one row for each step it merges. See the merge queue sectio
 
 | Step | PR | Merge commit | Version | Merged at |
 |------|----|--------------|---------|-----------|
+| 3 | #76 | tag v0.27.2 | 0.27.2 | 2026-12-07T13:41:14Z |
