@@ -125,3 +125,11 @@ Complete: P1 (2026-12-07T18:44:12Z)
 - Tests run: REQ-001: src/tui (2026-12-07T18:45:21Z)
 - Done: u2-paste (code, inline, none, 2026-12-07T18:45:21Z)
 - In progress: u3-copy-on-select (2026-12-07T18:45:21Z)
+- RED: u3-copy-on-select (2026-12-07T18:46:02Z)
+- GREEN: u3-copy-on-select (2026-12-07T18:55:32Z)
+- Lint: u3-copy-on-select `golangci-lint run ./...` 0 issues. (2026-12-07T18:55:32Z)
+- Tests run: REQ-002: src/tui (2026-12-07T18:55:32Z)
+- Deviation: the selection code uses `go-runewidth` and a local escape-code scanner, not `github.com/charmbracelet/x/ansi`. `TestReq004GoModDirectRequiresAreApproved` blocks a new direct require. The chart lists no dependency. `design.md` and `execution-plan.md` now match (2026-12-07T18:55:32Z).
+- Deviation: a drag restores the focus and row cursors from before the press. A drag in the footer or over a row then changes no pane. A click with no drag keeps the old row selection (2026-12-07T18:55:32Z).
+- Done: u3-copy-on-select (code, inline, none, 2026-12-07T18:55:32Z)
+- In progress: u4-living-docs (2026-12-07T18:55:32Z)

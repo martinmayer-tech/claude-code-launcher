@@ -167,6 +167,8 @@ type Model struct {
 	updateSince time.Time
 	// hatch counts the animation ticks that the chick still shows.
 	hatch int
+	// sel is the text that a mouse drag selects.
+	sel selection
 	// waves holds the sessions whose bye wave still plays.
 	waves map[string]wave
 }
@@ -346,7 +348,13 @@ func (m Model) update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		}
 		return m.pasteText(msg.text), nil
 	case tea.MouseClickMsg:
-		return m.onClick(msg.Mouse()), nil
+		return m.onPress(msg.Mouse()), nil
+	case tea.MouseMotionMsg:
+		return m.onDrag(msg.Mouse()), nil
+	case tea.MouseReleaseMsg:
+		return m.onRelease(msg.Mouse())
+	case copiedMsg:
+		return m.onCopied(msg), nil
 	case tea.MouseWheelMsg:
 		return m.onWheel(msg.Mouse()), nil
 	case projectResultMsg:
@@ -461,6 +469,7 @@ func clamp(i, n int) int {
 }
 
 func (m Model) onKey(msg tea.KeyPressMsg) (tea.Model, tea.Cmd) {
+	m.sel = selection{}
 	if msg.String() == "ctrl+c" {
 		m.quitting = true
 		return m, tea.Quit

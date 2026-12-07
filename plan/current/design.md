@@ -56,7 +56,7 @@ Copy on select: a left press records the anchor cell and still selects the row u
 - A wide character at a selection edge may drop out (likelihood low, impact low). The cut uses cell widths.
 
 ## Dependencies
-- Upstream: `pbcopy`, `pbpaste`, and `github.com/charmbracelet/x/ansi`, which the module graph already holds as an indirect requirement
+- Upstream: `pbcopy` and `pbpaste`. The selection code cuts text by cell with `go-runewidth`, which the module already requires directly.
 - Downstream: none
 - Approved dependencies: none
 

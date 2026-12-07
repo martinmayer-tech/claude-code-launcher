@@ -61,10 +61,8 @@ flowchart LR
 | `src/tui/prompt.go` | b791388 | u2 |
 | `src/tui/model.go` | b791388 | u2 |
 | `src/tui/view.go` | b791388 | u3 |
-| `src/tui/layout.go` | f3aed55 | u3 |
 | `src/tui/select.go` | new | u3 |
 | `src/tui/select_test.go` | new | u3 |
-| `go.mod` | 13975b4 | u3 |
 | `docs/user-guide.md` | 13975b4 | u4 |
 | `src/tui/component.yml` | e3e2080 | u4 |
 | `src/cli/component.yml` | b791388 | u4 |
@@ -80,7 +78,7 @@ flowchart LR
 |------|-----------|--------|-------|-------------------|------------------|
 | u1 | none | `src/tui/backend.go`, `src/tui/model_test.go`, `src/cli/tui_backend.go`, `src/cli/clipboard.go`, `src/cli/clipboard_test.go` | 1 | it changes the interface that u2 and u3 call | none |
 | u2 | u1 | `src/tui/field.go`, `src/tui/prompt.go`, `src/tui/model.go`, `src/tui/paste_test.go` | 2 | it shares the `tui` package build | none |
-| u3 | u2 | `src/tui/select.go`, `src/tui/select_test.go`, `src/tui/view.go`, `src/tui/layout.go`, `src/tui/model.go`, `go.mod` | 3 | it shares `model.go` and the `tui` package build | none |
+| u3 | u2 | `src/tui/select.go`, `src/tui/select_test.go`, `src/tui/view.go`, `src/tui/model.go` | 3 | it shares `model.go` and the `tui` package build | none |
 | u4 | u1, u2, u3 | `docs/user-guide.md`, `src/tui/component.yml`, `src/cli/component.yml`, `src/tui/docs/interface-contract.md`, `src/tui/docs/test-coverage.md`, `src/tui/docs/quirks.md`, `src/cli/docs/interface-contract.md`, `src/cli/docs/test-coverage.md` | 4 | it describes the finished behaviour | none |
 
 ## Assumptions
