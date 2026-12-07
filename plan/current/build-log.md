@@ -1,0 +1,84 @@
+---
+title: "Build Log - 0000099-sessions-match-by-session-id"
+summary: "Working record of the pipeline run, maintained by the orchestrator."
+---
+# Build Log - 0000099-sessions-match-by-session-id
+
+> Created at discovery (P0). Appended by the orchestrator at each phase boundary. Survives session changes.
+
+## Header
+
+| Field | Value |
+|-------|-------|
+| Feature ID | `0000099-sessions-match-by-session-id` |
+| Pipeline start | `2026-12-07T13:21:43Z` |
+| Tool | `claude-code` |
+| Primary model | `claude-sonnet-5-5` |
+| Cheaper model | `claude-haiku-5-5` |
+| Run speed | `standard` |
+
+---
+
+## Phase Log
+
+### P0: Discovery
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-07T13:21:43Z` |
+| End | `2026-12-07T13:22:27Z` |
+| Wall clock | `1` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | Initiative 0000096 step 1, titled "Sessions match by session id". Run mode autonomous (initiative). |
+
+Run mode: autonomous (2026-12-07T13:21:43Z)
+
+Run speed: standard (2026-12-07T13:21:43Z)
+
+Adoption mode: standard-iterative (signal: source in `src/` beside an archive in `plan/_archive/`)
+
+Track: light (accepted by the chart: a fix to one component, plus one call from another)
+
+Version: last known 0.27.1, step bump patch (planned 0.27.2). The merge queue sets the released version.
+
+Migration pending: none. Resume detection lists no pending migration.
+
+Queue: no item names step 1.
+
+Decision applied (initiative chart): The P0 baseline would run the pack suite, which CI doesn't run
+
+Decision applied (initiative chart): An inline unit has no `RED:` line
+
+Decision applied (initiative chart): Ship order
+
+Decision applied (initiative chart): Lint
+
+Decision applied (initiative chart): A `Blocked:` line
+
+Decision applied (initiative chart): A step finds a pack gap
+
+Decision applied (initiative chart): How an entry counts as running
+
+Decision applied (initiative chart): An entry with no session id
+
+Decision applied (initiative chart): Where the `hub` entry goes
+
+Decision applied (initiative chart): The `hub` cleanup needs a registry function that does not exist
+
+Baseline: on base commit 490c8cd, `go test ./...` passes in every package. The step skips the pack suite, as the chart row directs.
+
+P0 exchange (backlog): Q: Pull in entry 0000097? / A: The chart row for step 1 names it, so the step pulled it in and deleted its folder [source: draft-accepted (initiative)]
+
+P0 exchange (expected behaviour): Q: What should happen? / A: A `claude` command line on the entry's tty must hold the entry's session id. `ccl install` removes the `hub` entry through the registry [source: draft-accepted (initiative)]
+
+P0 exchange (acceptance check): Q: How is it checked? / A: A test with two entries on one tty, and a test of the install cleanup [source: draft-accepted (initiative)]
+
+P0 exchange (version): Q: Which bump? / A: patch, from the chart row [source: draft-accepted (initiative)]
+
+Design confirmation: draft-accepted (initiative) (2026-12-07T13:22:27Z)
+
+Complete: P0 (2026-12-07T13:22:27Z)
