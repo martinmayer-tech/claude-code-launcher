@@ -26,7 +26,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-07T14:01:49Z` |
-| End | |
+| End | `2026-12-07T18:43:00Z` |
 | Wall clock | |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
@@ -52,3 +52,32 @@ Decisions applied: not logged yet. The step stopped on a fork no row covers, bef
 14:01 P0 Discovery: Blocked: the chart binds `c` to copy in both panes, but `c` already closes a session in both panes. No `## Decisions` row covers the clash. Options: keep `c` for close and copy on another key such as `y`, or move close to another key and keep `c` for copy. The human must pick one and add a `## Decisions` row. The `Session` struct also needs an id field to carry the session id, which the agent will add under the copy row.
 
 18:41 P0 Discovery: Resolved: the human chose copy on select, as in the Claude Code TUI. A mouse drag selects any text on screen and copies it on release. A message `{n} characters copied` pops up. Cmd+V pastes into a prompt. No key copies, and `c` keeps closing a session. The chart's step 2 `## Decisions` and `## Criteria` rows now say so (2026-12-07T18:41:04Z).
+
+Decision applied (initiative chart): The P0 baseline would run the pack suite, which CI doesn't run
+
+Decision applied (initiative chart): An inline unit has no `RED:` line
+
+Decision applied (initiative chart): Ship order
+
+Decision applied (initiative chart): Lint
+
+Decision applied (initiative chart): A `Blocked:` line
+
+Decision applied (initiative chart): A step finds a pack gap
+
+Decision applied (initiative chart): How a paste reaches a prompt
+
+Decision applied (initiative chart): A paste event does not reach a prompt in Terminal.app
+
+Decision applied (initiative chart): How text gets copied
+
+Decision applied (initiative chart): How the clipboard gets written
+
+
+Baseline: `go test ./...` on the base commit passes in every package. No inherited failures (2026-12-07T18:42:39Z).
+
+Scope Lock Challenge: skipped on the light track.
+
+Backlog entry 0000098 pulled in and deleted. Index regenerated.
+
+Complete: P0 (2026-12-07T18:43:00Z)
