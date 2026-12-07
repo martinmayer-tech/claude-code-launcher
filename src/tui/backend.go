@@ -64,4 +64,8 @@ type Backend interface {
 	Update() (string, error)
 	// UpdateStatus reports the job that started at or after since.
 	UpdateStatus(since time.Time) (UpdateState, error)
+	// Copy writes text to the system clipboard.
+	Copy(text string) error
+	// Paste returns the text on the system clipboard.
+	Paste() (string, error)
 }

@@ -4,6 +4,8 @@
 
 The Go standard library, and the `tui` component. The `tui` component links `bubbletea`, `lipgloss`, and `bubbles` (ADR-0000028). `src/tui/docs/dependencies.md` lists them, and `THIRD_PARTY_LICENSES.md` lists every linked module.
 
+The TUI clipboard calls run `/usr/bin/pbcopy` and `/usr/bin/pbpaste`. Both ship with macOS, and neither is a Go module.
+
 ## Build and CI tools
 
 | Tool | Version | Use |
@@ -22,5 +24,5 @@ The Go standard library, and the `tui` component. The `tui` component links `bub
 | `lifecycle` | `src/cli/snapshot.go` calls `Job.Snapshot`, and `src/cli/restore.go` calls `Job.Restore`. `src/cli/update.go` calls `Launcher.Start`, `Updater.Run`, and `Bootout`. |
 | `resume` (also) | `src/cli/snapshot.go` builds the real `Resumer` for the job. |
 | `terminal` | `src/cli/list.go` and `src/cli/close.go` build the real `AppleScript` adapter. |
-| `tui` | `src/cli/tui.go` calls `tui.Run`. `src/cli/tui_backend.go` implements `tui.Backend`. |
+| `tui` | `src/cli/tui.go` calls `tui.Run`. `src/cli/tui_backend.go` and `src/cli/clipboard.go` implement `tui.Backend`. |
 | `install` | `src/cli/install.go` calls `Installer`, the two probes, and `RunTerminalProbe`. `src/cli/doctor_checks.go` calls `BinaryPath` and the probes. |

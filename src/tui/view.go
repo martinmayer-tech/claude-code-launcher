@@ -18,8 +18,11 @@ func (m Model) View() tea.View {
 	return v
 }
 
-// screen is the text of the screen.
-func (m Model) screen() string {
+// screen is the text of the screen, with the selection in reverse video.
+func (m Model) screen() string { return m.withSelection(m.baseScreen()) }
+
+// baseScreen is the text of the screen with no selection drawn.
+func (m Model) baseScreen() string {
 	if m.quitting {
 		return ""
 	}
