@@ -103,7 +103,7 @@ Complete: P1 (2026-12-07T18:44:12Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-07T18:44:26Z` |
-| End | |
+| End | `2026-12-07T18:56:35Z` |
 | Wall clock | |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
@@ -133,3 +133,13 @@ Complete: P1 (2026-12-07T18:44:12Z)
 - Deviation: a drag restores the focus and row cursors from before the press. A drag in the footer or over a row then changes no pane. A click with no drag keeps the old row selection (2026-12-07T18:55:32Z).
 - Done: u3-copy-on-select (code, inline, none, 2026-12-07T18:55:32Z)
 - In progress: u4-living-docs (2026-12-07T18:55:32Z)
+- RED: u4-living-docs (2026-12-07T18:55:54Z)
+- GREEN: u4-living-docs (2026-12-07T18:56:35Z)
+- Lint: u4-living-docs `prose-check.mjs check` ok. The unit changes no Go file (2026-12-07T18:56:35Z)
+- Note: the u4 check ran after the edit. `grep -c "Backend.Copy" src/tui/docs/interface-contract.md` finds no match in the previous commit and one in this one.
+- Done: u4-living-docs (content, inline, none, 2026-12-07T18:56:35Z)
+
+Tests run: full suite: all packages passed, 0 failed (2026-12-07T18:56:35Z)
+
+Complete: P2 (2026-12-07T18:56:35Z)
+
