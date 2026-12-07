@@ -1,7 +1,7 @@
 ---
 title: "ADR 0000040: the backend carries the clipboard"
 summary: "The tui component copies and pastes through two Backend methods, and the cli backend runs pbcopy and pbpaste."
-status: "proposed"
+status: "accepted"
 component: "tui"
 version: "0.1.0"
 ---
