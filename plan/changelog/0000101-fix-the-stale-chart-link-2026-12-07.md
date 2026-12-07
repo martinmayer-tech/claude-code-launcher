@@ -2,7 +2,7 @@
 
 **Feature:** Fix the stale chart link in the projects proposal
 **Version:** set by the merge queue at merge
-**PR:** pending
+**PR:** 76
 
 ## What changed
 
