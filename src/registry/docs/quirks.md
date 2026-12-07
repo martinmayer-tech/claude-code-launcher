@@ -7,3 +7,4 @@
 - A crash between the temp write and the rename can leave a `sessions.json.tmp-*` file. Load ignores it. A failed write in a live process removes its temp file.
 - The `waiting` status comes from `~/.claude/sessions/{pid}.json`, which Claude Code writes and the registry never writes. The reader decodes only `sessionId` and `status`. A missing folder, a bad file, or another status leaves `running`. The file format is not a documented Claude Code interface, so a later release can change it.
 - `Reconcile` computes statuses from a snapshot and applies them by name. An entry that a caller adds during the reconcile keeps its status until the next reconcile.
+- `ccl install` calls `RemoveByRepoPath` for the old hub folder. If `sessions.json` is unreadable, install fails with the registry error after it copies the binary.
