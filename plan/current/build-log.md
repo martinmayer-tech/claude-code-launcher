@@ -98,3 +98,24 @@ Complete: P0 (2026-12-07T13:22:27Z)
 | Notes | Artifacts written inline: three small requirements and one ADR. |
 
 Complete: P1 (2026-12-07T13:23:43Z)
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-07T13:23:56Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-implement |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | Every unit changes one source file or applies agreed text, so every unit runs inline in plan order. |
+
+- In progress: u1-match-by-session-id (2026-12-07T13:23:56Z)
+- RED: u1-match-by-session-id (2026-12-07T13:24:02Z)
+- GREEN: u1-match-by-session-id (2026-12-07T13:24:53Z)
+- Lint: u1-match-by-session-id `golangci-lint run ./...` 0 issues. (2026-12-07T13:24:53Z)
+- Tests run: REQ-001: src/registry, src/cli (2026-12-07T13:24:53Z)
+- Done: u1-match-by-session-id (code, inline, none, 2026-12-07T13:24:53Z)
