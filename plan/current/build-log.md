@@ -98,3 +98,24 @@ Complete: P0 (2026-12-07T18:43:00Z)
 
 Complete: P1 (2026-12-07T18:44:12Z)
 
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-07T18:44:26Z` |
+| End | |
+| Wall clock | |
+| Model tier | primary |
+| Skills loaded | ravintio-implement |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | Every unit runs inline in plan order, because the units share the tui package and model.go. |
+
+- In progress: u1-clipboard-backend (2026-12-07T18:44:26Z)
+- RED: u1-clipboard-backend (2026-12-07T18:44:26Z)
+- GREEN: u1-clipboard-backend (2026-12-07T18:44:47Z)
+- Lint: u1-clipboard-backend `golangci-lint run ./...` 0 issues. (2026-12-07T18:44:47Z)
+- Tests run: REQ-003: src/cli, src/tui (2026-12-07T18:44:47Z)
+- Done: u1-clipboard-backend (code, inline, none, 2026-12-07T18:44:47Z)
+- In progress: u2-paste (2026-12-07T18:44:47Z)
