@@ -28,8 +28,8 @@ Run mode: autonomous (2026-12-07T13:21:27Z, initiative step)
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-07T13:21:27Z` |
-| End | |
-| Wall clock | |
+| End | `2026-12-07T13:22:44Z` |
+| Wall clock | `1` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | 0 |
@@ -49,6 +49,14 @@ Run mode: autonomous (2026-12-07T13:21:27Z, initiative step)
 - Decision applied (initiative chart): The link target
 - Version: last known 0.27.1, step bump patch, planned 0.27.2. The merge queue writes the released version.
 - Queue: no item names step 3.
+- Baseline: `go test ./...` passes on the base commit. No failing suite.
+- Backlog pull-in: 0000095
+- Link target check: the 0000089 archive holds row 1 of `## Schema changes` (component `projects`, Kind `additive`), as the proposal cites.
+- P0 exchange (behaviour): Q: what is the expected behaviour? / A: the proposal points at the archived chart (entry 0000095)
+- P0 exchange (acceptance): Q: what is the acceptance check? / A: `grep -rn "plan/current-initiative" src` finds no match (`## Criteria`)
+- P0 exchange (version): Q: which bump? / A: patch (chart row 3)
+- Design confirmation: draft-accepted (initiative) (2026-12-07T13:22:44Z)
+- Complete: P0 (2026-12-07T13:22:44Z)
 
 ---
 
