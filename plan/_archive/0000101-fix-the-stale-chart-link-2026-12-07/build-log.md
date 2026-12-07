@@ -141,3 +141,4 @@ Skipped: P1 (chart row: step 3, The step changes one docs link, with the exact t
 | Cheaper tier agent calls | `0` |
 | Self-corrections | `0` |
 | Phases skipped | `P1` |
+- CI duration: 91s (run 47830464320, 2026-12-07T13:28:50Z)
