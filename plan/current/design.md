@@ -33,6 +33,7 @@ In `src/projects/docs/migrations/proposed-projects-root-setting.md`, replace `pl
 
 ## Component Paths
 - src/projects/docs/
+- src/projects/component.yml
 - plan/
 
 ## Scope

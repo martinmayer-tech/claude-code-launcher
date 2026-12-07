@@ -64,6 +64,31 @@ Run mode: autonomous (2026-12-07T13:21:27Z, initiative step)
 
 Skipped: P1 (chart row: step 3, The step changes one docs link, with the exact target in `## Decisions`)
 
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-07T13:22:56Z` |
+| End | `2026-12-07T13:23:42Z` |
+| Wall clock | `1` |
+| Model tier | primary |
+| Skills loaded | ravintio-implement |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `one inline unit, so nothing runs in parallel` |
+
+- In progress: REQ-001-archived-chart-path (2026-12-07T13:22:56Z)
+- RED: REQ-001-archived-chart-path (2026-12-07T13:22:56Z)
+- GREEN: REQ-001-archived-chart-path (2026-12-07T13:23:02Z)
+- Lint: golangci-lint run: 0 issues. (2026-12-07T13:23:03Z)
+- Done: REQ-001-archived-chart-path (content, inline, none, 2026-12-07T13:23:24Z)
+- Tests run: REQ-001: grep -rn "plan/current-initiative" src, and a read of schema row 1 in the target (2026-12-07T13:23:14Z)
+- Deviation: `design.md` listed only `src/projects/docs/`. The `projects` component version needed `src/projects/component.yml`, so the design now lists it. The component version rose from 0.4.0 to 0.4.1.
+- Living docs: unchanged, because no system state changes
+- Tests run: full suite: 9 packages passed, 0 failed (2026-12-07T13:23:42Z)
+- Complete: P2 (2026-12-07T13:23:42Z)
+
 ---
 
 ## Summary (filled at ship, P4)
