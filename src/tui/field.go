@@ -25,6 +25,18 @@ func (f *field) set(s string) {
 // value is the text of the field.
 func (f field) value() string { return string(f.text) }
 
+// insert adds s at the cursor and moves the cursor past it. It drops every
+// newline and carriage return, because the field holds one line.
+func (f field) insert(s string) field {
+	s = strings.NewReplacer("\r", "", "\n", "").Replace(s)
+	typed := []rune(s)
+	text := append([]rune(nil), f.text[:f.pos]...)
+	text = append(text, typed...)
+	f.text = append(text, f.text[f.pos:]...)
+	f.pos += len(typed)
+	return f
+}
+
 // update applies one key to the field. It returns the new field.
 func (f field) update(msg tea.KeyPressMsg) field {
 	text := append([]rune(nil), f.text...)

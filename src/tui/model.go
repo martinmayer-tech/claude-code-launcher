@@ -78,6 +78,11 @@ type (
 		err        error
 		selectName string
 	}
+	// pasteReadMsg carries the clipboard text that ctrl+v read.
+	pasteReadMsg struct {
+		text string
+		err  error
+	}
 	resultMsg struct {
 		text string
 		err  error
@@ -332,6 +337,14 @@ func (m Model) update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		m.theme = newTheme(msg.IsDark(), m.theme.plain)
 		m.help = newHelp(m.theme)
 		m.help.SetWidth(m.width)
+	case tea.PasteMsg:
+		return m.pasteText(msg.Content), nil
+	case pasteReadMsg:
+		if msg.err != nil {
+			m.status = "error: " + msg.err.Error()
+			return m, nil
+		}
+		return m.pasteText(msg.text), nil
 	case tea.MouseClickMsg:
 		return m.onClick(msg.Mouse()), nil
 	case tea.MouseWheelMsg:
