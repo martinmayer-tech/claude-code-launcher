@@ -148,12 +148,24 @@ Complete: P2 (2026-12-07T18:56:35Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-07T18:56:59Z` |
-| End | |
-| Wall clock | |
+| End | `2026-12-07T18:58:27Z` |
+| Wall clock | `2` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
 | Agents spawned | `1` |
 | MCP calls | `0` |
 | Parallel task batches | `1` |
 | Notes | The docs edit pass runs in one sonnet subagent. |
+
+Tests run: full suite: 741 passed, 0 failed (2026-12-07T18:58:27Z)
+
+Baseline: `baseline-failures.mjs check` lists no new suite.
+
+OS gap: local macos, CI ubuntu
+
+Docs edit pass: 1 cycle, 1 change in `docs/component-registry.md`, prose-check exit 0
+
+Rework: none
+
+Complete: P3 (2026-12-07T18:58:27Z)
 
