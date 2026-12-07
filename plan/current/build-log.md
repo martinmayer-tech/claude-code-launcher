@@ -27,7 +27,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 |-------|-------|
 | Start | `2026-12-07T14:01:49Z` |
 | End | `2026-12-07T18:43:00Z` |
-| Wall clock | |
+| Wall clock | `282` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -104,7 +104,7 @@ Complete: P1 (2026-12-07T18:44:12Z)
 |-------|-------|
 | Start | `2026-12-07T18:44:26Z` |
 | End | `2026-12-07T18:56:35Z` |
-| Wall clock | |
+| Wall clock | `12` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
