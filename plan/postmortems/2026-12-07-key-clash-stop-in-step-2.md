@@ -19,7 +19,7 @@ The chart bound `c` to copy in step 2, and `c` already closes a session. The ste
 
 | Time | Event | Evidence |
 |------|-------|----------|
-| 2026-12-07 | The chart approved step 2 with `c` as the copy key | `plan/current-initiative/initiative.md` at commit `13975b4` |
+| 2026-12-07 | The chart approved step 2 with `c` as the copy key | `plan/_archive/0000096-ccl-sessions-and-clipboard-initiative-2026-12-07/initiative.md` at commit `13975b4` |
 | 14:01 | P0 found that `keys.Close` binds `c` and stopped | `Blocked:` line in `plan/current/build-log.md`, commit `c4e8fd4` |
 | 18:41 | The human chose copy on select and the chart rows changed | `Resolved:` line in `plan/current/build-log.md`, commit `a8d5128` |
 
@@ -39,6 +39,6 @@ First missed chance to catch it: I-A Chart. The clarity check on backlog entry 0
 
 | Type | Action | Status | Owner | Lives in | Verified by | Ref |
 |------|--------|--------|-------|----------|-------------|-----|
-| corrective | Replace the copy key with copy on select in the step 2 rows | done | coordinator | `plan/current-initiative/initiative.md` | `TestReq002CKeepsClosingASession` | a8d5128 |
+| corrective | Replace the copy key with copy on select in the step 2 rows | done | coordinator | `plan/_archive/0000096-ccl-sessions-and-clipboard-initiative-2026-12-07/initiative.md` | `TestReq002CKeepsClosingASession` | a8d5128 |
 | preventive | Add a Chart check that greps the product for each key, flag, or command that an entry adds | filed | pack maintainer | `ravintio-zero/standards/roadmap-standards.md` in the pack repo | a chart test with an entry that adds a bound key | pack repo backlog entry 0000853 |
 | detective | none, because P0 found the clash before any code and stopped with a `Blocked:` line | none | none | none | none | none |
