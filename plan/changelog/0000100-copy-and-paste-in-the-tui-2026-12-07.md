@@ -2,7 +2,7 @@
 
 **Feature:** Copy and paste in the TUI
 **Version:** set by the merge queue at merge
-**PR:** pending
+**PR:** 78
 
 ## What changed
 
