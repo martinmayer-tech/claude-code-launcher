@@ -372,3 +372,37 @@ func TestReq003EntryWithAHubKeyLoadsAndSavesWithoutIt(t *testing.T) {
 		t.Fatalf("saved file %s", b)
 	}
 }
+
+func TestReq002RemoveByRepoPath(t *testing.T) {
+	r, _ := newReg(t)
+	hub := sample("hub")
+	hub.RepoPath = "/x/hub"
+	for _, e := range []Entry{hub, sample("api")} {
+		if err := r.Add(e); err != nil {
+			t.Fatal(err)
+		}
+	}
+	n, err := r.RemoveByRepoPath("/x/hub")
+	if err != nil || n != 1 {
+		t.Fatalf("removed %d, err %v", n, err)
+	}
+	got, err := r.List()
+	if err != nil || len(got) != 1 || got[0].Name != "api" {
+		t.Fatalf("entries %+v, err %v", got, err)
+	}
+}
+
+func TestReq002RemoveByRepoPathUnknownPath(t *testing.T) {
+	r, _ := newReg(t)
+	if err := r.Add(sample("api")); err != nil {
+		t.Fatal(err)
+	}
+	n, err := r.RemoveByRepoPath("/y")
+	if err != nil || n != 0 {
+		t.Fatalf("removed %d, err %v", n, err)
+	}
+	got, _ := r.List()
+	if len(got) != 1 {
+		t.Fatalf("entries %+v", got)
+	}
+}

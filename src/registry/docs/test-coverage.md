@@ -8,5 +8,7 @@ Statement coverage of the package is 91.7%. The module gate fails below 80%.
 | REQ-002 | `TestReq002*` in `registry_test.go` |
 | REQ-003 | `TestReq003*` in `reconcile_test.go` |
 | REQ-004 | `TestReq004*` in `registry_test.go` |
+| Match by session id | `TestReq001ReusedTTYMatchesBySessionID` and `TestReq001NamesSessionForms` in `reconcile_test.go` |
+| Remove by repo path | `TestReq002RemoveByRepoPath*` in `registry_test.go` |
 
 The crash test injects a fault before the rename. The concurrency test runs 20 handles on one folder.

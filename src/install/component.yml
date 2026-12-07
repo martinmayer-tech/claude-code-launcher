@@ -1,8 +1,8 @@
 # RAVINTIO Component Manifest
 id: "install"
 name: "Install and probes"
-feature: "0000024-install-doctor-guide"
-version: "0.13.0"
+feature: "0000099-sessions-match-by-session-id"
+version: "0.13.1"
 status: "active"
 type: "component-pack"
 domain: "session-launching"
@@ -13,13 +13,14 @@ responsibilities:
   - "Copy the running binary to ~/.local/bin/ccl and sign it with codesign"
   - "Check CCL_SIGN_ID against a fixed pattern before any write"
   - "Boot out the old hub supervisor job and delete its plist, hub folder, health file, and log on install and uninstall"
+  - "Drop the old hub session entry through the registry API on install"
   - "Remove the binary, the data folder, and the empty folders that install created"
   - "Refuse install and uninstall while an update or restart job is open"
   - "Run the Terminal Automation probe from a Terminal window and a launchd job"
   - "Write and read the probe result files"
 
 exceptions:
-  - "Must not write sessions.json, job.json, update.json"
+  - "Must not write sessions.json, job.json, update.json. It drops the hub entry only through the registry API"
   - "Must not write a hub folder, a hub plist, or a hub-health.json"
   - "Must not start a shell"
   - "Must not write a token or a URL to a probe file"
@@ -59,6 +60,7 @@ contract:
   consumes:
     - "lifecycle"
     - "terminal"
+    - "registry"
   breakingChangePolicy: "requires-adr"
 
 data:
