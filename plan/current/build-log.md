@@ -88,8 +88,8 @@ Complete: P0 (2026-12-07T13:22:27Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-07T13:22:55Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-12-07T13:23:43Z` |
+| Wall clock | `1` |
 | Model tier | primary |
 | Skills loaded | ravintio-plan |
 | Agents spawned | `0` |
@@ -97,3 +97,4 @@ Complete: P0 (2026-12-07T13:22:27Z)
 | Parallel task batches | `0` |
 | Notes | Artifacts written inline: three small requirements and one ADR. |
 
+Complete: P1 (2026-12-07T13:23:43Z)

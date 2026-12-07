@@ -49,6 +49,7 @@ flowchart LR
 | `src/install/install.go` | ee22f29 | u3 |
 | `src/install/install_test.go` | ee22f29 | u3 |
 | `src/cli/install.go` | 51aa13a | u3 |
+| `docs/user-guide.md` | b791388 | u4 |
 | `src/registry/component.yml` | 9ce8dce | u4 |
 | `src/registry/docs/interface-contract.md` | 2b95a60 | u4 |
 | `src/registry/docs/test-coverage.md` | 6d42d35 | u4 |
@@ -63,7 +64,7 @@ flowchart LR
 | u1 | none | `src/registry/reconcile.go`, `src/registry/reconcile_test.go` | 1 | it shares the `registry` package build | none |
 | u2 | u1 | `src/registry/registry.go`, `src/registry/registry_test.go` | 2 | it shares the `registry` package build | none |
 | u3 | u2 | `src/install/install.go`, `src/install/install_test.go`, `src/cli/install.go` | 3 | it calls the new registry function | none |
-| u4 | u1, u2, u3 | `src/registry/component.yml`, `src/registry/docs/interface-contract.md`, `src/registry/docs/test-coverage.md`, `src/install/component.yml`, `src/install/docs/interface-contract.md`, `src/install/docs/dependencies.md` | 4 | it describes the finished behaviour | none |
+| u4 | u1, u2, u3 | `docs/user-guide.md`, `src/registry/component.yml`, `src/registry/docs/interface-contract.md`, `src/registry/docs/test-coverage.md`, `src/install/component.yml`, `src/install/docs/interface-contract.md`, `src/install/docs/dependencies.md` | 4 | it describes the finished behaviour | none |
 
 ## Assumptions
 
