@@ -53,6 +53,8 @@ Decisions applied: not logged yet. The step stopped on a fork no row covers, bef
 
 18:41 P0 Discovery: Resolved: the human chose copy on select, as in the Claude Code TUI. A mouse drag selects any text on screen and copies it on release. A message `{n} characters copied` pops up. Cmd+V pastes into a prompt. No key copies, and `c` keeps closing a session. The chart's step 2 `## Decisions` and `## Criteria` rows now say so (2026-12-07T18:41:04Z).
 
+Resolved: the 14:01 key clash stop. The human chose copy on select (line above). The driver reads only a bare `Resolved:` line.
+
 Decision applied (initiative chart): The P0 baseline would run the pack suite, which CI doesn't run
 
 Decision applied (initiative chart): An inline unit has no `RED:` line
