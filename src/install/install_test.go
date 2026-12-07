@@ -10,6 +10,7 @@ import (
 	"testing"
 
 	"github.com/martinmayer-tech/claude-code-launcher/src/lifecycle"
+	"github.com/martinmayer-tech/claude-code-launcher/src/registry"
 )
 
 // fakeRunner records every command. fn may fail a command.
@@ -280,5 +281,34 @@ func TestReq001InstallReportsARemovalFailure(t *testing.T) {
 func TestReq001BinaryPath(t *testing.T) {
 	if got := BinaryPath("/home/x"); got != "/home/x/.local/bin/ccl" {
 		t.Fatal(got)
+	}
+}
+
+func TestReq003InstallDropsTheHubEntry(t *testing.T) {
+	r := newRig(t)
+	reg := registry.Open(r.data)
+	hub := filepath.Join(r.data, "hub")
+	for _, e := range []registry.Entry{
+		{Name: "hub", RepoPath: hub},
+		{Name: "api", RepoPath: "/work/api"},
+	} {
+		if err := reg.Add(e); err != nil {
+			t.Fatal(err)
+		}
+	}
+	r.inst.Registry = reg
+	if _, err := r.inst.Install(context.Background()); err != nil {
+		t.Fatal(err)
+	}
+	got, err := reg.List()
+	if err != nil || len(got) != 1 || got[0].Name != "api" {
+		t.Fatalf("entries %+v, err %v", got, err)
+	}
+}
+
+func TestReq003InstallRunsWithNoRegistry(t *testing.T) {
+	r := newRig(t)
+	if _, err := r.inst.Install(context.Background()); err != nil {
+		t.Fatal(err)
 	}
 }
