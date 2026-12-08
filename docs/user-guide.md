@@ -2,7 +2,7 @@
 
 > Living document. Describes how to install, check, and recover `ccl`.
 
-Last updated: 0000090-project-names-from-path
+Last updated: 0000100-copy-and-paste-in-the-tui
 
 `ccl` opens Claude Code sessions in visible Terminal windows. Remote Control is off until you turn it on for a project. You then drive that project's sessions from the Claude phone app. This guide covers setup, health checks, the security model, and recovery.
 
@@ -36,7 +36,7 @@ Install does these steps:
 
 1. Copies the binary to `~/.local/bin/ccl`.
 2. Signs the copy with `codesign`.
-3. Removes files from an earlier hub install, if any exist.
+3. Removes files and the session entry of an earlier hub install, if any exist.
 4. Tests the Terminal Automation grant from two places.
 
 Add `~/.local/bin` to your `PATH` if it is not there. Add this line to `~/.zshrc`:
@@ -116,6 +116,10 @@ A resume follows the project's current setting, not the setting of the old sessi
 Run `ccl` with no arguments, or `ccl tui`, in a terminal. The screen has two panes. The left pane lists your projects, each with its session count. The right pane shows the selected project: its folder, its Remote Control setting, and its sessions with their status. Sessions that belong to no project follow under **Other sessions**. Below 80 columns, the panes stack. The session list refreshes every 2 seconds.
 
 You can also click a row to select it and focus its pane, and scroll with the mouse wheel.
+
+To copy text, drag over it with the left mouse button. The selection shows in reverse video, and the text goes to the clipboard when you release the button. The status line shows `{n} characters copied`. A drag works on any text in any view, and it leaves the selected row alone. A click with no drag still selects a row.
+
+To paste, press Cmd+V in a prompt. If your terminal sends no paste event, press `ctrl+v` and the TUI reads the clipboard. Pasted text drops its line breaks.
 
 The TUI uses one palette. After it starts, it asks your terminal for its background colour and picks a dark or light variant. The top line shows the version, the number of projects, and the number of running sessions. The focused pane has an accent border, and the selected row is a bar. Each session status shows as a badge: green for `running`, amber for `waiting`, and grey for `exited`. Set `NO_COLOR` to any value to draw no colour. The layout stays the same.
 
@@ -241,7 +245,7 @@ If an Automation prompt never appeared, run `ccl install` again. If you clicked 
 
 ### An old hub window or agent remains
 
-The hub no longer exists. Run `ccl install` or `ccl uninstall` to stop the old supervisor and delete its files. A hub window that stays open appears in the next snapshot as an ordinary session.
+The hub no longer exists. Run `ccl install` or `ccl uninstall` to stop the old supervisor and delete its files and its session entry. A hub window that stays open appears in the next snapshot as an ordinary session.
 
 ### Sessions did not come back after an update
 

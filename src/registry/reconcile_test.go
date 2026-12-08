@@ -199,7 +199,7 @@ func (f fakeStates) States() (map[string]string, error) { return f.byID, f.err }
 func reconcileWaiting(t *testing.T, states SessionStateReader) Status {
 	t.Helper()
 	wl := fakeWindows{ws: []Window{{ID: "1", Title: "run", TTY: "/dev/ttys001"}}}
-	procs := fakeProcs{byTTY: map[string][]string{"/dev/ttys001": {"claude"}}}
+	procs := fakeProcs{byTTY: map[string][]string{"/dev/ttys001": {"claude --session-id sid-1"}}}
 	r, _ := newReg(t, WithWindowLister(wl), WithProcessLister(procs), WithSessionStates(states))
 	if err := r.Add(Entry{Name: "run", TTY: "/dev/ttys001", SessionID: "sid-1"}); err != nil {
 		t.Fatal(err)
@@ -232,7 +232,7 @@ func TestReq002FallbackToRunning(t *testing.T) {
 
 func TestReq002WaitingNeedsLiveWindow(t *testing.T) {
 	wl := fakeWindows{}
-	procs := fakeProcs{byTTY: map[string][]string{"/dev/ttys001": {"claude"}}}
+	procs := fakeProcs{byTTY: map[string][]string{"/dev/ttys001": {"claude --session-id sid-1"}}}
 	r, _ := newReg(t, WithWindowLister(wl), WithProcessLister(procs),
 		WithSessionStates(fakeStates{byID: map[string]string{"sid-1": "waiting"}}))
 	if err := r.Add(Entry{Name: "run", TTY: "/dev/ttys001", SessionID: "sid-1"}); err != nil {
@@ -277,5 +277,56 @@ func TestReq002FileReaderDecodesTwoFields(t *testing.T) {
 	}
 	if _, err := (fileStates{dir: filepath.Join(dir, "none")}).States(); err != nil {
 		t.Fatalf("a missing folder is not an error, got %v", err)
+	}
+}
+
+func TestReq001ReusedTTYMatchesBySessionID(t *testing.T) {
+	wl := fakeWindows{ws: []Window{{ID: "1", Title: "b", TTY: "/dev/ttys004"}}}
+	procs := fakeProcs{byTTY: map[string][]string{
+		"/dev/ttys004": {"-zsh", "claude --session-id b --name b"},
+	}}
+	r, _ := newReg(t, WithWindowLister(wl), WithProcessLister(procs))
+	for _, e := range []Entry{
+		{Name: "stale", SessionID: "a", TTY: "/dev/ttys004"},
+		{Name: "live", SessionID: "b", TTY: "/dev/ttys004"},
+		{Name: "noid", TTY: "/dev/ttys004"},
+	} {
+		if err := r.Add(e); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if _, err := r.Reconcile(); err != nil {
+		t.Fatal(err)
+	}
+	want := map[string]Status{"stale": StatusExited, "live": StatusRunning, "noid": StatusRunning}
+	for name, st := range want {
+		if got := statusOf(t, r, name); got != st {
+			t.Errorf("%s: got %s, want %s", name, got, st)
+		}
+	}
+}
+
+func TestReq001NamesSessionForms(t *testing.T) {
+	cases := []struct {
+		cmd  string
+		want bool
+	}{
+		{"claude --session-id abc --name x", true},
+		{"claude --session-id=abc", true},
+		{"claude --resume abc", true},
+		{"claude --resume=abc", true},
+		{"claude -r abc", true},
+		{"claude --session-id abcd", false},
+		{"claude --name abc", false},
+		{"-zsh abc", false},
+		{"node /opt/claude-code/cli.js --resume abc", true},
+		{"node server.js --resume abc", false},
+		{"", false},
+		{"/usr/local/bin/claude --resume abc", true},
+	}
+	for _, c := range cases {
+		if got := namesSession(c.cmd, "abc"); got != c.want {
+			t.Errorf("%q: got %v, want %v", c.cmd, got, c.want)
+		}
 	}
 }

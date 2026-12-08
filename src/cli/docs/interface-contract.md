@@ -39,6 +39,15 @@
 
 A usage error prints `ccl: {message}` and then `Run 'ccl {command} --help'` to stderr. The pointer names the command that failed, or `ccl --help` when the command is unknown. A runtime failure prints no pointer.
 
+## TUI clipboard
+
+| Call | Result |
+|------|--------|
+| `tuiBackend.Copy(text)` | Runs `/usr/bin/pbcopy` with `text` on stdin. A failure returns an error that starts `pbcopy:`. |
+| `tuiBackend.Paste()` | Runs `/usr/bin/pbpaste` and returns its output. A failure returns an error that starts `pbpaste:`. |
+
+Neither call uses a shell or builds an argument from the text.
+
 ## Exit codes
 
 | Code | Meaning |

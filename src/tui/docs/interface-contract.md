@@ -40,6 +40,8 @@
 | `SetRemoteControl(name, on)` | Writes the Remote Control setting of a project. |
 | `Update()` | Starts the update job and returns at once with a result line. |
 | `UpdateStatus(since)` | Reports the update job that started at or after `since`. The model calls it on each refresh tick while its own update runs. |
+| `Copy(text)` | Writes `text` to the system clipboard. The model calls it when a drag ends. |
+| `Paste()` | Returns the text on the system clipboard. The model calls it on `ctrl+v` in a prompt. |
 
 ## Keys
 
@@ -61,13 +63,23 @@
 | `u` | Update Claude Code. The status line asks first, because every session closes and reopens. A second `u` confirms and any other key cancels. |
 | `q`, ctrl+c | Quit |
 
+## Paste and copy
+
+- A paste event inserts its text at the cursor of the open prompt and drops every newline. With no prompt open, the model ignores it.
+- `ctrl+v` in a prompt reads the clipboard through `Backend.Paste` and inserts the text the same way. A read error shows on the status line.
+- A left press starts a selection. Motion with the button down moves the other end. The selection runs in reading order over the plain text of the screen, and it draws in reverse video.
+- A release off the anchor calls `Backend.Copy` with the selected text, each line trimmed of trailing spaces. The status line then reads `{n} characters copied`, or `1 character copied`.
+- A press and release on one cell copies nothing and selects the row, as a click does. A drag restores the pane focus and the row cursors from before the press.
+- Any key press clears a shown selection. No key copies text, and `c` still closes a session.
+- A selection works in every view: the panes, the help view, the past-session list, the prompts, and the footer. A selection across the two panes copies the text of both.
+
 ## Layout
 
 - At 80 columns or more, the project pane sits left of the detail pane. Below 80, the detail pane sits below. A width of 0 counts as 100.
 - The project pane lists each project with its session count. The count is the number of sessions whose `Repo` equals the project's `Path`.
 - The detail pane shows the selected project's folder, Remote Control setting, and sessions. Sessions that match no project follow under `Other sessions`.
 - The footer shows the keys of the focused pane. The help view shows every key.
-- The view sets the cell-motion mouse mode. A left click selects the row under the pointer and focuses its pane. A click inside a pane focuses it. The wheel moves the cursor of the pane under the pointer.
+- The view sets the cell-motion mouse mode. A left click selects the row under the pointer and focuses its pane. A drag selects text instead. A click inside a pane focuses it. The wheel moves the cursor of the pane under the pointer.
 
 ## Colour
 

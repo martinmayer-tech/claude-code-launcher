@@ -73,7 +73,8 @@ func defaultInstaller() (*install.Installer, error) {
 	runner := lifecycle.ExecRunner{}
 	return &install.Installer{
 		Home: home, DataDir: dir, Exe: exe, UID: currentUID(), Runner: runner,
-		JobOpen: func() (bool, error) { return lifecycle.JobOpen(dir) },
+		JobOpen:  func() (bool, error) { return lifecycle.JobOpen(dir) },
+		Registry: registry.Open(dir),
 	}, nil
 }
 

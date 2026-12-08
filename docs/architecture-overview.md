@@ -3,7 +3,7 @@
 > Living document. Reflects current system state. Updated after every pipeline run.
 > Do not archive this file. Update it in place.
 
-Last updated: 0000092-script-renders-the-tui-images
+Last updated: 0000100-copy-and-paste-in-the-tui
 
 ## System Summary
 
@@ -16,7 +16,7 @@ Last updated: 0000092-script-renders-the-tui-images
 - The snapshot job that closes every session and reopens each one once.
 - The update and restart job that runs in launchd, upgrades Claude Code, and reopens every session.
 - The projects component, which adds, lists, and removes the folders that `ccl` opens, and stores the Remote Control setting of each and the motion setting. It also stores the projects folder. A new project below that folder takes its default name from its relative path.
-- The tui component, which shows the projects and sessions in one terminal screen and opens, resumes, and closes sessions. Animated characters show each state, and a theme gives the screen a dark and a light palette.
+- The tui component, which shows the projects and sessions in one terminal screen and opens, resumes, and closes sessions. Animated characters show each state, and a theme gives the screen a dark and a light palette. A drag copies text and a paste fills a prompt.
 - `scripts/render-tui-images.sh`, a dev tool that renders captured TUI frames to PNG with `freeze`.
 
 ## Components
@@ -110,6 +110,7 @@ flowchart LR
 - ADR-0000036: `scripts/install.sh` builds `ccl` with the newest tag as its version, and `ccl install` warns on a `dev` binary.
 - ADR-0000031: `ccl hub` and the `hub` component go, and `ccl install` and `ccl uninstall` delete the old supervisor job, plist, and hub files.
 - ADR-0000028: The build links the three Charm modules of the TUI, and `THIRD_PARTY_LICENSES.md` lists every linked module.
+- ADR-0000040: The `tui` component copies and pastes through `Backend.Copy` and `Backend.Paste`. The `cli` backend runs `pbcopy` and `pbpaste`.
 - ADR-0000034: The `tui` component imports the v2 Charm modules, so no `ccl` command queries the terminal at start-up.
 - ADR-0000035: The `registry` component reads the status of each session from the files that Claude Code writes, and adds the `waiting` status.
 - ADR-0000002: Commands and checks register from `init`, so a step adds a file and edits no shared list.

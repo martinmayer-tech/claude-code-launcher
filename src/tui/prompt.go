@@ -63,13 +63,35 @@ func (m Model) onPromptKey(msg tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 		return m, nil
 	case "enter":
 		return m.submitPrompt()
+	case "ctrl+v":
+		b := m.backend
+		return m, func() tea.Msg {
+			text, err := b.Paste()
+			return pasteReadMsg{text: text, err: err}
+		}
 	}
 	m.input = m.input.update(msg)
+	m.afterEdit()
+	return m, nil
+}
+
+// afterEdit applies the field text to the list when the filter prompt is open.
+func (m *Model) afterEdit() {
 	if m.prompt == promptFilter {
 		m.filter = m.input.value()
 		m.projectCursor, m.sessionCursor = 0, 0
 	}
-	return m, nil
+}
+
+// pasteText inserts pasted text into the open prompt. With no prompt open it
+// does nothing.
+func (m Model) pasteText(text string) Model {
+	if m.prompt == promptNone {
+		return m
+	}
+	m.input = m.input.insert(text)
+	m.afterEdit()
+	return m
 }
 
 // submitPrompt acts on the text of the open prompt.

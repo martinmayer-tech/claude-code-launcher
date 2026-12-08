@@ -34,6 +34,10 @@ type fakeBackend struct {
 	defaultName    string
 	defaultNameErr error
 	calls          []string
+	clipboard      string
+	copied         []string
+	copyErr        error
+	pasteErr       error
 }
 
 func (f *fakeBackend) record(s string) {
@@ -99,6 +103,19 @@ func (f *fakeBackend) Update() (string, error) {
 func (f *fakeBackend) UpdateStatus(time.Time) (UpdateState, error) {
 	f.record("update-status")
 	return f.updateState, nil
+}
+
+func (f *fakeBackend) Copy(text string) error {
+	f.mu.Lock()
+	f.copied = append(f.copied, text)
+	f.mu.Unlock()
+	f.record("copy")
+	return f.copyErr
+}
+
+func (f *fakeBackend) Paste() (string, error) {
+	f.record("paste")
+	return f.clipboard, f.pasteErr
 }
 
 func (f *fakeBackend) AddProject(path, name string) (string, error) {

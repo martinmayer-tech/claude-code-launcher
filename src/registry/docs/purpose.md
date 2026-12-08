@@ -6,7 +6,7 @@ The `registry` component owns `sessions.json`. It records every session `ccl` op
 
 - Load and save the session file with folder mode `0700` and file mode `0600`.
 - Write each change through a temp file under an `flock` lock.
-- Add, update, remove, and list entries by name.
+- Add, update, remove, and list entries by name, and remove the entries of one repo path.
 - Reconcile each entry against live windows and the process table.
 
 ## Not responsible for
