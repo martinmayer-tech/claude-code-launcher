@@ -140,3 +140,35 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Skipped: docs edit pass subagent (prose-check exits 0 on the whole repo, no finding to fix).
 - Note: the agent passed `-- go test ./...` to `clean-clone-test.mjs`, as the chart row says.
 - Complete: P3 (2026-12-09T05:00:11Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-09T05:00:20Z` |
+| End | `2026-12-09T05:00:20Z` |
+| Wall clock | `0` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | initiative step, PR before archive |
+
+- Complete: P4 (2026-12-09T05:00:20Z)
+
+---
+
+## Summary (filled at ship, P4)
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | `5` |
+| Total wall clock | `14` |
+| Total agents spawned | `0` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `0` |
+| Primary tier agent calls | `0` |
+| Cheaper tier agent calls | `0` |
+| Self-corrections | `0` |
+| Phases skipped | none |
