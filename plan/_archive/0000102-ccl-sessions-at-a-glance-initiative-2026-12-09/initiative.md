@@ -1,7 +1,7 @@
 ---
 title: "Initiative: 0000102 - ccl sessions at a glance"
 summary: "Brings a live session forward, flags waiting sessions, clears exited ones, shows sessions ccl did not open, and helps a project add pass the trust check."
-status: "active"
+status: "delivered"
 ---
 # Initiative: 0000102 - ccl sessions at a glance
 
@@ -9,7 +9,7 @@ status: "active"
 
 **Branch:** initiative/0000102-ccl-sessions-at-a-glance
 
-**Status:** active
+**Status:** delivered
 
 **Position:** 6
 
