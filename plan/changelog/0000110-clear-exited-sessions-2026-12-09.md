@@ -2,7 +2,7 @@
 
 **Feature:** Clear exited sessions
 **Version:** set by the merge queue at merge
-**PR:** pending
+**PR:** 84
 
 ## What changed
 
