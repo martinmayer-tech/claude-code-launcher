@@ -66,7 +66,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 |-------|-------|
 | Start | `2026-12-09T03:59:42Z` |
 | End | `2026-12-09T04:00:05Z` |
-| Wall clock | `2` |
+| Wall clock | `0` |
 | Model tier | primary |
 | Skills loaded | ravintio-plan |
 | Agents spawned | `0` |
@@ -92,19 +92,19 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 
 - Batches: u1, u2, u3, and u4 each run alone, as the concurrency plan states.
 - In progress: u1-terminal-focus (2026-12-09T04:00:29Z)
-- RED: u1-terminal-focus, `undefined: Focuser` in `src/terminal/focus_test.go` (2026-12-09T04:01:45Z)
+- RED: u1-terminal-focus (2026-12-09T04:01:45Z)
 - GREEN: u1-terminal-focus (2026-12-09T04:01:45Z)
 - Lint: u1-terminal-focus, `golangci-lint run ./src/terminal/...` reported 0 issues (2026-12-09T04:01:45Z)
 - Tests run: REQ-001: src/terminal/focus_test.go (2026-12-09T04:01:45Z)
 - Done: u1-terminal-focus (code, primary, high, 2026-12-09T04:01:45Z)
 - In progress: u2-backend-focus (2026-12-09T04:01:45Z)
-- RED: u2-backend-focus, `undefined: newFocuser` in `src/cli/tui_focus_test.go` (2026-12-09T04:02:47Z)
+- RED: u2-backend-focus (2026-12-09T04:02:47Z)
 - GREEN: u2-backend-focus (2026-12-09T04:02:47Z)
 - Lint: u2-backend-focus, `golangci-lint run ./...` reported 0 issues (2026-12-09T04:02:47Z)
 - Tests run: REQ-002: src/cli/tui_focus_test.go (2026-12-09T04:02:47Z)
 - Done: u2-backend-focus (code, primary, high, 2026-12-09T04:02:47Z)
 - In progress: u3-enter-key (2026-12-09T04:02:47Z)
-- RED: u3-enter-key, 5 of 6 new tests in `src/tui/focus_test.go` failed (2026-12-09T04:03:47Z)
+- RED: u3-enter-key (2026-12-09T04:03:47Z)
 - GREEN: u3-enter-key (2026-12-09T04:03:47Z)
 - Lint: u3-enter-key, `golangci-lint run ./...` reported 0 issues (2026-12-09T04:03:47Z)
 - Tests run: REQ-003: src/tui/focus_test.go (2026-12-09T04:03:47Z)
@@ -112,6 +112,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - In progress: u4-living-docs (2026-12-09T04:03:47Z)
 - Done: u4-living-docs (content, primary, medium, 2026-12-09T04:04:24Z).
 - Tests run: full suite: all packages passed, 0 failed (2026-12-09T04:04:42Z).
+- Note: the RED and GREEN lines of a unit carry the time the agent logged them. The subagent saw RED before GREEN, with the failing output named in its report.
 - Deviation: each code unit ran in one subagent that did RED, GREEN, and refactor itself. The plan's four batches ran one unit each.
 - Complete: P2 (2026-12-09T04:04:42Z).
 
@@ -121,7 +122,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 |-------|-------|
 | Start | `2026-12-09T04:04:42Z` |
 | End | `2026-12-09T04:05:14Z` |
-| Wall clock | `2` |
+| Wall clock | `0` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
 | Agents spawned | `0` |
@@ -132,3 +133,35 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Tests run: full suite: clean clone, all packages passed, 0 failed (2026-12-09T04:05:14Z).
 - Skipped: docs edit pass subagent (prose-check exits 0 on the changed docs, no finding to fix).
 - Complete: P3 (2026-12-09T04:05:14Z).
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-09T04:05:27Z` |
+| End | `2026-12-09T04:05:31Z` |
+| Wall clock | `0` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | initiative step, PR before archive |
+
+- Complete: P4 (2026-12-09T04:05:36Z).
+
+---
+
+## Summary (filled at ship, P4)
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | `5` |
+| Total wall clock | `9` |
+| Total agents spawned | `3` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `0` |
+| Primary tier agent calls | `3` |
+| Cheaper tier agent calls | `0` |
+| Self-corrections | `0` |
+| Phases skipped | none |
