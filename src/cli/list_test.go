@@ -190,3 +190,104 @@ func (x exitedOn) Commands(tty string) ([]string, error) {
 	}
 	return claudeEverywhere{x.dir}.Commands(tty)
 }
+
+// liveOnly reports a claude process only for the session ids it holds.
+type liveOnly map[string]bool
+
+func (l liveOnly) Commands(string) ([]string, error) {
+	var cmds []string
+	for id := range l {
+		cmds = append(cmds, "claude --session-id "+id)
+	}
+	return cmds, nil
+}
+
+// newPruneEnv seeds two exited entries (8 days and 1 day old) and a running one.
+func newPruneEnv(t *testing.T) *listEnv {
+	t.Helper()
+	e := &listEnv{term: &terminal.Fake{Dir: filepath.Join(t.TempDir(), "launchers")}, dir: t.TempDir()}
+	saved, savedPrune := newLister, pruneLaunchers
+	pruneLaunchers = func([]registry.Entry) {}
+	newLister = func() (*registry.Registry, error) {
+		return registry.Open(e.dir, registry.WithWindowLister(sessions.WindowSource(e.term)), registry.WithProcessLister(liveOnly{"id-live": true}), registry.WithSessionStates(nil)), nil
+	}
+	t.Cleanup(func() { newLister, pruneLaunchers = saved, savedPrune })
+	seed := func(name string, age time.Duration, openWindow bool) {
+		clock := registry.WithClock(func() time.Time { return time.Now().Add(-age) })
+		ent := registry.Entry{Name: name, RepoPath: "/work/" + name, SessionID: "id-" + name, Status: registry.StatusExited, TTY: "/dev/ttys900"}
+		if openWindow {
+			w, err := e.term.Open(t.Context(), terminal.OpenRequest{Name: name, Dir: t.TempDir(), Command: "claude"})
+			if err != nil {
+				t.Fatal(err)
+			}
+			ent.Status, ent.WindowID, ent.TTY = registry.StatusRunning, w.ID, w.TTY
+		}
+		if err := registry.Open(e.dir, clock).Add(ent); err != nil {
+			t.Fatal(err)
+		}
+	}
+	seed("old", 8*24*time.Hour, false)
+	seed("recent", 24*time.Hour, false)
+	seed("live", 0, true)
+	return e
+}
+
+func listedNames(t *testing.T, e *listEnv) []string {
+	t.Helper()
+	list, err := registry.Open(e.dir).List()
+	if err != nil {
+		t.Fatal(err)
+	}
+	var names []string
+	for _, x := range list {
+		names = append(names, x.Name)
+	}
+	return names
+}
+
+func TestReq001ListDropsExitedEntriesOlderThanSevenDays(t *testing.T) {
+	e := newPruneEnv(t)
+	out, _, code := run("list")
+	if code != 0 || strings.Contains(out, "old") && strings.Contains(out, "/work/old") {
+		t.Fatalf("code %d, out %q", code, out)
+	}
+	if got := strings.Join(listedNames(t, e), ","); got != "live,recent" {
+		t.Fatalf("kept %s", got)
+	}
+}
+
+func TestReq001ListPruneRemovesEveryExitedEntry(t *testing.T) {
+	e := newPruneEnv(t)
+	out, _, code := run("list", "--prune")
+	if code != 0 || !strings.Contains(out, "pruned old") || !strings.Contains(out, "pruned recent") {
+		t.Fatalf("code %d, out %q", code, out)
+	}
+	if got := strings.Join(listedNames(t, e), ","); got != "live" {
+		t.Fatalf("kept %s", got)
+	}
+}
+
+func TestReq001ListPruneJSONNamesTheRemovedEntries(t *testing.T) {
+	newPruneEnv(t)
+	out, _, code := run("list", "--json", "--prune")
+	var got struct {
+		Pruned   []string
+		Sessions []struct{ Name string }
+	}
+	if err := json.Unmarshal([]byte(out), &got); err != nil || code != 0 {
+		t.Fatalf("code %d, out %q, err %v", code, out, err)
+	}
+	if len(got.Pruned) != 2 || len(got.Sessions) != 1 || got.Sessions[0].Name != "live" {
+		t.Fatalf("got %+v", got)
+	}
+}
+
+func TestReq001ListRejectsAnUnknownFlagAfterPrune(t *testing.T) {
+	e := newPruneEnv(t)
+	if _, _, code := run("list", "--prune", "--all"); code != 2 {
+		t.Fatalf("code %d, want 2", code)
+	}
+	if len(listedNames(t, e)) != 3 {
+		t.Fatal("a usage error removed an entry")
+	}
+}

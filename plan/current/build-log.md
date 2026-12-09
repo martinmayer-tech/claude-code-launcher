@@ -77,3 +77,25 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Notes | inline, standard speed. No ADR: ownership and stack stay as they are. |
 
 - Complete: P1 (2026-12-09T04:48:48Z)
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-09T04:49:54Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-implement |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | inline, four sequential units per the concurrency plan |
+
+- In progress: u1-prune-exited (2026-12-09T04:49:54Z)
+- RED: u1-prune-exited (2026-12-09T04:49:54Z)
+- Note: RED of u1-prune-exited: `go test ./src/sessions` failed to build on `PruneExited`, and 3 `TestReq001List` tests failed on `--prune` and the 7-day drop
+- GREEN: u1-prune-exited (2026-12-09T04:49:54Z)
+- Lint: u1-prune-exited, `golangci-lint run ./...` reported 0 issues (2026-12-09T04:49:54Z)
+- Tests run: REQ-001: src/sessions/prune_exited_test.go, src/cli/list_test.go (2026-12-09T04:49:54Z)
+- Done: u1-prune-exited (code, primary, high, 2026-12-09T04:49:54Z)
