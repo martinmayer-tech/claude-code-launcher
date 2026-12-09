@@ -414,8 +414,8 @@ func TestReq003AnotherKeyCancelsTheClose(t *testing.T) {
 func TestReq003CloseWithNoSessionDoesNothing(t *testing.T) {
 	f := &fakeBackend{}
 	m := press(started(t, f), "c", "c")
-	if len(f.calls) != 1 || f.calls[0] != "sessions" {
-		t.Errorf("calls = %v, want only the load", f.calls)
+	if len(f.calls) != 2 || f.calls[0] != "drop-old" || f.calls[1] != "sessions" {
+		t.Errorf("calls = %v, want only the drop and the load", f.calls)
 	}
 	if !strings.Contains(m.text(), "no session") {
 		t.Errorf("the status line lacks the note:\n%s", m.text())

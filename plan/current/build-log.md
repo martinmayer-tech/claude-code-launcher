@@ -106,3 +106,11 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Lint: u2-backend-forget, `golangci-lint run ./...` reported 0 issues (2026-12-09T04:50:21Z)
 - Tests run: REQ-002: src/cli/tui_forget_test.go (2026-12-09T04:50:21Z)
 - Done: u2-backend-forget (code, primary, high, 2026-12-09T04:50:21Z)
+- In progress: u3-x-key (2026-12-09T04:51:25Z)
+- RED: u3-x-key (2026-12-09T04:51:25Z)
+- Note: RED of u3-x-key: `go test ./src/tui -run Req003` failed to build on `confirmForget`, and the 7 new tests had no key or drop to run
+- GREEN: u3-x-key (2026-12-09T04:51:25Z)
+- Note: the existing `TestReq003CloseWithNoSessionDoesNothing` expected one backend call. The first load now also calls `DropOld`, so the test expects `drop-old` then `sessions`.
+- Lint: u3-x-key, `golangci-lint run ./...` reported 0 issues (2026-12-09T04:51:25Z)
+- Tests run: REQ-003: src/tui/forget_test.go (2026-12-09T04:51:25Z)
+- Done: u3-x-key (code, primary, high, 2026-12-09T04:51:25Z)
