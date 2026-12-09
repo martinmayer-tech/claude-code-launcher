@@ -21,7 +21,9 @@ On 2026-12-09, a Claude Code session ran in `~/d/claude-code-launcher`, but `ccl
 
 ## Validation results
 
-Recorded in the P3 block of the build log.
+- The suite with the race detector, lint, vulnerability check, coverage gate (92.1%), and file gates pass. The clean-clone `go test ./...` passes.
+- The built `ccl` binary showed only the session of a project folder as `external`. It held no other field, wrote no `sessions.json`, and refused `ccl close external-{pid}` with exit 1.
+- `enter` on a real Terminal window is not-verifiable in an unattended run.
 
 ## Skipped phases
 
