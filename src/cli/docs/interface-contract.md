@@ -12,6 +12,7 @@
 | `ccl tui [--no-motion]` | Opens the TUI. With `--no-motion` the characters show static faces. Exit 1 when standard output or input isn't a terminal. Exit 2 for another argument or `--json`. |
 | `ccl --no-motion` | Opens the TUI with static faces, as `ccl tui --no-motion` does. |
 | `ccl motion [on\|off]` | Prints the motion setting, or sets it. The `--no-motion` flag wins over the setting. Exit 2 for another argument. See `src/projects/docs/interface-contract.md`. |
+| `ccl notify [on\|off]` | Prints the notify setting, or sets it. Exit 2 for another argument. See `src/projects/docs/interface-contract.md`. |
 | `ccl --help`, `ccl -h`, `ccl help` | Prints the sorted command list. Exit 0. |
 | `ccl {command} --help`, `ccl {command} -h`, `ccl help {command}` | Prints the page of the command: usage, description, flags, what it changes, and examples. Runs nothing. Exit 0. A help flag anywhere after the command name has the same effect, as in `ccl project add . --help`. |
 | `ccl project add --help`, `ccl help project add` | Prints the page of the subcommand. The same holds for `list`, `rename`, `remove`, `set`, and `root`. |
@@ -73,3 +74,10 @@ Neither call uses a shell or builds an argument from the text.
 | Call | Result |
 |------|--------|
 | `tuiBackend.Focus(name)` | Reads the registry entry by name and calls `Focus` on the terminal with its window id. It returns `Brought session {name} to the front.` An unknown name wraps `registry.ErrNotFound`. An entry with no window id returns an error that names the session. |
+
+## TUI notification
+
+| Call | Result |
+|------|--------|
+| `tuiBackend.NotifyEnabled()` | Reads the `notify` setting on each call. A store that can't be read returns true. |
+| `tuiBackend.Notify(title, text)` | Runs `/usr/bin/osascript` with a fixed script that uses `on run argv`. The title and text follow `--` as arguments. The script holds no caller text. A failed run returns an error that starts `notification:`. |

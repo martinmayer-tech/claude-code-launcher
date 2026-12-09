@@ -23,6 +23,7 @@ const (
 	pathFile          = "path"
 	remoteControlFile = "remote-control"
 	motionFile        = "motion"
+	notifyFile        = "notify"
 )
 
 // Project is one project: its name and its folder.
@@ -136,6 +137,31 @@ func (s *Store) SetMotion(on bool) error {
 		return err
 	}
 	return writeAtomic(dir, motionFile, text)
+}
+
+// notifyPath is the notify file. It sits beside the motion file.
+func (s *Store) notifyPath() string {
+	return filepath.Join(filepath.Dir(s.Dir), notifyFile)
+}
+
+// Notify reports whether the TUI may send a notification. Only the text "off"
+// turns it off. A missing or unreadable file, or any other text, means on.
+func (s *Store) Notify() bool {
+	data, err := os.ReadFile(s.notifyPath())
+	return err != nil || strings.TrimSpace(string(data)) != "off"
+}
+
+// SetNotify writes "on" or "off" to the notify file.
+func (s *Store) SetNotify(on bool) error {
+	text := "off\n"
+	if on {
+		text = "on\n"
+	}
+	dir := filepath.Dir(s.notifyPath())
+	if err := os.MkdirAll(dir, 0o700); err != nil {
+		return err
+	}
+	return writeAtomic(dir, notifyFile, text)
 }
 
 // writeAtomic writes text to dir/name through a temporary file and a rename,
