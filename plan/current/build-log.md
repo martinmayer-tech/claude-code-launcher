@@ -110,3 +110,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Tests run: REQ-003: src/tui/focus_test.go (2026-12-09T04:03:47Z)
 - Done: u3-enter-key (code, primary, high, 2026-12-09T04:03:47Z)
 - In progress: u4-living-docs (2026-12-09T04:03:47Z)
+- Done: u4-living-docs (content, primary, medium, 2026-12-09T04:04:24Z).
