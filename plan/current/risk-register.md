@@ -16,7 +16,7 @@ version: "0.1.0"
 | R-001 | security | A session or project name reaches the AppleScript source | low | medium | The script is fixed and the names pass through argv only | mitigated |
 | R-002 | technical | A test runs the real `osascript` | low | medium | Tests swap the runner | mitigated |
 | R-003 | operational | Many sessions change at once and send many notifications | low | low | The human turns the setting off with `ccl notify off` | accepted |
-| R-004 | technical | A text that starts with a dash reads as an `osascript` option | low | low | Every text this step builds starts with a letter | accepted |
+| R-004 | technical | A text that starts with a dash reads as an `osascript` option | low | low | The call passes `--` before the arguments, so the option list ends | mitigated |
 
 ## Assumptions Logged as Risks
 

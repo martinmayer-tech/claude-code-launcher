@@ -57,7 +57,7 @@ Project rows: a row with `n` waiting sessions shows `! n` before the session cou
 - macOS shows a notification from `osascript` once the human allows Script Editor notifications. Impact if wrong: the call succeeds and nothing shows, and the status line cannot tell.
 
 ## Risks
-- A text that starts with a dash could read as an `osascript` option (likelihood low, impact low). Every text this step builds starts with a letter.
+- A text that starts with a dash could read as an `osascript` option (likelihood low, impact low). The call passes `--` before the arguments, so the option list ends.
 - A burst of sessions that change at once sends one notification each (likelihood low, impact low). The human can turn the setting off.
 
 ## Dependencies
