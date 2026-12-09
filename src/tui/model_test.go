@@ -94,6 +94,16 @@ func (f *fakeBackend) Focus(name string) (string, error) {
 	return "Brought session " + name + " to the front.", f.focusErr
 }
 
+func (f *fakeBackend) DropOld() error {
+	f.record("drop-old")
+	return nil
+}
+
+func (f *fakeBackend) Forget(name string) (string, error) {
+	f.record("forget " + name)
+	return "removed " + name, nil
+}
+
 func (f *fakeBackend) NotifyEnabled() bool { return !f.notifyOff }
 
 func (f *fakeBackend) Notify(title, text string) error {

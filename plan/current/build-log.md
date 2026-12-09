@@ -99,3 +99,10 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Lint: u1-prune-exited, `golangci-lint run ./...` reported 0 issues (2026-12-09T04:49:54Z)
 - Tests run: REQ-001: src/sessions/prune_exited_test.go, src/cli/list_test.go (2026-12-09T04:49:54Z)
 - Done: u1-prune-exited (code, primary, high, 2026-12-09T04:49:54Z)
+- In progress: u2-backend-forget (2026-12-09T04:50:21Z)
+- RED: u2-backend-forget (2026-12-09T04:50:21Z)
+- Note: RED of u2-backend-forget: `go test ./src/cli` failed to build because `tuiBackend` lacked `DropOld` and `Forget`
+- GREEN: u2-backend-forget (2026-12-09T04:50:21Z)
+- Lint: u2-backend-forget, `golangci-lint run ./...` reported 0 issues (2026-12-09T04:50:21Z)
+- Tests run: REQ-002: src/cli/tui_forget_test.go (2026-12-09T04:50:21Z)
+- Done: u2-backend-forget (code, primary, high, 2026-12-09T04:50:21Z)
