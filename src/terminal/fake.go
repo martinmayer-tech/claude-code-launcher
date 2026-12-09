@@ -25,6 +25,7 @@ type Fake struct {
 	next    int
 	windows map[string]Window
 	sent    []SentLine
+	focused []string
 }
 
 // SentLine is one line that Send typed.
@@ -124,4 +125,22 @@ func (f *Fake) Sent() []SentLine {
 	f.mu.Lock()
 	defer f.mu.Unlock()
 	return append([]SentLine(nil), f.sent...)
+}
+
+// Focus records the id of an open window.
+func (f *Fake) Focus(_ context.Context, w Window) error {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	if _, ok := f.windows[w.ID]; !ok {
+		return fmt.Errorf("%w: window %s", ErrWindowNotFound, w.ID)
+	}
+	f.focused = append(f.focused, w.ID)
+	return nil
+}
+
+// Focused returns the ids that Focus recorded, in order.
+func (f *Fake) Focused() []string {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	return append([]string(nil), f.focused...)
 }

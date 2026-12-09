@@ -7,6 +7,7 @@
 - The `ccl open` command file in `src/cli/`.
 - The tty check, the close timeline, and `CloseAll`.
 - The `ccl list` and `ccl close` command files in `src/cli/`.
+- The removal of exited entries, all of them or those older than a limit.
 
 ## Out of scope
 

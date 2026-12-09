@@ -3,7 +3,14 @@
 // package of the repo.
 package tui
 
-import "time"
+import (
+	"errors"
+	"time"
+)
+
+// ErrNotTrusted marks an add that failed because Claude Code does not trust the
+// folder. The backend wraps it, and the model offers the trust window.
+var ErrNotTrusted = errors.New("folder is not trusted by Claude Code")
 
 // Project is one project row.
 type Project struct {
@@ -18,6 +25,10 @@ type Session struct {
 	Repo          string
 	Status        string
 	RemoteControl bool
+	// External is true for a live Claude Code session that ccl did not open.
+	// It has no registry entry, and PID names its process.
+	External bool
+	PID      int
 }
 
 // PastSession is one earlier session of a project that resume can reopen.
@@ -46,11 +57,29 @@ type Backend interface {
 	Open(project string) (string, error)
 	Resume(project, id string) (string, error)
 	Close(name string) (string, error)
+	// Focus brings the Terminal window of the named live session to the front.
+	Focus(name string) (string, error)
+	// FocusExternal brings the Terminal window of an external session to the
+	// front. It finds the window by the tty of the pid.
+	FocusExternal(pid int) (string, error)
+	// DropOld removes each exited session that is more than 7 days old. The
+	// model calls it once, before the first load.
+	DropOld() error
+	// Forget removes the entry of one exited session. It refuses any other status.
+	Forget(name string) (string, error)
+	// NotifyEnabled reports whether the notify setting is on.
+	NotifyEnabled() bool
+	// Notify shows one macOS notification with the title and text.
+	Notify(title, text string) error
 	Snapshot() (string, error)
 	Restore() (string, error)
 	// AddProject checks that Claude Code trusts the folder at path and saves it
 	// as a project of that name. It opens no window.
 	AddProject(path, name string) (string, error)
+	// AddProjectAfterTrust opens Claude Code in the folder, waits up to 2
+	// minutes for the trust flag, and saves the project. It returns when the
+	// wait ends.
+	AddProjectAfterTrust(path, name string) (string, error)
 	// DefaultName returns the name that ccl project add gives the folder at path.
 	DefaultName(path string) (string, error)
 	// RemoveProject deletes the project entry. It leaves the folder and every

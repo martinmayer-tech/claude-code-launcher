@@ -9,6 +9,7 @@ type keyMap struct {
 	Tab      key.Binding
 	Open     key.Binding
 	Enter    key.Binding
+	Focus    key.Binding
 	Resume   key.Binding
 	Add      key.Binding
 	Remove   key.Binding
@@ -16,6 +17,7 @@ type keyMap struct {
 	Remote   key.Binding
 	Filter   key.Binding
 	Close    key.Binding
+	Forget   key.Binding
 	Snapshot key.Binding
 	Restore  key.Binding
 	Update   key.Binding
@@ -29,8 +31,9 @@ func newKeyMap() keyMap {
 	return keyMap{
 		Move:     key.NewBinding(key.WithKeys("up", "down", "k", "j"), key.WithHelp("up/down", "move")),
 		Tab:      key.NewBinding(key.WithKeys("tab"), key.WithHelp("tab", "pane")),
-		Open:     key.NewBinding(key.WithKeys("enter", "o"), key.WithHelp("o", "open")),
+		Open:     key.NewBinding(key.WithKeys("o"), key.WithHelp("o", "open")),
 		Enter:    key.NewBinding(key.WithKeys("enter"), key.WithHelp("enter", "open")),
+		Focus:    key.NewBinding(key.WithKeys("enter"), key.WithHelp("enter", "focus")),
 		Resume:   key.NewBinding(key.WithKeys("r"), key.WithHelp("r", "resume")),
 		Add:      key.NewBinding(key.WithKeys("a"), key.WithHelp("a", "add")),
 		Remove:   key.NewBinding(key.WithKeys("d"), key.WithHelp("d", "remove")),
@@ -38,6 +41,7 @@ func newKeyMap() keyMap {
 		Remote:   key.NewBinding(key.WithKeys("t"), key.WithHelp("t", "remote")),
 		Filter:   key.NewBinding(key.WithKeys("/"), key.WithHelp("/", "filter")),
 		Close:    key.NewBinding(key.WithKeys("c"), key.WithHelp("c", "close")),
+		Forget:   key.NewBinding(key.WithKeys("x"), key.WithHelp("x", "clear")),
 		Snapshot: key.NewBinding(key.WithKeys("s"), key.WithHelp("s", "snapshot")),
 		Restore:  key.NewBinding(key.WithKeys("R"), key.WithHelp("R", "restore")),
 		Update:   key.NewBinding(key.WithKeys("u"), key.WithHelp("u", "update")),
@@ -56,7 +60,7 @@ func (k keyMap) projectKeys() []key.Binding {
 
 // sessionKeys is the footer of the session pane.
 func (k keyMap) sessionKeys() []key.Binding {
-	return []key.Binding{k.Move, k.Tab, k.Close, k.Help, k.Quit}
+	return []key.Binding{k.Move, k.Tab, k.Focus, k.Close, k.Forget, k.Help, k.Quit}
 }
 
 // pastKeys is the footer of the past-session list.
@@ -70,9 +74,9 @@ func (k keyMap) ShortHelp() []key.Binding { return k.projectKeys() }
 // FullHelp lists every binding in groups for the help view.
 func (k keyMap) FullHelp() [][]key.Binding {
 	return [][]key.Binding{
-		{k.Move, k.Tab, k.Enter, k.Open, k.Resume, k.Pick},
+		{k.Move, k.Tab, k.Enter, k.Focus, k.Open, k.Resume, k.Pick},
 		{k.Add, k.Remove, k.Rename, k.Remote, k.Filter},
-		{k.Close, k.Snapshot, k.Restore, k.Update},
+		{k.Close, k.Forget, k.Snapshot, k.Restore, k.Update},
 		{k.Help, k.Back, k.Quit},
 	}
 }

@@ -1,6 +1,6 @@
 # Test coverage: cli
 
-Statement coverage of the package is 90.2%. The gate fails below 80%.
+Statement coverage of the package is 88.4%. The gate fails below 80%.
 
 | Requirement | Tests |
 |-------------|-------|
@@ -37,3 +37,11 @@ The `main` function has no test. It holds one statement that calls `cli.Run`.
 | 0000064 REQ-001 to REQ-004 | `TestReq001*`, `TestReq002*`, `TestReq003*`, and `TestReq004*` in `help_test.go` |
 | 0000090 REQ-001 to REQ-003 | `project_root_test.go` and `tui_default_name_test.go` |
 | 0000100 REQ-003 | `TestReq003*` in `clipboard_test.go` |
+| 0000108 REQ-002 | `TestReq002BackendFocus*` in `tui_focus_test.go` |
+| 0000109 REQ-001 | `TestReq001Notify*` in `notify_test.go` |
+| 0000109 REQ-002 | `TestReq002Notify*` in `tui_notify_test.go` |
+| 0000110 REQ-001 | `TestReq001List*` in `list_test.go` |
+| 0000110 REQ-002 | `TestReq002DropOld*` and `TestReq002Forget*` in `tui_forget_test.go` |
+| 0000111 REQ-002 | `TestReq002*` in `external_test.go` |
+| 0000112 REQ-001 | `TestReq001TrustOffer*` in `project_trust_test.go` |
+| 0000112 REQ-002 | `TestReq002Backend*` in `project_trust_test.go` |

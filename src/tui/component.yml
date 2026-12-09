@@ -1,8 +1,8 @@
 # RAVINTIO Component Manifest
 id: "tui"
 name: "ccl terminal UI"
-feature: "0000100-copy-and-paste-in-the-tui"
-version: "0.9.0"
+feature: "0000112-project-add-offers-the-trust-prompt"
+version: "0.13.1"
 status: "active"
 type: "component-pack"
 domain: "session-launching"
@@ -10,9 +10,14 @@ summary: "Shows the projects and their sessions in two panes and acts on project
 systemContext: "The cli component starts it for ccl with no arguments and for ccl tui. It calls the cli component back through the Backend interface."
 
 responsibilities:
+  - "Offer to open Claude Code in an untrusted folder after a failed add, and call Backend.AddProjectAfterTrust on a second enter"
+  - "Show the external label on a session that ccl did not open, call Backend.FocusExternal when enter runs on it, and refuse c, x, and r on it"
+  - "Call Backend.Forget when x is pressed twice on an exited session, and call Backend.DropOld once before the first load"
+  - "Mark waiting sessions on the project rows and in the footer, and call Backend.Notify once when a session changes to waiting"
+  - "Call Backend.Focus when enter runs on a running or waiting session, and name r when the session has ended"
   - "Fill the name prompt of an add with the default name that the backend returns"
   - "Hold the Bubble Tea v2 model, its keys, and its views for the projects list, the sessions list, and the past-session list"
-  - "Call Backend.Open, Resume, Close, Snapshot, Restore, Update, AddProject, RemoveProject, RenameProject, and SetRemoteControl for the matching keys, and Backend.Copy and Backend.Paste for the clipboard"
+  - "Call Backend.Open, Resume, Close, Snapshot, Restore, Update, AddProject, AddProjectAfterTrust, RemoveProject, RenameProject, and SetRemoteControl for the matching keys, and Backend.Copy and Backend.Paste for the clipboard"
   - "Draw a project pane and a detail pane, side by side at 80 columns or more and stacked below"
   - "Run the add, rename, and filter prompts on a text field of its own, ask before a remove, and show every key on ?"
   - "Select a row on a click and scroll on the wheel"
@@ -100,7 +105,7 @@ pipeline:
 
 metadata:
   createdAt: "2026-11-28T13:06:00Z"
-  updatedAt: "2026-12-07T18:55:54Z"
+  updatedAt: "2026-12-09T05:34:10Z"
   createdBy: "agent"
   lastModifiedBy: "agent"
   skill: "ravintio-implement"

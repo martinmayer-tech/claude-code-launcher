@@ -58,7 +58,9 @@ type (
 		sessions []Session
 		err      error
 	}
-	pastMsg struct {
+	// notifiedMsg ends a notification. A failure carries its error.
+	notifiedMsg struct{ err error }
+	pastMsg     struct {
 		project string
 		items   []PastSession
 		err     error
@@ -77,6 +79,9 @@ type (
 		text       string
 		err        error
 		selectName string
+		// offer is set when an add failed because Claude Code does not trust
+		// the folder. It holds what a second enter needs.
+		offer *trustOffer
 	}
 	// pasteReadMsg carries the clipboard text that ctrl+v read.
 	pasteReadMsg struct {
@@ -114,8 +119,12 @@ type Model struct {
 
 	// confirmClose holds the session name while a close awaits its second press.
 	confirmClose string
+	// confirmForget holds the session name while a clear awaits its second x.
+	confirmForget string
 	// confirmRemove holds the project name while a remove awaits its y.
 	confirmRemove string
+	// trust holds the add that awaits a second enter to open Claude Code.
+	trust *trustOffer
 	// prompt is the open text prompt, and input is its text field.
 	prompt promptKind
 	input  field
@@ -230,7 +239,18 @@ func newHelp(th theme) help.Model {
 
 // Init loads both lists and starts the refresh timer.
 func (m Model) Init() tea.Cmd {
-	return tea.Batch(m.loadAll(), scheduleTick(RefreshInterval), tea.RequestBackgroundColor)
+	return tea.Batch(m.loadFirst(), scheduleTick(RefreshInterval), tea.RequestBackgroundColor)
+}
+
+// loadFirst drops the old exited sessions, then loads both lists. Only Init
+// calls it, so a refresh tick drops nothing. A failed drop never stops the load.
+func (m Model) loadFirst() tea.Cmd {
+	b := m.backend
+	load := m.loadAll()
+	return func() tea.Msg {
+		_ = b.DropOld()
+		return load()
+	}
 }
 
 func (m Model) loadAll() tea.Cmd {
@@ -358,6 +378,11 @@ func (m Model) update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	case tea.MouseWheelMsg:
 		return m.onWheel(msg.Mouse()), nil
 	case projectResultMsg:
+		if msg.offer != nil {
+			m.trust = msg.offer
+			m.status = msg.offer.path + " is not trusted by Claude Code. Press enter to open Claude Code there and wait. Any other key cancels."
+			return m, nil
+		}
 		if msg.err != nil {
 			m.status = "error: " + msg.err.Error()
 			return m, nil
@@ -390,13 +415,17 @@ func (m Model) update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		}
 		m.projects = msg.projects
 		m.selectProject()
-		m.setSessions(msg.sessions)
+		return m, m.notifyCmd(m.setSessions(msg.sessions))
 	case sessionsMsg:
 		if msg.err != nil {
 			m.status = "error: " + msg.err.Error()
 			return m, nil
 		}
-		m.setSessions(msg.sessions)
+		return m, m.notifyCmd(m.setSessions(msg.sessions))
+	case notifiedMsg:
+		if msg.err != nil {
+			m.status = "error: " + msg.err.Error()
+		}
 	case pastMsg:
 		if msg.err != nil {
 			m.status = "error: " + msg.err.Error()
@@ -436,11 +465,62 @@ func (m *Model) startWave(name string) {
 	m.waves = waves
 }
 
-func (m *Model) setSessions(s []Session) {
+// setSessions takes a new session list and returns the sessions that just
+// changed to waiting.
+func (m *Model) setSessions(s []Session) []Session {
+	changed := m.startedWaiting(s)
 	m.noteStatuses(s)
 	m.sessions = s
 	list, _ := m.visibleSessions()
 	m.sessionCursor = clamp(m.sessionCursor, len(list))
+	return changed
+}
+
+// startedWaiting lists the sessions that wait now and held another status at
+// the last refresh. The first load and a session that stays waiting add none.
+func (m Model) startedWaiting(next []Session) []Session {
+	var out []Session
+	for _, s := range next {
+		if prev, known := m.last[s.Name]; known && prev != "waiting" && s.Status == "waiting" {
+			out = append(out, s)
+		}
+	}
+	return out
+}
+
+// notifyCmd sends one notification for each session that started to wait. It
+// sends none when the setting is off. A failed send ends the run of the
+// command and returns its error for the status line.
+func (m Model) notifyCmd(started []Session) tea.Cmd {
+	if len(started) == 0 {
+		return nil
+	}
+	b := m.backend
+	texts := make([]string, len(started))
+	for i, s := range started {
+		texts[i] = m.waitText(s)
+	}
+	return func() tea.Msg {
+		if !b.NotifyEnabled() {
+			return nil
+		}
+		for _, text := range texts {
+			if err := b.Notify("ccl", text); err != nil {
+				return notifiedMsg{err: err}
+			}
+		}
+		return nil
+	}
+}
+
+// waitText is the text of the notification for a waiting session.
+func (m Model) waitText(s Session) string {
+	for _, p := range m.projects {
+		if p.Path == s.Repo {
+			return fmt.Sprintf("Session %s in project %s waits for you", s.Name, p.Name)
+		}
+	}
+	return fmt.Sprintf("Session %s waits for you", s.Name)
 }
 
 // selectProject keeps the project cursor on the list. It moves the cursor to
@@ -497,6 +577,26 @@ func (m Model) onKey(msg tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 		m.status = "remove cancelled"
 		return m, nil
 	}
+	if m.trust != nil {
+		offer := *m.trust
+		m.trust = nil
+		if key.Matches(msg, m.keys.Enter) {
+			b := m.backend
+			m.status = "Waiting up to 2 minutes for you to accept the trust prompt in " + offer.path
+			return m, m.projectAct(func() (string, error) { return b.AddProjectAfterTrust(offer.path, offer.name) }, offer.name)
+		}
+		m.status = "add cancelled"
+		return m, nil
+	}
+	if m.confirmForget != "" {
+		name := m.confirmForget
+		m.confirmForget = ""
+		if key.Matches(msg, m.keys.Forget) {
+			return m, m.act(func() (string, error) { return m.backend.Forget(name) })
+		}
+		m.status = "remove cancelled"
+		return m, nil
+	}
 	if m.confirmClose != "" {
 		name := m.confirmClose
 		m.confirmClose = ""
@@ -545,6 +645,11 @@ func (m Model) onKey(msg tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 		return m.onRenameKey()
 	case key.Matches(msg, m.keys.Remote):
 		return m.onRemoteKey()
+	case key.Matches(msg, m.keys.Enter):
+		if m.focus == focusSessions {
+			return m.onFocusKey()
+		}
+		return m.onProjectKey(func(b Backend, p Project) (string, error) { return b.Open(p.Name) })
 	case key.Matches(msg, m.keys.Open):
 		return m.onProjectKey(func(b Backend, p Project) (string, error) { return b.Open(p.Name) })
 	case key.Matches(msg, m.keys.Resume):
@@ -555,9 +660,14 @@ func (m Model) onKey(msg tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 			m.status = "no session to close"
 			return m, nil
 		}
+		if m.refuseExternal("close") {
+			return m, nil
+		}
 		name := list[m.sessionCursor].Name
 		m.confirmClose = name
 		m.status = fmt.Sprintf("close %s? press c again to confirm, any other key cancels", name)
+	case key.Matches(msg, m.keys.Forget):
+		return m.onForgetKey()
 	case key.Matches(msg, m.keys.Update):
 		if m.updating {
 			m.status = "an update is running"
@@ -630,7 +740,74 @@ func (m Model) onProjectKey(f func(Backend, Project) (string, error)) (tea.Model
 	return m, m.act(func() (string, error) { return f(b, p) })
 }
 
+// onFocusKey brings a live session forward. An ended session gets a hint
+// and no backend call.
+func (m Model) onFocusKey() (tea.Model, tea.Cmd) {
+	list, _ := m.visibleSessions()
+	if len(list) == 0 {
+		m.status = "no session selected"
+		return m, nil
+	}
+	s := list[clamp(m.sessionCursor, len(list))]
+	if s.Status != "running" && s.Status != "waiting" {
+		m.status = fmt.Sprintf("%s is %s. Press r to resume it", s.Name, s.Status)
+		return m, nil
+	}
+	b, name := m.backend, s.Name
+	if s.External {
+		pid := s.PID
+		return m, m.act(func() (string, error) { return b.FocusExternal(pid) })
+	}
+	return m, m.act(func() (string, error) { return b.Focus(name) })
+}
+
+// refuseExternal reports whether the session under the cursor is external. If
+// so it sets the status line to a refusal of the verb. ccl never closes,
+// removes, or resumes a session that it did not open.
+func (m *Model) refuseExternal(verb string) bool {
+	if m.focus != focusSessions {
+		return false
+	}
+	list, _ := m.visibleSessions()
+	if len(list) == 0 {
+		return false
+	}
+	s := list[clamp(m.sessionCursor, len(list))]
+	if !s.External {
+		return false
+	}
+	m.status = fmt.Sprintf("%s is a session ccl did not open. ccl cannot %s it", s.Name, verb)
+	return true
+}
+
+// onForgetKey asks to remove the selected session. Only an exited session may
+// go, and it goes on a second press of the key.
+func (m Model) onForgetKey() (tea.Model, tea.Cmd) {
+	if m.focus != focusSessions {
+		return m, nil
+	}
+	list, _ := m.visibleSessions()
+	if len(list) == 0 {
+		m.status = "no session to remove"
+		return m, nil
+	}
+	s := list[clamp(m.sessionCursor, len(list))]
+	if m.refuseExternal("remove") {
+		return m, nil
+	}
+	if s.Status != "exited" {
+		m.status = fmt.Sprintf("%s is %s. Only an exited session can be removed", s.Name, s.Status)
+		return m, nil
+	}
+	m.confirmForget = s.Name
+	m.status = fmt.Sprintf("remove %s? press x again to confirm, any other key cancels", s.Name)
+	return m, nil
+}
+
 func (m Model) onResumeKey() (tea.Model, tea.Cmd) {
+	if m.refuseExternal("resume") {
+		return m, nil
+	}
 	p, ok := m.current()
 	if !ok {
 		m.status = noProject
@@ -746,6 +923,28 @@ func (m Model) sessionCount(p Project) int {
 	n := 0
 	for _, s := range m.sessions {
 		if s.Repo == p.Path {
+			n++
+		}
+	}
+	return n
+}
+
+// waitingCount is the number of waiting sessions in the folder of a project.
+func (m Model) waitingCount(p Project) int {
+	n := 0
+	for _, s := range m.sessions {
+		if s.Repo == p.Path && s.Status == "waiting" {
+			n++
+		}
+	}
+	return n
+}
+
+// waitingTotal is the number of waiting sessions in all.
+func (m Model) waitingTotal() int {
+	n := 0
+	for _, s := range m.sessions {
+		if s.Status == "waiting" {
 			n++
 		}
 	}

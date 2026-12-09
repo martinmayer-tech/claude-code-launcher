@@ -12,6 +12,7 @@ Statement coverage of the package is 86.9%. The module gate fails below 80%.
 | Step 6 REQ-003 | `TestReq003*` in `close_test.go`, and `TestReq003*` in `src/cli/close_test.go` |
 
 | 0000054 REQ-001 | `TestReq001Prune*` in `prune_test.go` |
+| 0000110 REQ-001 | `TestReq001PruneExited*` in `prune_exited_test.go`, and `TestReq001List*` in `src/cli/list_test.go` |
 
 No test calls `claude` or `osascript`. Tests use the terminal fake, a temporary registry, fake processes, and a fake clock that never waits.
 

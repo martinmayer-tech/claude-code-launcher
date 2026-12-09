@@ -28,9 +28,11 @@ type fakeBackend struct {
 	past           []PastSession
 	sessionsErr    error
 	openErr        error
+	focusErr       error
 	updateErr      error
 	updateState    UpdateState
 	projectErr     error
+	trustErr       error
 	defaultName    string
 	defaultNameErr error
 	calls          []string
@@ -38,6 +40,9 @@ type fakeBackend struct {
 	copied         []string
 	copyErr        error
 	pasteErr       error
+	notifyOff      bool
+	notifyErr      error
+	notices        []string
 }
 
 func (f *fakeBackend) record(s string) {
@@ -85,6 +90,36 @@ func (f *fakeBackend) Close(name string) (string, error) {
 	return "closed " + name, nil
 }
 
+func (f *fakeBackend) Focus(name string) (string, error) {
+	f.record("focus " + name)
+	return "Brought session " + name + " to the front.", f.focusErr
+}
+
+func (f *fakeBackend) FocusExternal(pid int) (string, error) {
+	f.record(fmt.Sprintf("focus-external %d", pid))
+	return fmt.Sprintf("Brought session external-%d to the front.", pid), nil
+}
+
+func (f *fakeBackend) DropOld() error {
+	f.record("drop-old")
+	return nil
+}
+
+func (f *fakeBackend) Forget(name string) (string, error) {
+	f.record("forget " + name)
+	return "removed " + name, nil
+}
+
+func (f *fakeBackend) NotifyEnabled() bool { return !f.notifyOff }
+
+func (f *fakeBackend) Notify(title, text string) error {
+	f.record("notify " + text)
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	f.notices = append(f.notices, title+": "+text)
+	return f.notifyErr
+}
+
 func (f *fakeBackend) Snapshot() (string, error) {
 	f.record("snapshot")
 	return "snapshot done", nil
@@ -121,6 +156,11 @@ func (f *fakeBackend) Paste() (string, error) {
 func (f *fakeBackend) AddProject(path, name string) (string, error) {
 	f.record("add " + path + " " + name)
 	return "added " + name, f.projectErr
+}
+
+func (f *fakeBackend) AddProjectAfterTrust(path, name string) (string, error) {
+	f.record("addtrust " + path + " " + name)
+	return "added " + name, f.trustErr
 }
 
 func (f *fakeBackend) DefaultName(path string) (string, error) {
@@ -385,8 +425,8 @@ func TestReq003AnotherKeyCancelsTheClose(t *testing.T) {
 func TestReq003CloseWithNoSessionDoesNothing(t *testing.T) {
 	f := &fakeBackend{}
 	m := press(started(t, f), "c", "c")
-	if len(f.calls) != 1 || f.calls[0] != "sessions" {
-		t.Errorf("calls = %v, want only the load", f.calls)
+	if len(f.calls) != 2 || f.calls[0] != "drop-old" || f.calls[1] != "sessions" {
+		t.Errorf("calls = %v, want only the drop and the load", f.calls)
 	}
 	if !strings.Contains(m.text(), "no session") {
 		t.Errorf("the status line lacks the note:\n%s", m.text())

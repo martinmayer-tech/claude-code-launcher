@@ -12,7 +12,7 @@ import (
 	"github.com/martinmayer-tech/claude-code-launcher/src/terminal"
 )
 
-const listUsage = "usage: ccl list [--json]"
+const listUsage = "usage: ccl list [--json] [--prune]"
 
 // newLister is a variable so tests can swap it.
 var newLister = defaultLister
@@ -58,11 +58,17 @@ type sessionRow struct {
 	Status    registry.Status `json:"status"`
 	// RemoteControl is true for a session that started with Remote Control on.
 	RemoteControl bool `json:"remoteControl"`
+	// External is true for a live Claude Code session that ccl did not open.
+	External bool `json:"external,omitempty"`
 }
 
 func runList(ctx *Context, args []string) error {
-	if len(args) > 0 {
-		return UsageErrorf("%s", listUsage)
+	prune := false
+	for _, a := range args {
+		if a != "--prune" {
+			return UsageErrorf("%s", listUsage)
+		}
+		prune = true
 	}
 	reg, err := newLister()
 	if err != nil {
@@ -72,12 +78,25 @@ func runList(ctx *Context, args []string) error {
 	if err != nil {
 		return err
 	}
+	limit := sessions.DropAge
+	if prune {
+		limit = 0
+	}
+	removed, err := sessions.PruneExited(reg, entries, limit, time.Now())
+	if err != nil {
+		return err
+	}
+	entries = without(entries, removed)
 	pruneLaunchers(entries)
 	rows := make([]sessionRow, len(entries))
 	width := len("NAME")
 	for i, e := range entries {
-		rows[i] = sessionRow{e.Name, e.RepoPath, e.SessionID, e.WindowID, e.Status, e.RemoteControl}
+		rows[i] = sessionRow{e.Name, e.RepoPath, e.SessionID, e.WindowID, e.Status, e.RemoteControl, false}
 		width = max(width, len(e.Name))
+	}
+	for _, x := range externalSessions(reg) {
+		rows = append(rows, sessionRow{Name: externalName(x.PID), RepoPath: x.CWD, SessionID: x.SessionID, Status: x.Status, External: true})
+		width = max(width, len(externalName(x.PID)))
 	}
 	text := "no sessions"
 	if len(rows) > 0 {
@@ -87,9 +106,38 @@ func runList(ctx *Context, args []string) error {
 			if r.RemoteControl {
 				rc = "on"
 			}
-			lines = append(lines, fmt.Sprintf("%-*s  %-11s  %-3s  %s", width, r.Name, r.Status, rc, r.RepoPath))
+			line := fmt.Sprintf("%-*s  %-11s  %-3s  %s", width, r.Name, r.Status, rc, r.RepoPath)
+			if r.External {
+				line += "  external"
+			}
+			lines = append(lines, line)
 		}
 		text = strings.Join(lines, "\n")
 	}
-	return ctx.Print(text, map[string]any{"sessions": rows})
+	out := map[string]any{"sessions": rows}
+	if prune {
+		out["pruned"] = append([]string{}, removed...)
+		for i := len(removed) - 1; i >= 0; i-- {
+			text = "pruned " + removed[i] + "\n" + text
+		}
+	}
+	return ctx.Print(text, out)
+}
+
+// without returns the entries whose names are not in removed.
+func without(entries []registry.Entry, removed []string) []registry.Entry {
+	if len(removed) == 0 {
+		return entries
+	}
+	gone := make(map[string]bool, len(removed))
+	for _, n := range removed {
+		gone[n] = true
+	}
+	var kept []registry.Entry
+	for _, e := range entries {
+		if !gone[e.Name] {
+			kept = append(kept, e)
+		}
+	}
+	return kept
 }

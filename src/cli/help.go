@@ -30,7 +30,7 @@ var helpPages = map[string]Help{
 		Usage:       []string{"ccl close [--json] {name}", "ccl close [--json] --all"},
 		Description: "Closes one session by name, or every session that has not exited.",
 		Flags:       []HelpFlag{{"--all", "Close every session that has not exited."}, jsonFlag},
-		Changes:     "Closes the Terminal window of each session and stops its Claude Code process. The registry keeps each session id, so ccl resume can reopen the session.",
+		Changes:     "Closes the Terminal window of each session and stops its Claude Code process. It refuses a session that ccl did not open. The registry keeps each session id, so ccl resume can reopen the session.",
 		Examples:    []string{"ccl close docs", "ccl close --all"},
 	},
 	"doctor": {
@@ -54,17 +54,23 @@ var helpPages = map[string]Help{
 		Examples:    []string{"ccl job-run update 0123456789abcdef"},
 	},
 	"list": {
-		Usage:       []string{"ccl list [--json]"},
-		Description: "Lists the sessions that ccl opened, with their status.",
-		Flags:       []HelpFlag{jsonFlag},
-		Changes:     "Changes no session and no window. It removes the launcher scripts of ended sessions.",
-		Examples:    []string{"ccl list", "ccl list --json"},
+		Usage:       []string{"ccl list [--json] [--prune]"},
+		Description: "Lists the sessions that ccl opened, and the live Claude Code sessions in a project folder that ccl did not open, with their status.",
+		Flags:       []HelpFlag{{"--prune", "Remove every exited session from the list and print each name."}, jsonFlag},
+		Changes:     "Changes no window. It removes the launcher scripts of ended sessions and each exited session that is more than 7 days old. With --prune, it removes every exited session. It never removes a session of another status. A session that ccl did not open shows as external, and ccl never changes it.",
+		Examples:    []string{"ccl list", "ccl list --prune", "ccl list --json"},
 	},
 	"motion": {
 		Usage:       []string{"ccl motion [on|off]"},
 		Description: "Shows or sets whether the TUI characters animate.",
 		Changes:     "With on or off, it writes the motion setting. With no argument, it changes nothing. It opens no window.",
 		Examples:    []string{"ccl motion", "ccl motion off"},
+	},
+	"notify": {
+		Usage:       []string{"ccl notify [on|off]"},
+		Description: "Shows or sets whether the TUI sends a macOS notification when a session starts to wait.",
+		Changes:     "With on or off, it writes the notify setting. With no argument, it changes nothing. It opens no window.",
+		Examples:    []string{"ccl notify", "ccl notify off"},
 	},
 	"open": {
 		Usage:       []string{"ccl open {project} [--name {name}] [--json]"},
@@ -90,14 +96,14 @@ var helpPages = map[string]Help{
 			"ccl project root [path] [--json]",
 		},
 		Description: "Adds, lists, renames, removes, or sets up a project: a local folder that Claude Code trusts. Run ccl project {subcommand} --help for one page each.",
-		Changes:     "No subcommand opens a window. project add saves the project, and ccl open starts a session.",
+		Changes:     "Only project add can open a window, and only after you answer yes to the trust question. ccl open starts a session.",
 		Examples:    []string{"ccl project add ~/code/demo", "ccl project list"},
 		Subs: map[string]Help{
 			"add": {
 				Usage:       []string{"ccl project add {path} [--name {name}] [--json]"},
-				Description: "Checks that Claude Code trusts the folder and saves it as a project. Run ccl open {name} to start a session.",
+				Description: "Checks that Claude Code trusts the folder and saves it as a project. If it does not, ccl asks whether to open Claude Code there, waits up to 2 minutes for you to accept the prompt, and then adds the project. Run ccl open {name} to start a session.",
 				Flags:       []HelpFlag{{"--name {name}", "Name the project. Below the projects folder, the default joins the relative path with hyphens. Elsewhere it is the folder name. See ccl project root."}, jsonFlag},
-				Changes:     "Saves the project and opens no window.",
+				Changes:     "Saves the project. It opens no window unless the folder is untrusted and you answer yes to the question. With --json or with no terminal, it never asks.",
 				Examples:    []string{"ccl project add ~/code/demo", "ccl project add . --name demo"},
 			},
 			"root": {

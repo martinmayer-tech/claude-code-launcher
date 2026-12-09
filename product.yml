@@ -1,6 +1,6 @@
 id: "claude-code-launcher"
 name: "Claude Code launcher"
-version: "0.28.0"
+version: "0.32.1"
 feature: "0000002-scaffold-and-gates"
 versionPolicy: "max-component-version"
 releaseSize: "medium"

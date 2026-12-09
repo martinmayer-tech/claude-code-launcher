@@ -9,6 +9,7 @@ import (
 	"time"
 
 	"github.com/martinmayer-tech/claude-code-launcher/src/lifecycle"
+	"github.com/martinmayer-tech/claude-code-launcher/src/projects"
 	"github.com/martinmayer-tech/claude-code-launcher/src/resume"
 	"github.com/martinmayer-tech/claude-code-launcher/src/sessions"
 	"github.com/martinmayer-tech/claude-code-launcher/src/tui"
@@ -37,8 +38,9 @@ func (tuiBackend) Projects() ([]tui.Project, error) {
 	return out, nil
 }
 
-// Sessions reconciles the registry. It prunes no launcher, because the
-// refresh calls it every 2 seconds.
+// Sessions reconciles the registry and adds the external sessions of the
+// project folders. It prunes no launcher, because the refresh calls it every
+// 2 seconds.
 func (tuiBackend) Sessions() ([]tui.Session, error) {
 	reg, err := newLister()
 	if err != nil {
@@ -51,6 +53,9 @@ func (tuiBackend) Sessions() ([]tui.Session, error) {
 	out := make([]tui.Session, len(entries))
 	for i, e := range entries {
 		out[i] = tui.Session{Name: e.Name, Repo: e.RepoPath, Status: string(e.Status), RemoteControl: e.RemoteControl}
+	}
+	for _, x := range externalSessions(reg) {
+		out = append(out, tui.Session{Name: externalName(x.PID), Repo: x.CWD, Status: string(x.Status), External: true, PID: x.PID})
 	}
 	return out, nil
 }
@@ -124,6 +129,16 @@ func (tuiBackend) Close(name string) (string, error) {
 	return closedText(res), nil
 }
 
+// Focus brings the window of a live session to the front. It reads only the
+// registry entry and never reconciles.
+func (tuiBackend) Focus(name string) (string, error) {
+	f, err := newFocuser()
+	if err != nil {
+		return "", err
+	}
+	return f.Focus(context.Background(), name)
+}
+
 func (tuiBackend) Snapshot() (string, error) {
 	job, err := newJob()
 	if err != nil {
@@ -186,9 +201,30 @@ func (tuiBackend) DefaultName(path string) (string, error) {
 }
 
 // AddProject checks trust and saves the project, as ccl project add does. It
-// opens no window.
+// opens no window. A folder that Claude Code does not trust returns an error
+// that wraps tui.ErrNotTrusted, so the TUI can offer the trust window.
 func (tuiBackend) AddProject(path, name string) (string, error) {
 	name, folder, err := addProject(path, name)
+	if errors.Is(err, projects.ErrNotTrusted) {
+		return "", fmt.Errorf("%w: %w", tui.ErrNotTrusted, err)
+	}
+	if err != nil {
+		return "", err
+	}
+	return addedText(name, folder), nil
+}
+
+// AddProjectAfterTrust opens Claude Code in the folder, waits for the trust
+// flag, and saves the project.
+func (tuiBackend) AddProjectAfterTrust(path, name string) (string, error) {
+	home, name, folder, err := resolveAdd(path, name)
+	if err != nil {
+		return "", err
+	}
+	if err := openAndWaitForTrust(home, folder); err != nil {
+		return "", err
+	}
+	name, folder, err = saveProject(name, folder)
 	if err != nil {
 		return "", err
 	}

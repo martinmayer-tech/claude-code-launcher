@@ -2,7 +2,7 @@
 
 > Living document. Describes how to install, check, and recover `ccl`.
 
-Last updated: 0000100-copy-and-paste-in-the-tui
+Last updated: 0000112-project-add-offers-the-trust-prompt
 
 `ccl` opens Claude Code sessions in visible Terminal windows. Remote Control is off until you turn it on for a project. You then drive that project's sessions from the Claude phone app. This guide covers setup, health checks, the security model, and recovery.
 
@@ -10,7 +10,7 @@ Last updated: 0000100-copy-and-paste-in-the-tui
 
 Every command answers `--help` and `-h`. Run `ccl help {command}` for the same page. `ccl --help` lists the commands.
 
-Each page holds a usage line, a description, the flags, what the command changes, and examples. The page for `ccl project add` says that the command opens no window. The pages for `close`, `update`, `restart`, `snapshot`, `restore`, and `uninstall` name the windows they close or change.
+Each page holds a usage line, a description, the flags, what the command changes, and examples. The page for `ccl project add` says when the command opens a window. The pages for `close`, `update`, `restart`, `snapshot`, `restore`, and `uninstall` name the windows they close or change.
 
 A help flag among other arguments shows the page and runs nothing. `ccl project add . --help` adds no project and opens no window. `ccl project` with no subcommand prints the `project` page. After a usage error, `ccl` prints one message and `Run 'ccl {command} --help'` to stderr and exits 2.
 
@@ -70,11 +70,11 @@ If you want install to skip the probes, pass `--no-probe`.
 
 ## Projects
 
-A `ccl` project is a local folder that Claude Code trusts. It differs from Projects in the Claude apps. Open the folder in Claude Code once and accept the trust prompt. Then add it to `ccl`.
+A `ccl` project is a local folder that Claude Code trusts. It differs from Projects in the Claude apps. Claude Code asks you to trust a folder the first time it runs there. If Claude Code does not trust the folder yet, `ccl project add` offers to open Claude Code there for you.
 
 | Command | What it does |
 |---------|--------------|
-| `ccl project add {path}` | Saves the folder as a project and opens no window. `--name {name}` sets another name. |
+| `ccl project add {path}` | Saves the folder as a project. `--name {name}` sets another name. If Claude Code does not trust the folder, it asks whether to open Claude Code there. |
 | `ccl project root [path]` | Prints the projects folder. With a path, saves that folder first. |
 | `ccl project list` | Lists each project and its folder. |
 | `ccl project rename {old} {new}` | Renames the project. The folder, the setting, and the sessions stay as they are. |
@@ -82,6 +82,8 @@ A `ccl` project is a local folder that Claude Code trusts. It differs from Proje
 | `ccl project set {name} remote-control on` | Turns Remote Control on for the project. Use `off` to turn it off again. |
 
 `ccl project add` reads `~/.claude.json`. It refuses a folder whose own entry lacks `hasTrustDialogAccepted: true`. A trusted parent folder does not count. If the file or the `projects` key is missing, the command fails and names both.
+
+On a terminal, an untrusted folder leads to the question `Open Claude Code in {folder} to accept the trust prompt? [y/N]`. If you answer `y`, `ccl` opens a Terminal window that runs `claude` in the folder. Accept the prompt there. `ccl` reads the file every 2 seconds for up to 2 minutes and then adds the project. If the folder is still untrusted after 2 minutes, the command fails and names the folder. `ccl` never writes `~/.claude.json`, and the window is not a session. With `--json`, or with no terminal, the command asks nothing and fails as before.
 
 The command prints `ccl open {name}` as the next step. Each project lives in `~/Library/Application Support/ccl/projects/{name}/`.
 
@@ -127,19 +129,29 @@ The TUI uses one palette. After it starts, it asks your terminal for its backgro
 |-----|--------|
 | up, down | Move the selection in the focused pane |
 | tab | Switch between the project pane and the session pane |
-| `enter`, `o` | Open a session for the selected project |
+| `enter` in the project pane, `o` | Open a session for the selected project |
+| `enter` in the session pane | Bring the Terminal window of a running or waiting session to the front. This includes an external session. On an ended session, the status line tells you to press `r`. |
 | `r` | List the past sessions of the selected project. Enter resumes the selected one and esc returns. |
-| `a` | Add a project. Type the folder path and press enter. Then confirm or edit the name, which starts as the default name of `ccl project add`, and press enter. Esc cancels. |
+| `a` | Add a project. Type the folder path and press enter. Then confirm or edit the name, which starts as the default name of `ccl project add`, and press enter. Esc cancels. If Claude Code does not trust the folder, the status line offers to open Claude Code there. Press enter again to open it. The TUI then waits up to 2 minutes for you to accept the prompt and adds the project. Any other key cancels. |
 | `d` | Remove the selected project. The status line asks first. Press `y` to confirm. Any other key cancels. Its sessions keep running. |
 | `e` | Rename the selected project |
 | `t` | Turn Remote Control on or off for the selected project |
 | `/` | Filter the projects by name as you type. Enter keeps the filter and esc clears it. |
 | `?` | Show every key. Press `?` or esc to close the view. |
 | `c` | Close the selected session. Press `c` again to confirm. Any other key cancels. |
+| `x` | Remove the selected session from the list. Only an exited session goes. The status line asks first. Press `x` again to confirm. Any other key cancels. |
 | `s` | Snapshot the running sessions |
 | `R` | Restore the snapshot |
 | `u` | Update Claude Code. The status line asks first, because every session closes and reopens. Press `u` again to confirm. Any other key cancels. |
 | `q` | Quit. Running sessions stay open. |
+
+Exited sessions do not stay forever. `ccl list` and the first load of the TUI drop each exited session that is more than 7 days old. Run `ccl list --prune` to remove every exited session at once. It prints `pruned {name}` for each one. A session of any other status is never removed.
+
+### Sessions that ccl did not open
+
+`ccl list` and the TUI also show a live Claude Code session that you started by hand in the folder of a project. The row reads `external-{pid}` and carries the label `external`. Its status is `running` or `waiting`. `ccl list --json` adds `"external": true` to the row.
+
+A session in a subfolder of a project does not show. Press `enter` on an external row to bring its window forward. `ccl` finds the window by the tty of the process. `c`, `x`, and `r` refuse an external row with a message in the status line, and `ccl close` refuses its name. `ccl` never writes an external session to the registry.
 
 Each session row starts with a character that shows its state.
 
@@ -158,6 +170,8 @@ Each session row starts with a character that shows its state.
 Each row moves on its own timing, so the rows don't move in step. A window of 24 rows and 80 columns or more adds a larger sprite to the right pane. It shows the selected session's character above the folder. The sprite shows Hamu or Piyo instead while a snapshot, a restore, or an update runs.
 
 Run `ccl --no-motion` or `ccl tui --no-motion` to show static faces. Run `ccl motion off` to keep them static every time, and `ccl motion on` to animate again. `ccl motion` prints the setting. The flag wins over the setting. The animation timer runs only while a character moves. With motion off, no timer runs.
+
+A project row with a waiting session shows `! {n}` before its session count, and the footer ends with `{n} waiting`. When a session changes to `waiting`, the TUI also sends one macOS notification that names the session and its project. The first load sends none, and a session that stays `waiting` sends no second one. Run `ccl notify off` to turn the notification off and `ccl notify on` to turn it on again. `ccl notify` prints the setting. A missing setting means on. The first notification may ask you to allow notifications from Script Editor in System Settings.
 
 If you pipe the output, or you pass `--json`, `ccl` with no arguments prints the help. `ccl tui` needs a terminal and fails without one. `ccl --help` always prints the help. No `ccl` command waits on a terminal colour query. Only the TUI asks the terminal when it starts.
 

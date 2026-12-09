@@ -73,6 +73,12 @@ type Sender interface {
 	Send(ctx context.Context, w Window, text string) error
 }
 
+// Focuser brings a window to the front. AppleScript and Fake implement it.
+type Focuser interface {
+	// Focus raises the window above the others and activates Terminal.
+	Focus(ctx context.Context, w Window) error
+}
+
 // Title builds the window title ccl:{name}:{uuid}.
 func Title(name, uuid string) string {
 	return "ccl:" + name + ":" + uuid

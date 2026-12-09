@@ -73,14 +73,20 @@ func (m Model) leftContent() (lines []string, rowLine []int) {
 		if p.Name == m.opening {
 			count, tail = "", "  "+neko.render(m.theme, m.step(0))
 		}
-		room := inner - 2 - len(count) - lipgloss.Width(tail) - 1
+		// A project with waiting sessions shows a marker and their count.
+		mark, markWidth := "", 0
+		if n := m.waitingCount(p); n > 0 {
+			plain := fmt.Sprintf("! %d  ", n)
+			mark, markWidth = m.theme.tone(badgeWarn).Render(plain), len(plain)
+		}
+		room := inner - 2 - markWidth - len(count) - lipgloss.Width(tail) - 1
 		name := fit(p.Name, room)
-		pad := strings.Repeat(" ", max(1, inner-2-runewidth.StringWidth(name)-len(count)-lipgloss.Width(tail)))
+		pad := strings.Repeat(" ", max(1, inner-2-runewidth.StringWidth(name)-markWidth-len(count)-lipgloss.Width(tail)))
 		if tail != "" {
 			pad = ""
 		}
 		rowLine = append(rowLine, len(lines))
-		lines = append(lines, m.row(m.focus == focusProjects && i == m.projectCursor, name+pad+count+tail, inner))
+		lines = append(lines, m.row(m.focus == focusProjects && i == m.projectCursor, name+pad+mark+count+tail, inner))
 	}
 	return lines, rowLine
 }
@@ -116,6 +122,9 @@ func (m Model) rightContent() (lines []string, sessionLine []int) {
 			lines = append(lines, "", m.theme.dim.Render("Other sessions"))
 		}
 		text := fmt.Sprintf("%s %s %s", m.face(s), s.Name, m.theme.badge(s.Status))
+		if s.External {
+			text += " " + m.theme.dim.Render("external")
+		}
 		if i >= own {
 			text += "  " + fit(s.Repo, max(8, inner-lipgloss.Width(text)-4))
 		}
