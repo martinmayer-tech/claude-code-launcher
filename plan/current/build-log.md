@@ -181,3 +181,4 @@ Decision applied (initiative chart): How a notification is sent.
 | Cheaper tier agent calls | `0` |
 | Self-corrections | `0` |
 | Phases skipped | none |
+- CI duration: 176s (run 48229718783, 2026-12-09T04:39:29Z)
