@@ -114,3 +114,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Lint: u3-x-key, `golangci-lint run ./...` reported 0 issues (2026-12-09T04:51:25Z)
 - Tests run: REQ-003: src/tui/forget_test.go (2026-12-09T04:51:25Z)
 - Done: u3-x-key (code, primary, high, 2026-12-09T04:51:25Z)
+- In progress: u4-living-docs (2026-12-09T04:59:28Z)
+- RED: u4-living-docs (2026-12-09T04:59:28Z)
+- Note: u4 holds docs and no test fails for it. The RED and GREEN lines mark its start and its `prose-check` pass.
+- GREEN: u4-living-docs (2026-12-09T04:59:29Z)
+- Done: u4-living-docs (content, inline, none, 2026-12-09T04:59:29Z)
+- Tests run: full suite: all packages passed with the race detector, 0 failed (2026-12-09T04:59:29Z)
