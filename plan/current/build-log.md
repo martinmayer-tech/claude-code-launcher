@@ -99,3 +99,11 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Lint: u1-external-reader, `golangci-lint run ./...` reported 0 issues (2026-12-09T05:12:52Z)
 - Tests run: REQ-001: src/registry/external_test.go (2026-12-09T05:12:52Z)
 - Done: u1-external-reader (code, primary, high, 2026-12-09T05:12:52Z)
+- In progress: u2-external-rows-cli (2026-12-09T05:14:08Z)
+- RED: u2-external-rows-cli (2026-12-09T05:14:08Z)
+- Note: RED of u2-external-rows-cli: `go vet ./src/cli` failed on `tui.Session.External`, `newExternalFocuser`, `ttyOf`, and `FocusExternal`, and the new tests had no code to run
+- Note: deviation from the concurrency plan. u2 also adds `Session.External`, `Session.PID`, and `Backend.FocusExternal` to `src/tui/backend.go`. `cli` cannot build without them. u3 keeps the model, layout, and tests.
+- GREEN: u2-external-rows-cli (2026-12-09T05:14:27Z)
+- Lint: u2-external-rows-cli, `golangci-lint run ./...` reported 0 issues (2026-12-09T05:14:27Z)
+- Tests run: REQ-002: src/cli/external_test.go (2026-12-09T05:14:27Z)
+- Done: u2-external-rows-cli (code, primary, high, 2026-12-09T05:14:27Z)
