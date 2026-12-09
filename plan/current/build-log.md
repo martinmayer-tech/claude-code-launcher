@@ -37,3 +37,26 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 
 - Run mode: autonomous (2026-12-09T05:09:34Z).
 - Adoption mode: standard-iterative (signal: source in src/ beside plan/_archive).
+- Decision applied (initiative chart): The P0 baseline would run the pack suite, which CI doesn't run.
+- Decision applied (initiative chart): An inline unit has no `RED:` line.
+- Decision applied (initiative chart): Ship order.
+- Decision applied (initiative chart): Lint.
+- Decision applied (initiative chart): A `Blocked:` line.
+- Decision applied (initiative chart): The form of a `Resolved:` line.
+- Decision applied (initiative chart): `git rm -r plan/current` refuses on staged changes at archive time.
+- Decision applied (initiative chart): A step finds a pack gap.
+- Decision applied (initiative chart): A key the step adds.
+- Decision applied (initiative chart): The TUI needs a process run, such as `osascript`.
+- Decision applied (initiative chart): `Where the session files are read`.
+- Decision applied (initiative chart): How an external row shows.
+- Decision applied (initiative chart): What an external row allows.
+- Decision applied (initiative chart): A session folder below a project folder.
+- Key check: this step adds no key. `enter`, `c`, `x`, and `r` already exist in `src/tui/keys.go`. No clash.
+- Baseline: `go test ./...` passed with exit 0, 0 failures (2026-12-09T05:10:34Z).
+- Scope Lock (happy path): a live session file in a project folder shows as `external` in `ccl list` and the TUI [source: draft-accepted (initiative)].
+- Scope Lock (first-run path): a missing `~/.claude/sessions` folder gives no external row and no error [source: draft-accepted (initiative)].
+- Scope Lock (error path): a bad file or a dead pid adds no row. `ccl close` on an external name refuses [source: draft-accepted (initiative)].
+- Scope Lock (cross-session continuity): `ccl` stores no external session, so the next read shows the files as they are [source: draft-accepted (initiative)].
+- Backlog entry 0000106 pulled in and its folder deleted.
+- Run speed: standard.
+- Design confirmed: draft-accepted (initiative). Planned version 0.32.0 (minor bump from 0.31.0).
