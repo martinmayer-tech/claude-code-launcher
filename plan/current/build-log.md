@@ -62,3 +62,19 @@ Decision applied (initiative chart): How a notification is sent.
 - Run speed: standard.
 - Design confirmed: draft-accepted (initiative). Planned version 0.30.0 (minor bump from 0.29.0).
 - Complete: P0 (2026-12-09T04:17:20Z).
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-09T04:17:20Z` |
+| End | `2026-12-09T04:18:54Z` |
+| Wall clock | `1` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | inline, standard speed |
+
+- Complete: P1 (2026-12-09T04:18:54Z).
