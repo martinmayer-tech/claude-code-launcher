@@ -3,7 +3,7 @@
 
 **Feature:** Project add offers the trust prompt
 **Version:** set by the merge queue at merge
-**PR:** pending
+**PR:** 86
 
 ## What changed
 
