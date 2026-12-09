@@ -124,11 +124,14 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-09T05:34:50Z` |
-| End | `pending` |
-| Wall clock | `pending` |
+| End | `2026-12-09T05:35:30Z` |
+| Wall clock | `1` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | inline |
+- Tests run: full suite: clean clone, all packages passed, 0 failed (2026-12-09T05:35:00Z)
+- Skipped: docs edit pass subagent (prose-check exits 0 on the whole repo, no finding to fix).
+- Complete: P3 (2026-12-09T05:35:30Z)
