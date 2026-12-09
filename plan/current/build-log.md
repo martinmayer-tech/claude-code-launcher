@@ -75,3 +75,20 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Notes | inline, standard speed |
 
 - Complete: P1 (2026-12-09T04:00:05Z).
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-09T04:00:29Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-implement |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | four sequential batches per the concurrency plan |
+
+- Batches: u1, u2, u3, and u4 each run alone, as the concurrency plan states.
+- In progress: u1-terminal-focus (2026-12-09T04:00:29Z)
