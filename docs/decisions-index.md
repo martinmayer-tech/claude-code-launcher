@@ -3,7 +3,7 @@
 > Living document. Index of all ADRs across all features. Updated after every pipeline run.
 > Do not archive this file. Update it in place.
 
-Last updated: 0000110-clear-exited-sessions
+Last updated: 0000111-show-sessions-ccl-did-not-open
 
 ## All Architecture Decision Records
 

@@ -3,7 +3,7 @@
 > Living document. Reflects current system state. Updated after every pipeline run.
 > Do not archive this file. Update it in place.
 
-Last updated: 0000110-clear-exited-sessions
+Last updated: 0000111-show-sessions-ccl-did-not-open
 
 ## System Summary
 
@@ -12,11 +12,11 @@ Last updated: 0000110-clear-exited-sessions
 - The entry point, the command registry, and the doctor skeleton.
 - The session registry and the terminal adapter.
 - The resume component, the repo catalogue, and the session opener.
-- The session list and the checked close. `ccl list --prune` and the 7-day drop remove exited entries.
+- The session list and the checked close. `ccl list --prune` and the 7-day drop remove exited entries. The list also shows the live Claude Code sessions of a project folder that `ccl` did not open.
 - The snapshot job that closes every session and reopens each one once.
 - The update and restart job that runs in launchd, upgrades Claude Code, and reopens every session.
 - The projects component, which adds, lists, and removes the folders that `ccl` opens, and stores the Remote Control setting of each. It also stores the motion setting, the notify setting, and the projects folder. A new project below that folder takes its default name from its relative path.
-- The tui component, which shows the projects and sessions in one terminal screen and opens, resumes, closes, and clears sessions. Animated characters show each state, and a theme gives the screen a dark and a light palette. A drag copies text and a paste fills a prompt. Enter brings a live session forward.
+- The tui component, which shows the projects and sessions in one terminal screen and opens, resumes, closes, and clears sessions. Animated characters show each state, and a theme gives the screen a dark and a light palette. A drag copies text and a paste fills a prompt. Enter brings a live session forward, including an external one.
 - `scripts/render-tui-images.sh`, a dev tool that renders captured TUI frames to PNG with `freeze`.
 
 ## Components

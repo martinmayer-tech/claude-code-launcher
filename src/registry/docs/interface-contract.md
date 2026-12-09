@@ -13,6 +13,7 @@ The package path is `github.com/martinmayer-tech/claude-code-launcher/src/regist
 | `Update(name, fn)` | Applies `fn` to the entry. Name and `createdAt` stay fixed. Fails with `ErrNotFound`. |
 | `Remove(name)` | Deletes the entry. Fails with `ErrNotFound`. |
 | `RemoveByRepoPath(path)` | Deletes every entry whose repo path equals `path` and returns the count. A path with no entry deletes nothing and gives no error. |
+| `External()` | Returns the live Claude Code sessions that no entry holds, in pid order, as `External{PID, SessionID, CWD, Status}`. It writes nothing. A missing session folder gives an empty result. |
 | `Reconcile()` | Sets each status from live windows and processes, stores it, and returns the entries. Fails with `ErrNoWindowLister` if no lister is set. |
 
 ## Options
@@ -24,12 +25,16 @@ The package path is `github.com/martinmayer-tech/claude-code-launcher/src/regist
 | `WithProcessLister(ProcessLister)` | Sets the source of process command lines. The default runs `ps -t {tty} -o command=`. |
 | `WithSessionStates(SessionStateReader)` | Sets the source of Claude Code session states. The default reads `~/.claude/sessions`. Nil turns the `waiting` status off. |
 
+| `WithExternalSource(ExternalSource)` | Sets the source of live Claude Code sessions. The default reads `~/.claude/sessions`. Nil turns `External` off. |
+| `ClaudeExternals(dir, alive)`, `DefaultExternals()` | Build a source over a session folder. A nil `alive` checks the pid with signal 0. |
+
 ## Interfaces
 
 | Interface | Method |
 |-----------|--------|
 | `WindowLister` | `Windows() ([]Window, error)` with `Window{ID, Title, TTY}` |
 | `ProcessLister` | `Commands(tty string) ([]string, error)` |
+| `ExternalSource` | `Externals() ([]External, error)` lists the live session files that decode |
 | `SessionStateReader` | `States() (map[string]string, error)` maps a session id to the Claude Code status |
 
 ## Reconcile rules

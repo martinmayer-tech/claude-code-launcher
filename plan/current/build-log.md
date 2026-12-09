@@ -83,8 +83,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-09T05:11:49Z` |
-| End | `pending` |
-| Wall clock | `0` |
+| End | `2026-12-09T05:17:16Z` |
+| Wall clock | `5` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -115,3 +115,24 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Lint: u3-external-rows-tui, `golangci-lint run ./...` reported 0 issues (2026-12-09T05:16:01Z)
 - Tests run: REQ-003: src/tui/external_test.go (2026-12-09T05:16:01Z)
 - Done: u3-external-rows-tui (code, primary, high, 2026-12-09T05:16:01Z)
+- In progress: u4-living-docs (2026-12-09T05:17:16Z)
+- RED: u4-living-docs (2026-12-09T05:17:16Z)
+- Note: u4 holds docs and no test fails for it. The RED and GREEN lines mark its start and its `prose-check` pass.
+- GREEN: u4-living-docs (2026-12-09T05:17:16Z)
+- Done: u4-living-docs (content, inline, none, 2026-12-09T05:17:16Z)
+- Tests run: full suite: all packages passed with the race detector, 0 failed (2026-12-09T05:17:16Z)
+- Complete: P2 (2026-12-09T05:17:16Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-09T05:17:16Z` |
+| End | `pending` |
+| Wall clock | `0` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | inline |

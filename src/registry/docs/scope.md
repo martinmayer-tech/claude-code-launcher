@@ -4,6 +4,7 @@
 
 - `sessions.json` at schema version 1, with its safe write path.
 - The entry API and reconciliation.
+- The read of live Claude Code sessions that no entry holds.
 
 ## Out of scope
 

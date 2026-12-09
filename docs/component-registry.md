@@ -2,12 +2,12 @@
 
 > Living document. Lists every component and links its purpose doc.
 
-Last updated: 0000110-clear-exited-sessions
+Last updated: 0000111-show-sessions-ccl-did-not-open
 
 | Component | Purpose | Manifest | Docs |
 |-----------|---------|----------|------|
 | cli | The `ccl` entry point, command registry, help pages, and doctor skeleton | [component.yml](../src/cli/component.yml) | [purpose](../src/cli/docs/purpose.md) |
-| registry | The owner of `sessions.json`, with safe writes and reconciliation | [component.yml](../src/registry/component.yml) | [purpose](../src/registry/docs/purpose.md) |
+| registry | The owner of `sessions.json`, with safe writes and reconciliation. It also reads the live Claude Code session files for sessions that `ccl` did not open | [component.yml](../src/registry/component.yml) | [purpose](../src/registry/docs/purpose.md) |
 | terminal | Opens, closes, and focuses Terminal windows through fixed AppleScript files and a private launcher script | [component.yml](../src/terminal/component.yml) | [purpose](../src/terminal/docs/purpose.md) |
 | resume | Reads transcripts, lists past sessions, and reopens one | [component.yml](../src/resume/component.yml) | [purpose](../src/resume/docs/purpose.md) |
 | sessions | Opens a session in a window, with Remote Control only on request, records it, closes sessions with a checked timeline, and removes exited entries | [component.yml](../src/sessions/component.yml) | [purpose](../src/sessions/docs/purpose.md) |
