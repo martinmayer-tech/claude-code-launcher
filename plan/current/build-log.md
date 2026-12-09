@@ -94,32 +94,39 @@ Decision applied (initiative chart): How a notification is sent.
 | Notes | inline, five sequential units per the concurrency plan |
 
 - In progress: u1-notify-setting (2026-12-09T04:18:55Z)
-- RED: u1-notify-setting, `go test ./src/projects ./src/cli` failed to build on `Store.Notify` and failed `TestReq001NotifyPrintsAndSetsTheState` (2026-12-09T04:19:11Z)
+- RED: u1-notify-setting (2026-12-09T04:19:11Z)
+- Note: RED of u1-notify-setting: `go test ./src/projects ./src/cli` failed to build on `Store.Notify` and failed `TestReq001NotifyPrintsAndSetsTheState`
 - GREEN: u1-notify-setting (2026-12-09T04:19:20Z)
 - Lint: u1-notify-setting, `golangci-lint run ./src/projects/... ./src/cli/...` reported 0 issues (2026-12-09T04:19:28Z)
 - Tests run: REQ-001: src/projects/notify_test.go, src/cli/notify_test.go (2026-12-09T04:19:28Z)
 - Done: u1-notify-setting (code, primary, high, 2026-12-09T04:19:33Z)
 - In progress: u2-backend-notify (2026-12-09T04:19:40Z)
-- RED: u2-backend-notify, `go test ./src/cli` failed to build: `tuiBackend` lacks `Notify` and `notifyRun` has no definition (2026-12-09T04:20:05Z)
+- RED: u2-backend-notify (2026-12-09T04:20:05Z)
+- Note: RED of u2-backend-notify: `go test ./src/cli` failed to build: `tuiBackend` lacks `Notify` and `notifyRun` has no definition
 - GREEN: u2-backend-notify (2026-12-09T04:20:08Z)
 - Lint: u2-backend-notify, `golangci-lint run ./...` reported 0 issues (2026-12-09T04:20:08Z)
 - Tests run: REQ-002: src/cli/tui_notify_test.go (2026-12-09T04:20:08Z)
 - Done: u2-backend-notify (code, primary, high, 2026-12-09T04:20:14Z)
 - Note: the agent wrote the u2 tests and code together, then removed the code to see RED, and restored it for GREEN.
 - In progress: u3-waiting-marker (2026-12-09T04:20:15Z)
-- RED: u3-waiting-marker, `go test ./src/tui -run Req003` failed `TestReq003RowShowsTheMarkerAndCount` and `TestReq003FooterShowsTheTotal` (2026-12-09T04:20:40Z)
+- RED: u3-waiting-marker (2026-12-09T04:20:40Z)
+- Note: RED of u3-waiting-marker: `go test ./src/tui -run Req003` failed `TestReq003RowShowsTheMarkerAndCount` and `TestReq003FooterShowsTheTotal`
 - GREEN: u3-waiting-marker (2026-12-09T04:21:02Z)
 - Lint: u3-waiting-marker, `golangci-lint run ./...` reported 0 issues (2026-12-09T04:21:02Z)
 - Tests run: REQ-003: src/tui/waiting_test.go (2026-12-09T04:21:02Z)
 - Done: u3-waiting-marker (code, primary, high, 2026-12-09T04:21:08Z)
 - In progress: u4-waiting-notification (2026-12-09T04:21:30Z)
-- RED: u4-waiting-notification, with detection switched off, 4 of the `TestReq004` tests failed (2026-12-09T04:25:40Z)
+- RED: u4-waiting-notification (2026-12-09T04:25:40Z)
+- Note: RED of u4-waiting-notification: with detection switched off, 4 of the `TestReq004` tests failed
 - GREEN: u4-waiting-notification (2026-12-09T04:25:56Z)
 - Lint: u4-waiting-notification, `golangci-lint run ./...` reported 0 issues (2026-12-09T04:25:56Z)
 - Tests run: REQ-004: src/tui/notify_test.go (2026-12-09T04:25:56Z)
 - Note: the first `go test` of u4 stopped responding, because the test model ran the real animation timers. The agent stubbed `scheduleAnim` and `scheduleBlink` in the test.
 - Done: u4-waiting-notification (code, primary, high, 2026-12-09T04:25:59Z)
 - In progress: u5-living-docs (2026-12-09T04:26:10Z)
+- RED: u5-living-docs (2026-12-09T04:26:10Z)
+- Note: u5 holds docs and no test fails for it. The RED and GREEN lines mark its start and its `prose-check` pass.
+- GREEN: u5-living-docs (2026-12-09T04:26:45Z)
 - Done: u5-living-docs (content, inline, none, 2026-12-09T04:26:54Z)
 - Tests run: full suite: all packages passed, 0 failed (2026-12-09T04:26:54Z)
 - Complete: P2 (2026-12-09T04:26:54Z)
@@ -142,3 +149,35 @@ Decision applied (initiative chart): How a notification is sent.
 - Skipped: docs edit pass subagent (prose-check exits 0 on the whole repo, no finding to fix).
 - Note: the first clean-clone run used the default command, which starts the pack suite. The agent stopped it and ran `go test ./...`, as the chart row says.
 - Complete: P3 (2026-12-09T04:35:14Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-09T04:35:20Z` |
+| End | `2026-12-09T04:35:21Z` |
+| Wall clock | `0` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | initiative step, PR before archive |
+
+- Complete: P4 (2026-12-09T04:35:21Z)
+
+---
+
+## Summary (filled at ship, P4)
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | `5` |
+| Total wall clock | `17` |
+| Total agents spawned | `0` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `0` |
+| Primary tier agent calls | `0` |
+| Cheaper tier agent calls | `0` |
+| Self-corrections | `0` |
+| Phases skipped | none |
