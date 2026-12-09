@@ -110,7 +110,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Tests run: REQ-003: src/tui/focus_test.go (2026-12-09T04:03:47Z)
 - Done: u3-enter-key (code, primary, high, 2026-12-09T04:03:47Z)
 - In progress: u4-living-docs (2026-12-09T04:03:47Z)
-- Done: u4-living-docs (content, primary, medium, 2026-12-09T04:04:24Z).
+- Done: u4-living-docs (content, inline, none, 2026-12-09T04:04:24Z).
 - Tests run: full suite: all packages passed, 0 failed (2026-12-09T04:04:42Z).
 - Note: the RED and GREEN lines of a unit carry the time the agent logged them. The subagent saw RED before GREEN, with the failing output named in its report.
 - Deviation: each code unit ran in one subagent that did RED, GREEN, and refactor itself. The plan's four batches ran one unit each.
