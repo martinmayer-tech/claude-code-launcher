@@ -92,3 +92,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 
 - Batches: u1, u2, u3, and u4 each run alone, as the concurrency plan states.
 - In progress: u1-terminal-focus (2026-12-09T04:00:29Z)
+- RED: u1-terminal-focus, `undefined: Focuser` in `src/terminal/focus_test.go` (2026-12-09T04:01:45Z)
+- GREEN: u1-terminal-focus (2026-12-09T04:01:45Z)
+- Lint: u1-terminal-focus, `golangci-lint run ./src/terminal/...` reported 0 issues (2026-12-09T04:01:45Z)
+- Tests run: REQ-001: src/terminal/focus_test.go (2026-12-09T04:01:45Z)
+- Done: u1-terminal-focus (code, primary, high, 2026-12-09T04:01:45Z)
+- In progress: u2-backend-focus (2026-12-09T04:01:45Z)
