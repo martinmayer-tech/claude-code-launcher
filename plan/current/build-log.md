@@ -26,8 +26,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-09T05:09:34Z` |
-| End | `pending` |
-| Wall clock | `0` |
+| End | `2026-12-09T05:11:39Z` |
+| Wall clock | `2` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -60,3 +60,18 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Backlog entry 0000106 pulled in and its folder deleted.
 - Run speed: standard.
 - Design confirmed: draft-accepted (initiative). Planned version 0.32.0 (minor bump from 0.31.0).
+- Complete: P0 (2026-12-09T05:11:39Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-09T05:11:39Z` |
+| End | `pending` |
+| Wall clock | `0` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | inline, standard speed. No ADR: ownership and stack stay as they are. |
