@@ -50,4 +50,11 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Decision applied (initiative chart): What `enter` does in the sessions pane.
 - Decision applied (initiative chart): How a window comes to the front.
 - Decision applied (initiative chart): A click on a session row.
-- Baseline: `go test ./...` passed with exit 0, 0 failures (2026-12-09T04:00:00Z).
+- Baseline: `go test ./...` passed with exit 0, 0 failures (2026-12-09T03:58:16Z).
+- Scope Lock (happy path): `enter` on a running or waiting session brings its Terminal window to the front and activates Terminal [source: draft-accepted (initiative)].
+- Scope Lock (first-run path): a fresh registry holds no session, so `enter` shows `no session selected` and calls nothing [source: draft-accepted (initiative)].
+- Scope Lock (error path): a missing window or a refused `osascript` call returns an error that the status line shows [source: draft-accepted (initiative)].
+- Scope Lock (cross-session continuity): the step writes no state, so an interruption leaves nothing at risk [source: draft-accepted (initiative)].
+- Backlog entry 0000103 pulled in and its folder deleted.
+- Run speed: standard.
+- Design confirmed: draft-accepted (initiative). Planned version 0.29.0 (minor bump from 0.28.0).
