@@ -96,14 +96,14 @@ var helpPages = map[string]Help{
 			"ccl project root [path] [--json]",
 		},
 		Description: "Adds, lists, renames, removes, or sets up a project: a local folder that Claude Code trusts. Run ccl project {subcommand} --help for one page each.",
-		Changes:     "No subcommand opens a window. project add saves the project, and ccl open starts a session.",
+		Changes:     "Only project add can open a window, and only after you answer yes to the trust question. ccl open starts a session.",
 		Examples:    []string{"ccl project add ~/code/demo", "ccl project list"},
 		Subs: map[string]Help{
 			"add": {
 				Usage:       []string{"ccl project add {path} [--name {name}] [--json]"},
-				Description: "Checks that Claude Code trusts the folder and saves it as a project. Run ccl open {name} to start a session.",
+				Description: "Checks that Claude Code trusts the folder and saves it as a project. If it does not, ccl asks whether to open Claude Code there, waits up to 2 minutes for you to accept the prompt, and then adds the project. Run ccl open {name} to start a session.",
 				Flags:       []HelpFlag{{"--name {name}", "Name the project. Below the projects folder, the default joins the relative path with hyphens. Elsewhere it is the folder name. See ccl project root."}, jsonFlag},
-				Changes:     "Saves the project and opens no window.",
+				Changes:     "Saves the project. It opens no window unless the folder is untrusted and you answer yes to the question. With --json or with no terminal, it never asks.",
 				Examples:    []string{"ccl project add ~/code/demo", "ccl project add . --name demo"},
 			},
 			"root": {

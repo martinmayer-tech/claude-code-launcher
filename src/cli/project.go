@@ -33,7 +33,7 @@ var (
 func init() {
 	Register(Command{
 		Name:    "project",
-		Summary: "Add, list, rename, remove, or set up a project. Adding one opens no window",
+		Summary: "Add, list, rename, remove, or set up a project. Adding one opens no window unless you accept the trust offer",
 		Run:     runProject,
 	})
 }

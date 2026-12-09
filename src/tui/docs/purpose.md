@@ -5,7 +5,7 @@ The `tui` component draws a terminal screen with two panes. The left pane lists 
 ## Responsibilities
 
 - Hold the Bubble Tea v2 model, its keys, and its views.
-- Call `Backend.Open`, `Resume`, `Close`, `Snapshot`, `Restore`, `Update`, `AddProject`, `RemoveProject`, `RenameProject`, and `SetRemoteControl` for the matching keys.
+- Call `Backend.Open`, `Resume`, `Close`, `Snapshot`, `Restore`, `Update`, `AddProject`, `AddProjectAfterTrust`, `RemoveProject`, `RenameProject`, and `SetRemoteControl` for the matching keys.
 - Draw the panes side by side at 80 columns or more, and stack them below 80.
 - Run the path, name, rename, and filter prompts on a small text field of its own.
 - Ask for a confirmation before a remove, and show the full help view on `?`.

@@ -2,7 +2,7 @@
 
 > Living document. Describes how to install, check, and recover `ccl`.
 
-Last updated: 0000110-clear-exited-sessions
+Last updated: 0000112-project-add-offers-the-trust-prompt
 
 `ccl` opens Claude Code sessions in visible Terminal windows. Remote Control is off until you turn it on for a project. You then drive that project's sessions from the Claude phone app. This guide covers setup, health checks, the security model, and recovery.
 
@@ -10,7 +10,7 @@ Last updated: 0000110-clear-exited-sessions
 
 Every command answers `--help` and `-h`. Run `ccl help {command}` for the same page. `ccl --help` lists the commands.
 
-Each page holds a usage line, a description, the flags, what the command changes, and examples. The page for `ccl project add` says that the command opens no window. The pages for `close`, `update`, `restart`, `snapshot`, `restore`, and `uninstall` name the windows they close or change.
+Each page holds a usage line, a description, the flags, what the command changes, and examples. The page for `ccl project add` says when the command opens a window. The pages for `close`, `update`, `restart`, `snapshot`, `restore`, and `uninstall` name the windows they close or change.
 
 A help flag among other arguments shows the page and runs nothing. `ccl project add . --help` adds no project and opens no window. `ccl project` with no subcommand prints the `project` page. After a usage error, `ccl` prints one message and `Run 'ccl {command} --help'` to stderr and exits 2.
 
@@ -70,11 +70,11 @@ If you want install to skip the probes, pass `--no-probe`.
 
 ## Projects
 
-A `ccl` project is a local folder that Claude Code trusts. It differs from Projects in the Claude apps. Open the folder in Claude Code once and accept the trust prompt. Then add it to `ccl`.
+A `ccl` project is a local folder that Claude Code trusts. It differs from Projects in the Claude apps. Claude Code asks you to trust a folder the first time it runs there. If Claude Code does not trust the folder yet, `ccl project add` offers to open Claude Code there for you.
 
 | Command | What it does |
 |---------|--------------|
-| `ccl project add {path}` | Saves the folder as a project and opens no window. `--name {name}` sets another name. |
+| `ccl project add {path}` | Saves the folder as a project. `--name {name}` sets another name. If Claude Code does not trust the folder, it asks whether to open Claude Code there. |
 | `ccl project root [path]` | Prints the projects folder. With a path, saves that folder first. |
 | `ccl project list` | Lists each project and its folder. |
 | `ccl project rename {old} {new}` | Renames the project. The folder, the setting, and the sessions stay as they are. |
@@ -82,6 +82,8 @@ A `ccl` project is a local folder that Claude Code trusts. It differs from Proje
 | `ccl project set {name} remote-control on` | Turns Remote Control on for the project. Use `off` to turn it off again. |
 
 `ccl project add` reads `~/.claude.json`. It refuses a folder whose own entry lacks `hasTrustDialogAccepted: true`. A trusted parent folder does not count. If the file or the `projects` key is missing, the command fails and names both.
+
+On a terminal, an untrusted folder leads to the question `Open Claude Code in {folder} to accept the trust prompt? [y/N]`. If you answer `y`, `ccl` opens a Terminal window that runs `claude` in the folder. Accept the prompt there. `ccl` reads the file every 2 seconds for up to 2 minutes and then adds the project. If the folder is still untrusted after 2 minutes, the command fails and names the folder. `ccl` never writes `~/.claude.json`, and the window is not a session. With `--json`, or with no terminal, the command asks nothing and fails as before.
 
 The command prints `ccl open {name}` as the next step. Each project lives in `~/Library/Application Support/ccl/projects/{name}/`.
 
@@ -130,7 +132,7 @@ The TUI uses one palette. After it starts, it asks your terminal for its backgro
 | `enter` in the project pane, `o` | Open a session for the selected project |
 | `enter` in the session pane | Bring the Terminal window of a running or waiting session to the front. This includes an external session. On an ended session, the status line tells you to press `r`. |
 | `r` | List the past sessions of the selected project. Enter resumes the selected one and esc returns. |
-| `a` | Add a project. Type the folder path and press enter. Then confirm or edit the name, which starts as the default name of `ccl project add`, and press enter. Esc cancels. |
+| `a` | Add a project. Type the folder path and press enter. Then confirm or edit the name, which starts as the default name of `ccl project add`, and press enter. Esc cancels. If Claude Code does not trust the folder, the status line offers to open Claude Code there. Press enter again to open it. The TUI then waits up to 2 minutes for you to accept the prompt and adds the project. Any other key cancels. |
 | `d` | Remove the selected project. The status line asks first. Press `y` to confirm. Any other key cancels. Its sessions keep running. |
 | `e` | Rename the selected project |
 | `t` | Turn Remote Control on or off for the selected project |

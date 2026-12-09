@@ -88,8 +88,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-09T05:31:10Z` |
-| End | `pending` |
-| Wall clock | `pending` |
+| End | `2026-12-09T05:34:50Z` |
+| Wall clock | `3` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -111,3 +111,24 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Lint: u2-tui-trust-offer, `golangci-lint run ./...` reported 0 issues (2026-12-09T05:33:30Z)
 - Tests run: REQ-002: src/tui/trust_test.go (2026-12-09T05:33:30Z)
 - Done: u2-tui-trust-offer (code, primary, high, 2026-12-09T05:33:30Z)
+- In progress: u3-living-docs (2026-12-09T05:33:30Z)
+- RED: u3-living-docs (2026-12-09T05:33:30Z)
+- Note: u3 holds docs. The one failing check was `TestReq001ProjectAddPageSaysItOpensNoWindow`, which asserted the old help text. The test now asserts `opens no window unless`.
+- GREEN: u3-living-docs (2026-12-09T05:34:50Z)
+- Done: u3-living-docs (content, inline, none, 2026-12-09T05:34:50Z)
+- Tests run: full suite: all packages passed with the race detector, 0 failed (2026-12-09T05:34:50Z)
+- Complete: P2 (2026-12-09T05:34:50Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-09T05:34:50Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | inline |
