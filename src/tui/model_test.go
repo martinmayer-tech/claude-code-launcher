@@ -94,6 +94,11 @@ func (f *fakeBackend) Focus(name string) (string, error) {
 	return "Brought session " + name + " to the front.", f.focusErr
 }
 
+func (f *fakeBackend) FocusExternal(pid int) (string, error) {
+	f.record(fmt.Sprintf("focus-external %d", pid))
+	return fmt.Sprintf("Brought session external-%d to the front.", pid), nil
+}
+
 func (f *fakeBackend) DropOld() error {
 	f.record("drop-old")
 	return nil

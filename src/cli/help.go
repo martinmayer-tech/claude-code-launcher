@@ -30,7 +30,7 @@ var helpPages = map[string]Help{
 		Usage:       []string{"ccl close [--json] {name}", "ccl close [--json] --all"},
 		Description: "Closes one session by name, or every session that has not exited.",
 		Flags:       []HelpFlag{{"--all", "Close every session that has not exited."}, jsonFlag},
-		Changes:     "Closes the Terminal window of each session and stops its Claude Code process. The registry keeps each session id, so ccl resume can reopen the session.",
+		Changes:     "Closes the Terminal window of each session and stops its Claude Code process. It refuses a session that ccl did not open. The registry keeps each session id, so ccl resume can reopen the session.",
 		Examples:    []string{"ccl close docs", "ccl close --all"},
 	},
 	"doctor": {
@@ -55,9 +55,9 @@ var helpPages = map[string]Help{
 	},
 	"list": {
 		Usage:       []string{"ccl list [--json] [--prune]"},
-		Description: "Lists the sessions that ccl opened, with their status.",
+		Description: "Lists the sessions that ccl opened, and the live Claude Code sessions in a project folder that ccl did not open, with their status.",
 		Flags:       []HelpFlag{{"--prune", "Remove every exited session from the list and print each name."}, jsonFlag},
-		Changes:     "Changes no window. It removes the launcher scripts of ended sessions and each exited session that is more than 7 days old. With --prune, it removes every exited session. It never removes a session of another status.",
+		Changes:     "Changes no window. It removes the launcher scripts of ended sessions and each exited session that is more than 7 days old. With --prune, it removes every exited session. It never removes a session of another status. A session that ccl did not open shows as external, and ccl never changes it.",
 		Examples:    []string{"ccl list", "ccl list --prune", "ccl list --json"},
 	},
 	"motion": {

@@ -122,6 +122,9 @@ func (m Model) rightContent() (lines []string, sessionLine []int) {
 			lines = append(lines, "", m.theme.dim.Render("Other sessions"))
 		}
 		text := fmt.Sprintf("%s %s %s", m.face(s), s.Name, m.theme.badge(s.Status))
+		if s.External {
+			text += " " + m.theme.dim.Render("external")
+		}
 		if i >= own {
 			text += "  " + fit(s.Repo, max(8, inner-lipgloss.Width(text)-4))
 		}

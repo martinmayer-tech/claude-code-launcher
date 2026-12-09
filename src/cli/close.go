@@ -2,6 +2,7 @@ package cli
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"path/filepath"
 	"strings"
@@ -72,6 +73,9 @@ func runClose(ctx *Context, args []string) error {
 		return closeAll(ctx, c)
 	}
 	res, err := c.Close(context.Background(), name)
+	if errors.Is(err, registry.ErrNotFound) && isExternalName(name) {
+		return fmt.Errorf("%s is a session ccl did not open. ccl cannot close it", name)
+	}
 	if err != nil {
 		return err
 	}
