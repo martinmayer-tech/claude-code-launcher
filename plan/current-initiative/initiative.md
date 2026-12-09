@@ -11,7 +11,7 @@ status: "active"
 
 **Status:** active
 
-**Position:** 2
+**Position:** 3
 
 **Speed:** standard
 
@@ -119,7 +119,7 @@ status: "active"
 | Step | Feature id | Title | Backlog entries | Bump | Version | Status | Lane | After |
 |------|------------|-------|-----------------|------|---------|--------|------|-------|
 | 1 | 0000108-enter-brings-a-live-session-forward | Enter brings a live session forward | 0000103 | minor | 0.29.0 | merged | ccl | |
-| 2 | 0000109-waiting-sessions-stand-out | Waiting sessions stand out | 0000104 | minor | | pending | ccl | |
+| 2 | 0000109-waiting-sessions-stand-out | Waiting sessions stand out | 0000104 | minor | 0.30.0 | merged | ccl | |
 | 3 | 0000110-clear-exited-sessions | Clear exited sessions | 0000105 | minor | | pending | ccl | |
 | 4 | 0000111-show-sessions-ccl-did-not-open | Show sessions ccl did not open | 0000106 | minor | | pending | ccl | 1 |
 | 5 | 0000112-project-add-offers-the-trust-prompt | Project add offers the trust prompt | 0000107 | patch | | pending | ccl | |
@@ -131,3 +131,4 @@ The merge queue adds one row for each step it merges. See the merge queue sectio
 | Step | PR | Merge commit | Version | Merged at |
 |------|----|--------------|---------|-----------|
 | 1 | #82 | tag v0.29.0 | 0.29.0 | 2026-12-09T04:12:22Z |
+| 2 | #83 | tag v0.30.0 | 0.30.0 | 2026-12-09T04:43:15Z |
