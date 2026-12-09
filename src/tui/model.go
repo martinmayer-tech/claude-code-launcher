@@ -639,6 +639,9 @@ func (m Model) onKey(msg tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 			m.status = "no session to close"
 			return m, nil
 		}
+		if m.refuseExternal("close") {
+			return m, nil
+		}
 		name := list[m.sessionCursor].Name
 		m.confirmClose = name
 		m.status = fmt.Sprintf("close %s? press c again to confirm, any other key cancels", name)
@@ -730,7 +733,30 @@ func (m Model) onFocusKey() (tea.Model, tea.Cmd) {
 		return m, nil
 	}
 	b, name := m.backend, s.Name
+	if s.External {
+		pid := s.PID
+		return m, m.act(func() (string, error) { return b.FocusExternal(pid) })
+	}
 	return m, m.act(func() (string, error) { return b.Focus(name) })
+}
+
+// refuseExternal reports whether the session under the cursor is external. If
+// so it sets the status line to a refusal of the verb. ccl never closes,
+// removes, or resumes a session that it did not open.
+func (m *Model) refuseExternal(verb string) bool {
+	if m.focus != focusSessions {
+		return false
+	}
+	list, _ := m.visibleSessions()
+	if len(list) == 0 {
+		return false
+	}
+	s := list[clamp(m.sessionCursor, len(list))]
+	if !s.External {
+		return false
+	}
+	m.status = fmt.Sprintf("%s is a session ccl did not open. ccl cannot %s it", s.Name, verb)
+	return true
 }
 
 // onForgetKey asks to remove the selected session. Only an exited session may
@@ -745,6 +771,9 @@ func (m Model) onForgetKey() (tea.Model, tea.Cmd) {
 		return m, nil
 	}
 	s := list[clamp(m.sessionCursor, len(list))]
+	if m.refuseExternal("remove") {
+		return m, nil
+	}
 	if s.Status != "exited" {
 		m.status = fmt.Sprintf("%s is %s. Only an exited session can be removed", s.Name, s.Status)
 		return m, nil
@@ -755,6 +784,9 @@ func (m Model) onForgetKey() (tea.Model, tea.Cmd) {
 }
 
 func (m Model) onResumeKey() (tea.Model, tea.Cmd) {
+	if m.refuseExternal("resume") {
+		return m, nil
+	}
 	p, ok := m.current()
 	if !ok {
 		m.status = noProject

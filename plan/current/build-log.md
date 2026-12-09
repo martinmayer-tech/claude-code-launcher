@@ -108,3 +108,10 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Tests run: REQ-002: src/cli/external_test.go (2026-12-09T05:14:27Z)
 - Done: u2-external-rows-cli (code, primary, high, 2026-12-09T05:14:27Z)
 - Note: the u2 commit logged 0 lint issues in error. One `gocritic` finding stayed in `src/cli/external_test.go`, and the next commit fixed it. `golangci-lint run ./...` now reports 0 issues (2026-12-09T05:14:55Z).
+- In progress: u3-external-rows-tui (2026-12-09T05:15:20Z)
+- RED: u3-external-rows-tui (2026-12-09T05:15:20Z)
+- Note: RED of u3-external-rows-tui: `go test ./src/tui` failed 4 new tests. `enter` called `focus external-4242` instead of `FocusExternal`, and `c`, `x`, and `r` gave no refusal. The label test failed after the agent made it ignore the name.
+- GREEN: u3-external-rows-tui (2026-12-09T05:16:01Z)
+- Lint: u3-external-rows-tui, `golangci-lint run ./...` reported 0 issues (2026-12-09T05:16:01Z)
+- Tests run: REQ-003: src/tui/external_test.go (2026-12-09T05:16:01Z)
+- Done: u3-external-rows-tui (code, primary, high, 2026-12-09T05:16:01Z)
