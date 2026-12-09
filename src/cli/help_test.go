@@ -113,8 +113,8 @@ func TestReq001HelpPageJSON(t *testing.T) {
 
 func TestReq001ProjectAddPageSaysItOpensNoWindow(t *testing.T) {
 	out, _, _ := run("project", "add", "--help")
-	if !strings.Contains(out, "opens no window") || strings.Contains(out, "Terminal window") {
-		t.Errorf("project add page should say it opens no window:\n%s", out)
+	if !strings.Contains(out, "opens no window unless") || strings.Contains(out, "Terminal window") {
+		t.Errorf("project add page should say when it opens a window:\n%s", out)
 	}
 	page, _, _ := run("project", "--help")
 	if strings.Contains(page, "opens a new Terminal window") {

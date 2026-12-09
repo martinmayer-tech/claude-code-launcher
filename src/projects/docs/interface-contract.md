@@ -38,7 +38,7 @@
 
 | Call | Result |
 |------|--------|
-| `ccl project add {path} [--name {name}]` | Checks trust and writes the project. Without `--name`, the name comes from `DefaultName`. It opens no window and starts no session. Run `ccl open {name}` for that. Prints `Added project {name} ({path}). Run 'ccl open {name}' to start a session.` With `--json`, prints `{"name","path"}`. Exit 1 if the trust check or the name fails. Exit 2 for a usage error. |
+| `ccl project add {path} [--name {name}]` | Checks trust and writes the project. Without `--name`, the name comes from `DefaultName`. It starts no session. Run `ccl open {name}` for that. For an untrusted folder, `cli` may offer to open Claude Code there and wait for the flag. See `src/cli/docs/interface-contract.md`. Prints `Added project {name} ({path}). Run 'ccl open {name}' to start a session.` With `--json`, prints `{"name","path"}`. Exit 1 if the trust check or the name fails. Exit 2 for a usage error. |
 | `ccl project root [path]` | Prints the projects folder. With a path, saves that existing folder first. With `--json`, prints `{"root"}`. Exit 1 for a missing folder or a bad `root` file. Exit 2 for a usage error. |
 | `ccl project list` | One `name  path  remote-control on\|off` line per project. Exit 0. |
 | `ccl project list --json` | `{"projects":[{"name","path","remoteControl"}]}`. Exit 0. |

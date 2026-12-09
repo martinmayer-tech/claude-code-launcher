@@ -3,7 +3,7 @@
 > Living document. Reflects current system state. Updated after every pipeline run.
 > Do not archive this file. Update it in place.
 
-Last updated: 0000111-show-sessions-ccl-did-not-open
+Last updated: 0000112-project-add-offers-the-trust-prompt
 
 ## System Summary
 

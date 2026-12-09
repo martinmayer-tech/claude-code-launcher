@@ -39,7 +39,8 @@
 | `Notify(title, text)` | Shows one macOS notification. |
 | `Snapshot()` | Records and closes the running sessions and returns a result line. |
 | `Restore()` | Reopens the recorded sessions and returns a result line. |
-| `AddProject(path, name)` | Checks that Claude Code trusts the folder and saves the project. Opens no window. Returns a result line. |
+| `AddProject(path, name)` | Checks that Claude Code trusts the folder and saves the project. Opens no window. Returns a result line. For an untrusted folder, the error wraps `ErrNotTrusted`. |
+| `AddProjectAfterTrust(path, name)` | Opens Claude Code in the folder, waits up to 2 minutes for the trust flag, and saves the project. Returns when the wait ends. |
 | `DefaultName(path)` | Returns the name that `ccl project add` gives the folder at `path`. |
 | `RemoveProject(name)` | Deletes the project entry. Leaves the folder and every session alone. |
 | `RenameProject(oldName, newName)` | Renames a project in place. |
