@@ -2,7 +2,7 @@
 
 **Feature:** Waiting sessions stand out
 **Version:** set by the merge queue at merge
-**PR:** pending
+**PR:** 83
 
 ## What changed
 
