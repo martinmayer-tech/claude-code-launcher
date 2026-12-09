@@ -2,7 +2,7 @@
 
 **Feature:** Enter brings a live session forward
 **Version:** set by the merge queue at merge
-**PR:** pending
+**PR:** 82
 
 ## What changed
 
