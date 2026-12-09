@@ -78,3 +78,24 @@ Decision applied (initiative chart): How a notification is sent.
 | Notes | inline, standard speed |
 
 - Complete: P1 (2026-12-09T04:18:54Z).
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-09T04:18:55Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-implement |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | inline, five sequential units per the concurrency plan |
+
+- In progress: u1-notify-setting (2026-12-09T04:18:55Z)
+- RED: u1-notify-setting, `go test ./src/projects ./src/cli` failed to build on `Store.Notify` and failed `TestReq001NotifyPrintsAndSetsTheState` (2026-12-09T04:19:11Z)
+- GREEN: u1-notify-setting (2026-12-09T04:19:20Z)
+- Lint: u1-notify-setting, `golangci-lint run ./src/projects/... ./src/cli/...` reported 0 issues (2026-12-09T04:19:28Z)
+- Tests run: REQ-001: src/projects/notify_test.go, src/cli/notify_test.go (2026-12-09T04:19:28Z)
+- Done: u1-notify-setting (code, primary, high, 2026-12-09T04:19:33Z)
