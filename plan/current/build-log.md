@@ -112,3 +112,10 @@ Decision applied (initiative chart): How a notification is sent.
 - Lint: u3-waiting-marker, `golangci-lint run ./...` reported 0 issues (2026-12-09T04:21:02Z)
 - Tests run: REQ-003: src/tui/waiting_test.go (2026-12-09T04:21:02Z)
 - Done: u3-waiting-marker (code, primary, high, 2026-12-09T04:21:08Z)
+- In progress: u4-waiting-notification (2026-12-09T04:21:30Z)
+- RED: u4-waiting-notification, with detection switched off, 4 of the `TestReq004` tests failed (2026-12-09T04:25:40Z)
+- GREEN: u4-waiting-notification (2026-12-09T04:25:56Z)
+- Lint: u4-waiting-notification, `golangci-lint run ./...` reported 0 issues (2026-12-09T04:25:56Z)
+- Tests run: REQ-004: src/tui/notify_test.go (2026-12-09T04:25:56Z)
+- Note: the first `go test` of u4 stopped responding, because the test model ran the real animation timers. The agent stubbed `scheduleAnim` and `scheduleBlink` in the test.
+- Done: u4-waiting-notification (code, primary, high, 2026-12-09T04:25:59Z)

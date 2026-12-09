@@ -58,7 +58,9 @@ type (
 		sessions []Session
 		err      error
 	}
-	pastMsg struct {
+	// notifiedMsg ends a notification. A failure carries its error.
+	notifiedMsg struct{ err error }
+	pastMsg     struct {
 		project string
 		items   []PastSession
 		err     error
@@ -390,13 +392,17 @@ func (m Model) update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		}
 		m.projects = msg.projects
 		m.selectProject()
-		m.setSessions(msg.sessions)
+		return m, m.notifyCmd(m.setSessions(msg.sessions))
 	case sessionsMsg:
 		if msg.err != nil {
 			m.status = "error: " + msg.err.Error()
 			return m, nil
 		}
-		m.setSessions(msg.sessions)
+		return m, m.notifyCmd(m.setSessions(msg.sessions))
+	case notifiedMsg:
+		if msg.err != nil {
+			m.status = "error: " + msg.err.Error()
+		}
 	case pastMsg:
 		if msg.err != nil {
 			m.status = "error: " + msg.err.Error()
@@ -436,11 +442,62 @@ func (m *Model) startWave(name string) {
 	m.waves = waves
 }
 
-func (m *Model) setSessions(s []Session) {
+// setSessions takes a new session list and returns the sessions that just
+// changed to waiting.
+func (m *Model) setSessions(s []Session) []Session {
+	changed := m.startedWaiting(s)
 	m.noteStatuses(s)
 	m.sessions = s
 	list, _ := m.visibleSessions()
 	m.sessionCursor = clamp(m.sessionCursor, len(list))
+	return changed
+}
+
+// startedWaiting lists the sessions that wait now and held another status at
+// the last refresh. The first load and a session that stays waiting add none.
+func (m Model) startedWaiting(next []Session) []Session {
+	var out []Session
+	for _, s := range next {
+		if prev, known := m.last[s.Name]; known && prev != "waiting" && s.Status == "waiting" {
+			out = append(out, s)
+		}
+	}
+	return out
+}
+
+// notifyCmd sends one notification for each session that started to wait. It
+// sends none when the setting is off. A failed send ends the run of the
+// command and returns its error for the status line.
+func (m Model) notifyCmd(started []Session) tea.Cmd {
+	if len(started) == 0 {
+		return nil
+	}
+	b := m.backend
+	texts := make([]string, len(started))
+	for i, s := range started {
+		texts[i] = m.waitText(s)
+	}
+	return func() tea.Msg {
+		if !b.NotifyEnabled() {
+			return nil
+		}
+		for _, text := range texts {
+			if err := b.Notify("ccl", text); err != nil {
+				return notifiedMsg{err: err}
+			}
+		}
+		return nil
+	}
+}
+
+// waitText is the text of the notification for a waiting session.
+func (m Model) waitText(s Session) string {
+	for _, p := range m.projects {
+		if p.Path == s.Repo {
+			return fmt.Sprintf("Session %s in project %s waits for you", s.Name, p.Name)
+		}
+	}
+	return fmt.Sprintf("Session %s waits for you", s.Name)
 }
 
 // selectProject keeps the project cursor on the list. It moves the cursor to
