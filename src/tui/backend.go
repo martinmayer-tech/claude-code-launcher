@@ -46,6 +46,8 @@ type Backend interface {
 	Open(project string) (string, error)
 	Resume(project, id string) (string, error)
 	Close(name string) (string, error)
+	// Focus brings the Terminal window of the named live session to the front.
+	Focus(name string) (string, error)
 	Snapshot() (string, error)
 	Restore() (string, error)
 	// AddProject checks that Claude Code trusts the folder at path and saves it

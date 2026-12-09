@@ -545,6 +545,11 @@ func (m Model) onKey(msg tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 		return m.onRenameKey()
 	case key.Matches(msg, m.keys.Remote):
 		return m.onRemoteKey()
+	case key.Matches(msg, m.keys.Enter):
+		if m.focus == focusSessions {
+			return m.onFocusKey()
+		}
+		return m.onProjectKey(func(b Backend, p Project) (string, error) { return b.Open(p.Name) })
 	case key.Matches(msg, m.keys.Open):
 		return m.onProjectKey(func(b Backend, p Project) (string, error) { return b.Open(p.Name) })
 	case key.Matches(msg, m.keys.Resume):
@@ -628,6 +633,23 @@ func (m Model) onProjectKey(f func(Backend, Project) (string, error)) (tea.Model
 	b := m.backend
 	m.opening = p.Name
 	return m, m.act(func() (string, error) { return f(b, p) })
+}
+
+// onFocusKey brings a live session forward. An ended session gets a hint
+// and no backend call.
+func (m Model) onFocusKey() (tea.Model, tea.Cmd) {
+	list, _ := m.visibleSessions()
+	if len(list) == 0 {
+		m.status = "no session selected"
+		return m, nil
+	}
+	s := list[clamp(m.sessionCursor, len(list))]
+	if s.Status != "running" && s.Status != "waiting" {
+		m.status = fmt.Sprintf("%s is %s. Press r to resume it", s.Name, s.Status)
+		return m, nil
+	}
+	b, name := m.backend, s.Name
+	return m, m.act(func() (string, error) { return b.Focus(name) })
 }
 
 func (m Model) onResumeKey() (tea.Model, tea.Cmd) {

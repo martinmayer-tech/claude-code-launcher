@@ -2,13 +2,13 @@
 
 > Living document. Lists every component and links its purpose doc.
 
-Last updated: 0000100-copy-and-paste-in-the-tui
+Last updated: 0000108-enter-brings-a-live-session-forward
 
 | Component | Purpose | Manifest | Docs |
 |-----------|---------|----------|------|
 | cli | The `ccl` entry point, command registry, help pages, and doctor skeleton | [component.yml](../src/cli/component.yml) | [purpose](../src/cli/docs/purpose.md) |
 | registry | The owner of `sessions.json`, with safe writes and reconciliation | [component.yml](../src/registry/component.yml) | [purpose](../src/registry/docs/purpose.md) |
-| terminal | Opens and closes Terminal windows through fixed AppleScript files and a private launcher script | [component.yml](../src/terminal/component.yml) | [purpose](../src/terminal/docs/purpose.md) |
+| terminal | Opens, closes, and focuses Terminal windows through fixed AppleScript files and a private launcher script | [component.yml](../src/terminal/component.yml) | [purpose](../src/terminal/docs/purpose.md) |
 | resume | Reads transcripts, lists past sessions, and reopens one | [component.yml](../src/resume/component.yml) | [purpose](../src/resume/docs/purpose.md) |
 | sessions | Opens a session in a window, with Remote Control only on request, records it, and closes sessions with a checked timeline | [component.yml](../src/sessions/component.yml) | [purpose](../src/sessions/docs/purpose.md) |
 | lifecycle | Owns the job file, its lock, and the update status file. Closes and reopens the sessions exactly once, and runs the update and restart as a launchd job | [component.yml](../src/lifecycle/component.yml) | [purpose](../src/lifecycle/docs/purpose.md) |
