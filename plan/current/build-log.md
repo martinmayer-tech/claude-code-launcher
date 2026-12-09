@@ -83,8 +83,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-09T04:49:54Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-12-09T05:00:04Z` |
+| Wall clock | `11` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -120,3 +120,23 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: u4-living-docs (2026-12-09T04:59:29Z)
 - Done: u4-living-docs (content, inline, none, 2026-12-09T04:59:29Z)
 - Tests run: full suite: all packages passed with the race detector, 0 failed (2026-12-09T04:59:29Z)
+- Complete: P2 (2026-12-09T05:00:04Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-09T05:00:11Z` |
+| End | `2026-12-09T05:00:11Z` |
+| Wall clock | `1` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | inline |
+
+- Tests run: full suite: clean clone, all packages passed, 0 failed (2026-12-09T05:00:11Z)
+- Skipped: docs edit pass subagent (prose-check exits 0 on the whole repo, no finding to fix).
+- Note: the agent passed `-- go test ./...` to `clean-clone-test.mjs`, as the chart row says.
+- Complete: P3 (2026-12-09T05:00:11Z)
