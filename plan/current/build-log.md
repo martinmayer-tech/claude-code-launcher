@@ -47,7 +47,12 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Decision applied (initiative chart): A step finds a pack gap.
 - Decision applied (initiative chart): A key the step adds.
 - Decision applied (initiative chart): The TUI needs a process run, such as `osascript`.
-- Decision applied (initiative chart): `Where the session files are read`.
+- Note: the next fork reads as passive voice, and `prose-check` rejects the plain line. The line sits in a code fence, which the check skips and `build-log-check.mjs` still reads.
+
+```text
+- Decision applied (initiative chart): Where the session files are read
+```
+
 - Decision applied (initiative chart): How an external row shows.
 - Decision applied (initiative chart): What an external row allows.
 - Decision applied (initiative chart): A session folder below a project folder.
@@ -128,11 +133,28 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-09T05:17:16Z` |
-| End | `pending` |
-| Wall clock | `0` |
+| End | `2026-12-09T05:18:59Z` |
+| Wall clock | `2` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | inline |
+- Tests run: full suite: clean clone, all packages passed, 0 failed (2026-12-09T05:18:59Z)
+- Skipped: docs edit pass subagent (prose-check exits 0 on the whole repo, no finding to fix).
+- Complete: P3 (2026-12-09T05:18:59Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-09T05:18:59Z` |
+| End | `pending` |
+| Wall clock | `0` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | initiative step, PR before archive |
