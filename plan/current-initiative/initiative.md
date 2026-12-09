@@ -11,7 +11,7 @@ status: "active"
 
 **Status:** active
 
-**Position:** 5
+**Position:** 6
 
 **Speed:** standard
 
@@ -122,7 +122,7 @@ status: "active"
 | 2 | 0000109-waiting-sessions-stand-out | Waiting sessions stand out | 0000104 | minor | 0.30.0 | merged | ccl | |
 | 3 | 0000110-clear-exited-sessions | Clear exited sessions | 0000105 | minor | 0.31.0 | merged | ccl | |
 | 4 | 0000111-show-sessions-ccl-did-not-open | Show sessions ccl did not open | 0000106 | minor | 0.32.0 | merged | ccl | 1 |
-| 5 | 0000112-project-add-offers-the-trust-prompt | Project add offers the trust prompt | 0000107 | patch | | pending | ccl | |
+| 5 | 0000112-project-add-offers-the-trust-prompt | Project add offers the trust prompt | 0000107 | patch | 0.32.1 | merged | ccl | |
 
 ## Merges
 
@@ -134,3 +134,4 @@ The merge queue adds one row for each step it merges. See the merge queue sectio
 | 2 | #83 | tag v0.30.0 | 0.30.0 | 2026-12-09T04:43:15Z |
 | 3 | #84 | tag v0.31.0 | 0.31.0 | 2026-12-09T05:05:41Z |
 | 4 | #85 | tag v0.32.0 | 0.32.0 | 2026-12-09T05:25:36Z |
+| 5 | #86 | tag v0.32.1 | 0.32.1 | 2026-12-09T05:42:54Z |

@@ -1,6 +1,7 @@
 package tui
 
 import (
+	"errors"
 	"strings"
 
 	tea "charm.land/bubbletea/v2"
@@ -118,7 +119,7 @@ func (m Model) submitPrompt() (tea.Model, tea.Cmd) {
 	case promptName:
 		path := m.addPath
 		m.closePrompt()
-		return m, m.projectAct(func() (string, error) { return b.AddProject(path, text) }, text)
+		return m, m.addAct(path, text)
 	case promptRename:
 		from := m.renameFrom
 		m.closePrompt()
@@ -133,6 +134,24 @@ func (m Model) projectAct(f func() (string, error), selectName string) tea.Cmd {
 	return func() tea.Msg {
 		text, err := f()
 		return projectResultMsg{text: text, err: err, selectName: selectName}
+	}
+}
+
+// trustOffer holds an add that failed on trust, so a second enter can open
+// Claude Code in the folder and finish it.
+type trustOffer struct{ path, name string }
+
+// addAct runs an add. A folder that Claude Code does not trust turns the
+// result into an offer to open Claude Code there.
+func (m Model) addAct(path, name string) tea.Cmd {
+	b := m.backend
+	return func() tea.Msg {
+		text, err := b.AddProject(path, name)
+		msg := projectResultMsg{text: text, err: err, selectName: name}
+		if errors.Is(err, ErrNotTrusted) {
+			msg.offer = &trustOffer{path: path, name: name}
+		}
+		return msg
 	}
 }
 

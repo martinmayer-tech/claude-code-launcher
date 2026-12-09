@@ -2,7 +2,7 @@
 
 > Living document. Lists every component and links its purpose doc.
 
-Last updated: 0000111-show-sessions-ccl-did-not-open
+Last updated: 0000112-project-add-offers-the-trust-prompt
 
 | Component | Purpose | Manifest | Docs |
 |-----------|---------|----------|------|

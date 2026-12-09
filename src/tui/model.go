@@ -79,6 +79,9 @@ type (
 		text       string
 		err        error
 		selectName string
+		// offer is set when an add failed because Claude Code does not trust
+		// the folder. It holds what a second enter needs.
+		offer *trustOffer
 	}
 	// pasteReadMsg carries the clipboard text that ctrl+v read.
 	pasteReadMsg struct {
@@ -120,6 +123,8 @@ type Model struct {
 	confirmForget string
 	// confirmRemove holds the project name while a remove awaits its y.
 	confirmRemove string
+	// trust holds the add that awaits a second enter to open Claude Code.
+	trust *trustOffer
 	// prompt is the open text prompt, and input is its text field.
 	prompt promptKind
 	input  field
@@ -373,6 +378,11 @@ func (m Model) update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	case tea.MouseWheelMsg:
 		return m.onWheel(msg.Mouse()), nil
 	case projectResultMsg:
+		if msg.offer != nil {
+			m.trust = msg.offer
+			m.status = msg.offer.path + " is not trusted by Claude Code. Press enter to open Claude Code there and wait. Any other key cancels."
+			return m, nil
+		}
 		if msg.err != nil {
 			m.status = "error: " + msg.err.Error()
 			return m, nil
@@ -565,6 +575,17 @@ func (m Model) onKey(msg tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 			return m, m.projectAct(func() (string, error) { return b.RemoveProject(name) }, "")
 		}
 		m.status = "remove cancelled"
+		return m, nil
+	}
+	if m.trust != nil {
+		offer := *m.trust
+		m.trust = nil
+		if key.Matches(msg, m.keys.Enter) {
+			b := m.backend
+			m.status = "Waiting up to 2 minutes for you to accept the trust prompt in " + offer.path
+			return m, m.projectAct(func() (string, error) { return b.AddProjectAfterTrust(offer.path, offer.name) }, offer.name)
+		}
+		m.status = "add cancelled"
 		return m, nil
 	}
 	if m.confirmForget != "" {

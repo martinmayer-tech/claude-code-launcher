@@ -32,6 +32,7 @@ type fakeBackend struct {
 	updateErr      error
 	updateState    UpdateState
 	projectErr     error
+	trustErr       error
 	defaultName    string
 	defaultNameErr error
 	calls          []string
@@ -155,6 +156,11 @@ func (f *fakeBackend) Paste() (string, error) {
 func (f *fakeBackend) AddProject(path, name string) (string, error) {
 	f.record("add " + path + " " + name)
 	return "added " + name, f.projectErr
+}
+
+func (f *fakeBackend) AddProjectAfterTrust(path, name string) (string, error) {
+	f.record("addtrust " + path + " " + name)
+	return "added " + name, f.trustErr
 }
 
 func (f *fakeBackend) DefaultName(path string) (string, error) {
