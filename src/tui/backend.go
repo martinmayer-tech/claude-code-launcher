@@ -48,6 +48,11 @@ type Backend interface {
 	Close(name string) (string, error)
 	// Focus brings the Terminal window of the named live session to the front.
 	Focus(name string) (string, error)
+	// DropOld removes each exited session that is more than 7 days old. The
+	// model calls it once, before the first load.
+	DropOld() error
+	// Forget removes the entry of one exited session. It refuses any other status.
+	Forget(name string) (string, error)
 	// NotifyEnabled reports whether the notify setting is on.
 	NotifyEnabled() bool
 	// Notify shows one macOS notification with the title and text.

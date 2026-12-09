@@ -24,3 +24,4 @@ Statement coverage of the repo is 92.3%. The gate fails below 80%.
 | REQ-003 of feature 0000108 (enter key) | `TestReq003*` in `focus_test.go` |
 | REQ-003 of feature 0000109 (waiting marker) | `TestReq003*` in `waiting_test.go` |
 | REQ-004 of feature 0000109 (waiting notification) | `TestReq004*` in `notify_test.go` |
+| REQ-003 of feature 0000110 (x key and first-load drop) | `TestReq003*` in `forget_test.go` |

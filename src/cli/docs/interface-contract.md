@@ -19,6 +19,7 @@
 | `ccl project` | Prints the `project` page. Exit 0. |
 | `ccl help {topic}` | Prints a usage error for a topic that names no command. Exit 2. |
 | `ccl doctor` | Prints one line per check with its level and a fix. Exit 0, or exit 1 if a check fails. A warning exits 0. |
+| `ccl list --prune` | Removes every exited session and prints `pruned {name}` for each. `ccl list` alone drops each exited session older than 7 days. See `src/sessions/docs/interface-contract.md`. |
 | `ccl list`, `ccl close` | After the command, remove the launchers of ended sessions. A prune failure never fails the command. |
 | `ccl doctor --json` | Prints `{"checks":[{"name","ok","status","detail","fix"}]}`. The `status` field reads `ok`, `warn`, or `fail`. The `ok` field is false only for `fail`. |
 | `ccl install`, `ccl uninstall` | Place and sign the binary and remove files from an old hub install, or remove the binary and the data. See `src/install/docs/interface-contract.md`. |
@@ -81,3 +82,10 @@ Neither call uses a shell or builds an argument from the text.
 |------|--------|
 | `tuiBackend.NotifyEnabled()` | Reads the `notify` setting on each call. A store that can't be read returns true. |
 | `tuiBackend.Notify(title, text)` | Runs `/usr/bin/osascript` with a fixed script that uses `on run argv`. The title and text follow `--` as arguments. The script holds no caller text. A failed run returns an error that starts `notification:`. |
+
+## TUI session removal
+
+| Call | Result |
+|------|--------|
+| `tuiBackend.DropOld()` | Reconciles the registry and removes each exited entry older than 7 days. The TUI calls it once, before its first load. |
+| `tuiBackend.Forget(name)` | Removes the entry when it reads `exited` and returns `removed {name}`. Any other status returns an error that names the status. An unknown name wraps `registry.ErrNotFound`. |

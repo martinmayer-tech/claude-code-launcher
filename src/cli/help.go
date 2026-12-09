@@ -54,11 +54,11 @@ var helpPages = map[string]Help{
 		Examples:    []string{"ccl job-run update 0123456789abcdef"},
 	},
 	"list": {
-		Usage:       []string{"ccl list [--json]"},
+		Usage:       []string{"ccl list [--json] [--prune]"},
 		Description: "Lists the sessions that ccl opened, with their status.",
-		Flags:       []HelpFlag{jsonFlag},
-		Changes:     "Changes no session and no window. It removes the launcher scripts of ended sessions.",
-		Examples:    []string{"ccl list", "ccl list --json"},
+		Flags:       []HelpFlag{{"--prune", "Remove every exited session from the list and print each name."}, jsonFlag},
+		Changes:     "Changes no window. It removes the launcher scripts of ended sessions and each exited session that is more than 7 days old. With --prune, it removes every exited session. It never removes a session of another status.",
+		Examples:    []string{"ccl list", "ccl list --prune", "ccl list --json"},
 	},
 	"motion": {
 		Usage:       []string{"ccl motion [on|off]"},

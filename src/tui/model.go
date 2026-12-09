@@ -116,6 +116,8 @@ type Model struct {
 
 	// confirmClose holds the session name while a close awaits its second press.
 	confirmClose string
+	// confirmForget holds the session name while a clear awaits its second x.
+	confirmForget string
 	// confirmRemove holds the project name while a remove awaits its y.
 	confirmRemove string
 	// prompt is the open text prompt, and input is its text field.
@@ -232,7 +234,18 @@ func newHelp(th theme) help.Model {
 
 // Init loads both lists and starts the refresh timer.
 func (m Model) Init() tea.Cmd {
-	return tea.Batch(m.loadAll(), scheduleTick(RefreshInterval), tea.RequestBackgroundColor)
+	return tea.Batch(m.loadFirst(), scheduleTick(RefreshInterval), tea.RequestBackgroundColor)
+}
+
+// loadFirst drops the old exited sessions, then loads both lists. Only Init
+// calls it, so a refresh tick drops nothing. A failed drop never stops the load.
+func (m Model) loadFirst() tea.Cmd {
+	b := m.backend
+	load := m.loadAll()
+	return func() tea.Msg {
+		_ = b.DropOld()
+		return load()
+	}
 }
 
 func (m Model) loadAll() tea.Cmd {
@@ -554,6 +567,15 @@ func (m Model) onKey(msg tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 		m.status = "remove cancelled"
 		return m, nil
 	}
+	if m.confirmForget != "" {
+		name := m.confirmForget
+		m.confirmForget = ""
+		if key.Matches(msg, m.keys.Forget) {
+			return m, m.act(func() (string, error) { return m.backend.Forget(name) })
+		}
+		m.status = "remove cancelled"
+		return m, nil
+	}
 	if m.confirmClose != "" {
 		name := m.confirmClose
 		m.confirmClose = ""
@@ -620,6 +642,8 @@ func (m Model) onKey(msg tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 		name := list[m.sessionCursor].Name
 		m.confirmClose = name
 		m.status = fmt.Sprintf("close %s? press c again to confirm, any other key cancels", name)
+	case key.Matches(msg, m.keys.Forget):
+		return m.onForgetKey()
 	case key.Matches(msg, m.keys.Update):
 		if m.updating {
 			m.status = "an update is running"
@@ -707,6 +731,27 @@ func (m Model) onFocusKey() (tea.Model, tea.Cmd) {
 	}
 	b, name := m.backend, s.Name
 	return m, m.act(func() (string, error) { return b.Focus(name) })
+}
+
+// onForgetKey asks to remove the selected session. Only an exited session may
+// go, and it goes on a second press of the key.
+func (m Model) onForgetKey() (tea.Model, tea.Cmd) {
+	if m.focus != focusSessions {
+		return m, nil
+	}
+	list, _ := m.visibleSessions()
+	if len(list) == 0 {
+		m.status = "no session to remove"
+		return m, nil
+	}
+	s := list[clamp(m.sessionCursor, len(list))]
+	if s.Status != "exited" {
+		m.status = fmt.Sprintf("%s is %s. Only an exited session can be removed", s.Name, s.Status)
+		return m, nil
+	}
+	m.confirmForget = s.Name
+	m.status = fmt.Sprintf("remove %s? press x again to confirm, any other key cancels", s.Name)
+	return m, nil
 }
 
 func (m Model) onResumeKey() (tea.Model, tea.Cmd) {

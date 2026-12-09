@@ -2,7 +2,7 @@
 
 > Living document. Describes how to install, check, and recover `ccl`.
 
-Last updated: 0000108-enter-brings-a-live-session-forward
+Last updated: 0000110-clear-exited-sessions
 
 `ccl` opens Claude Code sessions in visible Terminal windows. Remote Control is off until you turn it on for a project. You then drive that project's sessions from the Claude phone app. This guide covers setup, health checks, the security model, and recovery.
 
@@ -137,10 +137,13 @@ The TUI uses one palette. After it starts, it asks your terminal for its backgro
 | `/` | Filter the projects by name as you type. Enter keeps the filter and esc clears it. |
 | `?` | Show every key. Press `?` or esc to close the view. |
 | `c` | Close the selected session. Press `c` again to confirm. Any other key cancels. |
+| `x` | Remove the selected session from the list. Only an exited session goes. The status line asks first. Press `x` again to confirm. Any other key cancels. |
 | `s` | Snapshot the running sessions |
 | `R` | Restore the snapshot |
 | `u` | Update Claude Code. The status line asks first, because every session closes and reopens. Press `u` again to confirm. Any other key cancels. |
 | `q` | Quit. Running sessions stay open. |
+
+Exited sessions do not stay forever. `ccl list` and the first load of the TUI drop each exited session that is more than 7 days old. Run `ccl list --prune` to remove every exited session at once. It prints `pruned {name}` for each one. A session of any other status is never removed.
 
 Each session row starts with a character that shows its state.
 

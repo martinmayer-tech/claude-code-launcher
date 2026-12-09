@@ -17,6 +17,7 @@ type keyMap struct {
 	Remote   key.Binding
 	Filter   key.Binding
 	Close    key.Binding
+	Forget   key.Binding
 	Snapshot key.Binding
 	Restore  key.Binding
 	Update   key.Binding
@@ -40,6 +41,7 @@ func newKeyMap() keyMap {
 		Remote:   key.NewBinding(key.WithKeys("t"), key.WithHelp("t", "remote")),
 		Filter:   key.NewBinding(key.WithKeys("/"), key.WithHelp("/", "filter")),
 		Close:    key.NewBinding(key.WithKeys("c"), key.WithHelp("c", "close")),
+		Forget:   key.NewBinding(key.WithKeys("x"), key.WithHelp("x", "clear")),
 		Snapshot: key.NewBinding(key.WithKeys("s"), key.WithHelp("s", "snapshot")),
 		Restore:  key.NewBinding(key.WithKeys("R"), key.WithHelp("R", "restore")),
 		Update:   key.NewBinding(key.WithKeys("u"), key.WithHelp("u", "update")),
@@ -58,7 +60,7 @@ func (k keyMap) projectKeys() []key.Binding {
 
 // sessionKeys is the footer of the session pane.
 func (k keyMap) sessionKeys() []key.Binding {
-	return []key.Binding{k.Move, k.Tab, k.Focus, k.Close, k.Help, k.Quit}
+	return []key.Binding{k.Move, k.Tab, k.Focus, k.Close, k.Forget, k.Help, k.Quit}
 }
 
 // pastKeys is the footer of the past-session list.
@@ -74,7 +76,7 @@ func (k keyMap) FullHelp() [][]key.Binding {
 	return [][]key.Binding{
 		{k.Move, k.Tab, k.Enter, k.Focus, k.Open, k.Resume, k.Pick},
 		{k.Add, k.Remove, k.Rename, k.Remote, k.Filter},
-		{k.Close, k.Snapshot, k.Restore, k.Update},
+		{k.Close, k.Forget, k.Snapshot, k.Restore, k.Update},
 		{k.Help, k.Back, k.Quit},
 	}
 }
