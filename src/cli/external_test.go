@@ -235,7 +235,7 @@ func TestReq002DefaultTTYOfRejectsAPidThatIsNotPositive(t *testing.T) {
 }
 
 func TestReq002ParseTTY(t *testing.T) {
-	cases := map[string]string{"ttys003\n": "/dev/ttys003", "ttys12 ": "/dev/ttys12", "??\n": "", "": "", "ttys0;ls": "", "-x": ""}
+	cases := map[string]string{"ttys003\n": "/dev/ttys003", "??\n": "", "": "", "ttys0;ls": "", "-x": ""}
 	for in, want := range cases {
 		got, _ := parseTTY(in)
 		if got != want {

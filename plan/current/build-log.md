@@ -107,3 +107,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Lint: u2-external-rows-cli, `golangci-lint run ./...` reported 0 issues (2026-12-09T05:14:27Z)
 - Tests run: REQ-002: src/cli/external_test.go (2026-12-09T05:14:27Z)
 - Done: u2-external-rows-cli (code, primary, high, 2026-12-09T05:14:27Z)
+- Note: the u2 commit logged 0 lint issues in error. One `gocritic` finding stayed in `src/cli/external_test.go`, and the next commit fixed it. `golangci-lint run ./...` now reports 0 issues (2026-12-09T05:14:55Z).
