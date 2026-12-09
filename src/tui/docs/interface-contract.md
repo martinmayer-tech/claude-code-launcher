@@ -31,6 +31,7 @@
 | `Open(project)` | Opens a session and returns a result line. |
 | `Resume(project, id)` | Resumes a past session and returns a result line. |
 | `Close(name)` | Closes a session and returns a result line. |
+| `Focus(name)` | Brings the Terminal window of a running or waiting session to the front and returns a result line. |
 | `Snapshot()` | Records and closes the running sessions and returns a result line. |
 | `Restore()` | Reopens the recorded sessions and returns a result line. |
 | `AddProject(path, name)` | Checks that Claude Code trusts the folder and saves the project. Opens no window. Returns a result line. |
@@ -49,7 +50,8 @@
 |-----|--------|
 | up, down | Move the selection in the focused pane |
 | tab | Switch between the project pane and the session pane |
-| `enter`, `o` | Open a session for the selected project |
+| `enter` in the project pane, `o` | Open a session for the selected project |
+| `enter` in the session pane | On a running or waiting session, bring its window to the front through `Focus`. On any other status, show a status line that names `r`. |
 | `r` | List the past sessions of the selected project, then enter resumes one |
 | `a` | Add a project. A path prompt comes first, then a name prompt filled by `DefaultName`. If that call fails, the prompt opens empty below the error. `esc` cancels. |
 | `d` | Remove the selected project. The status line asks first. `y` confirms and any other key cancels. The project's sessions keep running. |

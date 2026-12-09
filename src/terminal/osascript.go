@@ -30,6 +30,8 @@ var (
 	listScript string
 	//go:embed scripts/send.applescript
 	sendScript string
+	//go:embed scripts/focus.applescript
+	focusScript string
 )
 
 // Runner runs a program and returns its output. ExecRunner is the real one.
@@ -158,6 +160,16 @@ func (a *AppleScript) Send(ctx context.Context, w Window, text string) error {
 	return err
 }
 
+// Focus runs focus.applescript to bring the window to the front. The window id
+// reaches the script through argv only.
+func (a *AppleScript) Focus(ctx context.Context, w Window) error {
+	if err := checkWindowID(w.ID); err != nil {
+		return err
+	}
+	_, err := a.run(ctx, "focus.applescript", focusScript, w.ID)
+	return err
+}
+
 // run writes the fixed script file, runs it under the timeout, and maps errors.
 func (a *AppleScript) run(ctx context.Context, file, source string, args ...string) ([]byte, error) {
 	script, err := a.ensureScript(file, source)
@@ -201,7 +213,7 @@ func mapError(ctx, callCtx context.Context, file string, err error, stderr []byt
 	switch {
 	case strings.Contains(msg, "(-1743)"):
 		return fmt.Errorf("%w: allow ccl to control Terminal in System Settings > Privacy & Security > Automation", ErrPermission)
-	case (strings.Contains(msg, "(-1728)") || strings.Contains(msg, "(-1719)")) && (file == "close.applescript" || file == "send.applescript"):
+	case (strings.Contains(msg, "(-1728)") || strings.Contains(msg, "(-1719)")) && (file == "close.applescript" || file == "send.applescript" || file == "focus.applescript"):
 		return fmt.Errorf("%w: %s", ErrWindowNotFound, msg)
 	}
 	return fmt.Errorf("%s: %w: %s", file, err, msg)

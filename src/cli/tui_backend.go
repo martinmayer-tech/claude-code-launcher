@@ -124,6 +124,16 @@ func (tuiBackend) Close(name string) (string, error) {
 	return closedText(res), nil
 }
 
+// Focus brings the window of a live session to the front. It reads only the
+// registry entry and never reconciles.
+func (tuiBackend) Focus(name string) (string, error) {
+	f, err := newFocuser()
+	if err != nil {
+		return "", err
+	}
+	return f.Focus(context.Background(), name)
+}
+
 func (tuiBackend) Snapshot() (string, error) {
 	job, err := newJob()
 	if err != nil {

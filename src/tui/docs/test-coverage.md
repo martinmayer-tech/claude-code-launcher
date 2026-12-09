@@ -21,3 +21,4 @@ Statement coverage of the repo is 92.3%. The gate fails below 80%.
 | REQ-001 of feature 0000100 (paste) | `TestReq001*` in `paste_test.go` |
 | REQ-002 of feature 0000100 (copy on select) | `TestReq002*` in `select_test.go` |
 | REQ-003 of feature 0000100 (clipboard backend) | `TestReq003*` in `src/cli/clipboard_test.go` |
+| REQ-003 of feature 0000108 (enter key) | `TestReq003*` in `focus_test.go` |
