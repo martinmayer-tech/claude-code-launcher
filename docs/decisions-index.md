@@ -49,7 +49,7 @@ Last updated: 0000108-enter-brings-a-live-session-forward
 | ADR-0000038 | Render TUI captures with a Bash script | 0000092-script-renders-the-tui-images | active | `scripts/render-tui-images.sh` holds the `freeze` flags and the stdin fix. |
 | ADR-0000039 | Install removes the hub entry through the registry | 0000099-sessions-match-by-session-id | active | `ccl install` calls `Registry.RemoveByRepoPath`, so the registry stays the only writer of `sessions.json`. |
 | ADR-0000040 | The backend carries the clipboard | 0000100-copy-and-paste-in-the-tui | active | `Backend` gains `Copy` and `Paste`. The `cli` backend runs `pbcopy` and `pbpaste`, so `tui` runs no process. |
-| ADR-0000041 | Focus is its own terminal interface | 0000108-enter-brings-a-live-session-forward | proposed | `terminal` gains `Focuser`, and `Backend` gains `Focus`. The `cli` backend runs it, so `tui` runs no process. |
+| ADR-0000041 | Focus is its own terminal interface | 0000108-enter-brings-a-live-session-forward | active | `terminal` gains `Focuser`, and `Backend` gains `Focus`. The `cli` backend runs it, so `tui` runs no process. |
 
 ## Status Definitions
 

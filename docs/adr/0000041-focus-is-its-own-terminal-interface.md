@@ -1,7 +1,7 @@
 ---
 title: "ADR 0000041: focus is its own terminal interface"
 summary: "The terminal component gains a Focuser interface and the Backend gains Focus, so the tui runs no process."
-status: "proposed"
+status: "accepted"
 component: "terminal"
 version: "0.1.0"
 ---
