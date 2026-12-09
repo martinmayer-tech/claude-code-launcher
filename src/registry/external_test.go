@@ -1,0 +1,145 @@
+package registry
+
+import (
+	"fmt"
+	"os"
+	"path/filepath"
+	"reflect"
+	"testing"
+)
+
+// writeSession writes one Claude Code session file named {pid}.json.
+func writeSession(t *testing.T, dir string, pid int, body string) {
+	t.Helper()
+	if err := os.MkdirAll(dir, 0o700); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(dir, fmt.Sprintf("%d.json", pid)), []byte(body), 0o600); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func sessionBody(pid int, id, cwd, status string) string {
+	return fmt.Sprintf(`{"pid":%d,"sessionId":%q,"cwd":%q,"status":%q}`, pid, id, cwd, status)
+}
+
+// aliveOnly reports every pid in the list as alive.
+func aliveOnly(pids ...int) func(int) bool {
+	return func(pid int) bool {
+		for _, p := range pids {
+			if p == pid {
+				return true
+			}
+		}
+		return false
+	}
+}
+
+func externalReg(t *testing.T, dir string, alive func(int) bool) *Registry {
+	t.Helper()
+	r, _ := newReg(t, WithExternalSource(ClaudeExternals(dir, alive)))
+	return r
+}
+
+func TestReq001ExternalReturnsLiveFilesInPidOrder(t *testing.T) {
+	dir := t.TempDir()
+	writeSession(t, dir, 300, sessionBody(300, "s300", "/p/b", "idle"))
+	writeSession(t, dir, 100, sessionBody(100, "s100", "/p/a", "waiting"))
+	writeSession(t, dir, 200, sessionBody(200, "s200", "/p/c", "busy"))
+	got, err := externalReg(t, dir, aliveOnly(100, 300)).External()
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := []External{
+		{PID: 100, SessionID: "s100", CWD: "/p/a", Status: StatusWaiting},
+		{PID: 300, SessionID: "s300", CWD: "/p/b", Status: StatusRunning},
+	}
+	if !reflect.DeepEqual(got, want) {
+		t.Fatalf("got %+v, want %+v", got, want)
+	}
+}
+
+func TestReq001ExternalDropsASessionThatAnEntryHolds(t *testing.T) {
+	dir := t.TempDir()
+	writeSession(t, dir, 100, sessionBody(100, "sid-a1", "/p/a", "idle"))
+	writeSession(t, dir, 200, sessionBody(200, "other", "/p/a", "idle"))
+	r := externalReg(t, dir, aliveOnly(100, 200))
+	if err := r.Add(sample("a1")); err != nil {
+		t.Fatal(err)
+	}
+	got, err := r.External()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(got) != 1 || got[0].SessionID != "other" {
+		t.Fatalf("got %+v, want only the session that no entry holds", got)
+	}
+}
+
+func TestReq001ExternalSkipsBadFiles(t *testing.T) {
+	dir := t.TempDir()
+	writeSession(t, dir, 1, "not json")
+	writeSession(t, dir, 2, sessionBody(2, "", "/p/a", "idle"))
+	writeSession(t, dir, 3, sessionBody(3, "s3", "", "idle"))
+	writeSession(t, dir, 4, `{"pid":0,"sessionId":"s4","cwd":"/p/a","status":"idle"}`)
+	writeSession(t, dir, 5, sessionBody(5, "s5", "/p/a", "idle"))
+	if err := os.WriteFile(filepath.Join(dir, "notes.txt"), []byte("x"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	got, err := externalReg(t, dir, func(int) bool { return true }).External()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(got) != 1 || got[0].PID != 5 {
+		t.Fatalf("got %+v, want only pid 5", got)
+	}
+}
+
+func TestReq001ExternalMissingFolderGivesNothing(t *testing.T) {
+	got, err := externalReg(t, filepath.Join(t.TempDir(), "none"), aliveOnly()).External()
+	if err != nil || len(got) != 0 {
+		t.Fatalf("got %v, %v", got, err)
+	}
+}
+
+func TestReq001ExternalHoldsOnlyFourFields(t *testing.T) {
+	typ := reflect.TypeOf(External{})
+	if typ.NumField() != 4 {
+		t.Fatalf("External has %d fields, want 4", typ.NumField())
+	}
+	dir := t.TempDir()
+	writeSession(t, dir, 7, `{"pid":7,"sessionId":"s7","cwd":"/p/a","status":"waiting","name":"secret","messagingSocketPath":"/tmp/x"}`)
+	got, err := externalReg(t, dir, aliveOnly(7)).External()
+	if err != nil || len(got) != 1 || got[0].Status != StatusWaiting {
+		t.Fatalf("got %+v, %v", got, err)
+	}
+}
+
+func TestReq001ExternalReadsNoSourceAsNone(t *testing.T) {
+	r, _ := newReg(t, WithExternalSource(nil))
+	got, err := r.External()
+	if err != nil || len(got) != 0 {
+		t.Fatalf("got %v, %v", got, err)
+	}
+}
+
+func TestReq001ExternalNeverWritesTheRegistry(t *testing.T) {
+	dir := t.TempDir()
+	writeSession(t, dir, 9, sessionBody(9, "s9", "/p/a", "idle"))
+	r, regDir := newReg(t, WithExternalSource(ClaudeExternals(dir, aliveOnly(9))))
+	if _, err := r.External(); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := os.Stat(filepath.Join(regDir, "sessions.json")); !os.IsNotExist(err) {
+		t.Fatalf("External wrote sessions.json: %v", err)
+	}
+}
+
+func TestReq001DefaultAliveCheck(t *testing.T) {
+	if !pidAlive(os.Getpid()) {
+		t.Error("the test process reads as dead")
+	}
+	if pidAlive(0) || pidAlive(-5) {
+		t.Error("a non-positive pid reads as alive")
+	}
+}

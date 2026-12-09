@@ -91,3 +91,11 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | inline, four sequential units per the concurrency plan |
+- In progress: u1-external-reader (2026-12-09T05:12:52Z)
+- RED: u1-external-reader (2026-12-09T05:12:52Z)
+- Note: RED of u1-external-reader: `go test ./src/registry` failed to build on `WithExternalSource`, `ClaudeExternals`, and `External`
+- GREEN: u1-external-reader (2026-12-09T05:12:52Z)
+- Note: the first GREEN run failed `TestReq001ExternalSkipsBadFiles` because a `pid` of 0 passed the decoder. The decoder now rejects a non-positive `pid`.
+- Lint: u1-external-reader, `golangci-lint run ./...` reported 0 issues (2026-12-09T05:12:52Z)
+- Tests run: REQ-001: src/registry/external_test.go (2026-12-09T05:12:52Z)
+- Done: u1-external-reader (code, primary, high, 2026-12-09T05:12:52Z)
