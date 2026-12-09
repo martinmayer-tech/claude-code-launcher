@@ -106,3 +106,9 @@ Decision applied (initiative chart): How a notification is sent.
 - Tests run: REQ-002: src/cli/tui_notify_test.go (2026-12-09T04:20:08Z)
 - Done: u2-backend-notify (code, primary, high, 2026-12-09T04:20:14Z)
 - Note: the agent wrote the u2 tests and code together, then removed the code to see RED, and restored it for GREEN.
+- In progress: u3-waiting-marker (2026-12-09T04:20:15Z)
+- RED: u3-waiting-marker, `go test ./src/tui -run Req003` failed `TestReq003RowShowsTheMarkerAndCount` and `TestReq003FooterShowsTheTotal` (2026-12-09T04:20:40Z)
+- GREEN: u3-waiting-marker (2026-12-09T04:21:02Z)
+- Lint: u3-waiting-marker, `golangci-lint run ./...` reported 0 issues (2026-12-09T04:21:02Z)
+- Tests run: REQ-003: src/tui/waiting_test.go (2026-12-09T04:21:02Z)
+- Done: u3-waiting-marker (code, primary, high, 2026-12-09T04:21:08Z)

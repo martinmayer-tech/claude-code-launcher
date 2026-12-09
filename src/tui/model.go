@@ -774,6 +774,28 @@ func (m Model) sessionCount(p Project) int {
 	return n
 }
 
+// waitingCount is the number of waiting sessions in the folder of a project.
+func (m Model) waitingCount(p Project) int {
+	n := 0
+	for _, s := range m.sessions {
+		if s.Repo == p.Path && s.Status == "waiting" {
+			n++
+		}
+	}
+	return n
+}
+
+// waitingTotal is the number of waiting sessions in all.
+func (m Model) waitingTotal() int {
+	n := 0
+	for _, s := range m.sessions {
+		if s.Status == "waiting" {
+			n++
+		}
+	}
+	return n
+}
+
 // noteStatuses starts a transition for each session whose status changed since
 // the last refresh. The first refresh, an unchanged status, and motion off
 // start none.
