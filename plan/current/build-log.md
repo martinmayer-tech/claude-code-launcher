@@ -104,3 +104,10 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Lint: u1-cli-trust-offer, `golangci-lint run ./...` reported 0 issues (2026-12-09T05:32:16Z)
 - Tests run: REQ-001: src/cli/project_trust_test.go (2026-12-09T05:32:16Z)
 - Done: u1-cli-trust-offer (code, primary, high, 2026-12-09T05:32:16Z)
+- In progress: u2-tui-trust-offer (2026-12-09T05:32:16Z)
+- RED: u2-tui-trust-offer (2026-12-09T05:32:47Z)
+- Note: RED of u2-tui-trust-offer: `go test ./src/tui` failed 4 new tests. An untrusted add showed `error:` and not the offer, and a second `enter` called nothing.
+- GREEN: u2-tui-trust-offer (2026-12-09T05:33:30Z)
+- Lint: u2-tui-trust-offer, `golangci-lint run ./...` reported 0 issues (2026-12-09T05:33:30Z)
+- Tests run: REQ-002: src/tui/trust_test.go (2026-12-09T05:33:30Z)
+- Done: u2-tui-trust-offer (code, primary, high, 2026-12-09T05:33:30Z)
