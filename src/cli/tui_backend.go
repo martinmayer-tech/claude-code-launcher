@@ -9,6 +9,7 @@ import (
 	"time"
 
 	"github.com/martinmayer-tech/claude-code-launcher/src/lifecycle"
+	"github.com/martinmayer-tech/claude-code-launcher/src/projects"
 	"github.com/martinmayer-tech/claude-code-launcher/src/resume"
 	"github.com/martinmayer-tech/claude-code-launcher/src/sessions"
 	"github.com/martinmayer-tech/claude-code-launcher/src/tui"
@@ -200,9 +201,30 @@ func (tuiBackend) DefaultName(path string) (string, error) {
 }
 
 // AddProject checks trust and saves the project, as ccl project add does. It
-// opens no window.
+// opens no window. A folder that Claude Code does not trust returns an error
+// that wraps tui.ErrNotTrusted, so the TUI can offer the trust window.
 func (tuiBackend) AddProject(path, name string) (string, error) {
 	name, folder, err := addProject(path, name)
+	if errors.Is(err, projects.ErrNotTrusted) {
+		return "", fmt.Errorf("%w: %w", tui.ErrNotTrusted, err)
+	}
+	if err != nil {
+		return "", err
+	}
+	return addedText(name, folder), nil
+}
+
+// AddProjectAfterTrust opens Claude Code in the folder, waits for the trust
+// flag, and saves the project.
+func (tuiBackend) AddProjectAfterTrust(path, name string) (string, error) {
+	home, name, folder, err := resolveAdd(path, name)
+	if err != nil {
+		return "", err
+	}
+	if err := openAndWaitForTrust(home, folder); err != nil {
+		return "", err
+	}
+	name, folder, err = saveProject(name, folder)
 	if err != nil {
 		return "", err
 	}

@@ -82,3 +82,25 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Notes | inline, standard speed. No ADR: ownership and stack stay as they are. |
 
 - Complete: P1 (2026-12-09T05:31:10Z)
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-09T05:31:10Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-implement |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | inline, two sequential units per the concurrency plan |
+- In progress: u1-cli-trust-offer (2026-12-09T05:31:10Z)
+- RED: u1-cli-trust-offer (2026-12-09T05:31:37Z)
+- Note: RED of u1-cli-trust-offer: `go vet ./src/cli` failed on `newTrustTerminal`, and the new tests had no code to run
+- Note: deviation from the concurrency plan. u1 also adds `tui.ErrNotTrusted`, `Backend.AddProjectAfterTrust`, and the fake method in `src/tui/model_test.go`. `cli` cannot build without them. u2 keeps the model and its tests.
+- GREEN: u1-cli-trust-offer (2026-12-09T05:32:16Z)
+- Lint: u1-cli-trust-offer, `golangci-lint run ./...` reported 0 issues (2026-12-09T05:32:16Z)
+- Tests run: REQ-001: src/cli/project_trust_test.go (2026-12-09T05:32:16Z)
+- Done: u1-cli-trust-offer (code, primary, high, 2026-12-09T05:32:16Z)

@@ -134,29 +134,30 @@ func defaultProjectName(folder, home string) (string, error) {
 	return projects.DefaultName(root, folder), nil
 }
 
-// addProject turns a folder argument into a trusted project and saves it. An
-// empty name means the default name of the folder. It opens no window. It returns the name
-// and the folder that it saved.
-func addProject(arg, name string) (string, string, error) {
-	home, err := projectHome()
+// resolveAdd turns the arguments of an add into a valid name and an existing
+// folder. It reads the project store and the home folder only.
+func resolveAdd(arg, name string) (home, resolved, folder string, err error) {
+	home, err = projectHome()
 	if err != nil {
-		return "", "", err
+		return "", "", "", err
 	}
-	folder, err := projectFolder(arg, home)
+	folder, err = projectFolder(arg, home)
 	if err != nil {
-		return "", "", err
+		return "", "", "", err
 	}
 	if name == "" {
 		if name, err = defaultProjectName(folder, home); err != nil {
-			return "", "", err
+			return "", "", "", err
 		}
 	}
 	if !projects.ValidName(name) {
-		return "", "", fmt.Errorf("%w %q, use letters, digits, dot, underscore, or hyphen", projects.ErrInvalidName, name)
+		return "", "", "", fmt.Errorf("%w %q, use letters, digits, dot, underscore, or hyphen", projects.ErrInvalidName, name)
 	}
-	if err := projects.CheckTrusted(projects.ClaudeJSONPath(home), folder); err != nil {
-		return "", "", err
-	}
+	return home, name, folder, nil
+}
+
+// saveProject stores the project and returns its name and folder.
+func saveProject(name, folder string) (string, string, error) {
 	store, err := projectStore()
 	if err != nil {
 		return "", "", err
@@ -165,6 +166,20 @@ func addProject(arg, name string) (string, string, error) {
 		return "", "", err
 	}
 	return name, folder, nil
+}
+
+// addProject turns a folder argument into a trusted project and saves it. An
+// empty name means the default name of the folder. It opens no window. It returns the name
+// and the folder that it saved.
+func addProject(arg, name string) (string, string, error) {
+	home, name, folder, err := resolveAdd(arg, name)
+	if err != nil {
+		return "", "", err
+	}
+	if err := projects.CheckTrusted(projects.ClaudeJSONPath(home), folder); err != nil {
+		return "", "", err
+	}
+	return saveProject(name, folder)
 }
 
 // addedText is the success line of a project add.
@@ -177,7 +192,7 @@ func runProjectAdd(ctx *Context, args []string) error {
 	if err != nil {
 		return err
 	}
-	name, folder, err := addProject(arg, name)
+	name, folder, err := addProjectOffering(ctx, arg, name)
 	if errors.Is(err, projects.ErrInvalidName) {
 		return UsageErrorf("%s. Pass --name to choose another. %s", err.Error(), projectAddUsage)
 	}
