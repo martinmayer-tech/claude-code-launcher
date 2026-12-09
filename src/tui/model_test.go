@@ -39,6 +39,9 @@ type fakeBackend struct {
 	copied         []string
 	copyErr        error
 	pasteErr       error
+	notifyOff      bool
+	notifyErr      error
+	notices        []string
 }
 
 func (f *fakeBackend) record(s string) {
@@ -89,6 +92,16 @@ func (f *fakeBackend) Close(name string) (string, error) {
 func (f *fakeBackend) Focus(name string) (string, error) {
 	f.record("focus " + name)
 	return "Brought session " + name + " to the front.", f.focusErr
+}
+
+func (f *fakeBackend) NotifyEnabled() bool { return !f.notifyOff }
+
+func (f *fakeBackend) Notify(title, text string) error {
+	f.record("notify " + text)
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	f.notices = append(f.notices, title+": "+text)
+	return f.notifyErr
 }
 
 func (f *fakeBackend) Snapshot() (string, error) {

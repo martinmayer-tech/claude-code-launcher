@@ -160,6 +160,8 @@ Each row moves on its own timing, so the rows don't move in step. A window of 24
 
 Run `ccl --no-motion` or `ccl tui --no-motion` to show static faces. Run `ccl motion off` to keep them static every time, and `ccl motion on` to animate again. `ccl motion` prints the setting. The flag wins over the setting. The animation timer runs only while a character moves. With motion off, no timer runs.
 
+A project row with a waiting session shows `! {n}` before its session count, and the footer ends with `{n} waiting`. When a session changes to `waiting`, the TUI also sends one macOS notification that names the session and its project. The first load sends none, and a session that stays `waiting` sends no second one. Run `ccl notify off` to turn the notification off and `ccl notify on` to turn it on again. `ccl notify` prints the setting. A missing setting means on. The first notification may ask you to allow notifications from Script Editor in System Settings.
+
 If you pipe the output, or you pass `--json`, `ccl` with no arguments prints the help. `ccl tui` needs a terminal and fails without one. `ccl --help` always prints the help. No `ccl` command waits on a terminal colour query. Only the TUI asks the terminal when it starts.
 
 ## Check health

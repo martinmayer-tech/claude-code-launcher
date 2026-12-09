@@ -66,6 +66,12 @@ var helpPages = map[string]Help{
 		Changes:     "With on or off, it writes the motion setting. With no argument, it changes nothing. It opens no window.",
 		Examples:    []string{"ccl motion", "ccl motion off"},
 	},
+	"notify": {
+		Usage:       []string{"ccl notify [on|off]"},
+		Description: "Shows or sets whether the TUI sends a macOS notification when a session starts to wait.",
+		Changes:     "With on or off, it writes the notify setting. With no argument, it changes nothing. It opens no window.",
+		Examples:    []string{"ccl notify", "ccl notify off"},
+	},
 	"open": {
 		Usage:       []string{"ccl open {project} [--name {name}] [--json]"},
 		Description: "Opens a Claude Code session in the folder of a project.",

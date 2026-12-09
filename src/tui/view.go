@@ -212,12 +212,18 @@ func (m Model) footerBindings() []key.Binding {
 	return m.keys.projectKeys()
 }
 
-// footerText draws the keys of the focused pane on one line. When the line
-// would pass the window width, it drops keys from the end of the list, and it
-// keeps the last two, help and quit.
+// footerText draws the keys of the focused pane on one line, then the total
+// of waiting sessions. When the line would pass the window width, it drops keys
+// from the end of the list, and it keeps the last two, help and quit.
 func (m Model) footerText() string {
 	keys := m.footerBindings()
 	width := m.totalWidth()
+	suffix := ""
+	if n := m.waitingTotal(); n > 0 {
+		text := fmt.Sprintf("%d waiting", n)
+		suffix = "  " + m.theme.tone(badgeWarn).Render(text)
+		width -= lipgloss.Width(suffix)
+	}
 	size := func(bs []key.Binding) int {
 		n := 0
 		for _, b := range bs {
@@ -228,7 +234,7 @@ func (m Model) footerText() string {
 	for len(keys) > 2 && size(keys) > width {
 		keys = append(keys[:len(keys)-3], keys[len(keys)-2:]...)
 	}
-	return m.help.ShortHelpView(keys)
+	return m.help.ShortHelpView(keys) + suffix
 }
 
 // helpView lists every key in a box.

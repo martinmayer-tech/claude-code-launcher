@@ -3,7 +3,7 @@
 > Living document. Reflects current system state. Updated after every pipeline run.
 > Do not archive this file. Update it in place.
 
-Last updated: 0000108-enter-brings-a-live-session-forward
+Last updated: 0000109-waiting-sessions-stand-out
 
 ## System Summary
 
@@ -15,7 +15,7 @@ Last updated: 0000108-enter-brings-a-live-session-forward
 - The session list and the checked close.
 - The snapshot job that closes every session and reopens each one once.
 - The update and restart job that runs in launchd, upgrades Claude Code, and reopens every session.
-- The projects component, which adds, lists, and removes the folders that `ccl` opens, and stores the Remote Control setting of each and the motion setting. It also stores the projects folder. A new project below that folder takes its default name from its relative path.
+- The projects component, which adds, lists, and removes the folders that `ccl` opens, and stores the Remote Control setting of each. It also stores the motion setting, the notify setting, and the projects folder. A new project below that folder takes its default name from its relative path.
 - The tui component, which shows the projects and sessions in one terminal screen and opens, resumes, and closes sessions. Animated characters show each state, and a theme gives the screen a dark and a light palette. A drag copies text and a paste fills a prompt. Enter brings a live session forward.
 - `scripts/render-tui-images.sh`, a dev tool that renders captured TUI frames to PNG with `freeze`.
 
@@ -79,6 +79,7 @@ flowchart LR
 |------------|-------|-----------|
 | `~/Library/Application Support/ccl/projects/` | projects | cli, through the `projects` API |
 | `~/Library/Application Support/ccl/motion` | projects | cli, through the `projects` API |
+| `~/Library/Application Support/ccl/notify` | projects | cli, through the `projects` API |
 | `~/.claude.json` | Claude Code (external) | projects reads only |
 | `~/Library/Application Support/ccl/sessions.json` | registry | none. Other components use the registry API. |
 | `~/Library/Application Support/ccl/job.json`, `job.lock`, and `update.json` | lifecycle | none |

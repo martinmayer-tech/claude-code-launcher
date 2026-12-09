@@ -48,6 +48,10 @@ type Backend interface {
 	Close(name string) (string, error)
 	// Focus brings the Terminal window of the named live session to the front.
 	Focus(name string) (string, error)
+	// NotifyEnabled reports whether the notify setting is on.
+	NotifyEnabled() bool
+	// Notify shows one macOS notification with the title and text.
+	Notify(title, text string) error
 	Snapshot() (string, error)
 	Restore() (string, error)
 	// AddProject checks that Claude Code trusts the folder at path and saves it
