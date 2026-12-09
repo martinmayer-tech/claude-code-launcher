@@ -67,11 +67,27 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-09T05:11:39Z` |
-| End | `pending` |
-| Wall clock | `0` |
+| End | `2026-12-09T05:11:49Z` |
+| Wall clock | `1` |
 | Model tier | primary |
 | Skills loaded | ravintio-plan |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | inline, standard speed. No ADR: ownership and stack stay as they are. |
+
+- Complete: P1 (2026-12-09T05:11:49Z)
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-09T05:11:49Z` |
+| End | `pending` |
+| Wall clock | `0` |
+| Model tier | primary |
+| Skills loaded | ravintio-implement |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | inline, four sequential units per the concurrency plan |
