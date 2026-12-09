@@ -28,6 +28,7 @@ type fakeBackend struct {
 	past           []PastSession
 	sessionsErr    error
 	openErr        error
+	focusErr       error
 	updateErr      error
 	updateState    UpdateState
 	projectErr     error
@@ -83,6 +84,11 @@ func (f *fakeBackend) Resume(project, id string) (string, error) {
 func (f *fakeBackend) Close(name string) (string, error) {
 	f.record("close " + name)
 	return "closed " + name, nil
+}
+
+func (f *fakeBackend) Focus(name string) (string, error) {
+	f.record("focus " + name)
+	return "Brought session " + name + " to the front.", f.focusErr
 }
 
 func (f *fakeBackend) Snapshot() (string, error) {
