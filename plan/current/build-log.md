@@ -81,11 +81,11 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-09T04:00:29Z` |
-| End | `pending` |
-| Wall clock | `pending` |
+| End | `2026-12-09T04:04:42Z` |
+| Wall clock | `4` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
-| Agents spawned | `0` |
+| Agents spawned | `3` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | four sequential batches per the concurrency plan |
@@ -111,3 +111,20 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: u3-enter-key (code, primary, high, 2026-12-09T04:03:47Z)
 - In progress: u4-living-docs (2026-12-09T04:03:47Z)
 - Done: u4-living-docs (content, primary, medium, 2026-12-09T04:04:24Z).
+- Tests run: full suite: all packages passed, 0 failed (2026-12-09T04:04:42Z).
+- Deviation: each code unit ran in one subagent that did RED, GREEN, and refactor itself. The plan's four batches ran one unit each.
+- Complete: P2 (2026-12-09T04:04:42Z).
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-09T04:04:42Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | inline |
