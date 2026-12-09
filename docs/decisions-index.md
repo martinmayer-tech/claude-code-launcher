@@ -3,7 +3,7 @@
 > Living document. Index of all ADRs across all features. Updated after every pipeline run.
 > Do not archive this file. Update it in place.
 
-Last updated: 0000108-enter-brings-a-live-session-forward
+Last updated: 0000110-clear-exited-sessions
 
 ## All Architecture Decision Records
 

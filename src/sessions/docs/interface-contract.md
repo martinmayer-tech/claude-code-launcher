@@ -8,6 +8,8 @@ The package path is `github.com/martinmayer-tech/claude-code-launcher/src/sessio
 |------|-----|
 | `PruneLaunchers(ctx, dir, lister, entries, now)` | List the live windows, keep the launcher of every window except one that belongs to an `exited` entry, and remove other launchers older than `LauncherGrace`. If the list fails, remove nothing and return the error. |
 | `LauncherGrace` | One minute. A younger launcher stays. |
+| `PruneExited(reg, entries, olderThan, now)` | Remove each entry that reads `exited` through `Registry.Remove`. With `olderThan` above 0, remove only an entry whose `updatedAt` is more than `olderThan` before `now`. Return the removed names. Never remove another status. An entry that is already gone counts as no removal. |
+| `DropAge` | Seven days. `ccl list` and the first load of the TUI use it. |
 
 ## Command line
 
@@ -19,6 +21,8 @@ The package path is `github.com/martinmayer-tech/claude-code-launcher/src/sessio
 
 | `ccl list` | Prints one row per entry with the name, reconciled status, Remote Control marker (`RC`), and repo. Prints `no sessions` for an empty registry. |
 | `ccl list --json` | Prints `{"sessions":[{"name","repoPath","sessionId","windowId","status","remoteControl"}]}`. |
+| `ccl list` | Also drops each exited entry older than `DropAge` before it prints. |
+| `ccl list --prune` | Removes every exited entry and prints `pruned {name}` for each, then the list. With `--json`, the object adds `"pruned":[names]`. |
 | `ccl close {name}` | Closes the session. Prints the name, the method, and the kept session id. |
 | `ccl close {name} --json` | Prints `{"name","sessionId","method"}`. |
 | `ccl close --all` | Closes every entry in name order except an entry that reads `exited`. Exit 1 if any close failed. |
@@ -30,7 +34,7 @@ The package path is `github.com/martinmayer-tech/claude-code-launcher/src/sessio
 |-----------|-------|
 | 0 | The session opened. |
 | 1 | The folder is missing or holds no `.git`, the name is unknown or ambiguous, an explicit name is in use, or a system call failed. |
-| 2 | A missing argument, an unknown flag, a name outside the rule, an argument to `ccl list`, or `ccl close` with a name and `--all` or with neither. |
+| 2 | A missing argument, an unknown flag, a name outside the rule, an argument to `ccl list` other than `--prune`, or `ccl close` with a name and `--all` or with neither. |
 
 ## Go API
 
