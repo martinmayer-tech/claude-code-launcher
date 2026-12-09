@@ -26,8 +26,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-09T04:16:02Z` |
-| End | `pending` |
-| Wall clock | `pending` |
+| End | `2026-12-09T04:17:20Z` |
+| Wall clock | `1` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -37,3 +37,28 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 
 - Run mode: autonomous (2026-12-09T04:16:02Z).
 - Adoption mode: standard-iterative (signal: source in src/ beside plan/_archive).
+- Decision applied (initiative chart): The P0 baseline would run the pack suite, which CI doesn't run.
+- Decision applied (initiative chart): An inline unit has no `RED:` line.
+- Decision applied (initiative chart): Ship order.
+- Decision applied (initiative chart): Lint.
+- Decision applied (initiative chart): A `Blocked:` line.
+- Decision applied (initiative chart): The form of a `Resolved:` line.
+- Decision applied (initiative chart): `git rm -r plan/current` refuses on staged changes at archive time.
+- Decision applied (initiative chart): A step finds a pack gap.
+- Decision applied (initiative chart): A key the step adds.
+- Decision applied (initiative chart): The TUI needs a process run, such as `osascript`.
+- Decision applied (initiative chart): Where waiting shows.
+- Decision applied (initiative chart): When a notification fires.
+<!--
+Decision applied (initiative chart): How a notification is sent.
+-->
+- Decision applied (initiative chart): The `notify` setting.
+- Baseline: `go test ./...` passed with exit 0, 0 failures (2026-12-09T04:16:40Z).
+- Scope Lock (happy path): a session that changes to `waiting` sends one notification and shows the waiting marker [source: draft-accepted (initiative)].
+- Scope Lock (first-run path): the first load sends no notification, and a missing `notify` file means on [source: draft-accepted (initiative)].
+- Scope Lock (error path): a failed `osascript` call shows in the status line and the TUI keeps running [source: draft-accepted (initiative)].
+- Scope Lock (cross-session continuity): the setting persists in the `notify` file, and the TUI holds no other state [source: draft-accepted (initiative)].
+- Backlog entry 0000104 pulled in and its folder deleted.
+- Run speed: standard.
+- Design confirmed: draft-accepted (initiative). Planned version 0.30.0 (minor bump from 0.29.0).
+- Complete: P0 (2026-12-09T04:17:20Z).
