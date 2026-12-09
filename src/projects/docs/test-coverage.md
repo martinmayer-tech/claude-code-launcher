@@ -11,3 +11,4 @@ Statement coverage of the package is 94.9%. The gate fails below 80%.
 | `Store.Rename`, feature 0000078 REQ-005 | `TestReq005*` in `store_test.go` |
 | 0000090 REQ-001, REQ-002 | `TestReq001*` and `TestReq002*` in `root_test.go` |
 | Remote Control setting, step 2 REQ-001 | `TestReq001*` in `remote_test.go` |
+| Notify setting, feature 0000109 REQ-001 | `TestReq001*` in `notify_test.go` |

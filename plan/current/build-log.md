@@ -84,8 +84,8 @@ Decision applied (initiative chart): How a notification is sent.
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-09T04:18:55Z` |
-| End | `pending` |
-| Wall clock | `pending` |
+| End | `2026-12-09T04:26:54Z` |
+| Wall clock | `8` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -119,3 +119,7 @@ Decision applied (initiative chart): How a notification is sent.
 - Tests run: REQ-004: src/tui/notify_test.go (2026-12-09T04:25:56Z)
 - Note: the first `go test` of u4 stopped responding, because the test model ran the real animation timers. The agent stubbed `scheduleAnim` and `scheduleBlink` in the test.
 - Done: u4-waiting-notification (code, primary, high, 2026-12-09T04:25:59Z)
+- In progress: u5-living-docs (2026-12-09T04:26:10Z)
+- Done: u5-living-docs (content, inline, none, 2026-12-09T04:26:54Z)
+- Tests run: full suite: all packages passed, 0 failed (2026-12-09T04:26:54Z)
+- Complete: P2 (2026-12-09T04:26:54Z)

@@ -38,3 +38,5 @@ The `main` function has no test. It holds one statement that calls `cli.Run`.
 | 0000090 REQ-001 to REQ-003 | `project_root_test.go` and `tui_default_name_test.go` |
 | 0000100 REQ-003 | `TestReq003*` in `clipboard_test.go` |
 | 0000108 REQ-002 | `TestReq002BackendFocus*` in `tui_focus_test.go` |
+| 0000109 REQ-001 | `TestReq001Notify*` in `notify_test.go` |
+| 0000109 REQ-002 | `TestReq002Notify*` in `tui_notify_test.go` |

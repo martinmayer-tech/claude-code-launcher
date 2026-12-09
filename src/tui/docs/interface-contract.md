@@ -32,6 +32,8 @@
 | `Resume(project, id)` | Resumes a past session and returns a result line. |
 | `Close(name)` | Closes a session and returns a result line. |
 | `Focus(name)` | Brings the Terminal window of a running or waiting session to the front and returns a result line. |
+| `NotifyEnabled()` | Reports whether the notify setting is on. The model asks before each notification. |
+| `Notify(title, text)` | Shows one macOS notification. |
 | `Snapshot()` | Records and closes the running sessions and returns a result line. |
 | `Restore()` | Reopens the recorded sessions and returns a result line. |
 | `AddProject(path, name)` | Checks that Claude Code trusts the folder and saves the project. Opens no window. Returns a result line. |
@@ -80,7 +82,9 @@
 - At 80 columns or more, the project pane sits left of the detail pane. Below 80, the detail pane sits below. A width of 0 counts as 100.
 - The project pane lists each project with its session count. The count is the number of sessions whose `Repo` equals the project's `Path`.
 - The detail pane shows the selected project's folder, Remote Control setting, and sessions. Sessions that match no project follow under `Other sessions`.
-- The footer shows the keys of the focused pane. The help view shows every key.
+- A project row with waiting sessions shows `! {n}` before its session count, in the amber of the waiting badge.
+- The footer shows the keys of the focused pane. When any session waits, it ends with `{n} waiting`. The footer drops keys before it drops that total. The help view shows every key.
+- A session that changes to `waiting` sends one notification through `Notify`. The first load and a session that stays `waiting` send none. The model calls `Notify` only when `NotifyEnabled` returns true. A failed call shows in the status line. The text reads `Session {name} in project {project} waits for you`, or `Session {name} waits for you` when no project holds the folder.
 - The view sets the cell-motion mouse mode. A left click selects the row under the pointer and focuses its pane. A drag selects text instead. A click inside a pane focuses it. The wheel moves the cursor of the pane under the pointer.
 
 ## Colour
