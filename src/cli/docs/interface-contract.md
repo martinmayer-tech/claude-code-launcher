@@ -67,3 +67,9 @@ Neither call uses a shell or builds an argument from the text.
 | `UsageErrorf(format, ...)` | Return from a command to exit 2. |
 | `ErrReported` | Return after the command printed its own failure. Exit 1. |
 | `Version` | Set at build time with `-ldflags "-X .../src/cli.Version=x.y.z"`. Defaults to `dev`. |
+
+## TUI focus
+
+| Call | Result |
+|------|--------|
+| `tuiBackend.Focus(name)` | Reads the registry entry by name and calls `Focus` on the terminal with its window id. It returns `Brought session {name} to the front.` An unknown name wraps `registry.ErrNotFound`. An entry with no window id returns an error that names the session. |

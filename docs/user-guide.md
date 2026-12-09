@@ -2,7 +2,7 @@
 
 > Living document. Describes how to install, check, and recover `ccl`.
 
-Last updated: 0000100-copy-and-paste-in-the-tui
+Last updated: 0000108-enter-brings-a-live-session-forward
 
 `ccl` opens Claude Code sessions in visible Terminal windows. Remote Control is off until you turn it on for a project. You then drive that project's sessions from the Claude phone app. This guide covers setup, health checks, the security model, and recovery.
 
@@ -127,7 +127,8 @@ The TUI uses one palette. After it starts, it asks your terminal for its backgro
 |-----|--------|
 | up, down | Move the selection in the focused pane |
 | tab | Switch between the project pane and the session pane |
-| `enter`, `o` | Open a session for the selected project |
+| `enter` in the project pane, `o` | Open a session for the selected project |
+| `enter` in the session pane | Bring the Terminal window of a running or waiting session to the front. On an ended session, the status line tells you to press `r`. |
 | `r` | List the past sessions of the selected project. Enter resumes the selected one and esc returns. |
 | `a` | Add a project. Type the folder path and press enter. Then confirm or edit the name, which starts as the default name of `ccl project add`, and press enter. Esc cancels. |
 | `d` | Remove the selected project. The status line asks first. Press `y` to confirm. Any other key cancels. Its sessions keep running. |
