@@ -58,6 +58,8 @@ type sessionRow struct {
 	Status    registry.Status `json:"status"`
 	// RemoteControl is true for a session that started with Remote Control on.
 	RemoteControl bool `json:"remoteControl"`
+	// External is true for a live Claude Code session that ccl did not open.
+	External bool `json:"external,omitempty"`
 }
 
 func runList(ctx *Context, args []string) error {
@@ -89,8 +91,12 @@ func runList(ctx *Context, args []string) error {
 	rows := make([]sessionRow, len(entries))
 	width := len("NAME")
 	for i, e := range entries {
-		rows[i] = sessionRow{e.Name, e.RepoPath, e.SessionID, e.WindowID, e.Status, e.RemoteControl}
+		rows[i] = sessionRow{e.Name, e.RepoPath, e.SessionID, e.WindowID, e.Status, e.RemoteControl, false}
 		width = max(width, len(e.Name))
+	}
+	for _, x := range externalSessions(reg) {
+		rows = append(rows, sessionRow{Name: externalName(x.PID), RepoPath: x.CWD, SessionID: x.SessionID, Status: x.Status, External: true})
+		width = max(width, len(externalName(x.PID)))
 	}
 	text := "no sessions"
 	if len(rows) > 0 {
@@ -100,7 +106,11 @@ func runList(ctx *Context, args []string) error {
 			if r.RemoteControl {
 				rc = "on"
 			}
-			lines = append(lines, fmt.Sprintf("%-*s  %-11s  %-3s  %s", width, r.Name, r.Status, rc, r.RepoPath))
+			line := fmt.Sprintf("%-*s  %-11s  %-3s  %s", width, r.Name, r.Status, rc, r.RepoPath)
+			if r.External {
+				line += "  external"
+			}
+			lines = append(lines, line)
 		}
 		text = strings.Join(lines, "\n")
 	}

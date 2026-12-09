@@ -37,8 +37,9 @@ func (tuiBackend) Projects() ([]tui.Project, error) {
 	return out, nil
 }
 
-// Sessions reconciles the registry. It prunes no launcher, because the
-// refresh calls it every 2 seconds.
+// Sessions reconciles the registry and adds the external sessions of the
+// project folders. It prunes no launcher, because the refresh calls it every
+// 2 seconds.
 func (tuiBackend) Sessions() ([]tui.Session, error) {
 	reg, err := newLister()
 	if err != nil {
@@ -51,6 +52,9 @@ func (tuiBackend) Sessions() ([]tui.Session, error) {
 	out := make([]tui.Session, len(entries))
 	for i, e := range entries {
 		out[i] = tui.Session{Name: e.Name, Repo: e.RepoPath, Status: string(e.Status), RemoteControl: e.RemoteControl}
+	}
+	for _, x := range externalSessions(reg) {
+		out = append(out, tui.Session{Name: externalName(x.PID), Repo: x.CWD, Status: string(x.Status), External: true, PID: x.PID})
 	}
 	return out, nil
 }

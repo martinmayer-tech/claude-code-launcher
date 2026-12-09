@@ -32,6 +32,8 @@ func (c claudeEverywhere) Commands(string) ([]string, error) {
 type listEnv struct {
 	term *terminal.Fake
 	dir  string
+	// externals feeds the live Claude Code sessions. Nil gives none.
+	externals registry.ExternalSource
 }
 
 // newListEnv points the list command at a fake terminal and a temporary registry.
@@ -43,7 +45,7 @@ func newListEnv(t *testing.T) *listEnv {
 	}
 	saved := newLister
 	newLister = func() (*registry.Registry, error) {
-		return registry.Open(e.dir, registry.WithWindowLister(sessions.WindowSource(e.term)), registry.WithProcessLister(claudeEverywhere{e.dir})), nil
+		return registry.Open(e.dir, registry.WithWindowLister(sessions.WindowSource(e.term)), registry.WithProcessLister(claudeEverywhere{e.dir}), registry.WithExternalSource(e.externals)), nil
 	}
 	t.Cleanup(func() { newLister = saved })
 	return e

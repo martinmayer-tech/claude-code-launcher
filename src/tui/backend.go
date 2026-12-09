@@ -18,6 +18,10 @@ type Session struct {
 	Repo          string
 	Status        string
 	RemoteControl bool
+	// External is true for a live Claude Code session that ccl did not open.
+	// It has no registry entry, and PID names its process.
+	External bool
+	PID      int
 }
 
 // PastSession is one earlier session of a project that resume can reopen.
@@ -48,6 +52,9 @@ type Backend interface {
 	Close(name string) (string, error)
 	// Focus brings the Terminal window of the named live session to the front.
 	Focus(name string) (string, error)
+	// FocusExternal brings the Terminal window of an external session to the
+	// front. It finds the window by the tty of the pid.
+	FocusExternal(pid int) (string, error)
 	// DropOld removes each exited session that is more than 7 days old. The
 	// model calls it once, before the first load.
 	DropOld() error

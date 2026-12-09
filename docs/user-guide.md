@@ -128,7 +128,7 @@ The TUI uses one palette. After it starts, it asks your terminal for its backgro
 | up, down | Move the selection in the focused pane |
 | tab | Switch between the project pane and the session pane |
 | `enter` in the project pane, `o` | Open a session for the selected project |
-| `enter` in the session pane | Bring the Terminal window of a running or waiting session to the front. On an ended session, the status line tells you to press `r`. |
+| `enter` in the session pane | Bring the Terminal window of a running or waiting session to the front. This includes an external session. On an ended session, the status line tells you to press `r`. |
 | `r` | List the past sessions of the selected project. Enter resumes the selected one and esc returns. |
 | `a` | Add a project. Type the folder path and press enter. Then confirm or edit the name, which starts as the default name of `ccl project add`, and press enter. Esc cancels. |
 | `d` | Remove the selected project. The status line asks first. Press `y` to confirm. Any other key cancels. Its sessions keep running. |
@@ -144,6 +144,12 @@ The TUI uses one palette. After it starts, it asks your terminal for its backgro
 | `q` | Quit. Running sessions stay open. |
 
 Exited sessions do not stay forever. `ccl list` and the first load of the TUI drop each exited session that is more than 7 days old. Run `ccl list --prune` to remove every exited session at once. It prints `pruned {name}` for each one. A session of any other status is never removed.
+
+### Sessions that ccl did not open
+
+`ccl list` and the TUI also show a live Claude Code session that you started by hand in the folder of a project. The row reads `external-{pid}` and carries the label `external`. Its status is `running` or `waiting`. `ccl list --json` adds `"external": true` to the row.
+
+A session in a subfolder of a project does not show. Press `enter` on an external row to bring its window forward. `ccl` finds the window by the tty of the process. `c`, `x`, and `r` refuse an external row with a message in the status line, and `ccl close` refuses its name. `ccl` never writes an external session to the registry.
 
 Each session row starts with a character that shows its state.
 

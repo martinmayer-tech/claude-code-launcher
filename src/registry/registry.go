@@ -67,6 +67,7 @@ type Registry struct {
 	windows      WindowLister
 	procs        ProcessLister
 	states       SessionStateReader
+	externals    ExternalSource
 	beforeRename func() error
 }
 
@@ -94,6 +95,12 @@ func WithSessionStates(s SessionStateReader) Option {
 	return func(r *Registry) { r.states = s }
 }
 
+// WithExternalSource sets the source of live Claude Code sessions that ccl
+// did not open. Nil turns External off.
+func WithExternalSource(s ExternalSource) Option {
+	return func(r *Registry) { r.externals = s }
+}
+
 // withBeforeRename injects a fault between the temp write and the rename.
 func withBeforeRename(f func() error) Option {
 	return func(r *Registry) { r.beforeRename = f }
@@ -110,7 +117,7 @@ func DefaultDir() (string, error) {
 
 // Open returns a handle on dir. It touches no file until a call needs one.
 func Open(dir string, opts ...Option) *Registry {
-	r := &Registry{dir: dir, now: time.Now, procs: defaultProcessLister(), states: ClaudeSessionStates()}
+	r := &Registry{dir: dir, now: time.Now, procs: defaultProcessLister(), states: ClaudeSessionStates(), externals: DefaultExternals()}
 	for _, o := range opts {
 		o(r)
 	}

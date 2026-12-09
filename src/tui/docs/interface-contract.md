@@ -32,6 +32,7 @@
 | `Resume(project, id)` | Resumes a past session and returns a result line. |
 | `Close(name)` | Closes a session and returns a result line. |
 | `Focus(name)` | Brings the Terminal window of a running or waiting session to the front and returns a result line. |
+| `FocusExternal(pid)` | Brings the Terminal window of an external session to the front by the tty of its pid and returns a result line. |
 | `DropOld()` | Removes each exited session older than 7 days. The model calls it once, before the first load. |
 | `Forget(name)` | Removes the entry of one exited session and returns a result line. |
 | `NotifyEnabled()` | Reports whether the notify setting is on. The model asks before each notification. |
@@ -87,6 +88,7 @@
 - A project row with waiting sessions shows `! {n}` before its session count, in the amber of the waiting badge.
 - The footer shows the keys of the focused pane. When any session waits, it ends with `{n} waiting`. The footer drops keys before it drops that total. The help view shows every key.
 - `x` in the session pane on an `exited` session asks `remove {name}? press x again to confirm, any other key cancels`. A second `x` calls `Forget`. On any other status the status line names the status and no call runs. `x` in the project pane does nothing.
+- A `Session` with `External` set shows the label `external` after its badge. `enter` on it calls `FocusExternal` with its `PID`. `c`, `x`, and `r` on it show `{name} is a session ccl did not open. ccl cannot {close|remove|resume} it` and call nothing.
 - The first load calls `DropOld` before it loads the lists. A refresh tick never calls it, and a failed drop never stops the load.
 - A session that changes to `waiting` sends one notification through `Notify`. The first load and a session that stays `waiting` send none. The model calls `Notify` only when `NotifyEnabled` returns true. A failed call shows in the status line. The text reads `Session {name} in project {project} waits for you`, or `Session {name} waits for you` when no project holds the folder.
 - The view sets the cell-motion mouse mode. A left click selects the row under the pointer and focuses its pane. A drag selects text instead. A click inside a pane focuses it. The wheel moves the cursor of the pane under the pointer.
