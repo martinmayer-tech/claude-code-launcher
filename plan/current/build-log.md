@@ -1,0 +1,62 @@
+---
+title: "Build Log - 0000110-clear-exited-sessions"
+summary: "Working record of the pipeline run, maintained by the orchestrator."
+---
+# Build Log - 0000110-clear-exited-sessions
+
+> Created at discovery (P0). Appended by the orchestrator at each phase boundary. Survives session changes.
+
+## Header
+
+| Field | Value |
+|-------|-------|
+| Feature ID | `0000110-clear-exited-sessions` |
+| Pipeline start | `2026-12-09T04:47:30Z` |
+| Tool | `claude-code` |
+| Primary model | `claude-sonnet-5-5` |
+| Cheaper model | `claude-haiku-5-5` |
+| Run speed | `standard` |
+
+---
+
+## Phase Log
+
+### P0: Discovery
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-09T04:47:30Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | initiative step 3 of 0000102 |
+
+- Run mode: autonomous (2026-12-09T04:47:30Z).
+- Adoption mode: standard-iterative (signal: source in src/ beside plan/_archive).
+- Decision applied (initiative chart): The P0 baseline would run the pack suite, which CI doesn't run.
+- Decision applied (initiative chart): An inline unit has no `RED:` line.
+- Decision applied (initiative chart): Ship order.
+- Decision applied (initiative chart): Lint.
+- Decision applied (initiative chart): A `Blocked:` line.
+- Decision applied (initiative chart): The form of a `Resolved:` line.
+- Decision applied (initiative chart): `git rm -r plan/current` refuses on staged changes at archive time.
+- Decision applied (initiative chart): A step finds a pack gap.
+- Decision applied (initiative chart): A key the step adds.
+- Decision applied (initiative chart): The TUI needs a process run, such as `osascript`.
+- Decision applied (initiative chart): What prune removes.
+- Decision applied (initiative chart): When the 7-day drop runs.
+- Decision applied (initiative chart): The TUI key.
+- Decision applied (initiative chart): The registry call.
+- Key check: `x` is free in `src/tui/keys.go`. No clash.
+- Baseline: `go test ./...` passed with exit 0, 0 failures (2026-12-09T04:47:13Z).
+- Scope Lock (happy path): `ccl list --prune` removes every exited entry and prints each name, and `x` twice removes one [source: draft-accepted (initiative)].
+- Scope Lock (first-run path): an empty registry prints `no sessions` and prunes nothing [source: draft-accepted (initiative)].
+- Scope Lock (error path): a failed removal shows in the status line or returns the error, and no other entry changes [source: draft-accepted (initiative)].
+- Scope Lock (cross-session continuity): the registry file holds the result, and the TUI holds no other state [source: draft-accepted (initiative)].
+- Backlog entry 0000105 pulled in and its folder deleted.
+- Run speed: standard.
+- Design confirmed: draft-accepted (initiative). Planned version 0.31.0 (minor bump from 0.30.0).
