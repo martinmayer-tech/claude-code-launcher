@@ -124,3 +124,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Improve: REQ-002: cycle 1: no change worth making (2026-12-10T13:54:13Z)
 - Done: REQ-002 reviewer (code, primary, medium, 2026-12-10T13:54:13Z)
 - In progress: REQ-003 test-writer (2026-12-10T13:54:13Z)
+- RED: REQ-003 (2026-12-10T13:55:35Z)
+- Note: `go test ./src/cli` failed to build on the missing `listNow`.
+- Done: REQ-003 test-writer (test, cheaper, medium, 2026-12-10T13:55:35Z)
+- In progress: REQ-003 implementer (2026-12-10T13:55:35Z)
