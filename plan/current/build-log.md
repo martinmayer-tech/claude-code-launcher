@@ -103,3 +103,11 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Note: `go test ./src/registry` failed to build on the missing `StatusUpdatedAt`.
 - Done: REQ-001 test-writer (test, cheaper, medium, 2026-12-10T13:51:25Z)
 - In progress: REQ-001 implementer (2026-12-10T13:51:25Z)
+- GREEN: REQ-001 (2026-12-10T13:52:11Z)
+- Lint: REQ-001, `golangci-lint run ./...` reported 0 issues (2026-12-10T13:52:11Z)
+- Tests run: REQ-001: src/registry/external_test.go (2026-12-10T13:52:11Z)
+- Done: REQ-001 implementer (code, primary, high, 2026-12-10T13:52:11Z)
+- Done: REQ-001 refactor (code, primary, medium, 2026-12-10T13:52:11Z)
+- Improve: REQ-001: cycle 1: no change worth making (2026-12-10T13:52:11Z)
+- Done: REQ-001 reviewer (code, primary, medium, 2026-12-10T13:52:11Z)
+- In progress: REQ-002 test-writer (2026-12-10T13:52:11Z)
