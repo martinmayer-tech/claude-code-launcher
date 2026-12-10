@@ -163,6 +163,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Docs edit pass: one rewording in `docs/user-guide.md`, `prose-check.mjs` exit 0.
 - In progress: P3 cycle 1 (2026-12-10T14:00:06Z)
 - Rework: REQ-001: a huge `statusUpdatedAt` passed the year 9999, which JSON cannot hold (2026-12-10T14:00:06Z)
+- RED: P3 cycle 1 (2026-12-10T14:00:06Z)
+- GREEN: P3 cycle 1 (2026-12-10T14:00:06Z)
+- Note: the test failed before the fix and passed after it. Both markers carry the time of the `Done:` line.
 - Done: P3 cycle 1 (code, inline, none, 2026-12-10T14:00:06Z)
 - Tests run: full suite: all packages passed after the cycle 1 fix, 0 failed (2026-12-10T14:00:06Z)
 - Postmortem: plan/postmortems/2026-12-10-unbounded-wait-start-in-step-2.md REQ-001 (2026-12-10T14:00:58Z)
