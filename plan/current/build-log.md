@@ -147,11 +147,16 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-10T22:49:32Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-12-10T22:51:10Z` |
+| Wall clock | `1` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | none |
+- Docs edit pass: 1 cycle, split two long sentences and listed items in four docs, `prose-check.mjs` exit 0 (2026-12-10T22:51:10Z).
+- Verification: 3 criteria verified by running the built `ccl`, 3 not verifiable (2026-12-10T22:51:10Z).
+- `govulncheck` fails on GO-2026-7038, inherited from the base. The sibling step 4 PR fails CI on it (2026-12-10T22:51:10Z).
+- OS gap: local macos, CI ubuntu.
+- Complete: P3 (2026-12-10T22:51:10Z)

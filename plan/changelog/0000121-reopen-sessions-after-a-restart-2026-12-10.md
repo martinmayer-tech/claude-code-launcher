@@ -23,7 +23,9 @@ An unplanned restart takes no snapshot, so the human had to reopen each session 
 
 ## Validation results
 
-- Pending.
+- Format, lint, race, coverage (92.3%), file gates, and a clean-clone `go test ./...` pass.
+- `govulncheck` fails on GO-2026-7038 in go1.27.4, as the base commit does.
+- A built `ccl` marked the older entries and named them in the TUI.
 
 ## Skipped phases
 
