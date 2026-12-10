@@ -76,7 +76,7 @@ A `ccl` project is a local folder that Claude Code trusts. It differs from Proje
 |---------|--------------|
 | `ccl project add {path}` | Saves the folder as a project. `--name {name}` sets another name. If Claude Code does not trust the folder, it asks whether to open Claude Code there. |
 | `ccl project root [path]` | Prints the projects folder. With a path, saves that folder first. |
-| `ccl project list` | Lists each project and its folder. |
+| `ccl project list` | Lists each project with its git branch and its folder. |
 | `ccl project rename {old} {new}` | Renames the project. The folder, the setting, and the sessions stay as they are. |
 | `ccl project remove {name}` | Forgets the project and leaves the folder alone. |
 | `ccl project set {name} remote-control on` | Turns Remote Control on for the project. Use `off` to turn it off again. |
@@ -86,6 +86,8 @@ A `ccl` project is a local folder that Claude Code trusts. It differs from Proje
 On a terminal, an untrusted folder leads to the question `Open Claude Code in {folder} to accept the trust prompt? [y/N]`. If you answer `y`, `ccl` opens a Terminal window that runs `claude` in the folder. Accept the prompt there. `ccl` reads the file every 2 seconds for up to 2 minutes and then adds the project. If the folder is still untrusted after 2 minutes, the command fails and names the folder. `ccl` never writes `~/.claude.json`, and the window is not a session. With `--json`, or with no terminal, the command asks nothing and fails as before.
 
 The command prints `ccl open {name}` as the next step. Each project lives in `~/Library/Application Support/ccl/projects/{name}/`.
+
+`ccl project list` shows the branch of each folder under `BRANCH`. A `*` after the branch marks uncommitted changes to tracked files. Untracked files do not count. A detached head shows the short commit hash. The column stays blank for a folder with no repository, or when `git` takes more than 2 seconds. With `--json`, each project holds `branch` and `dirty`.
 
 ### Default project names
 
@@ -116,6 +118,8 @@ A resume follows the project's current setting, not the setting of the old sessi
 ## The TUI
 
 Run `ccl` with no arguments, or `ccl tui`, in a terminal. The screen has two panes. The left pane lists your projects, each with its session count. The right pane shows the selected project: its folder, its Remote Control setting, and its sessions with their status. Sessions that belong to no project follow under **Other sessions**. Below 80 columns, the panes stack. The session list refreshes every 2 seconds.
+
+Each project row shows the git branch of its folder, as in `demo main *`. The `*` marks uncommitted changes to tracked files. A long branch name ends with `…`. The branch refreshes every 10 seconds.
 
 You can also click a row to select it and focus its pane, and scroll with the mouse wheel.
 

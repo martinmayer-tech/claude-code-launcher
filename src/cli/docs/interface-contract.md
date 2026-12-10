@@ -34,7 +34,7 @@
 | `ccl snapshot`, `ccl restore` | Records and closes the running sessions, then reopens each one once. See `src/lifecycle/docs/interface-contract.md`. |
 | `ccl update`, `ccl restart` | Start a launchd job that closes every session, upgrades Claude Code for `update`, and reopens the sessions in list order. Print the job id. See `src/lifecycle/docs/interface-contract.md`. |
 | `ccl hub` | Removed. The command prints the unknown command error. |
-| `ccl project add {path} [--name {name}]`, `ccl project list`, `ccl project rename {old} {new}`, `ccl project remove {name}`, `ccl project set {name} remote-control on|off`, `ccl project root [path]` | Adds, lists, renames, removes, or sets up a project: a local folder that Claude Code trusts. `add` saves the project. When Claude Code does not trust the folder, it asks `Open Claude Code in {folder} to accept the trust prompt? [y/N]` on a terminal. On yes, it opens a Terminal window that runs `claude` in the folder, reads the trust flag every 2 seconds for up to 2 minutes, and then saves the project. With `--json`, with no terminal, or on any other answer, it opens no window and fails with the trust error. Its default name joins the path below the projects folder with hyphens. `root` prints or saves that folder. Run `ccl open {name}` to start a session. See `src/projects/docs/interface-contract.md`. |
+| `ccl project add {path} [--name {name}]`, `ccl project list`, `ccl project rename {old} {new}`, `ccl project remove {name}`, `ccl project set {name} remote-control on|off`, `ccl project root [path]` | Adds, lists, renames, removes, or sets up a project: a local folder that Claude Code trusts. `add` saves the project. When Claude Code does not trust the folder, it asks `Open Claude Code in {folder} to accept the trust prompt? [y/N]` on a terminal. On yes, it opens a Terminal window that runs `claude` in the folder, reads the trust flag every 2 seconds for up to 2 minutes, and then saves the project. With `--json`, with no terminal, or on any other answer, it opens no window and fails with the trust error. Its default name joins the path below the projects folder with hyphens. `root` prints or saves that folder. `list` shows a `BRANCH` column with `*` when dirty, and `--json` adds `branch` and `dirty`. Run `ccl open {name}` to start a session. See `src/projects/docs/interface-contract.md`. |
 | `ccl repos` | Removed. `ccl project list` replaces it. The command prints the unknown command error. |
 | `ccl nope` | Prints a usage error and `Run 'ccl --help'` to stderr. Exit 2. |
 
@@ -76,6 +76,12 @@ Neither call uses a shell or builds an argument from the text.
 | Call | Result |
 |------|--------|
 | `tuiBackend.Focus(name)` | Reads the registry entry by name and calls `Focus` on the terminal with its window id. It returns `Brought session {name} to the front.` An unknown name wraps `registry.ErrNotFound`. An entry with no window id returns an error that names the session. |
+
+## TUI git state
+
+| Call | Result |
+|------|--------|
+| `tuiBackend.GitStates(paths)` | Runs `git --no-optional-locks -c core.fsmonitor=false -C {path} status --porcelain=v2 --branch --untracked-files=no` for each folder at once, with a 2-second timeout. It removes `GIT_DIR`, `GIT_WORK_TREE`, and `GIT_INDEX_FILE`. A folder that fails has no entry. |
 
 ## TUI external sessions
 

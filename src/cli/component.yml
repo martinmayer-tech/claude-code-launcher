@@ -1,8 +1,8 @@
 # RAVINTIO Component Manifest
 id: "cli"
 name: "ccl command line"
-feature: "0000112-project-add-offers-the-trust-prompt"
-version: "0.14.1"
+feature: "0000119-project-rows-show-the-git-branch"
+version: "0.15.0"
 status: "active"
 type: "component-pack"
 domain: "session-launching"
@@ -10,6 +10,7 @@ summary: "Provides the ccl entry point, the command registry, the output helpers
 systemContext: "Every later command of ccl registers into this component. It calls no network service and reads no state."
 
 responsibilities:
+  - "Run git for each project folder, implement Backend.GitStates, and show the branch in ccl project list"
   - "Offer to open Claude Code in an untrusted folder on ccl project add, wait up to 2 minutes for the trust flag, and implement Backend.AddProjectAfterTrust"
   - "Add the live Claude Code sessions of a project folder to ccl list and Backend.Sessions as external rows, implement Backend.FocusExternal by the tty of the pid, and refuse ccl close on an external name"
   - "Run ccl list --prune and the 7-day drop, and implement Backend.DropOld and Backend.Forget over sessions.PruneExited"
@@ -107,7 +108,7 @@ pipeline:
 
 metadata:
   createdAt: "2026-11-22T22:10:00Z"
-  updatedAt: "2026-12-09T05:34:10Z"
+  updatedAt: "2026-12-10T13:11:50Z"
   createdBy: "agent"
   lastModifiedBy: "agent"
   skill: "ravintio-implement"

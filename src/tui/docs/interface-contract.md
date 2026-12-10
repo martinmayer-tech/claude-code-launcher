@@ -13,6 +13,8 @@
 | `Backend` | The calls that the model makes. The `cli` component implements it. |
 | `Project`, `Session`, `PastSession`, `UpdateState` | The row types that the backend returns. `UpdateState` holds `Done`, `Failed`, and a one-line `Text`. |
 | `RefreshInterval` | The refresh interval, 2 seconds. |
+| `GitState` | The `Branch` and `Dirty` state of one project folder. |
+| `GitInterval` | The git read interval, 10 seconds. |
 
 ## Dev tools
 
@@ -27,6 +29,7 @@
 |------|-----|
 | `Projects()` | Returns the projects with their Remote Control setting. |
 | `Sessions()` | Returns the reconciled sessions with their status. |
+| `GitStates(paths)` | Returns the git state of each folder that has a branch. The model calls it in a command after each load and on each git tick. |
 | `PastSessions(project)` | Returns the past sessions of a project. |
 | `Open(project)` | Opens a session and returns a result line. |
 | `Resume(project, id)` | Resumes a past session and returns a result line. |
@@ -85,6 +88,7 @@
 
 - At 80 columns or more, the project pane sits left of the detail pane. Below 80, the detail pane sits below. A width of 0 counts as 100.
 - The project pane lists each project with its session count. The count is the number of sessions whose `Repo` equals the project's `Path`.
+- A project row shows the branch after the name in the dim colour, then `*` when dirty, as in `main *`. The branch ends with `…` when it does not fit, and goes when fewer than 2 columns remain. The name keeps priority.
 - The detail pane shows the selected project's folder, Remote Control setting, and sessions. Sessions that match no project follow under `Other sessions`.
 - A project row with waiting sessions shows `! {n}` before its session count, in the amber of the waiting badge.
 - The footer shows the keys of the focused pane. When any session waits, it ends with `{n} waiting`. The footer drops keys before it drops that total. The help view shows every key.
@@ -132,9 +136,10 @@ Each pose pairs the one-line face with a sprite of 6 lines by 15 columns. The sp
 ## Timers
 
 - The blink timer fires every 8 seconds while a session runs. Each firing starts a burst of 7 animation ticks.
+- The git timer fires every 10 seconds, with or without motion. Each firing reads the git state in a command.
 - The animation timer fires every 400 ms while a character needs it. At most one runs. A character needs it during any of these:
   - A dizzy or waiting session.
   - An update, a chick, or an open.
   - A snapshot or a restore.
   - A wave, a transition, or a burst.
-- With motion off, neither timer starts. The 2-second refresh stays.
+- With motion off, neither character timer starts. The 2-second refresh and the git timer stay.
