@@ -178,3 +178,4 @@ CI duration: 456s (run 48552860783, 2026-12-10T13:16:50Z)
 Blocked: PR #91 conflicts with the initiative branch (2026-12-10T13:17:44Z)
 Resolved: the human added a stamp-line merge decision to the chart in PR #93 (commit dfaf933), 2026-12-10T13:22:03Z.
 Decision applied (initiative chart): Merging the initiative branch conflicts only on stamp lines: `Last updated`, a manifest's `feature`, `version`, or `updatedAt`.
+Blocked: PR #91 still conflicts on one line the stamp-line decision does not list, the coverage figure in src/cli/docs/test-coverage.md (2026-12-10T13:22:38Z)
