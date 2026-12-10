@@ -128,7 +128,7 @@ status: "charted"
 | 1 | 0000119-project-rows-show-the-git-branch | Project rows show the git branch | 0000115 | minor | | pending | ccl | |
 | 2 | 0000120-waiting-sessions-show-how-long | Waiting sessions show how long | 0000116 | minor | | pending | ccl | |
 | 3 | 0000121-reopen-sessions-after-a-restart | Reopen sessions after a restart | 0000117 | minor | | pending | ccl | |
-| 4 | 0000122-project-groups | Project groups | 0000118 | minor | | pending | ccl | |
+| 4 | 0000122-project-groups | Project groups | 0000118 | minor | | pending | groups | |
 | 5 | 0000123-coverage-gate-refuses-a-terminal | Coverage gate refuses a terminal | 0000113 | patch | | pending | tools | |
 
 ## Merges
