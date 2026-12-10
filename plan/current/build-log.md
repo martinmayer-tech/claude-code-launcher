@@ -99,3 +99,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Notes | the plan puts each unit in its own batch |
 
 - In progress: REQ-001 test-writer (2026-12-10T13:50:43Z)
+- RED: REQ-001 (2026-12-10T13:51:25Z)
+- Note: `go test ./src/registry` failed to build on the missing `StatusUpdatedAt`.
+- Done: REQ-001 test-writer (test, cheaper, medium, 2026-12-10T13:51:25Z)
+- In progress: REQ-001 implementer (2026-12-10T13:51:25Z)
