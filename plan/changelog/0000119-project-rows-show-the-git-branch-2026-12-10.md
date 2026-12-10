@@ -2,7 +2,7 @@
 
 **Feature:** Project rows show the git branch
 **Version:** set by the merge queue at merge
-**PR:** pending
+**PR:** 92
 
 ## What changed
 
