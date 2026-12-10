@@ -111,3 +111,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Improve: REQ-001: cycle 1: no change worth making (2026-12-10T13:52:11Z)
 - Done: REQ-001 reviewer (code, primary, medium, 2026-12-10T13:52:11Z)
 - In progress: REQ-002 test-writer (2026-12-10T13:52:11Z)
+- RED: REQ-002 (2026-12-10T13:52:48Z)
+- Note: `go test ./src/tui` failed to build on the missing `WithClock`, `WaitText`, and `WaitingSince`.
+- Done: REQ-002 test-writer (test, cheaper, medium, 2026-12-10T13:52:48Z)
+- In progress: REQ-002 implementer (2026-12-10T13:52:48Z)
