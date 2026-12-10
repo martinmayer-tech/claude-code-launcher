@@ -1,7 +1,7 @@
 ---
 title: "ADR 0000042: The projects component owns the project groups"
 summary: "Each group is one file of project names in a groups folder. The projects store updates it on rename and remove."
-status: "proposed"
+status: "accepted"
 component: "projects"
 version: "0.1.0"
 ---
