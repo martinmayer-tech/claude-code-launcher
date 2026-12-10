@@ -23,3 +23,25 @@ func TestReq002ResumeIgnoresTheReusedTTYOfAnExitedEntry(t *testing.T) {
 		t.Fatalf("opened %d windows, want 1", len(h.opened))
 	}
 }
+
+// A resume under another name leaves no marked copy of the same session.
+func TestReq002ResumeUnderAnotherNameClearsTheOldFlag(t *testing.T) {
+	h := newHarness(t)
+	r, reg := h.resumer(t)
+	err := reg.Add(registry.Entry{Name: "api-2", SessionID: session.ID, Status: registry.StatusExited, EndedAtRestart: true})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := r.Resume(t.Context(), Request{Repo: "/work/api", Session: session}); err != nil {
+		t.Fatal(err)
+	}
+	entries, err := reg.List()
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, e := range entries {
+		if e.EndedAtRestart {
+			t.Fatalf("%s still has the flag", e.Name)
+		}
+	}
+}

@@ -125,6 +125,9 @@ func (tuiBackend) Close(name string) (string, error) {
 	if err != nil {
 		return "", err
 	}
+	if err := clearRestartFlag(c, res.Name); err != nil {
+		return "", err
+	}
 	pruneAfterClose(c)
 	return closedText(res), nil
 }

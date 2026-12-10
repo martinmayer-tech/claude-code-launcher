@@ -135,9 +135,27 @@ func (r *Resumer) Resume(ctx context.Context, req Request) (Result, error) {
 			r.closeQuietly(ctx, win)
 			return Result{}, err
 		}
+		if err := r.clearRestartFlags(id, name, entries); err != nil {
+			return Result{}, err
+		}
 		return Result{Name: name, SessionID: id, Window: win, Fallback: fallback && req.RemoteControl}, nil
 	}
 	return Result{}, ErrResumeFailed // unreachable: the second attempt returns above
+}
+
+// clearRestartFlags drops the restart flag of every other entry that holds the
+// session, so a later restore does not open it again.
+func (r *Resumer) clearRestartFlags(id, name string, entries []registry.Entry) error {
+	for _, e := range entries {
+		if e.Name == name || e.SessionID != id || !e.EndedAtRestart {
+			continue
+		}
+		err := r.Registry.Update(e.Name, func(x *registry.Entry) { x.EndedAtRestart = false })
+		if err != nil && !errors.Is(err, registry.ErrNotFound) {
+			return err
+		}
+	}
+	return nil
 }
 
 func hasName(entries []registry.Entry, name string) bool {
