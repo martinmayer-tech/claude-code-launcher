@@ -174,3 +174,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | none |
+- Push: `feat/0000121-reopen-sessions-after-a-restart` to `origin`, and PR #96 raised (2026-12-10T22:53:31Z).
+- CI: the `gates` job failed at `govulncheck` on GO-2026-7038 in go1.27.4. All earlier steps passed (2026-12-10T22:53:31Z).
+- To clear it: set the `go` line of `go.mod` to `1.27.5` on the initiative branch, then merge that branch into this one. Step 3 does not own `go.mod`, and `Step CI fixes` reads `stop`.
+Blocked: CI failed on PR #96 (2026-12-10T22:53:31Z)
