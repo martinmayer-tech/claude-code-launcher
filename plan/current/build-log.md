@@ -98,3 +98,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - RED: REQ-001 (2026-12-10T22:39:34Z)
 - Done: REQ-001 test-writer (test, cheaper, medium, 2026-12-10T22:39:34Z)
 - In progress: REQ-001 implementer (2026-12-10T22:39:34Z)
+- GREEN: REQ-001 (2026-12-10T22:41:02Z)
+- Lint: REQ-001, `golangci-lint run ./...` reported 0 issues (2026-12-10T22:41:02Z)
+- Tests run: REQ-001: src/registry/restart_test.go, src/cli/restart_list_test.go (2026-12-10T22:41:02Z)
+- Done: REQ-001 implementer (code, primary, high, 2026-12-10T22:41:02Z)
+- In progress: REQ-001 reviewer (2026-12-10T22:41:02Z)
