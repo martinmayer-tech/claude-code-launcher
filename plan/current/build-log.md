@@ -159,8 +159,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-10T13:14:27Z` |
-| End | `2026-12-10T13:14:27Z` |
-| Wall clock | `0` |
+| End | `2026-12-10T13:29:41Z` |
+| Wall clock | `15` |
 | Model tier | primary |
 | Skills loaded | ravintio-ship |
 | Agents spawned | `0` |
@@ -175,6 +175,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Resolved: the coordinator merged the initiative branch and kept this step's stamp lines in five files. The `cli` version stays 0.15.0, above step 5's 0.14.2. `go test ./...` passes (2026-12-10T13:18:44Z).
 
 
+- CI duration: 410s (run 48555570080, 2026-12-10T13:29:41Z)
+
 ---
 
 ## Summary (filled at ship, P4)
@@ -182,7 +184,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Metric | Value |
 |--------|-------|
 | Total phases completed | `5` |
-| Total wall clock | `15` |
+| Total wall clock | `30` |
 | Total agents spawned | `11` |
 | Total MCP calls | `0` |
 | Phases using parallelism | `0` |
