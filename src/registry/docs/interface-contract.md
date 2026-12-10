@@ -13,7 +13,7 @@ The package path is `github.com/martinmayer-tech/claude-code-launcher/src/regist
 | `Update(name, fn)` | Applies `fn` to the entry. Name and `createdAt` stay fixed. Fails with `ErrNotFound`. |
 | `Remove(name)` | Deletes the entry. Fails with `ErrNotFound`. |
 | `RemoveByRepoPath(path)` | Deletes every entry whose repo path equals `path` and returns the count. A path with no entry deletes nothing and gives no error. |
-| `External()` | Returns the live Claude Code sessions that no entry holds, in pid order, as `External{PID, SessionID, CWD, Status}`. It writes nothing. A missing session folder gives an empty result. |
+| `External()` | Returns the live Claude Code sessions that no entry holds, in pid order, as `External{PID, SessionID, CWD, Status, StatusUpdatedAt}`. It writes nothing. A missing session folder gives an empty result. |
 | `Reconcile()` | Sets each status from live windows and processes, stores it, and returns the entries. Fails with `ErrNoWindowLister` if no lister is set. |
 
 ## Options

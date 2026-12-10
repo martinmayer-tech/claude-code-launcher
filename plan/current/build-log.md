@@ -139,3 +139,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - In progress: u4-living-docs (2026-12-10T13:57:47Z)
 - RED: u4-living-docs (2026-12-10T13:57:47Z)
 - Note: `docs/user-guide.md` named no wait time before this unit.
+- GREEN: u4-living-docs (2026-12-10T13:58:20Z)
+- Done: u4-living-docs (content, inline, none, 2026-12-10T13:58:20Z)

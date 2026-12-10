@@ -20,6 +20,7 @@
 | `ccl help {topic}` | Prints a usage error for a topic that names no command. Exit 2. |
 | `ccl doctor` | Prints one line per check with its level and a fix. Exit 0, or exit 1 if a check fails. A warning exits 0. |
 | `ccl list` | Also lists each live Claude Code session that runs in a project folder and that no entry holds. The row is named `external-{pid}` and its text ends with `external`. `--json` adds `"external": true` to the row. The `cwd` must equal the project folder. |
+| `ccl list`, waiting rows | The status reads `waiting 12m`, from the entry's `updatedAt` or the external `StatusUpdatedAt`. `--json` keeps `status` as `waiting` and adds `waitingSince` in RFC 3339 form. |
 | `ccl list --prune` | Removes every exited session and prints `pruned {name}` for each. `ccl list` alone drops each exited session older than 7 days. See `src/sessions/docs/interface-contract.md`. |
 | `ccl list`, `ccl close` | After the command, remove the launchers of ended sessions. A prune failure never fails the command. |
 | `ccl doctor --json` | Prints `{"checks":[{"name","ok","status","detail","fix"}]}`. The `status` field reads `ok`, `warn`, or `fail`. The `ok` field is false only for `fail`. |
@@ -87,7 +88,7 @@ Neither call uses a shell or builds an argument from the text.
 
 | Call | Result |
 |------|--------|
-| `tuiBackend.Sessions()` | Also returns each external session of a project folder with `External` and `PID` set. A failure to read the files or the projects adds no row. |
+| `tuiBackend.Sessions()` | Also returns each external session of a project folder with `External` and `PID` set. A failure to read the files or the projects adds no row. A waiting row holds `WaitingSince`. |
 | `tuiBackend.FocusExternal(pid)` | Runs `ps -o tty= -p {pid}`, lists the Terminal windows, and calls `Focus` on the window with that tty. It returns `Brought session external-{pid} to the front.` A pid with no tty or no matching window returns an error that names the session. |
 | `ccl close external-{pid}` | Returns `{name} is a session ccl did not open. ccl cannot close it` when no entry holds the name. |
 

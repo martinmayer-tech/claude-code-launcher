@@ -1,6 +1,6 @@
 # Test coverage: cli
 
-Statement coverage of the package is 88.2%. The gate fails below 80%.
+Statement coverage of the package is 88.8%. The gate fails below 80%.
 
 | Requirement | Tests |
 |-------------|-------|
@@ -47,3 +47,4 @@ The `main` function has no test. It holds one statement that calls `cli.Run`.
 | 0000112 REQ-001 | `TestReq001TrustOffer*` in `project_trust_test.go` |
 | 0000112 REQ-002 | `TestReq002Backend*` in `project_trust_test.go` |
 | 0000119 REQ-001 | `TestReq001*` in `project_git_test.go` |
+| 0000120 REQ-003 | `TestReq003WaitTime` in `wait_test.go` |
