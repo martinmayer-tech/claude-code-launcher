@@ -49,9 +49,6 @@ func (m Model) branchTag(path string, room int) (string, int) {
 		return "", 0
 	}
 	branch := fit(s.Branch, room)
-	tag := " " + m.theme.dim.Render(branch)
-	if mark != "" {
-		tag += m.theme.dim.Render(mark)
-	}
+	tag := " " + m.theme.dim.Render(branch+mark)
 	return tag, 1 + runewidth.StringWidth(branch) + len(mark)
 }

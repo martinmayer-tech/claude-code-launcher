@@ -120,3 +120,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Tests run: REQ-002: src/tui/branch_test.go (2026-12-10T13:09:17Z)
 - Done: REQ-002 implementer (code, primary, high, 2026-12-10T13:09:17Z)
 - In progress: REQ-002 refactor (2026-12-10T13:09:17Z)
+- Done: REQ-002 refactor (code, primary, medium, 2026-12-10T13:09:46Z)
+- In progress: REQ-002 reviewer (2026-12-10T13:09:46Z)
