@@ -1,7 +1,7 @@
 ---
 title: "ADR 0000042: ccl runs git with no monitor and no lock"
 summary: "ccl reads each project branch with git status, with the file system monitor off and no optional lock."
-status: "proposed"
+status: "accepted"
 component: "cli"
 version: "0.1.0"
 ---
