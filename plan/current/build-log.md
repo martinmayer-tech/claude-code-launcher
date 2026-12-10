@@ -60,3 +60,20 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Backlog entry 0000118 pulled in and its folder deleted.
 - Design confirmed: draft-accepted (initiative). Planned version 0.33.0 (minor bump from 0.32.1).
 - Complete: P0 (2026-12-10T13:00:11Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-10T13:00:56Z` |
+| End | `2026-12-10T13:00:56Z` |
+| Wall clock | `1` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | inline, standard speed |
+
+- Schema change approved (initiative chart): src/projects/docs/migrations/proposed-project-groups.md
+- Complete: P1 (2026-12-10T13:00:56Z)
