@@ -1,7 +1,7 @@
 ---
 title: "Initiative: 0000114 - ccl knows where work stands"
 summary: "Shows each project's git branch and each session's wait time, reopens sessions after a restart, adds project groups, and makes the coverage gate refuse a terminal."
-status: "charted"
+status: "active"
 ---
 # Initiative: 0000114 - ccl knows where work stands
 
@@ -9,7 +9,7 @@ status: "charted"
 
 **Branch:** initiative/0000114-ccl-knows-where-work-stands
 
-**Status:** charted
+**Status:** active
 
 **Position:** 1
 
