@@ -172,6 +172,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Blocked: PR #92 conflicts with the initiative branch (2026-12-10T13:15:12Z)
 - Note: `docs/component-registry.md`, `docs/dependency-graph.md`, and `src/cli/component.yml` conflict. `shared-files.mjs` resolves none of them. The agent aborted the merge.
 - Note: each hunk holds a `Last updated`, `feature`, `version`, or `updatedAt` line from step 5 and from this step. Proposed fix: keep the lines of this step.
+- Resolved: the coordinator merged the initiative branch and kept this step's stamp lines in five files. The `cli` version stays 0.15.0, above step 5's 0.14.2. `go test ./...` passes (2026-12-10T13:18:44Z).
 
 
 ---
