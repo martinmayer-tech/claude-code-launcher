@@ -169,6 +169,10 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Notes | initiative step, PR before archive |
 
 - Complete: P4 (2026-12-10T13:14:27Z)
+- Blocked: PR #92 conflicts with the initiative branch (2026-12-10T13:15:12Z)
+- Note: `docs/component-registry.md`, `docs/dependency-graph.md`, and `src/cli/component.yml` conflict. `shared-files.mjs` resolves none of them. The agent aborted the merge.
+- Note: each hunk holds a `Last updated`, `feature`, `version`, or `updatedAt` line from step 5 and from this step. Proposed fix: keep the lines of this step.
+
 
 ---
 
