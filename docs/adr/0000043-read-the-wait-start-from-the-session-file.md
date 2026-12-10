@@ -1,7 +1,7 @@
 ---
 title: "ADR 0000043: the registry reads the wait start from the session file"
 summary: "The wait of an external session starts at statusUpdatedAt in its Claude Code session file."
-status: "proposed"
+status: "accepted"
 component: "registry"
 version: "0.1.0"
 ---
