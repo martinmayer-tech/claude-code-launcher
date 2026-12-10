@@ -24,8 +24,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-10T22:34:00Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-12-10T22:37:41Z` |
+| Wall clock | `3` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -63,3 +63,20 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Scope Lock (error path): a session with no id or project, or a failed resume, stays flagged and the status line names it. [source: draft-accepted (initiative)]
 - Scope Lock (cross-session continuity): the flag lives in `sessions.json` and clears per session, so a stopped reopen resumes where it left off. [source: draft-accepted (initiative)]
 - Design confirmation: draft-accepted (initiative).
+- Complete: P0 (2026-12-10T22:37:41Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-10T22:37:41Z` |
+| End | `2026-12-10T22:37:41Z` |
+| Wall clock | `0` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | none |
+- Complete: P1 (2026-12-10T22:37:41Z)
+- Schema change approved (initiative chart): src/registry/docs/migrations/proposed-ended-at-restart.md.
