@@ -128,3 +128,14 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Note: `go test ./src/cli` failed to build on the missing `listNow`.
 - Done: REQ-003 test-writer (test, cheaper, medium, 2026-12-10T13:55:35Z)
 - In progress: REQ-003 implementer (2026-12-10T13:55:35Z)
+- GREEN: REQ-003 (2026-12-10T13:57:47Z)
+- Lint: REQ-003, `golangci-lint run ./...` reported 0 issues (2026-12-10T13:57:47Z)
+- Tests run: REQ-003: src/cli/wait_test.go (2026-12-10T13:57:47Z)
+- Done: REQ-003 implementer (code, primary, high, 2026-12-10T13:57:47Z)
+- Done: REQ-003 refactor (code, primary, medium, 2026-12-10T13:57:47Z)
+- Improve: REQ-003: cycle 1: one start field replaces two on `sessionRow`: suite pass (2026-12-10T13:57:47Z)
+- Improve: REQ-003: cycle 2: a plain time with `omitzero` drops the nil branches: suite pass (2026-12-10T13:57:47Z)
+- Done: REQ-003 reviewer (code, primary, medium, 2026-12-10T13:57:47Z)
+- In progress: u4-living-docs (2026-12-10T13:57:47Z)
+- RED: u4-living-docs (2026-12-10T13:57:47Z)
+- Note: `docs/user-guide.md` named no wait time before this unit.
