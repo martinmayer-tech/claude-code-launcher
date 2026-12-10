@@ -9,7 +9,7 @@ version: "1.0.0"
 
 **Feature:** Coverage gate refuses a terminal
 **Version:** set by the merge queue at merge
-**PR:** pending
+**PR:** 90
 
 ## What changed
 
