@@ -103,3 +103,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Tests run: REQ-001: src/registry/restart_test.go, src/cli/restart_list_test.go (2026-12-10T22:41:02Z)
 - Done: REQ-001 implementer (code, primary, high, 2026-12-10T22:41:02Z)
 - In progress: REQ-001 reviewer (2026-12-10T22:41:02Z)
+- Done: REQ-001 reviewer (code, primary, medium, 2026-12-10T22:41:56Z)
+- Improve: REQ-001: cycle 1: the flag clear moves below the unchanged check: suite pass (2026-12-10T22:41:56Z)
+- Note: the reviewer saw that a failed first window list loses the mark. Risk R-001 and the chart's transition list cover it. (2026-12-10T22:41:56Z)
+- Done: REQ-001 refactor (code, primary, medium, 2026-12-10T22:41:56Z)
+- In progress: REQ-002 test-writer (2026-12-10T22:41:56Z)

@@ -110,11 +110,11 @@ func (r *Registry) Reconcile() ([]Entry, error) {
 			if !ok {
 				continue
 			}
-			if e.EndedAtRestart && (v.status.Live() || v.status == StatusWindowLost) {
-				e.EndedAtRestart, changed = false, true
-			}
 			if e.Status == v.status && e.TTY == v.tty {
 				continue
+			}
+			if v.status.Live() || v.status == StatusWindowLost {
+				e.EndedAtRestart = false
 			}
 			if v.status == StatusExited && (e.Status.Live() || e.Status == StatusWindowLost) {
 				e.EndedAtRestart = e.UpdatedAt.Before(bootTime())
