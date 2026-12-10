@@ -65,11 +65,13 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-10T13:00:18Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-12-10T13:00:24Z` |
+| Wall clock | `1` |
 | Model tier | primary |
 | Skills loaded | ravintio-plan |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | single script and test, no ADR needed |
+
+- Complete: P1 (2026-12-10T13:00:24Z)
