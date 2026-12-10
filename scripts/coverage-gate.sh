@@ -3,6 +3,11 @@
 # Usage: go tool cover -func=cover.out | scripts/coverage-gate.sh [threshold]
 set -euo pipefail
 
+if [ -t 0 ]; then
+  echo "usage: go test -coverprofile=cover.out ./... && go tool cover -func=cover.out | scripts/coverage-gate.sh [threshold]" >&2
+  exit 2
+fi
+
 threshold="${1:-80}"
 total="$(awk '$1 == "total:" { gsub("%", "", $NF); print $NF }' | tail -n 1)"
 

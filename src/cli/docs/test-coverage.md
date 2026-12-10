@@ -43,5 +43,6 @@ The `main` function has no test. It holds one statement that calls `cli.Run`.
 | 0000110 REQ-001 | `TestReq001List*` in `list_test.go` |
 | 0000110 REQ-002 | `TestReq002DropOld*` and `TestReq002Forget*` in `tui_forget_test.go` |
 | 0000111 REQ-002 | `TestReq002*` in `external_test.go` |
+| 0000123 REQ-001 | `TestReq001CoverageGateRefusesATerminal` in `coverage_terminal_test.go`, on macOS only |
 | 0000112 REQ-001 | `TestReq001TrustOffer*` in `project_trust_test.go` |
 | 0000112 REQ-002 | `TestReq002Backend*` in `project_trust_test.go` |

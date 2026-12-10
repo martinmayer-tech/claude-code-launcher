@@ -37,14 +37,14 @@
 | `src/cli/gates_test.go` | 1aa1ca5 | U1 |
 | `src/cli/component.yml` | 0f5ed06 | U2 |
 | `src/cli/docs/test-coverage.md` | 0f5ed06 | U2 |
-| `docs/about.md` | 0f5ed06 | U2 |
+| `docs/architecture-overview.md` and the three other living docs | 0f5ed06 | U2 |
 
 ## Concurrency plan
 
 | Unit | Depends on | Writes | Batch | Sequential reason | Shared resources |
 |------|------------|--------|-------|-------------------|------------------|
 | U1 | none | `scripts/coverage-gate.sh`, `src/cli/gates_test.go` | 1 | one unit changes the script | none |
-| U2 | U1 | `src/cli/component.yml`, `src/cli/docs/test-coverage.md`, `docs/about.md` | 2 | the living docs describe U1 | none |
+| U2 | U1 | `src/cli/component.yml`, `src/cli/docs/test-coverage.md`, `src/cli/docs/quirks.md`, `docs/architecture-overview.md`, `docs/component-registry.md`, `docs/decisions-index.md`, `docs/dependency-graph.md` | 2 | the living docs describe U1 | none |
 
 ## Assumptions
 
