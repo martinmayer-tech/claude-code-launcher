@@ -1,0 +1,65 @@
+---
+title: "Build Log - 0000121-reopen-sessions-after-a-restart"
+summary: "Working record of the pipeline run, maintained by the orchestrator."
+---
+# Build Log - 0000121-reopen-sessions-after-a-restart
+
+## Header
+
+| Field | Value |
+|-------|-------|
+| Feature ID | `0000121-reopen-sessions-after-a-restart` |
+| Pipeline start | `2026-12-10T22:34:00Z` |
+| Tool | `claude-code` |
+| Primary model | `claude-sonnet-5-5` |
+| Cheaper model | `claude-haiku-5-5` |
+| Run speed | `standard` |
+
+---
+
+## Phase Log
+
+### P0: Discovery
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-10T22:34:00Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | initiative 0000114 step 3 |
+
+- Run mode: autonomous (2026-12-10T22:36:23Z).
+- Run speed: standard (initiative chart).
+- Decision applied (initiative chart): The P0 baseline would run the pack suite, which CI doesn't run.
+- Decision applied (initiative chart): An inline unit has no `RED:` line.
+- Decision applied (initiative chart): Ship order.
+- Decision applied (initiative chart): Lint.
+- Decision applied (initiative chart): A `Blocked:` line.
+- Decision applied (initiative chart): The form of a `Resolved:` line.
+- Decision applied (initiative chart): `git rm -r plan/current` refuses on staged changes at archive time.
+- Decision applied (initiative chart): A step finds a pack gap.
+- Decision applied (initiative chart): The coverage gate waits on a terminal.
+- Decision applied (initiative chart): Merging the initiative branch conflicts only on stamp lines: `Last updated`, a manifest's `feature`, `version`, or `updatedAt`.
+- Decision applied (initiative chart): Merging the initiative branch conflicts where both sides added docs content, such as rows, list items, or sentences.
+- Decision applied (initiative chart): A key the step adds.
+- Decision applied (initiative chart): The TUI needs a process run, such as `git`.
+- Decision applied (initiative chart): How the registry finds the boot time.
+- Decision applied (initiative chart): Which sessions count as ended at the restart.
+- Decision applied (initiative chart): How the TUI offers the reopen.
+- Decision applied (initiative chart): What `R` does.
+- Decision applied (initiative chart): A flagged session that can't reopen.
+- Decision applied (initiative chart): After a reopen.
+- Decision applied (initiative chart): `ccl restore`.
+- Decision applied (initiative chart): `ccl list`.
+- Baseline: `go test -race ./...` passes, coverage 92.2%, `gofumpt` clean, `golangci-lint` 0 issues, `file-gates.sh` passes.
+- Baseline: `govulncheck` fails on the base commit with GO-2026-7038 (`encoding/json`, go1.27.4, fixed in 1.27.5). CI runs it. The step PR may fail on it.
+- Scope Lock (happy path): after a reboot the status line names the ended sessions, and `R` reopens each one. [source: draft-accepted (initiative)]
+- Scope Lock (first-run path): an old `sessions.json` has no flag, which reads as false, so nothing changes until the next restart. [source: draft-accepted (initiative)]
+- Scope Lock (error path): a session with no id or project, or a failed resume, stays flagged and the status line names it. [source: draft-accepted (initiative)]
+- Scope Lock (cross-session continuity): the flag lives in `sessions.json` and clears per session, so a stopped reopen resumes where it left off. [source: draft-accepted (initiative)]
+- Design confirmation: draft-accepted (initiative).
