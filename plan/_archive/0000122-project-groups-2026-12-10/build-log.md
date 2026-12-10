@@ -175,3 +175,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Self-corrections | `2` |
 | Phases skipped | none |
 CI duration: 456s (run 48552860783, 2026-12-10T13:16:50Z)
+Blocked: PR #91 conflicts with the initiative branch (2026-12-10T13:17:44Z)
