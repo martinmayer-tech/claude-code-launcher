@@ -107,11 +107,17 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-10T13:01:55Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-12-10T13:02:44Z` |
+| Wall clock | `2` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
 | Agents spawned | `1` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | none |
+- OS gap: local macos, CI ubuntu
+- Note: the Go tests run on macOS in `.github/workflows/go.yml`. The ubuntu jobs run no Go test.
+- Docs edit pass: split one sentence in the changelog. `prose-check.mjs` exited 0 (2026-12-10T13:02:44Z).
+- Strict mode: wrote the session id to `plan/.orchestrator-ack` after the hook asked for it (2026-12-10T13:02:44Z).
+- Tests run: full suite: 834 passed, 0 failed (2026-12-10T13:02:44Z)
+- Complete: P3 (2026-12-10T13:02:44Z)

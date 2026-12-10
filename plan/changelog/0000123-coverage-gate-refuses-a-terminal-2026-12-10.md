@@ -13,7 +13,7 @@ version: "1.0.0"
 
 ## What changed
 
-- `scripts/coverage-gate.sh` exits 2 when standard input is a terminal. It prints a usage line with the full piped command to standard error.
+- `scripts/coverage-gate.sh` exits 2 when standard input is a terminal. It prints a usage line to standard error. That line shows the full piped command.
 - A piped call behaves as before.
 
 ## Why
