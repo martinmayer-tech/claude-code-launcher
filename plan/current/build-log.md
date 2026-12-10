@@ -190,3 +190,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Cheaper tier agent calls | `2` |
 | Self-corrections | `0` |
 | Phases skipped | none |
+- Postmortem: plan/postmortems/2026-12-10-stamp-line-merge-stop-in-step-1.md (2026-12-10T13:22:26Z)
