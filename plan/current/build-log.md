@@ -89,11 +89,11 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-10T13:50:43Z` |
-| End | `{{end2}}` |
-| Wall clock | `{{min2}}` |
+| End | `2026-12-10T13:58:40Z` |
+| Wall clock | `7` |
 | Model tier | primary / cheaper |
 | Skills loaded | ravintio-implement |
-| Agents spawned | `{{agents2}}` |
+| Agents spawned | `16` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | the plan puts each unit in its own batch |
@@ -141,3 +141,20 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Note: `docs/user-guide.md` named no wait time before this unit.
 - GREEN: u4-living-docs (2026-12-10T13:58:20Z)
 - Done: u4-living-docs (content, inline, none, 2026-12-10T13:58:20Z)
+- Tests run: full suite: all packages passed with the race detector, 0 failed (2026-12-10T13:58:40Z)
+- Complete: P2 (2026-12-10T13:58:40Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-10T13:58:40Z` |
+| End | `{{end3}}` |
+| Wall clock | `{{min3}}` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `{{agents3}}` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | inline, with subagents for review |
+
