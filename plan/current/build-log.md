@@ -160,3 +160,17 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - `govulncheck` fails on GO-2026-7038, inherited from the base. The sibling step 4 PR fails CI on it (2026-12-10T22:51:10Z).
 - OS gap: local macos, CI ubuntu.
 - Complete: P3 (2026-12-10T22:51:10Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-10T22:51:28Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | none |
