@@ -3,7 +3,7 @@
 > Living document. Index of all ADRs across all features. Updated after every pipeline run.
 > Do not archive this file. Update it in place.
 
-Last updated: 0000120-waiting-sessions-show-how-long
+Last updated: 0000122-project-groups
 
 ## All Architecture Decision Records
 
@@ -52,6 +52,7 @@ Last updated: 0000120-waiting-sessions-show-how-long
 | ADR-0000041 | Focus is its own terminal interface | 0000108-enter-brings-a-live-session-forward | active | `terminal` gains `Focuser`, and `Backend` gains `Focus`. The `cli` backend runs it, so `tui` runs no process. |
 | ADR-0000042 | ccl runs git with no monitor and no lock | 0000119-project-rows-show-the-git-branch | active | A branch read starts no monitor command and takes no index lock. |
 | ADR-0000043 | The registry reads the wait start from the session file | 0000120-waiting-sessions-show-how-long | active | The wait of an external session starts at `statusUpdatedAt`, read as Unix milliseconds. |
+| ADR-0000044 | The projects component owns the project groups | 0000122-project-groups | active | Each group is one file of project names. A project rename or remove updates the groups that name it. |
 
 ## Status Definitions
 

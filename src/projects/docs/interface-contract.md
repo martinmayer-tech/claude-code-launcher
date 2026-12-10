@@ -19,8 +19,12 @@
 | `DefaultName(root, folder)` | A folder below `root` gives its relative path with hyphens. Any other folder gives its own name. It compares the given paths, then the resolved ones. The result may fail `ValidName`. |
 | `Store.ByPath(path)` | Returns the project whose folder is `path`. It compares the given and the resolved path. The bool is false when none matches. |
 | `Store.List()` | Returns the projects sorted by name. A missing folder gives an empty list. |
-| `Store.Rename(oldName, newName)` | Moves the project folder in place and keeps its path and setting. Returns `ErrInvalidName`, `ErrNotFound`, or `ErrExists`, and changes nothing on an error. |
-| `Store.Remove(name)` | Deletes the project folder. Returns `ErrInvalidName` or `ErrNotFound`. |
+| `Store.Rename(oldName, newName)` | Moves the project folder in place and keeps its path and setting. Rewrites the name in every group. Returns `ErrInvalidName`, `ErrNotFound`, or `ErrExists`, and changes nothing on those errors. |
+| `Store.Remove(name)` | Deletes the project folder and drops the name from every group. Returns `ErrInvalidName` or `ErrNotFound`. |
+| `Store.AddGroup(name, projects)` | Saves a new group and keeps one copy of a repeated name. Returns `ErrInvalidName`, `ErrGroupExists`, or `ErrNotFound`, names each one, and then writes nothing. |
+| `Store.Group(name)` | Returns the project names in the saved order, or `ErrInvalidName` or `ErrGroupNotFound`. |
+| `Store.Groups()` | Returns every `Group` sorted by name. A missing folder gives an empty list. |
+| `Store.RemoveGroup(name)` | Deletes the group and keeps its projects. Returns `ErrInvalidName` or `ErrGroupNotFound`. |
 | `ValidName(s)` | Reports whether `s` matches `^[A-Za-z0-9._-]+$` and holds 255 characters or fewer. |
 
 ## Remote Control rule
