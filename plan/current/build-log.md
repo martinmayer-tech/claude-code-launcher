@@ -1,0 +1,62 @@
+---
+title: "Build Log - 0000122-project-groups"
+summary: "Working record of the pipeline run, maintained by the orchestrator."
+---
+# Build Log - 0000122-project-groups
+
+## Header
+
+| Field | Value |
+|-------|-------|
+| Feature ID | `0000122-project-groups` |
+| Pipeline start | `2026-12-10T13:00:05Z` |
+| Tool | `claude-code` |
+| Primary model | `claude-sonnet-5-5` |
+| Cheaper model | `claude-haiku-5-5` |
+| Run speed | `standard` |
+
+---
+
+## Phase Log
+
+### P0: Discovery
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-10T13:00:05Z` |
+| End | `2026-12-10T13:00:11Z` |
+| Wall clock | `1` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | initiative step 4 of 0000114 |
+
+- Run mode: autonomous (2026-12-10T13:00:05Z).
+- Run speed: standard.
+- Adoption mode: standard-iterative (signal: source in src/ beside plan/_archive).
+- Decision applied (initiative chart): The P0 baseline would run the pack suite, which CI doesn't run.
+- Decision applied (initiative chart): An inline unit has no `RED:` line.
+- Decision applied (initiative chart): Ship order.
+- Decision applied (initiative chart): Lint.
+- Decision applied (initiative chart): A `Blocked:` line.
+- Decision applied (initiative chart): The form of a `Resolved:` line.
+- Decision applied (initiative chart): `git rm -r plan/current` refuses on staged changes at archive time.
+- Decision applied (initiative chart): A step finds a pack gap.
+- Decision applied (initiative chart): The coverage gate waits on a terminal.
+- Decision applied (initiative chart): A key the step adds.
+- Decision applied (initiative chart): The TUI needs a process run, such as `git`.
+- Decision applied (initiative chart): Where groups live.
+- Decision applied (initiative chart): The commands.
+- Decision applied (initiative chart): `ccl open --group {group}`.
+- Decision applied (initiative chart): Rename and remove.
+- Decision applied (initiative chart): The TUI.
+- Baseline: `go test -race ./...` and the CI gates passed with 0 failures, coverage 92.1% (2026-12-10T13:00:05Z).
+- Scope Lock (happy path): a saved group of two projects opens one window in each folder, in order [source: draft-accepted (initiative)].
+- Scope Lock (first-run path): with no `groups/` folder, `ccl group list` shows no groups and names the add command [source: draft-accepted (initiative)].
+- Scope Lock (error path): one project that fails to open prints its error, the rest still open, and the command exits 1 [source: draft-accepted (initiative)].
+- Scope Lock (cross-session continuity): each group write replaces the file in one rename, so an interrupted write leaves the old list [source: draft-accepted (initiative)].
+- Backlog entry 0000118 pulled in and its folder deleted.
+- Design confirmed: draft-accepted (initiative). Planned version 0.33.0 (minor bump from 0.32.1).
+- Complete: P0 (2026-12-10T13:00:11Z)
