@@ -3,7 +3,7 @@
 > Living document. Index of all ADRs across all features. Updated after every pipeline run.
 > Do not archive this file. Update it in place.
 
-Last updated: 0000112-project-add-offers-the-trust-prompt
+Last updated: 0000122-project-groups
 
 ## All Architecture Decision Records
 
@@ -50,6 +50,7 @@ Last updated: 0000112-project-add-offers-the-trust-prompt
 | ADR-0000039 | Install removes the hub entry through the registry | 0000099-sessions-match-by-session-id | active | `ccl install` calls `Registry.RemoveByRepoPath`, so the registry stays the only writer of `sessions.json`. |
 | ADR-0000040 | The backend carries the clipboard | 0000100-copy-and-paste-in-the-tui | active | `Backend` gains `Copy` and `Paste`. The `cli` backend runs `pbcopy` and `pbpaste`, so `tui` runs no process. |
 | ADR-0000041 | Focus is its own terminal interface | 0000108-enter-brings-a-live-session-forward | active | `terminal` gains `Focuser`, and `Backend` gains `Focus`. The `cli` backend runs it, so `tui` runs no process. |
+| ADR-0000042 | The projects component owns the project groups | 0000122-project-groups | active | Each group is one file of project names, and a project rename or remove updates it. |
 
 ## Status Definitions
 

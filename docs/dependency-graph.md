@@ -2,7 +2,7 @@
 
 > Living document. Shows which component calls which.
 
-Last updated: 0000112-project-add-offers-the-trust-prompt
+Last updated: 0000122-project-groups
 
 ```mermaid
 flowchart LR
