@@ -108,3 +108,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Note: the reviewer saw that a failed first window list loses the mark. Risk R-001 and the chart's transition list cover it. (2026-12-10T22:41:56Z)
 - Done: REQ-001 refactor (code, primary, medium, 2026-12-10T22:41:56Z)
 - In progress: REQ-002 test-writer (2026-12-10T22:41:56Z)
+- RED: REQ-002 (2026-12-10T22:44:00Z)
+- Done: REQ-002 test-writer (test, cheaper, medium, 2026-12-10T22:44:00Z)
+- In progress: REQ-002 implementer (2026-12-10T22:44:00Z)
