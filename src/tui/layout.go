@@ -81,12 +81,13 @@ func (m Model) leftContent() (lines []string, rowLine []int) {
 		}
 		room := inner - 2 - markWidth - len(count) - lipgloss.Width(tail) - 1
 		name := fit(p.Name, room)
-		pad := strings.Repeat(" ", max(1, inner-2-runewidth.StringWidth(name)-markWidth-len(count)-lipgloss.Width(tail)))
+		branch, branchWidth := m.branchTag(p.Path, room-runewidth.StringWidth(name))
+		pad := strings.Repeat(" ", max(1, inner-2-runewidth.StringWidth(name)-branchWidth-markWidth-len(count)-lipgloss.Width(tail)))
 		if tail != "" {
 			pad = ""
 		}
 		rowLine = append(rowLine, len(lines))
-		lines = append(lines, m.row(m.focus == focusProjects && i == m.projectCursor, name+pad+mark+count+tail, inner))
+		lines = append(lines, m.row(m.focus == focusProjects && i == m.projectCursor, name+branch+pad+mark+count+tail, inner))
 	}
 	return lines, rowLine
 }

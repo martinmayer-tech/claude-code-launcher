@@ -115,3 +115,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Note: `go test ./src/tui` failed to build on the missing `scheduleGit`, `gitTickMsg`, and `GitInterval`.
 - Done: REQ-002 test-writer (test, cheaper, high, 2026-12-10T13:07:45Z)
 - In progress: REQ-002 implementer (2026-12-10T13:07:45Z)
+- GREEN: REQ-002 (2026-12-10T13:09:17Z)
+- Lint: REQ-002, `golangci-lint run ./...` reported 0 issues (2026-12-10T13:09:17Z)
+- Tests run: REQ-002: src/tui/branch_test.go (2026-12-10T13:09:17Z)
+- Done: REQ-002 implementer (code, primary, high, 2026-12-10T13:09:17Z)
+- In progress: REQ-002 refactor (2026-12-10T13:09:17Z)
