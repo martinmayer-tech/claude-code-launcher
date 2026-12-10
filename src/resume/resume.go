@@ -161,7 +161,9 @@ func (r *Resumer) checkOpen(id, name string, entries []registry.Entry) error {
 		}
 	}
 	for _, e := range entries {
-		if e.TTY == "" || (e.SessionID != id && e.Name != name) {
+		// A reboot reuses tty names, so the tty of an exited entry may now run
+		// another session. The check above covers this session by its id.
+		if e.Status == registry.StatusExited || e.TTY == "" || (e.SessionID != id && e.Name != name) {
 			continue
 		}
 		cmds, err := r.Procs.OnTTY(e.TTY)

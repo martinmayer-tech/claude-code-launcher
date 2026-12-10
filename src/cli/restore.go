@@ -23,14 +23,10 @@ func runRestore(ctx *Context, args []string) error {
 	if len(args) > 0 {
 		return UsageErrorf("%s", restoreUsage)
 	}
-	job, err := newJob()
-	if err != nil {
-		return err
-	}
 	_, _ = fmt.Fprintln(ctx.Stderr, "Reopening any recorded sessions. Each one waits up to 10 seconds to confirm that it stays up.")
 	runCtx, stop := signal.NotifyContext(context.Background(), os.Interrupt)
 	defer stop()
-	rep, err := job.Restore(runCtx)
+	rep, ended, err := restoreSessions(runCtx)
 	if err != nil {
 		return err
 	}
@@ -41,10 +37,15 @@ func runRestore(ctx *Context, args []string) error {
 			text = sessionLines(rep) + "\n" + text
 		}
 	}
+	failed := false
+	if len(ended) > 0 {
+		text, failed = endedResult(ended)
+		rep.Sessions = ended
+	}
 	if err := printJob(ctx, text, rep); err != nil {
 		return err
 	}
-	if !rep.Idle && rep.Phase != lifecycle.PhaseDone {
+	if failed || !rep.Idle && rep.Phase != lifecycle.PhaseDone {
 		return ErrReported
 	}
 	return nil

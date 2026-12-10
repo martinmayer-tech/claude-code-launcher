@@ -44,7 +44,7 @@ flowchart LR
 | Unit | Work | Requirement |
 |------|------|-------------|
 | u1-registry-flag | The field, the boot time source, and `Reconcile` | REQ-001 |
-| u2-resume-lock | Clear the flag on resume, and run work under the job lock | REQ-002 |
+| u2-resume-lock | Ignore the reused tty of an exited entry on resume, and run work under the job lock. The registry clears the flag when an entry turns live | REQ-002 |
 | u3-cli-reopen | The reopen, `ccl restore`, `ccl list`, the backend, and the help pages | REQ-001, REQ-002 |
 | u4-tui-offer | The status line and the `R` guard | REQ-002 |
 | u5-living-docs | Manifests, component docs, the user guide, and the architecture records | all |

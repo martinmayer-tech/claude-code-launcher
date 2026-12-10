@@ -425,6 +425,7 @@ func (m Model) update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	case updateStateMsg:
 		return m.onUpdateState(msg), nil
 	case loadedMsg:
+		first := !m.loaded
 		m.loaded = true
 		if msg.err != nil {
 			m.status = "error: " + msg.err.Error()
@@ -432,6 +433,9 @@ func (m Model) update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		}
 		m.projects = msg.projects
 		m.selectProject()
+		if first {
+			m.offerReopen(msg.sessions)
+		}
 		notify := m.notifyCmd(m.setSessions(msg.sessions))
 		return m, tea.Batch(notify, m.readGit())
 	case sessionsMsg:
@@ -464,6 +468,22 @@ func (m Model) update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		return m.onKey(msg)
 	}
 	return m, nil
+}
+
+// offerReopen names the sessions that a restart ended on the status line.
+func (m *Model) offerReopen(sessions []Session) {
+	n := 0
+	for _, s := range sessions {
+		if s.EndedAtRestart {
+			n++
+		}
+	}
+	switch {
+	case n == 1:
+		m.status = "1 session ended at the last restart. Press R to reopen it."
+	case n > 1:
+		m.status = fmt.Sprintf("%d sessions ended at the last restart. Press R to reopen them.", n)
+	}
 }
 
 // startWave plays the bye wave for a session that a close just ended.
@@ -698,6 +718,9 @@ func (m Model) onKey(msg tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 		m.storing = 1
 		return m, m.act(b.Snapshot)
 	case key.Matches(msg, m.keys.Restore):
+		if m.storing == 2 {
+			return m, nil
+		}
 		b := m.backend
 		m.storing = 2
 		return m, m.act(b.Restore)
