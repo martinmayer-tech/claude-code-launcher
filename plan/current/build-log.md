@@ -73,8 +73,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-10T13:49:26Z` |
-| End | `{{end1}}` |
-| Wall clock | `{{min1}}` |
+| End | `2026-12-10T13:50:43Z` |
+| Wall clock | `1` |
 | Model tier | primary |
 | Skills loaded | ravintio-plan |
 | Agents spawned | `0` |
@@ -82,3 +82,20 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | `0` |
 | Notes | inline |
 
+- Complete: P1 (2026-12-10T13:50:43Z)
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-10T13:50:43Z` |
+| End | `{{end2}}` |
+| Wall clock | `{{min2}}` |
+| Model tier | primary / cheaper |
+| Skills loaded | ravintio-implement |
+| Agents spawned | `{{agents2}}` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | the plan puts each unit in its own batch |
+
+- In progress: REQ-001 test-writer (2026-12-10T13:50:43Z)
