@@ -96,3 +96,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | `0` |
 | Notes | two requirements in sequence, because REQ-002 uses the type of REQ-001 |
 - In progress: REQ-001 test-writer (2026-12-10T13:00:54Z)
+- RED: REQ-001 (2026-12-10T13:03:04Z)
+- Note: `go test ./src/cli` failed to build on the missing `gitRun`, `parseGitStatus`, `tui.GitState`, and `GitStates`.
+- Done: REQ-001 test-writer (test, cheaper, high, 2026-12-10T13:03:04Z)
+- In progress: REQ-001 implementer (2026-12-10T13:03:04Z)
