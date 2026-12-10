@@ -24,8 +24,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-10T13:48:13Z` |
-| End | `{{end}}` |
-| Wall clock | `{{minutes}}` |
+| End | `2026-12-10T13:49:26Z` |
+| Wall clock | `1` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -66,3 +66,19 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Scope Lock (error path): a missing or unreadable start time shows `waiting` with no time, and the session stays listed [source: draft-accepted (initiative)]
 - Scope Lock (cross-session continuity): both start times sit in files, so a restart of `ccl` keeps the wait time [source: draft-accepted (initiative)]
 - Design confirmation: draft-accepted (initiative).
+- Complete: P0 (2026-12-10T13:49:26Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-10T13:49:26Z` |
+| End | `{{end1}}` |
+| Wall clock | `{{min1}}` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | inline |
+
