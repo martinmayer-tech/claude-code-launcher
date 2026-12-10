@@ -61,3 +61,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Backlog entry 0000116 pulled in and its folder deleted.
 - Queue: no item names step 2.
 - Baseline: the CI gates passed on commit 4f91d35, with 92.2% coverage and no test failure (2026-12-10T13:48:00Z).
+- Scope Lock (happy path): a session turns `waiting`, and its TUI row and `ccl list` show a wait time that grows [source: draft-accepted (initiative)]
+- Scope Lock (first-run path): with no earlier data, an entry's `updatedAt` or the session file's `statusUpdatedAt` gives the start [source: draft-accepted (initiative)]
+- Scope Lock (error path): a missing or unreadable start time shows `waiting` with no time, and the session stays listed [source: draft-accepted (initiative)]
+- Scope Lock (cross-session continuity): both start times sit in files, so a restart of `ccl` keeps the wait time [source: draft-accepted (initiative)]
+- Design confirmation: draft-accepted (initiative).
