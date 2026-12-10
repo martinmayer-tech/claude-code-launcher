@@ -46,3 +46,4 @@ The `main` function has no test. It holds one statement that calls `cli.Run`.
 | 0000123 REQ-001 | `TestReq001CoverageGateRefusesATerminal` in `coverage_terminal_test.go`, on macOS only |
 | 0000112 REQ-001 | `TestReq001TrustOffer*` in `project_trust_test.go` |
 | 0000112 REQ-002 | `TestReq002Backend*` in `project_trust_test.go` |
+| 0000119 REQ-001 | `TestReq001*` in `project_git_test.go` |

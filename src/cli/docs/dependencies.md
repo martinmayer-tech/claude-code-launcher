@@ -6,6 +6,8 @@ The Go standard library, and the `tui` component. The `tui` component links `bub
 
 The TUI clipboard calls run `/usr/bin/pbcopy` and `/usr/bin/pbpaste`. Both ship with macOS, and neither is a Go module.
 
+`ccl project list` and the TUI branch read run `git` from the `PATH`. With no `git`, every project shows no branch.
+
 ## Build and CI tools
 
 | Tool | Version | Use |
