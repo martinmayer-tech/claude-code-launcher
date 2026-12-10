@@ -135,7 +135,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - RED: P3 group name message (2026-12-10T13:05:31Z)
 - GREEN: P3 group name message (2026-12-10T13:05:43Z)
 - Rework: REQ-001: a bad group name read as an invalid project name on the built binary (2026-12-10T13:05:43Z)
-- Docs edit pass: one cycle, 11 edits in docs/ (ADR-0000042, architecture overview, component registry, decisions index, user guide), prose-check exit 0 (2026-12-10T13:05:43Z)
+- Docs edit pass: one cycle, 11 edits in docs/ (ADR-0000043, architecture overview, component registry, decisions index, user guide), prose-check exit 0 (2026-12-10T13:05:43Z)
 - RED: P3 Finder file (2026-12-10T13:06:08Z)
 - GREEN: P3 Finder file (2026-12-10T13:06:20Z)
 - Rework: REQ-001: a .DS_Store file in groups/ would list as a group (2026-12-10T13:06:20Z)
@@ -179,3 +179,4 @@ Blocked: PR #91 conflicts with the initiative branch (2026-12-10T13:17:44Z)
 Resolved: the human added a stamp-line merge decision to the chart in PR #93 (commit dfaf933), 2026-12-10T13:22:03Z.
 Decision applied (initiative chart): Merging the initiative branch conflicts only on stamp lines: `Last updated`, a manifest's `feature`, `version`, or `updatedAt`.
 Blocked: PR #91 still conflicts on one line the stamp-line decision does not list, the coverage figure in src/cli/docs/test-coverage.md (2026-12-10T13:22:38Z)
+Resolved: the coordinator merged the initiative branch after step 1 merged. Eight files conflicted, and each hunk kept both steps' content. The cli coverage line now reads the measured 89.2%. ADR-0000042 collided with step 1, so this step's ADR is now ADR-0000043. go test ./... passes (2026-12-10T13:39:24Z).

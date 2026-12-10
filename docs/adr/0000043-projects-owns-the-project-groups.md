@@ -1,16 +1,16 @@
 ---
-title: "ADR 0000042: The projects component owns the project groups"
+title: "ADR 0000043: The projects component owns the project groups"
 summary: "Each group is one file of project names in a groups folder. The projects store updates it on rename and remove."
 status: "accepted"
 component: "projects"
 version: "0.1.0"
 ---
-# ADR-0000042 - The projects component owns the project groups
+# ADR-0000043 - The projects component owns the project groups
 
 **Skill:** [plan](../../ravintio-zero/skills/ravintio-plan/SKILL.md)
 **Feature:** 0000122-project-groups
 **Component:** projects
-**File:** `docs/adr/0000042-projects-owns-the-project-groups.md`
+**File:** `docs/adr/0000043-projects-owns-the-project-groups.md`
 **Date:** 2026-12-10
 
 ## Context

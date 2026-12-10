@@ -51,7 +51,7 @@ Last updated: 0000122-project-groups
 | ADR-0000040 | The backend carries the clipboard | 0000100-copy-and-paste-in-the-tui | active | `Backend` gains `Copy` and `Paste`. The `cli` backend runs `pbcopy` and `pbpaste`, so `tui` runs no process. |
 | ADR-0000041 | Focus is its own terminal interface | 0000108-enter-brings-a-live-session-forward | active | `terminal` gains `Focuser`, and `Backend` gains `Focus`. The `cli` backend runs it, so `tui` runs no process. |
 | ADR-0000042 | ccl runs git with no monitor and no lock | 0000119-project-rows-show-the-git-branch | active | A branch read starts no monitor command and takes no index lock. |
-| ADR-0000042 | The projects component owns the project groups | 0000122-project-groups | active | Each group is one file of project names. A project rename or remove updates the groups that name it. |
+| ADR-0000043 | The projects component owns the project groups | 0000122-project-groups | active | Each group is one file of project names. A project rename or remove updates the groups that name it. |
 
 ## Status Definitions
 

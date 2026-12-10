@@ -110,7 +110,7 @@ flowchart LR
 - ADR-0000027: The `tui` component calls a `Backend` interface and imports no other component. The `cli` component implements it.
 - ADR-0000042: The `cli` component reads git state with the file system monitor off and no optional lock.
 - ADR-0000029: The `tui` component draws characters from frame lists and runs a timer only while a character animates.
-- ADR-0000042: The `projects` component owns the project groups and updates them on a project rename or remove.
+- ADR-0000043: The `projects` component owns the project groups and updates them on a project rename or remove.
 - ADR-0000030: The `projects` component owns the motion setting file.
 - ADR-0000037: The `projects` component owns the projects folder setting and the default name rule.
 - ADR-0000036: `scripts/install.sh` builds `ccl` with the newest tag as its version, and `ccl install` warns on a `dev` binary.
