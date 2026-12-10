@@ -93,7 +93,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Wall clock | `7` |
 | Model tier | primary / cheaper |
 | Skills loaded | ravintio-implement |
-| Agents spawned | `16` |
+| Agents spawned | `15` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | the plan puts each unit in its own batch |
@@ -149,11 +149,11 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-10T13:58:40Z` |
-| End | `{{end3}}` |
-| Wall clock | `{{min3}}` |
+| End | `2026-12-10T14:00:58Z` |
+| Wall clock | `2` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
-| Agents spawned | `{{agents3}}` |
+| Agents spawned | `1` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | inline, with subagents for review |
@@ -165,3 +165,38 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Rework: REQ-001: a huge `statusUpdatedAt` passed the year 9999, which JSON cannot hold (2026-12-10T14:00:06Z)
 - Done: P3 cycle 1 (code, inline, none, 2026-12-10T14:00:06Z)
 - Tests run: full suite: all packages passed after the cycle 1 fix, 0 failed (2026-12-10T14:00:06Z)
+- Postmortem: plan/postmortems/2026-12-10-unbounded-wait-start-in-step-2.md REQ-001 (2026-12-10T14:00:58Z)
+- Security: no critical or high finding, one low, fixed.
+- Complete: P3 (2026-12-10T14:00:58Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-10T14:00:58Z` |
+| End | `2026-12-10T14:00:58Z` |
+| Wall clock | `0` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship, ravintio-postmortem |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | initiative step, PR before archive |
+
+- Complete: P4 (2026-12-10T14:00:58Z)
+
+---
+
+## Summary (filled at ship, P4)
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | `5` |
+| Total wall clock | `12` |
+| Total agents spawned | `16` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `0` |
+| Primary tier agent calls | `13` |
+| Cheaper tier agent calls | `3` |
+| Self-corrections | `1` |
+| Phases skipped | none |

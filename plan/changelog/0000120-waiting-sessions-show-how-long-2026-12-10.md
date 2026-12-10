@@ -17,11 +17,12 @@ With several waiting sessions, the human could not tell which one had waited lon
 
 ## Deviations
 
-- None.
+- The registry also drops a `statusUpdatedAt` past the year 9999, which JSON cannot hold.
 
 ## Validation results
 
-- Format, lint, race tests, and the coverage gate pass.
+- Format, lint, vulnerability, race, coverage (92.2%), and file gates pass. A clean-clone `go test ./...` passes.
+- A built `ccl` showed `waiting 3h` for an external session, in the list and the TUI.
 
 ## Skipped phases
 
