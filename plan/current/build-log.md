@@ -121,3 +121,17 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Strict mode: wrote the session id to `plan/.orchestrator-ack` after the hook asked for it (2026-12-10T13:02:44Z).
 - Tests run: full suite: 834 passed, 0 failed (2026-12-10T13:02:44Z)
 - Complete: P3 (2026-12-10T13:02:44Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-10T13:02:51Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | none |
