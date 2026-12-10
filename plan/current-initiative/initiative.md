@@ -129,7 +129,7 @@ status: "active"
 | 2 | 0000120-waiting-sessions-show-how-long | Waiting sessions show how long | 0000116 | minor | | pending | ccl | |
 | 3 | 0000121-reopen-sessions-after-a-restart | Reopen sessions after a restart | 0000117 | minor | | pending | ccl | |
 | 4 | 0000122-project-groups | Project groups | 0000118 | minor | | pending | groups | |
-| 5 | 0000123-coverage-gate-refuses-a-terminal | Coverage gate refuses a terminal | 0000113 | patch | | pending | tools | |
+| 5 | 0000123-coverage-gate-refuses-a-terminal | Coverage gate refuses a terminal | 0000113 | patch | 0.32.2 | merged | tools | |
 
 ## Merges
 
@@ -137,3 +137,4 @@ The merge queue adds one row for each step it merges. See the merge queue sectio
 
 | Step | PR | Merge commit | Version | Merged at |
 |------|----|--------------|---------|-----------|
+| 5 | #90 | tag v0.32.2 | 0.32.2 | 2026-12-10T13:10:37Z |
