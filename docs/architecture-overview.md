@@ -24,7 +24,7 @@ Last updated: 0000122-project-groups
 | Component | Type | Purpose | Status |
 |-----------|------|---------|--------|
 | cli | component-pack | The `ccl` entry point, command registry, help pages, output helpers, and doctor check registry | active |
-| projects | component-pack | The trust check against `~/.claude.json`, the project folders, their Remote Control setting, and the project groups | active |
+| projects | component-pack | The trust check against `~/.claude.json`, the project folders, and their Remote Control setting. It also stores the project groups | active |
 | registry | component-pack | The owner of `sessions.json`, with safe writes and reconciliation | active |
 | terminal | component-pack | Opens, lists, and closes Terminal windows, types one line, writes launcher scripts, and offers a fake | active |
 | resume | component-pack | Reads transcripts, lists past sessions, and reopens one | active |

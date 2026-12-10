@@ -109,6 +109,14 @@ func TestReq001GroupNamesFollowTheNameRule(t *testing.T) {
 	}
 }
 
+func TestReq001BadGroupNameIsCalledAGroupName(t *testing.T) {
+	s := groupStore(t, "a")
+	err := s.AddGroup("../x", []string{"a"})
+	if !errors.Is(err, ErrInvalidName) || err.Error() != `invalid group name: "../x"` {
+		t.Fatalf("err %v", err)
+	}
+}
+
 func TestReq001RemoveGroupKeepsItsProjects(t *testing.T) {
 	s := groupStore(t, "a")
 	if err := s.AddGroup("work", []string{"a"}); err != nil {

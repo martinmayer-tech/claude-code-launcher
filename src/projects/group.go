@@ -30,9 +30,18 @@ func (s *Store) groupsPath() string {
 	return filepath.Join(filepath.Dir(s.Dir), groupsDir)
 }
 
+// groupNameError reports a group name that fails the name rule. It matches
+// ErrInvalidName and names a group, not a project.
+type groupNameError string
+
+func (e groupNameError) Error() string { return fmt.Sprintf("invalid group name: %q", string(e)) }
+
+// Unwrap returns ErrInvalidName.
+func (e groupNameError) Unwrap() error { return ErrInvalidName }
+
 func (s *Store) groupFile(name string) (string, error) {
 	if !ValidName(name) {
-		return "", fmt.Errorf("%w: %q", ErrInvalidName, name)
+		return "", groupNameError(name)
 	}
 	return filepath.Join(s.groupsPath(), name), nil
 }

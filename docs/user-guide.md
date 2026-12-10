@@ -77,8 +77,8 @@ A `ccl` project is a local folder that Claude Code trusts. It differs from Proje
 | `ccl project add {path}` | Saves the folder as a project. `--name {name}` sets another name. If Claude Code does not trust the folder, it asks whether to open Claude Code there. |
 | `ccl project root [path]` | Prints the projects folder. With a path, saves that folder first. |
 | `ccl project list` | Lists each project and its folder. |
-| `ccl project rename {old} {new}` | Renames the project, also in each group. The folder, the setting, and the sessions stay as they are. |
-| `ccl project remove {name}` | Forgets the project, drops it from each group, and leaves the folder alone. |
+| `ccl project rename {old} {new}` | Renames the project and updates its groups. The folder, the setting, and the sessions stay as they are. |
+| `ccl project remove {name}` | Forgets the project and drops it from its groups. The folder stays. |
 | `ccl project set {name} remote-control on` | Turns Remote Control on for the project. Use `off` to turn it off again. |
 
 `ccl project add` reads `~/.claude.json`. It refuses a folder whose own entry lacks `hasTrustDialogAccepted: true`. A trusted parent folder does not count. If the file or the `projects` key is missing, the command fails and names both.
@@ -126,9 +126,9 @@ A group is a named list of projects that you open with one command.
 
 A group name follows the same rule as a project name. `ccl group add` refuses a taken group name and an unknown project. It names each one and saves nothing. To change a group, remove it and add it again.
 
-`ccl open --group` uses each project's Remote Control setting. If one session fails to open, the command prints the project and the error, opens the rest, and exits 1. The flag takes no project name and no `--name`.
+`ccl open --group` uses each project's Remote Control setting. If a session fails to open, the command prints the project and its error. It still opens the rest, then exits 1. The flag takes no project name and no `--name`.
 
-A project rename updates every group that names the project, and a project remove drops it from every group. A group with no projects left stays in the list.
+If you remove the last project of a group, the group stays in the list. `ccl open --group` then fails for that group.
 
 ## The TUI
 
