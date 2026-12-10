@@ -2,7 +2,7 @@
 
 **Feature:** Reopen sessions after a restart
 **Version:** set by the merge queue at merge
-**PR:** pending
+**PR:** 96
 
 ## What changed
 
