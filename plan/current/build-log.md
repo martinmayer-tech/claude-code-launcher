@@ -26,8 +26,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-10T12:59:14Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-12-10T12:59:45Z` |
+| Wall clock | `1` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -50,3 +50,12 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Decision applied (initiative chart): A key the step adds.
 - Decision not applicable (initiative chart): The TUI needs a process run, such as `git`: the step changes no TUI code.
 - Decision applied (initiative chart): How the script detects a terminal.
+- Baseline: `go test ./...`, `golangci-lint run ./...`, `gofumpt -l .`, and `govulncheck ./...` passed with 0 failures (2026-12-10T12:58:53Z).
+- Backlog entry 0000113 pulled in and its folder deleted.
+- Light track: the initiative chart accepts it.
+- Scope Lock (happy path): a piped call reads the total line and passes or fails on the threshold as before [source: draft-accepted (initiative)].
+- Scope Lock (first-run path): a first call with no pipe on a terminal prints the full command and exits 2 [source: draft-accepted (initiative)].
+- Scope Lock (error path): a pipe with no total line still exits 1 with its current message [source: draft-accepted (initiative)].
+- Scope Lock (cross-session continuity): the script writes no state, so an interrupted call leaves nothing to recover [source: draft-accepted (initiative)].
+- Design confirmed: draft-accepted (initiative). Planned version 0.32.2 (patch bump from 0.32.1).
+- Complete: P0 (2026-12-10T12:59:45Z)
