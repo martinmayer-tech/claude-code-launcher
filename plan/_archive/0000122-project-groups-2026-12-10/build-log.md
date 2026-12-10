@@ -183,3 +183,4 @@ Resolved: the coordinator merged the initiative branch after step 1 merged. Eigh
 Postmortem: plan/postmortems/2026-12-10-docs-merge-stops-in-step-4.md (2026-12-10T13:49:00Z)
 Postmortem: plan/postmortems/2026-12-10-docs-merge-stops-in-step-4.md (2026-12-10T13:49:05Z)
 Blocked: CI failed on PR #91: validate-branch reports a stale plan/backlog/index.md (2026-12-10T13:49:05Z)
+Resolved: the coordinator rebuilt plan/backlog/index.md with backlog-index.mjs. The summary now reads 3 entries across 2 themes (2026-12-10T13:51:52Z).
