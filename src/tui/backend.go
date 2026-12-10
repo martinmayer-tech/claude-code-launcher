@@ -33,10 +33,11 @@ type Session struct {
 
 // GitState is the git state of one project folder.
 type GitState struct {
-	// Branch is the branch name, or the short hash of a detached head.
-	Branch string
+	// Branch is the branch name, or the short hash of a detached head. It is
+	// empty for a folder with no branch.
+	Branch string `json:"branch"`
 	// Dirty is true when a tracked file has a change.
-	Dirty bool
+	Dirty bool `json:"dirty"`
 }
 
 // PastSession is one earlier session of a project that resume can reopen.

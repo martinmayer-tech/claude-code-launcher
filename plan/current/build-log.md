@@ -107,3 +107,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - In progress: REQ-001 refactor (2026-12-10T13:04:36Z)
 - Done: REQ-001 refactor (code, primary, medium, 2026-12-10T13:04:49Z)
 - In progress: REQ-001 reviewer (2026-12-10T13:04:49Z)
+- Improve: REQ-001: cycle 1: duplicated fields in `projectRow`: embed `tui.GitState`: suite pass (2026-12-10T13:05:44Z)
+- Done: REQ-001 reviewer (code, primary, medium, 2026-12-10T13:05:44Z)
+- Tests run: REQ-001: src/cli/project_git_test.go (2026-12-10T13:05:44Z)
+- In progress: REQ-002 test-writer (2026-12-10T13:05:44Z)

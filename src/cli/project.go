@@ -12,6 +12,7 @@ import (
 	"github.com/martinmayer-tech/claude-code-launcher/src/projects"
 	"github.com/martinmayer-tech/claude-code-launcher/src/registry"
 	"github.com/martinmayer-tech/claude-code-launcher/src/resume"
+	"github.com/martinmayer-tech/claude-code-launcher/src/tui"
 )
 
 const (
@@ -281,9 +282,7 @@ func runProjectList(ctx *Context, args []string) error {
 // projectRow is one project of the list with its git state.
 type projectRow struct {
 	projects.Project
-	// Branch is empty for a folder with no branch.
-	Branch string `json:"branch"`
-	Dirty  bool   `json:"dirty"`
+	tui.GitState
 }
 
 // projectRows reads the git state of each project folder.
@@ -295,8 +294,7 @@ func projectRows(list []projects.Project) []projectRow {
 	states := tuiBackend{}.GitStates(paths)
 	rows := make([]projectRow, len(list))
 	for i, p := range list {
-		s := states[p.Path]
-		rows[i] = projectRow{Project: p, Branch: s.Branch, Dirty: s.Dirty}
+		rows[i] = projectRow{Project: p, GitState: states[p.Path]}
 	}
 	return rows
 }
