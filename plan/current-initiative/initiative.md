@@ -11,7 +11,7 @@ status: "active"
 
 **Status:** active
 
-**Position:** 2
+**Position:** 3
 
 **Speed:** standard
 
@@ -128,7 +128,7 @@ status: "active"
 | Step | Feature id | Title | Backlog entries | Bump | Version | Status | Lane | After |
 |------|------------|-------|-----------------|------|---------|--------|------|-------|
 | 1 | 0000119-project-rows-show-the-git-branch | Project rows show the git branch | 0000115 | minor | 0.33.0 | merged | ccl | |
-| 2 | 0000120-waiting-sessions-show-how-long | Waiting sessions show how long | 0000116 | minor | | pending | ccl | |
+| 2 | 0000120-waiting-sessions-show-how-long | Waiting sessions show how long | 0000116 | minor | 0.34.0 | merged | ccl | |
 | 3 | 0000121-reopen-sessions-after-a-restart | Reopen sessions after a restart | 0000117 | minor | | pending | ccl | |
 | 4 | 0000122-project-groups | Project groups | 0000118 | minor | | pending | groups | |
 | 5 | 0000123-coverage-gate-refuses-a-terminal | Coverage gate refuses a terminal | 0000113 | patch | 0.32.2 | merged | tools | |
@@ -141,3 +141,4 @@ The merge queue adds one row for each step it merges. See the merge queue sectio
 |------|----|--------------|---------|-----------|
 | 5 | #90 | tag v0.32.2 | 0.32.2 | 2026-12-10T13:10:37Z |
 | 1 | #92 | tag v0.33.0 | 0.33.0 | 2026-12-10T13:34:59Z |
+| 2 | #95 | tag v0.34.0 | 0.34.0 | 2026-12-10T14:18:01Z |

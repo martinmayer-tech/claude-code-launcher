@@ -104,6 +104,8 @@ type Model struct {
 	help    help.Model
 	// theme holds the styles of the palette variant.
 	theme theme
+	// now is the clock that the waiting badge reads.
+	now func() time.Time
 	// version is the release version that the header shows.
 	version string
 
@@ -204,6 +206,12 @@ func WithVersion(v string) Option {
 	return func(m *Model) { m.version = v }
 }
 
+// WithClock sets the clock that the waiting badge reads. The default is
+// time.Now.
+func WithClock(now func() time.Time) Option {
+	return func(m *Model) { m.now = now }
+}
+
 // WithPlain turns plain mode on or off. In plain mode the screen holds no
 // colour code. New turns it on when NO_COLOR is set.
 func WithPlain(on bool) Option {
@@ -212,7 +220,7 @@ func WithPlain(on bool) Option {
 
 // New builds the model around a backend.
 func New(b Backend, opts ...Option) Model {
-	m := Model{backend: b, keys: newKeyMap(), theme: newTheme(true, os.Getenv("NO_COLOR") != "")}
+	m := Model{backend: b, keys: newKeyMap(), now: time.Now, theme: newTheme(true, os.Getenv("NO_COLOR") != "")}
 	for _, o := range opts {
 		o(&m)
 	}
