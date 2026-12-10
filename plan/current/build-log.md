@@ -81,3 +81,18 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | `0` |
 | Notes | inline, standard speed |
 - Complete: P1 (2026-12-10T13:00:33Z)
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-10T13:00:54Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary / cheaper |
+| Skills loaded | ravintio-implement |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | two requirements in sequence, because REQ-002 uses the type of REQ-001 |
+- In progress: REQ-001 test-writer (2026-12-10T13:00:54Z)
