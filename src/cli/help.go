@@ -104,11 +104,11 @@ var helpPages = map[string]Help{
 		Examples:    []string{"ccl notify", "ccl notify off"},
 	},
 	"open": {
-		Usage:       []string{"ccl open {project} [--name {name}] [--json]"},
-		Description: "Opens a Claude Code session in the folder of a project.",
-		Flags:       []HelpFlag{{"--name {name}", "Name the session. The default is the project name."}, jsonFlag},
-		Changes:     "Opens a new Terminal window and starts Claude Code in it. It adds the session to the registry. It turns Remote Control on only when the project setting is on.",
-		Examples:    []string{"ccl open myproject", "ccl open myproject --name docs"},
+		Usage:       []string{"ccl open {project} [--name {name}] [--json]", "ccl open --group {group} [--json]"},
+		Description: "Opens a Claude Code session in the folder of a project, or one in each project of a group.",
+		Flags:       []HelpFlag{{"--name {name}", "Name the session. The default is the project name."}, {"--group {group}", "Open one session in each project of the group, in order. It takes no project and no --name."}, jsonFlag},
+		Changes:     "Opens a new Terminal window for each session and starts Claude Code in it. It adds each session to the registry. It turns Remote Control on only when the project setting is on. With --group, a failed open does not stop the rest, and the command exits 1.",
+		Examples:    []string{"ccl open myproject", "ccl open myproject --name docs", "ccl open --group work"},
 	},
 	"probe": {
 		Usage:       []string{"ccl probe terminal --out {file}"},

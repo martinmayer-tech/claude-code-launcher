@@ -29,6 +29,7 @@
 | `ccl probe terminal --out {file}` | Hidden. Writes the Automation probe result. See `src/install/docs/interface-contract.md`. |
 | `ccl resume {project} [{id}]` | Lists past sessions, or resumes one. `{project}` is a project name and nothing else. A name with no project fails and names `ccl project add`. It follows the project's current Remote Control setting. See `src/resume/docs/interface-contract.md`. |
 | `ccl open {project} [--name {name}]` | Opens a session in the project's folder. A name with no project fails and names `ccl project add`. Passes `--remote-control` only when the project has the setting on. See `src/sessions/docs/interface-contract.md`. |
+| `ccl open --group {group}` | Opens one session in each project of the group, in the saved order, with each project's Remote Control setting. A failed open prints `ccl: {project}: {error}`, the rest still open, and the exit code is 1. An unknown or empty group exits 1. `--name` or a project argument with `--group` exits 2. With `--json`, prints `{"group","sessions","failures"}`. |
 | `ccl list` | Lists the sessions with their reconciled status. See `src/sessions/docs/interface-contract.md`. |
 | `ccl close {name}`, `ccl close --all` | Closes one session, or every session that has not exited. See `src/sessions/docs/interface-contract.md`. |
 | `ccl snapshot`, `ccl restore` | Records and closes the running sessions, then reopens each one once. See `src/lifecycle/docs/interface-contract.md`. |
