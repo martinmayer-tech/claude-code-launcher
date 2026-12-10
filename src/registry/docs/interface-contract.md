@@ -41,7 +41,7 @@ The package path is `github.com/martinmayer-tech/claude-code-launcher/src/regist
 
 ## Reconcile rules
 
-`Reconcile` sets `endedAtRestart` when an entry moves from `running`, `waiting`, or `window-lost` to `exited`, and its old `updatedAt` is before the boot time. It reads the boot time only for such a move. A failed read marks nothing. `Reconcile` and `Update` clear the flag when an entry turns live.
+`Reconcile` sets `endedAtRestart` when an entry moves from `running`, `waiting`, or `window-lost` to `exited`. The old `updatedAt` of the entry must also be before the boot time. It reads the boot time only for such a move. A failed read marks nothing. `Reconcile` and `Update` clear the flag when an entry turns live.
 
 | Window found | Process with `claude` on the tty | Status |
 |--------------|----------------------------------|--------|

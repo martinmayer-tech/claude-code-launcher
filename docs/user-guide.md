@@ -157,7 +157,7 @@ Exited sessions do not stay forever. `ccl list` and the first load of the TUI dr
 
 A crash or a forced reboot takes no snapshot. `ccl` marks each session that was live before the last boot and has since exited. At the first load, the TUI status line reads `{n} sessions ended at the last restart. Press R to reopen them.` `ccl list` shows such a session as `exited (restart)`, and `ccl list --json` adds `"endedAtRestart": true`.
 
-Press `R` or run `ccl restore` to reopen them. If a snapshot job waits, `ccl` restores that job instead. Each marked session resumes in the project whose folder it ran in, and the output holds one line for each. A session with no session id or no matching project keeps its mark, and the line says why.
+Press `R` or run `ccl restore` to reopen them. If a snapshot job waits, `ccl` restores that job instead. Each marked session resumes in the project whose folder it ran in. The output holds one line for each session. A session with no session id or no matching project keeps its mark, and the line says why.
 
 Closing a marked session removes its mark. `ccl` also drops a marked session after 7 days, as it does any exited session.
 

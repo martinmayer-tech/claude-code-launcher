@@ -49,4 +49,9 @@ The `main` function has no test. It holds one statement that calls `cli.Run`.
 | 0000119 REQ-001 | `TestReq001*` in `project_git_test.go` |
 | 0000120 REQ-003 | `TestReq003WaitTime` in `wait_test.go` |
 
-Feature 0000121 adds `restart_list_test.go`, `restart_reopen_test.go`, `restart_tui_sessions_test.go`, and `restart_close_test.go`.
+Feature 0000121 adds these files:
+
+- `restart_list_test.go`
+- `restart_reopen_test.go`
+- `restart_tui_sessions_test.go`
+- `restart_close_test.go`
