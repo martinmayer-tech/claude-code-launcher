@@ -180,3 +180,6 @@ Resolved: the human added a stamp-line merge decision to the chart in PR #93 (co
 Decision applied (initiative chart): Merging the initiative branch conflicts only on stamp lines: `Last updated`, a manifest's `feature`, `version`, or `updatedAt`.
 Blocked: PR #91 still conflicts on one line the stamp-line decision does not list, the coverage figure in src/cli/docs/test-coverage.md (2026-12-10T13:22:38Z)
 Resolved: the coordinator merged the initiative branch after step 1 merged. Eight files conflicted, and each hunk kept both steps' content. The cli coverage line now reads the measured 89.2%. ADR-0000042 collided with step 1, so this step's ADR is now ADR-0000043. go test ./... passes (2026-12-10T13:39:24Z).
+Postmortem: plan/postmortems/2026-12-10-docs-merge-stops-in-step-4.md (2026-12-10T13:49:00Z)
+Postmortem: plan/postmortems/2026-12-10-docs-merge-stops-in-step-4.md (2026-12-10T13:49:05Z)
+Blocked: CI failed on PR #91: validate-branch reports a stale plan/backlog/index.md (2026-12-10T13:49:05Z)
