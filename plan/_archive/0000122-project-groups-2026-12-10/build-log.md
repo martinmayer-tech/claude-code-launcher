@@ -184,3 +184,4 @@ Postmortem: plan/postmortems/2026-12-10-docs-merge-stops-in-step-4.md (2026-12-1
 Postmortem: plan/postmortems/2026-12-10-docs-merge-stops-in-step-4.md (2026-12-10T13:49:05Z)
 Blocked: CI failed on PR #91: validate-branch reports a stale plan/backlog/index.md (2026-12-10T13:49:05Z)
 Resolved: the coordinator rebuilt plan/backlog/index.md with backlog-index.mjs. The summary now reads 3 entries across 2 themes (2026-12-10T13:51:52Z).
+Resolved: the coordinator merged the initiative branch after step 2 merged. Docs hunks kept both steps. ADR-0000043 collided with step 2, so this step's ADR is now ADR-0000044. The cli version is 0.17.0 and its coverage line reads the measured 89.3%. go test ./... passes (2026-12-10T14:22:07Z).

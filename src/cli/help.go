@@ -86,7 +86,7 @@ var helpPages = map[string]Help{
 	},
 	"list": {
 		Usage:       []string{"ccl list [--json] [--prune]"},
-		Description: "Lists the sessions that ccl opened, and the live Claude Code sessions in a project folder that ccl did not open, with their status.",
+		Description: "Lists the sessions that ccl opened, and the live Claude Code sessions in a project folder that ccl did not open, with their status. A waiting session shows how long it has waited, and --json gives the start as waitingSince.",
 		Flags:       []HelpFlag{{"--prune", "Remove every exited session from the list and print each name."}, jsonFlag},
 		Changes:     "Changes no window. It removes the launcher scripts of ended sessions and each exited session that is more than 7 days old. With --prune, it removes every exited session. It never removes a session of another status. A session that ccl did not open shows as external, and ccl never changes it.",
 		Examples:    []string{"ccl list", "ccl list --prune", "ccl list --json"},

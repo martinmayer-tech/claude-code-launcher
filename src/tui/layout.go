@@ -122,7 +122,11 @@ func (m Model) rightContent() (lines []string, sessionLine []int) {
 		if i == own && own < len(list) {
 			lines = append(lines, "", m.theme.dim.Render("Other sessions"))
 		}
-		text := fmt.Sprintf("%s %s %s", m.face(s), s.Name, m.theme.badge(s.Status))
+		label := s.Status
+		if s.Status == "waiting" {
+			label = WaitText(s.WaitingSince, m.now())
+		}
+		text := fmt.Sprintf("%s %s %s", m.face(s), s.Name, m.theme.badge(s.Status, label))
 		if s.External {
 			text += " " + m.theme.dim.Render("external")
 		}

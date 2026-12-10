@@ -146,6 +146,8 @@ To paste, press Cmd+V in a prompt. If your terminal sends no paste event, press 
 
 The TUI uses one palette. After it starts, it asks your terminal for its background colour and picks a dark or light variant. The top line shows the version, the number of projects, and the number of running sessions. The focused pane has an accent border, and the selected row is a bar. Each session status shows as a badge: green for `running`, amber for `waiting`, and grey for `exited`. Set `NO_COLOR` to any value to draw no colour. The layout stays the same.
 
+A waiting badge shows how long the session has waited, as in `waiting 12m`. Below a minute, the time reads `<1m`. After that, it shows the largest whole unit, rounded down. `ccl list` shows the same text in its status column, and `ccl list --json` adds `waitingSince` to each waiting session. For a session that `ccl` did not open, the wait comes from the session file of Claude Code. A session with no known start reads `waiting`.
+
 | Key | Action |
 |-----|--------|
 | up, down | Move the selection in the focused pane |

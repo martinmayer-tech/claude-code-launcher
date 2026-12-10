@@ -8,7 +8,7 @@ The `projects` component checks that Claude Code trusts a folder. It also owns t
 - Add, get, list, and remove a project as one folder with a `path` file.
 - Read and set the Remote Control setting in the `remote-control` file. Off is the default.
 - Find a project by its folder path.
-- Store project groups, and update them on a project rename or remove (ADR-0000043).
+- Store project groups, and update them on a project rename or remove (ADR-0000044).
 - Enforce the name rule `^[A-Za-z0-9._-]+$` before any path join.
 
 ## Not responsible for

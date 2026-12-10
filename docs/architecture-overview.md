@@ -110,7 +110,7 @@ flowchart LR
 - ADR-0000027: The `tui` component calls a `Backend` interface and imports no other component. The `cli` component implements it.
 - ADR-0000042: The `cli` component reads git state with the file system monitor off and no optional lock.
 - ADR-0000029: The `tui` component draws characters from frame lists and runs a timer only while a character animates.
-- ADR-0000043: The `projects` component owns the project groups and updates them on a project rename or remove.
+- ADR-0000044: The `projects` component owns the project groups and updates them on a project rename or remove.
 - ADR-0000030: The `projects` component owns the motion setting file.
 - ADR-0000037: The `projects` component owns the projects folder setting and the default name rule.
 - ADR-0000036: `scripts/install.sh` builds `ccl` with the newest tag as its version, and `ccl install` warns on a `dev` binary.
@@ -119,6 +119,7 @@ flowchart LR
 - ADR-0000040: The `tui` component copies and pastes through `Backend.Copy` and `Backend.Paste`. The `cli` backend runs `pbcopy` and `pbpaste`.
 - ADR-0000034: The `tui` component imports the v2 Charm modules, so no `ccl` command queries the terminal at start-up.
 - ADR-0000035: The `registry` component reads the status of each session from the files that Claude Code writes, and adds the `waiting` status.
+- ADR-0000043: The `registry` component reads the start of an external wait from `statusUpdatedAt`.
 - ADR-0000002: Commands and checks register from `init`, so a step adds a file and edits no shared list.
 - ADR-0000026: The project list is the only source of folders, and `ccl` reads no `~/.ccl/` file.
 - ADR-0000023: The `projects` component owns one folder for each project, and no file holds config for more than one project.

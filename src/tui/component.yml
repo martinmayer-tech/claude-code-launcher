@@ -1,8 +1,8 @@
 # RAVINTIO Component Manifest
 id: "tui"
 name: "ccl terminal UI"
-feature: "0000119-project-rows-show-the-git-branch"
-version: "0.14.0"
+feature: "0000120-waiting-sessions-show-how-long"
+version: "0.15.0"
 status: "active"
 type: "component-pack"
 domain: "session-launching"
@@ -10,6 +10,7 @@ summary: "Shows the projects and their sessions in two panes and acts on project
 systemContext: "The cli component starts it for ccl with no arguments and for ccl tui. It calls the cli component back through the Backend interface."
 
 responsibilities:
+  - "Show how long each waiting session has waited in its badge"
   - "Show the git branch and dirty mark on each project row, and call Backend.GitStates after each load and every 10 seconds"
   - "Offer to open Claude Code in an untrusted folder after a failed add, and call Backend.AddProjectAfterTrust on a second enter"
   - "Show the external label on a session that ccl did not open, call Backend.FocusExternal when enter runs on it, and refuse c, x, and r on it"
@@ -106,7 +107,7 @@ pipeline:
 
 metadata:
   createdAt: "2026-11-28T13:06:00Z"
-  updatedAt: "2026-12-10T13:11:50Z"
+  updatedAt: "2026-12-10T13:58:14Z"
   createdBy: "agent"
   lastModifiedBy: "agent"
   skill: "ravintio-implement"
