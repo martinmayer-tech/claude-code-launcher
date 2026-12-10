@@ -59,3 +59,17 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Scope Lock (cross-session continuity): the script writes no state, so an interrupted call leaves nothing to recover [source: draft-accepted (initiative)].
 - Design confirmed: draft-accepted (initiative). Planned version 0.32.2 (patch bump from 0.32.1).
 - Complete: P0 (2026-12-10T12:59:45Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-10T13:00:18Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | single script and test, no ADR needed |
