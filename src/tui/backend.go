@@ -32,6 +32,8 @@ type Session struct {
 	// WaitingSince is when a waiting session started to wait. It is zero when
 	// the start is not known.
 	WaitingSince time.Time
+	// EndedAtRestart is true for a session that the last boot ended.
+	EndedAtRestart bool
 }
 
 // GitState is the git state of one project folder.

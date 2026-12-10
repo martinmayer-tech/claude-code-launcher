@@ -2,7 +2,7 @@
 
 > Living document. Describes how to install, check, and recover `ccl`.
 
-Last updated: 0000120-waiting-sessions-show-how-long
+Last updated: 0000121-reopen-sessions-after-a-restart
 
 `ccl` opens Claude Code sessions in visible Terminal windows. Remote Control is off until you turn it on for a project. You then drive that project's sessions from the Claude phone app. This guide covers setup, health checks, the security model, and recovery.
 
@@ -147,11 +147,19 @@ A waiting badge shows how long the session has waited, as in `waiting 12m`. Belo
 | `c` | Close the selected session. Press `c` again to confirm. Any other key cancels. |
 | `x` | Remove the selected session from the list. Only an exited session goes. The status line asks first. Press `x` again to confirm. Any other key cancels. |
 | `s` | Snapshot the running sessions |
-| `R` | Restore the snapshot |
+| `R` | Restore the snapshot. With no snapshot job, reopen the sessions that a restart ended |
 | `u` | Update Claude Code. The status line asks first, because every session closes and reopens. Press `u` again to confirm. Any other key cancels. |
 | `q` | Quit. Running sessions stay open. |
 
 Exited sessions do not stay forever. `ccl list` and the first load of the TUI drop each exited session that is more than 7 days old. Run `ccl list --prune` to remove every exited session at once. It prints `pruned {name}` for each one. A session of any other status is never removed.
+
+### Sessions that a restart ended
+
+A crash or a forced reboot takes no snapshot. `ccl` marks each session that was live before the last boot and has since exited. At the first load, the TUI status line reads `{n} sessions ended at the last restart. Press R to reopen them.` `ccl list` shows such a session as `exited (restart)`, and `ccl list --json` adds `"endedAtRestart": true`.
+
+Press `R` or run `ccl restore` to reopen them. If a snapshot job waits, `ccl` restores that job instead. Each marked session resumes in the project whose folder it ran in. The output holds one line for each session. A session with no session id or no matching project keeps its mark, and the line says why.
+
+Closing a marked session removes its mark. `ccl` also drops a marked session after 7 days, as it does any exited session.
 
 ### Sessions that ccl did not open
 

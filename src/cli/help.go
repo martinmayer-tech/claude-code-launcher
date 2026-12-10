@@ -150,9 +150,9 @@ var helpPages = map[string]Help{
 	},
 	"restore": {
 		Usage:       []string{"ccl restore [--json]"},
-		Description: "Finishes the open snapshot job and reopens each recorded session once.",
+		Description: "Finishes the open snapshot job and reopens each recorded session once. With no job open, it reopens the sessions that a restart ended.",
 		Flags:       []HelpFlag{jsonFlag},
-		Changes:     "Closes any window still pending, then opens a new Terminal window for each recorded session. With no job open, it changes nothing.",
+		Changes:     "Closes any window still pending, then opens a new Terminal window for each recorded session. With no job open, it opens a new window for each session that a restart ended. If there is no such session, it changes nothing.",
 		Examples:    []string{"ccl restore"},
 	},
 	"resume": {

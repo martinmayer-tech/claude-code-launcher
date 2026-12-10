@@ -33,6 +33,9 @@ The package path is `github.com/martinmayer-tech/claude-code-launcher/src/resume
 
 ## Launch rules
 
+- The registry tty check skips an `exited` entry, because a reboot reuses tty names. The process list still finds a running session by its id.
+- A successful resume clears `endedAtRestart` on every entry that holds the session id.
+
 | Attempt | Arguments to `claude` |
 |---------|----------------------|
 | First, Remote Control off | `--resume {id} --name {n}` |

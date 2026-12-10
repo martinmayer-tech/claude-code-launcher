@@ -41,7 +41,7 @@
 | `NotifyEnabled()` | Reports whether the notify setting is on. The model asks before each notification. |
 | `Notify(title, text)` | Shows one macOS notification. |
 | `Snapshot()` | Records and closes the running sessions and returns a result line. |
-| `Restore()` | Reopens the recorded sessions and returns a result line. |
+| `Restore()` | Reopens the recorded sessions, or the ones a restart ended, and returns a result line. |
 | `AddProject(path, name)` | Checks that Claude Code trusts the folder and saves the project. Opens no window. Returns a result line. For an untrusted folder, the error wraps `ErrNotTrusted`. |
 | `AddProjectAfterTrust(path, name)` | Opens Claude Code in the folder, waits up to 2 minutes for the trust flag, and saves the project. Returns when the wait ends. |
 | `DefaultName(path)` | Returns the name that `ccl project add` gives the folder at `path`. |
@@ -95,6 +95,8 @@
 - `x` in the session pane on an `exited` session asks `remove {name}? press x again to confirm, any other key cancels`. A second `x` calls `Forget`. On any other status the status line names the status and no call runs. `x` in the project pane does nothing.
 - A `Session` with `External` set shows the label `external` after its badge. `enter` on it calls `FocusExternal` with its `PID`. `c`, `x`, and `r` on it show `{name} is a session ccl did not open. ccl cannot {close|remove|resume} it` and call nothing.
 - The first load calls `DropOld` before it loads the lists. A refresh tick never calls it, and a failed drop never stops the load.
+- At the first load only, a `Session` with `EndedAtRestart` sets the status line to `{n} sessions ended at the last restart. Press R to reopen them.` One session reads in the singular.
+- While a restore runs, the model ignores `R`.
 - A session that changes to `waiting` sends one notification through `Notify`. The first load and a session that stays `waiting` send none. The model calls `Notify` only when `NotifyEnabled` returns true. A failed call shows in the status line. The text reads `Session {name} in project {project} waits for you`, or `Session {name} waits for you` when no project holds the folder.
 - The view sets the cell-motion mouse mode. A left click selects the row under the pointer and focuses its pane. A drag selects text instead. A click inside a pane focuses it. The wheel moves the cursor of the pane under the pointer.
 

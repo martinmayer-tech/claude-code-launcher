@@ -2,7 +2,7 @@
 
 > Living document. Lists every component and links its purpose doc.
 
-Last updated: 0000120-waiting-sessions-show-how-long
+Last updated: 0000121-reopen-sessions-after-a-restart
 
 | Component | Purpose | Manifest | Docs |
 |-----------|---------|----------|------|

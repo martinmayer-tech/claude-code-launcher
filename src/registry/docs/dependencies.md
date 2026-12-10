@@ -15,3 +15,7 @@ None. The component reads window, process, and Claude Code session state through
 ## Used by
 
 Steps 5, 6, 7, 8, 10, and 11 of initiative 0000001 call the registry API.
+
+## System programs
+
+`sysctl` reads the boot time, with fixed arguments and a 5-second timeout.

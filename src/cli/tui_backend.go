@@ -52,7 +52,7 @@ func (tuiBackend) Sessions() ([]tui.Session, error) {
 	}
 	out := make([]tui.Session, len(entries))
 	for i, e := range entries {
-		out[i] = tui.Session{Name: e.Name, Repo: e.RepoPath, Status: string(e.Status), RemoteControl: e.RemoteControl, WaitingSince: waitingSince(e.Status, e.UpdatedAt)}
+		out[i] = tui.Session{Name: e.Name, Repo: e.RepoPath, Status: string(e.Status), RemoteControl: e.RemoteControl, WaitingSince: waitingSince(e.Status, e.UpdatedAt), EndedAtRestart: e.EndedAtRestart}
 	}
 	for _, x := range externalSessions(reg) {
 		out = append(out, tui.Session{Name: externalName(x.PID), Repo: x.CWD, Status: string(x.Status), External: true, PID: x.PID, WaitingSince: waitingSince(x.Status, x.StatusUpdatedAt)})
@@ -125,6 +125,9 @@ func (tuiBackend) Close(name string) (string, error) {
 	if err != nil {
 		return "", err
 	}
+	if err := clearRestartFlag(c, res.Name); err != nil {
+		return "", err
+	}
 	pruneAfterClose(c)
 	return closedText(res), nil
 }
@@ -159,13 +162,16 @@ func (tuiBackend) Snapshot() (string, error) {
 }
 
 func (tuiBackend) Restore() (string, error) {
-	job, err := newJob()
+	rep, ended, err := restoreSessions(context.Background())
 	if err != nil {
 		return "", err
 	}
-	rep, err := job.Restore(context.Background())
-	if err != nil {
-		return "", err
+	if len(ended) > 0 {
+		text, failed := endedResult(ended)
+		if failed {
+			return "", errors.New(oneLine(text))
+		}
+		return oneLine(text), nil
 	}
 	if rep.Idle {
 		return "No job is waiting.", nil

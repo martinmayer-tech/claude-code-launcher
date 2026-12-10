@@ -3,7 +3,7 @@
 > Living document. Reflects current system state. Updated after every pipeline run.
 > Do not archive this file. Update it in place.
 
-Last updated: 0000120-waiting-sessions-show-how-long
+Last updated: 0000121-reopen-sessions-after-a-restart
 
 ## System Summary
 
@@ -118,6 +118,7 @@ flowchart LR
 - ADR-0000034: The `tui` component imports the v2 Charm modules, so no `ccl` command queries the terminal at start-up.
 - ADR-0000035: The `registry` component reads the status of each session from the files that Claude Code writes, and adds the `waiting` status.
 - ADR-0000043: The `registry` component reads the start of an external wait from `statusUpdatedAt`.
+- ADR-0000044: The `registry` component marks the sessions that a restart ended, and reads the boot time through `sysctl`.
 - ADR-0000002: Commands and checks register from `init`, so a step adds a file and edits no shared list.
 - ADR-0000026: The project list is the only source of folders, and `ccl` reads no `~/.ccl/` file.
 - ADR-0000023: The `projects` component owns one folder for each project, and no file holds config for more than one project.
