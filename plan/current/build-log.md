@@ -158,3 +158,10 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | `0` |
 | Notes | inline, with subagents for review |
 
+- Tests run: full suite: clean clone, all packages passed, 0 failed (2026-12-10T14:00:06Z)
+- OS gap: local macos, CI ubuntu
+- Docs edit pass: one rewording in `docs/user-guide.md`, `prose-check.mjs` exit 0.
+- In progress: P3 cycle 1 (2026-12-10T14:00:06Z)
+- Rework: REQ-001: a huge `statusUpdatedAt` passed the year 9999, which JSON cannot hold (2026-12-10T14:00:06Z)
+- Done: P3 cycle 1 (code, inline, none, 2026-12-10T14:00:06Z)
+- Tests run: full suite: all packages passed after the cycle 1 fix, 0 failed (2026-12-10T14:00:06Z)

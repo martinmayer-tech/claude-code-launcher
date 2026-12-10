@@ -159,6 +159,7 @@ func TestReq001ExternalStatusUpdatedAt(t *testing.T) {
 		{"missing", "", time.Time{}},
 		{"zero", `,"statusUpdatedAt":0`, time.Time{}},
 		{"negative", `,"statusUpdatedAt":-1`, time.Time{}},
+		{"past year 9999", `,"statusUpdatedAt":999999999999999999`, time.Time{}},
 		{"string", fmt.Sprintf(`,"statusUpdatedAt":"%d"`, ms), time.Time{}},
 	}
 	for _, tc := range cases {

@@ -23,6 +23,9 @@ type External struct {
 	StatusUpdatedAt time.Time
 }
 
+// maxStatusMillis is the end of the year 9999. JSON cannot hold a later time.
+const maxStatusMillis = 253402214400000
+
 // ExternalSource lists the live sessions that Claude Code reports. The
 // registry only reads it.
 type ExternalSource interface {
@@ -101,7 +104,7 @@ func (f fileExternals) Externals() ([]External, error) {
 		if s.Status == "waiting" {
 			e.Status = StatusWaiting
 		}
-		if ms, err := strconv.ParseInt(string(s.StatusUpdatedAt), 10, 64); err == nil && ms > 0 {
+		if ms, err := strconv.ParseInt(string(s.StatusUpdatedAt), 10, 64); err == nil && ms > 0 && ms <= maxStatusMillis {
 			e.StatusUpdatedAt = time.UnixMilli(ms)
 		}
 		out = append(out, e)
