@@ -167,7 +167,13 @@ func (s *Store) SetNotify(on bool) error {
 // writeAtomic writes text to dir/name through a temporary file and a rename,
 // and keeps the file private to the user.
 func writeAtomic(dir, name, text string) error {
-	tmp, err := os.CreateTemp(dir, "."+name+"-*")
+	return writeAtomicFrom(dir, "."+name+"-*", filepath.Join(dir, name), text)
+}
+
+// writeAtomicFrom is writeAtomic with the temporary file in tmpDir, which must
+// share a file system with dest.
+func writeAtomicFrom(tmpDir, pattern, dest, text string) error {
+	tmp, err := os.CreateTemp(tmpDir, pattern)
 	if err != nil {
 		return err
 	}
@@ -179,7 +185,7 @@ func writeAtomic(dir, name, text string) error {
 		werr = os.Chmod(tmp.Name(), 0o600)
 	}
 	if werr == nil {
-		werr = os.Rename(tmp.Name(), filepath.Join(dir, name))
+		werr = os.Rename(tmp.Name(), dest)
 	}
 	if werr != nil {
 		_ = os.Remove(tmp.Name())
@@ -259,10 +265,17 @@ func (s *Store) Rename(oldName, newName string) error {
 	if _, err := os.Stat(to); err == nil {
 		return fmt.Errorf("%w: %q", ErrExists, newName)
 	}
-	return os.Rename(from, to)
+	updateGroups, err := s.groupUpdate(from, newName)
+	if err != nil {
+		return err
+	}
+	if err := os.Rename(from, to); err != nil {
+		return err
+	}
+	return updateGroups()
 }
 
-// Remove deletes the project folder. It never touches the project's own folder.
+// Remove deletes the project folder and drops it from every group. It never touches the project's own folder.
 func (s *Store) Remove(name string) error {
 	dir, err := s.folder(name)
 	if err != nil {
@@ -271,5 +284,12 @@ func (s *Store) Remove(name string) error {
 	if _, err := os.Stat(dir); errors.Is(err, fs.ErrNotExist) {
 		return fmt.Errorf("%w: %q", ErrNotFound, name)
 	}
-	return os.RemoveAll(dir)
+	updateGroups, err := s.groupUpdate(dir, "")
+	if err != nil {
+		return err
+	}
+	if err := os.RemoveAll(dir); err != nil {
+		return err
+	}
+	return updateGroups()
 }

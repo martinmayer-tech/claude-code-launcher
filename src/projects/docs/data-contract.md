@@ -55,13 +55,22 @@ One file for the whole install. It sits beside the `motion` file.
 |------|------|----------|---------|------------|
 | `root` | text, one line | yes | missing means `~/d` | One absolute folder path. Any other content is an error. |
 
+### `~/Library/Application Support/ccl/groups/{group}`
+
+One file for each group. The folder sits beside the `projects/` folder.
+
+| File | Type | Nullable | Default | Constraints |
+|------|------|----------|---------|------------|
+| `groups/{group}` | text, one project name per line | yes | missing folder means no groups | The file name follows the project name rule. Lines keep the saved order. |
+
 ## Invariants
 
 - The folder name matches `^[A-Za-z0-9._-]+$`, holds 255 characters or fewer, and is neither `.` nor `..`.
 - No file holds config for more than one project.
 - A missing `projects/` folder means no projects.
 - The `motion` and `notify` files hold no project data, and no project name can collide with them.
-- The component alone writes the folders, the `motion` file, the `notify` file, and the `root` file. It never writes `~/.claude.json`.
+- A project rename rewrites the name in every group. A project remove drops it from every group.
+- The component alone writes the folders, the group files, the `motion` file, the `notify` file, and the `root` file. It never writes `~/.claude.json`.
 
 ## Migration History
 
@@ -72,3 +81,4 @@ One file for the whole install. It sits beside the `motion` file.
 | M-003 | 1 | Optional `motion` file beside `projects/` | approved (initiative chart) | no |
 | M-004 | 1 | Optional `root` file beside `projects/` | approved (initiative chart) | no |
 | M-005 | 1 | Optional `notify` file beside `projects/` | approved (initiative chart) | no |
+| M-006 | 1 | Optional `groups/` folder beside `projects/` | approved (initiative chart) | no |
