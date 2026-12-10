@@ -137,6 +137,30 @@ func TestReq002LongBranchShortensWithEllipsis(t *testing.T) {
 	}
 }
 
+func TestReq002WideEmojiBranchStaysWithinThePane(t *testing.T) {
+	f := newFake()
+	f.git = map[string]GitState{"/p/alpha": {Branch: "x-" + strings.Repeat("❤️", 60), Dirty: true}}
+	m := sizedAt(t, f, 100)
+
+	lw, _ := m.paneWidths()
+	inner := lw - boxChrome
+	lines, _ := m.leftContent()
+	for _, l := range lines {
+		p := plainText(l)
+		if !strings.Contains(p, "alpha") {
+			continue
+		}
+		if strings.Contains(l, "\n") || lipgloss.Width(l) > inner {
+			t.Errorf("alpha row is %d columns, the pane holds %d: %q", lipgloss.Width(l), inner, p)
+		}
+		if !strings.Contains(p, "…") {
+			t.Errorf("alpha row = %q, want an ellipsis", p)
+		}
+		return
+	}
+	t.Fatalf("no project row for alpha")
+}
+
 func TestReq002BranchIsDim(t *testing.T) {
 	f := newFake()
 	f.git = map[string]GitState{"/p/alpha": {Branch: "main"}}

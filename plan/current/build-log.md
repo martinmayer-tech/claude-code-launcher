@@ -122,3 +122,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - In progress: REQ-002 refactor (2026-12-10T13:09:17Z)
 - Done: REQ-002 refactor (code, primary, medium, 2026-12-10T13:09:46Z)
 - In progress: REQ-002 reviewer (2026-12-10T13:09:46Z)
+- Improve: REQ-002: cycle 1: branch width measure differs from the box drawing: truncate by `lipgloss.Width`, with one new test: suite pass (2026-12-10T13:11:23Z)
+- Done: REQ-002 reviewer (code, primary, medium, 2026-12-10T13:11:23Z)
+- Tests run: REQ-002: src/tui/branch_test.go (2026-12-10T13:11:23Z)
+- In progress: u3-living-docs (2026-12-10T13:11:23Z)
+- RED: u3-living-docs (2026-12-10T13:11:23Z)
+- Note: `docs/user-guide.md` named no `BRANCH` column before this unit.

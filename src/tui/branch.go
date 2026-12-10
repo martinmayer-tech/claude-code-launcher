@@ -4,7 +4,7 @@ import (
 	"time"
 
 	tea "charm.land/bubbletea/v2"
-	"github.com/mattn/go-runewidth"
+	"charm.land/lipgloss/v2"
 )
 
 // GitInterval is how often the model reads the git state of the projects.
@@ -35,10 +35,10 @@ func (m Model) readGit() tea.Cmd {
 	return func() tea.Msg { return gitMsg{states: b.GitStates(paths)} }
 }
 
-// branchTag returns the text that follows a project name, and its width. It
-// takes at most room columns. It is empty for a folder with no branch, or when
-// fewer than 2 columns remain for the branch.
-func (m Model) branchTag(path string, room int) (string, int) {
+// branchTag returns the text that follows a project name. It takes at most room
+// columns. It is empty for a folder with no branch, or when fewer than 2
+// columns remain for the branch.
+func (m Model) branchTag(path string, room int) string {
 	s := m.git[path]
 	mark := ""
 	if s.Dirty {
@@ -46,9 +46,20 @@ func (m Model) branchTag(path string, room int) (string, int) {
 	}
 	room -= 1 + len(mark)
 	if s.Branch == "" || room < 2 {
-		return "", 0
+		return ""
 	}
-	branch := fit(s.Branch, room)
-	tag := " " + m.theme.dim.Render(branch+mark)
-	return tag, 1 + runewidth.StringWidth(branch) + len(mark)
+	return " " + m.theme.dim.Render(cutBranch(s.Branch, room)+mark)
+}
+
+// cutBranch cuts s to w columns as lipgloss measures it, because lipgloss draws
+// the box.
+func cutBranch(s string, w int) string {
+	if lipgloss.Width(s) <= w {
+		return s
+	}
+	r := []rune(s)
+	for len(r) > 0 && lipgloss.Width(string(r)+"…") > w {
+		r = r[:len(r)-1]
+	}
+	return string(r) + "…"
 }

@@ -81,8 +81,8 @@ func (m Model) leftContent() (lines []string, rowLine []int) {
 		}
 		room := inner - 2 - markWidth - len(count) - lipgloss.Width(tail) - 1
 		name := fit(p.Name, room)
-		branch, branchWidth := m.branchTag(p.Path, room-runewidth.StringWidth(name))
-		pad := strings.Repeat(" ", max(1, inner-2-runewidth.StringWidth(name)-branchWidth-markWidth-len(count)-lipgloss.Width(tail)))
+		branch := m.branchTag(p.Path, room-runewidth.StringWidth(name))
+		pad := strings.Repeat(" ", max(1, inner-2-runewidth.StringWidth(name)-lipgloss.Width(branch)-markWidth-len(count)-lipgloss.Width(tail)))
 		if tail != "" {
 			pad = ""
 		}
