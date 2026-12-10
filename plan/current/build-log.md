@@ -83,8 +83,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-10T13:01:52Z` |
-| End | `pending` |
-| Wall clock | `0` |
+| End | `2026-12-10T13:04:28Z` |
+| Wall clock | `3` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -112,3 +112,23 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Tests run: REQ-003: src/cli/open_group_test.go (2026-12-10T13:03:36Z)
 - Done: u3-open-group (code, primary, high, 2026-12-10T13:03:36Z)
 - In progress: u4-living-docs (2026-12-10T13:03:36Z)
+- RED: u4-living-docs (2026-12-10T13:04:28Z)
+- Note: u4 holds docs. Its check is `prose-check.mjs check`, which a docs unit cannot fail before the text exists.
+- GREEN: u4-living-docs (2026-12-10T13:04:28Z)
+- Done: u4-living-docs (content, inline, none, 2026-12-10T13:04:28Z)
+- Tests run: full suite: all packages passed with the race detector, 0 failed (2026-12-10T13:04:28Z)
+- Complete: P2 (2026-12-10T13:04:28Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-10T13:04:28Z` |
+| End | `pending` |
+| Wall clock | `0` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `1` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | inline, with one docs edit pass subagent |
