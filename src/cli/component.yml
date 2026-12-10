@@ -15,6 +15,7 @@ responsibilities:
   - "Run ccl list --prune and the 7-day drop, and implement Backend.DropOld and Backend.Forget over sessions.PruneExited"
   - "Run ccl notify, and implement Backend.NotifyEnabled and Backend.Notify with a fixed osascript script that takes its text through argv"
   - "Implement Backend.Focus over the registry entry and the terminal Focus call"
+  - "Run ccl group add, list, and remove through the projects component"
   - "Run ccl project root, and name a new project after its path below the projects folder"
   - "Prune the launchers of ended sessions after ccl list and ccl close, and print the claude-auth detail as logged in with the auth method"
   - "Parse the global flags --version, --help, and --json"

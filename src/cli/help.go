@@ -40,6 +40,37 @@ var helpPages = map[string]Help{
 		Changes:     "Changes nothing and opens no window. Exit 1 means a check failed. A warning exits 0.",
 		Examples:    []string{"ccl doctor"},
 	},
+	"group": {
+		Usage: []string{
+			"ccl group add {group} {project}...",
+			"ccl group list [--json]",
+			"ccl group remove {group}",
+		},
+		Description: "Adds, lists, or removes a group: a named list of projects. Run ccl group {subcommand} --help for one page each.",
+		Changes:     "Writes or deletes a group. It opens no window. ccl open --group opens the sessions.",
+		Examples:    []string{"ccl group add work api web", "ccl group list"},
+		Subs: map[string]Help{
+			"add": {
+				Usage:       []string{"ccl group add {group} {project}..."},
+				Description: "Saves a group of projects in the order you give them. It refuses a taken group name and an unknown project, names each one, and then saves nothing.",
+				Changes:     "Saves the group. It opens no window.",
+				Examples:    []string{"ccl group add work api web"},
+			},
+			"list": {
+				Usage:       []string{"ccl group list [--json]"},
+				Description: "Lists each group with its projects.",
+				Flags:       []HelpFlag{jsonFlag},
+				Changes:     "Changes nothing and opens no window.",
+				Examples:    []string{"ccl group list"},
+			},
+			"remove": {
+				Usage:       []string{"ccl group remove {group}"},
+				Description: "Removes a group.",
+				Changes:     "Deletes the group. It leaves the projects and any open window as they are.",
+				Examples:    []string{"ccl group remove work"},
+			},
+		},
+	},
 	"install": {
 		Usage:       []string{"ccl install [--no-probe] [--json]"},
 		Description: "Places a signed ccl at ~/.local/bin/ccl, removes an old hub install, and tests the Terminal Automation grant.",
