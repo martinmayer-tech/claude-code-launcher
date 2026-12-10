@@ -111,3 +111,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: REQ-001 reviewer (code, primary, medium, 2026-12-10T13:05:44Z)
 - Tests run: REQ-001: src/cli/project_git_test.go (2026-12-10T13:05:44Z)
 - In progress: REQ-002 test-writer (2026-12-10T13:05:44Z)
+- RED: REQ-002 (2026-12-10T13:07:45Z)
+- Note: `go test ./src/tui` failed to build on the missing `scheduleGit`, `gitTickMsg`, and `GitInterval`.
+- Done: REQ-002 test-writer (test, cheaper, high, 2026-12-10T13:07:45Z)
+- In progress: REQ-002 implementer (2026-12-10T13:07:45Z)

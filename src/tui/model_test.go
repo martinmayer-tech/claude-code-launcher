@@ -205,7 +205,8 @@ func newFake() *fakeBackend {
 	}
 }
 
-// noTick swaps the timer for a command that records the interval and ends.
+// noTick swaps the timers for commands that end at once. The refresh timer
+// records its interval. The git timer records nothing.
 func noTick(t *testing.T) *[]time.Duration {
 	t.Helper()
 	var got []time.Duration
@@ -216,7 +217,12 @@ func noTick(t *testing.T) *[]time.Duration {
 			return nil
 		}
 	}
-	t.Cleanup(func() { scheduleTick = old })
+	oldGit := scheduleGit
+	scheduleGit = func(time.Duration) tea.Cmd { return nil }
+	t.Cleanup(func() {
+		scheduleTick = old
+		scheduleGit = oldGit
+	})
 	return &got
 }
 
