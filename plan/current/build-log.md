@@ -115,3 +115,12 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Note: `go test ./src/tui` failed to build on the missing `WithClock`, `WaitText`, and `WaitingSince`.
 - Done: REQ-002 test-writer (test, cheaper, medium, 2026-12-10T13:52:48Z)
 - In progress: REQ-002 implementer (2026-12-10T13:52:48Z)
+- GREEN: REQ-002 (2026-12-10T13:54:13Z)
+- Lint: REQ-002, `golangci-lint run ./...` reported 0 issues (2026-12-10T13:54:13Z)
+- Tests run: REQ-002: src/tui/wait_test.go (2026-12-10T13:54:13Z)
+- Done: REQ-002 implementer (code, primary, high, 2026-12-10T13:54:13Z)
+- Note: `gate-write` blocked one implementer command that redirected to a relative `wait.go`. The implementer wrote the file by its full path under `src/tui/`, which Component Paths lists.
+- Done: REQ-002 refactor (code, primary, medium, 2026-12-10T13:54:13Z)
+- Improve: REQ-002: cycle 1: no change worth making (2026-12-10T13:54:13Z)
+- Done: REQ-002 reviewer (code, primary, medium, 2026-12-10T13:54:13Z)
+- In progress: REQ-003 test-writer (2026-12-10T13:54:13Z)
