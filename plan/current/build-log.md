@@ -87,11 +87,11 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-10T13:00:54Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-12-10T13:12:13Z` |
+| Wall clock | `11` |
 | Model tier | primary / cheaper |
 | Skills loaded | ravintio-implement |
-| Agents spawned | `0` |
+| Agents spawned | `12` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | two requirements in sequence, because REQ-002 uses the type of REQ-001 |
@@ -130,3 +130,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Note: `docs/user-guide.md` named no `BRANCH` column before this unit.
 - GREEN: u3-living-docs (2026-12-10T13:11:55Z)
 - Done: u3-living-docs (content, inline, none, 2026-12-10T13:11:55Z)
+- Tests run: full suite: all packages passed with the race detector, 0 failed (2026-12-10T13:12:13Z)
+- Complete: P2 (2026-12-10T13:12:13Z)
