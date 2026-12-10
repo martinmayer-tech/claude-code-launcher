@@ -252,7 +252,7 @@ func TestReq004ProjectListShowsTheSetting(t *testing.T) {
 	seedProject(t, e.data, "app", "/work/app", true)
 	seedProject(t, e.data, "web", "/work/web", false)
 	out, _, code := run("project", "list")
-	if code != 0 || !strings.Contains(out, "app  /work/app  remote-control on") || !strings.Contains(out, "web  /work/web  remote-control off") {
+	if code != 0 || !hasListRow(out, "app", "/work/app", "remote-control", "on") || !hasListRow(out, "web", "/work/web", "remote-control", "off") {
 		t.Fatalf("code %d, out %q", code, out)
 	}
 	jsonOut, _, _ := run("project", "list", "--json")

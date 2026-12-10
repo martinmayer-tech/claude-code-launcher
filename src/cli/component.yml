@@ -10,6 +10,7 @@ summary: "Provides the ccl entry point, the command registry, the output helpers
 systemContext: "Every later command of ccl registers into this component. It calls no network service and reads no state."
 
 responsibilities:
+  - "Run git for each project folder, implement Backend.GitStates, and show the branch in ccl project list"
   - "Offer to open Claude Code in an untrusted folder on ccl project add, wait up to 2 minutes for the trust flag, and implement Backend.AddProjectAfterTrust"
   - "Add the live Claude Code sessions of a project folder to ccl list and Backend.Sessions as external rows, implement Backend.FocusExternal by the tty of the pid, and refuse ccl close on an external name"
   - "Run ccl list --prune and the 7-day drop, and implement Backend.DropOld and Backend.Forget over sessions.PruneExited"
@@ -99,6 +100,7 @@ quality:
   quirks:
     - "Component schema has no cli input type, so the manifest uses http. See docs/quirks.md."
     - "gate-write ignores Component Paths entries with no slash."
+    - "The coverage gate refuses a terminal. Its test runs on macOS only."
     - "The web-stack field of the stack section is omitted because a pack wording test bans its name."
 
 pipeline:

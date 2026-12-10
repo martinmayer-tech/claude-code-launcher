@@ -16,7 +16,7 @@ Last updated: 0000122-project-groups
 - The snapshot job that closes every session and reopens each one once.
 - The update and restart job that runs in launchd, upgrades Claude Code, and reopens every session.
 - The projects component, which adds, lists, and removes the folders that `ccl` opens, and stores the Remote Control setting of each. It also stores the motion setting, the notify setting, and the projects folder. A new project below that folder takes its default name from its relative path. It also stores project groups, which `ccl open --group` opens.
-- The tui component, which shows the projects and sessions in one terminal screen and opens, resumes, closes, and clears sessions. Animated characters show each state, and a theme gives the screen a dark and a light palette. A drag copies text and a paste fills a prompt. Enter brings a live session forward, including an external one.
+- The tui component, which shows the projects and sessions in one terminal screen and opens, resumes, closes, and clears sessions. Animated characters show each state, and a theme gives the screen a dark and a light palette. A drag copies text and a paste fills a prompt. Enter brings a live session forward, including an external one. Each project row shows its git branch.
 - `scripts/render-tui-images.sh`, a dev tool that renders captured TUI frames to PNG with `freeze`.
 
 ## Components
@@ -54,6 +54,7 @@ flowchart LR
     N --> T
     N --> S
     C -->|ccl list| S
+    C -->|git status| G[git]
     C -->|ccl close| N
     C -->|ccl snapshot, ccl restore| B[lifecycle]
     B -->|Close| N
@@ -100,12 +101,14 @@ flowchart LR
 | `brew` and `claude --version` | Homebrew and Claude Code programs | lifecycle, cli |
 | `codesign` | macOS system program | install |
 | `pmset` and `defaults` | macOS system programs, read only | cli |
+| `git` | program on the `PATH`, read only | cli |
 | `charm.land/bubbletea/v2`, `charm.land/lipgloss/v2`, and `charm.land/bubbles/v2` | Go modules, linked into the binary. `THIRD_PARTY_LICENSES.md` lists them and their requirements. | tui |
 
 ## Key Architectural Decisions
 
 - ADR-0000001: Go with the standard library only. ADR-0000028 amends it for the three charmbracelet modules of the TUI, and ADR-0000034 moves them to their v2 paths.
 - ADR-0000027: The `tui` component calls a `Backend` interface and imports no other component. The `cli` component implements it.
+- ADR-0000042: The `cli` component reads git state with the file system monitor off and no optional lock.
 - ADR-0000029: The `tui` component draws characters from frame lists and runs a timer only while a character animates.
 - ADR-0000042: The `projects` component owns the project groups and updates them on a project rename or remove.
 - ADR-0000030: The `projects` component owns the motion setting file.

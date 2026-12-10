@@ -11,7 +11,7 @@ status: "active"
 
 **Status:** active
 
-**Position:** 1
+**Position:** 2
 
 **Speed:** standard
 
@@ -61,6 +61,7 @@ status: "active"
 | 1-5 | `git rm -r plan/current` refuses on staged changes at archive time | Commit the staged changes first, then run the archive again. Use literal paths, never a shell variable, in `git add`. | none |
 | 1-5 | A step finds a pack gap | File it as an uncommitted entry in `~/d/ravintio/zero` with `ravintio-file-backlog`. File `ccl` gaps in this repo. | none |
 | 1-5 | The coverage gate waits on a terminal | Always pipe into `scripts/coverage-gate.sh`: `go tool cover -func=cover.out \| scripts/coverage-gate.sh`. Never call it with no pipe. | none |
+| 1-5 | Merging the initiative branch conflicts only on stamp lines: `Last updated`, a manifest's `feature`, `version`, or `updatedAt` | Keep this step's `Last updated`, `feature`, and `updatedAt` lines. For a component `version`, apply this step's bump to the initiative branch side. Run `go test ./...`, commit the merge as `{feature id}: Merge the initiative branch`, and carry on with no stop. Any other conflicting line still stops. | none |
 | 1-5 | A key the step adds | No step adds a key. Step 3 widens `R` only. If a step needs a new key, stop. | none |
 | 1-5 | The TUI needs a process run, such as `git` | Add a method to the `Backend` interface. The `cli` backend runs the process, and the `tui` component runs none itself. | none |
 | 1 | How the branch is read | The `cli` backend runs `git -C {path} status --porcelain=v2 --branch --untracked-files=no` with a 2-second timeout. It reads the branch from `# branch.head`, and any change line means dirty. A detached head shows the first 7 characters of `# branch.oid`. | none |
@@ -125,11 +126,11 @@ status: "active"
 
 | Step | Feature id | Title | Backlog entries | Bump | Version | Status | Lane | After |
 |------|------------|-------|-----------------|------|---------|--------|------|-------|
-| 1 | 0000119-project-rows-show-the-git-branch | Project rows show the git branch | 0000115 | minor | | pending | ccl | |
+| 1 | 0000119-project-rows-show-the-git-branch | Project rows show the git branch | 0000115 | minor | 0.33.0 | merged | ccl | |
 | 2 | 0000120-waiting-sessions-show-how-long | Waiting sessions show how long | 0000116 | minor | | pending | ccl | |
 | 3 | 0000121-reopen-sessions-after-a-restart | Reopen sessions after a restart | 0000117 | minor | | pending | ccl | |
 | 4 | 0000122-project-groups | Project groups | 0000118 | minor | | pending | groups | |
-| 5 | 0000123-coverage-gate-refuses-a-terminal | Coverage gate refuses a terminal | 0000113 | patch | | pending | tools | |
+| 5 | 0000123-coverage-gate-refuses-a-terminal | Coverage gate refuses a terminal | 0000113 | patch | 0.32.2 | merged | tools | |
 
 ## Merges
 
@@ -137,3 +138,5 @@ The merge queue adds one row for each step it merges. See the merge queue sectio
 
 | Step | PR | Merge commit | Version | Merged at |
 |------|----|--------------|---------|-----------|
+| 5 | #90 | tag v0.32.2 | 0.32.2 | 2026-12-10T13:10:37Z |
+| 1 | #92 | tag v0.33.0 | 0.33.0 | 2026-12-10T13:34:59Z |

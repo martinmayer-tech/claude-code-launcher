@@ -12,6 +12,7 @@ import (
 	"github.com/martinmayer-tech/claude-code-launcher/src/projects"
 	"github.com/martinmayer-tech/claude-code-launcher/src/registry"
 	"github.com/martinmayer-tech/claude-code-launcher/src/resume"
+	"github.com/martinmayer-tech/claude-code-launcher/src/tui"
 )
 
 const (
@@ -274,15 +275,51 @@ func runProjectList(ctx *Context, args []string) error {
 	if err != nil {
 		return err
 	}
-	lines := make([]string, len(list))
+	rows := projectRows(list)
+	return ctx.Print(projectTable(rows), map[string]any{"projects": rows})
+}
+
+// projectRow is one project of the list with its git state.
+type projectRow struct {
+	projects.Project
+	tui.GitState
+}
+
+// projectRows reads the git state of each project folder.
+func projectRows(list []projects.Project) []projectRow {
+	paths := make([]string, len(list))
 	for i, p := range list {
-		lines[i] = p.Name + "  " + p.Path + "  remote-control " + onOff(p.RemoteControl)
+		paths[i] = p.Path
 	}
-	text := strings.Join(lines, "\n")
-	if text == "" {
-		text = "no projects. Run ccl project add {path}."
+	states := tuiBackend{}.GitStates(paths)
+	rows := make([]projectRow, len(list))
+	for i, p := range list {
+		rows[i] = projectRow{Project: p, GitState: states[p.Path]}
 	}
-	return ctx.Print(text, map[string]any{"projects": list})
+	return rows
+}
+
+// projectTable draws the text list. A star after the branch marks a dirty one.
+func projectTable(rows []projectRow) string {
+	if len(rows) == 0 {
+		return "no projects. Run ccl project add {path}."
+	}
+	nameWidth, branchWidth := len("NAME"), len("BRANCH")
+	marks := make([]string, len(rows))
+	for i, r := range rows {
+		marks[i] = r.Branch
+		if r.Dirty {
+			marks[i] += "*"
+		}
+		nameWidth = max(nameWidth, len(r.Name))
+		branchWidth = max(branchWidth, len(marks[i]))
+	}
+	lines := []string{fmt.Sprintf("%-*s  %-*s  %s", nameWidth, "NAME", branchWidth, "BRANCH", "PATH")}
+	for i, r := range rows {
+		lines = append(lines, fmt.Sprintf("%-*s  %-*s  %s  remote-control %s",
+			nameWidth, r.Name, branchWidth, marks[i], r.Path, onOff(r.RemoteControl)))
+	}
+	return strings.Join(lines, "\n")
 }
 
 func runProjectRemove(ctx *Context, args []string) error {

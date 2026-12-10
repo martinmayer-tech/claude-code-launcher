@@ -146,7 +146,7 @@ var helpPages = map[string]Help{
 			},
 			"list": {
 				Usage:       []string{"ccl project list [--json]"},
-				Description: "Lists each project with its folder and Remote Control setting.",
+				Description: "Lists each project with its git branch, folder, and Remote Control setting. A * after the branch marks uncommitted changes to tracked files.",
 				Flags:       []HelpFlag{jsonFlag},
 				Changes:     "Changes nothing and opens no window.",
 				Examples:    []string{"ccl project list"},
