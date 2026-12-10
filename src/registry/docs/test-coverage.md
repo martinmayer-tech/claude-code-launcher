@@ -12,5 +12,6 @@ Statement coverage of the package is 92.0%. The module gate fails below 80%.
 | 0000111 REQ-001 | `TestReq001External*` and `TestReq001DefaultAliveCheck` in `external_test.go` |
 | 0000120 REQ-001 | `TestReq001ExternalStatusUpdatedAt` in `external_test.go` |
 | Remove by repo path | `TestReq002RemoveByRepoPath*` in `registry_test.go` |
+| 0000121 REQ-001 | `TestReq001Restart*` in `restart_test.go`, and `TestReq001ListRestart` in `src/cli/restart_list_test.go` |
 
 The crash test injects a fault before the rename. The concurrency test runs 20 handles on one folder.

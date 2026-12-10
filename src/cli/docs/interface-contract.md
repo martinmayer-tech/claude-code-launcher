@@ -21,6 +21,9 @@
 | `ccl doctor` | Prints one line per check with its level and a fix. Exit 0, or exit 1 if a check fails. A warning exits 0. |
 | `ccl list` | Also lists each live Claude Code session that runs in a project folder and that no entry holds. The row is named `external-{pid}` and its text ends with `external`. `--json` adds `"external": true` to the row. The `cwd` must equal the project folder. |
 | `ccl list`, waiting rows | The status reads `waiting 12m`, from the entry's `updatedAt` or the external `StatusUpdatedAt`. `--json` keeps `status` as `waiting` and adds `waitingSince` in RFC 3339 form. |
+| `ccl list`, restart rows | A flagged exited entry reads `exited (restart)`. `--json` adds `"endedAtRestart": true`. |
+| `ccl restore`, no job | Reopens each flagged session under the job lock. Prints `Reopened {name}` or `Not reopened {name}: {reason}`. `--json` lists them in `sessions`. |
+| `ccl close {name}` | Also clears the restart flag of the entry. |
 | `ccl list --prune` | Removes every exited session and prints `pruned {name}` for each. `ccl list` alone drops each exited session older than 7 days. See `src/sessions/docs/interface-contract.md`. |
 | `ccl list`, `ccl close` | After the command, remove the launchers of ended sessions. A prune failure never fails the command. |
 | `ccl doctor --json` | Prints `{"checks":[{"name","ok","status","detail","fix"}]}`. The `status` field reads `ok`, `warn`, or `fail`. The `ok` field is false only for `fail`. |

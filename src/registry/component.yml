@@ -1,8 +1,8 @@
 # RAVINTIO Component Manifest
 id: "registry"
 name: "Session registry"
-feature: "0000120-waiting-sessions-show-how-long"
-version: "0.5.0"
+feature: "0000121-reopen-sessions-after-a-restart"
+version: "0.6.0"
 status: "active"
 type: "component-pack"
 domain: "session-launching"
@@ -16,6 +16,7 @@ responsibilities:
   - "Write every change through a temp file under an flock lock"
   - "Add, update, remove, and list session entries by name, and remove the entries of one repo path"
   - "Reconcile each entry against live windows, the process table by session id, and the Claude Code session files"
+  - "Mark each entry that the last boot ended, from the boot time that sysctl reports"
 
 exceptions:
   - "Must not let another component write sessions.json"
@@ -92,7 +93,7 @@ pipeline:
 
 metadata:
   createdAt: "2026-11-23T01:37:00Z"
-  updatedAt: "2026-12-10T13:58:14Z"
+  updatedAt: "2026-12-10T22:49:04Z"
   createdBy: "agent"
   lastModifiedBy: "agent"
   skill: "ravintio-plan"

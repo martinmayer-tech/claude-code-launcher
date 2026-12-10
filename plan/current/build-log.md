@@ -134,3 +134,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Note: the reviewer also saw that a failed first window list loses the mark. Risk R-001 covers it. (2026-12-10T22:48:29Z)
 - Note: Ctrl-C during a reopen prints no partial result, as a job restore does. (2026-12-10T22:48:29Z)
 - Done: REQ-002 refactor (code, primary, medium, 2026-12-10T22:48:29Z)
+- In progress: u5-living-docs (2026-12-10T22:49:04Z)
+- RED: u5-living-docs (2026-12-10T22:49:04Z)
+- Note: `docs/user-guide.md` named no restart reopen before this unit.
+- GREEN: u5-living-docs (2026-12-10T22:49:04Z)
+- Done: u5-living-docs (content, inline, none, 2026-12-10T22:49:04Z)
