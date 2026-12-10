@@ -101,3 +101,17 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Tests run: REQ-001: src/cli/coverage_terminal_test.go, src/cli/gates_test.go (2026-12-10T13:01:06Z)
 - Tests run: full suite: 834 passed, 0 failed (2026-12-10T13:01:45Z)
 - Complete: P2 (2026-12-10T13:01:45Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-10T13:01:55Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `1` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | none |
