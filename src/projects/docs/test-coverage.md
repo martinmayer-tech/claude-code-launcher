@@ -1,6 +1,6 @@
 # Test coverage: projects
 
-Statement coverage of the package is 92.6%. The gate fails below 80%.
+Statement coverage of the package is 93.0%. The gate fails below 80%.
 
 | Requirement | Tests |
 |-------------|-------|

@@ -136,3 +136,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: P3 group name message (2026-12-10T13:05:43Z)
 - Rework: REQ-001: a bad group name read as an invalid project name on the built binary (2026-12-10T13:05:43Z)
 - Docs edit pass: one cycle, 11 edits in docs/ (ADR-0000042, architecture overview, component registry, decisions index, user guide), prose-check exit 0 (2026-12-10T13:05:43Z)
+- RED: P3 Finder file (2026-12-10T13:06:08Z)
+- GREEN: P3 Finder file (2026-12-10T13:06:20Z)
+- Rework: REQ-001: a .DS_Store file in groups/ would list as a group (2026-12-10T13:06:20Z)

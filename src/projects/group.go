@@ -30,6 +30,13 @@ func (s *Store) groupsPath() string {
 	return filepath.Join(filepath.Dir(s.Dir), groupsDir)
 }
 
+// finderFile is the file Finder writes into a folder. It is never a group.
+const finderFile = ".DS_Store"
+
+func validGroupName(name string) bool {
+	return ValidName(name) && !strings.EqualFold(name, finderFile)
+}
+
 // groupNameError reports a group name that fails the name rule. It matches
 // ErrInvalidName and names a group, not a project.
 type groupNameError string
@@ -40,7 +47,7 @@ func (e groupNameError) Error() string { return fmt.Sprintf("invalid group name:
 func (e groupNameError) Unwrap() error { return ErrInvalidName }
 
 func (s *Store) groupFile(name string) (string, error) {
-	if !ValidName(name) {
+	if !validGroupName(name) {
 		return "", groupNameError(name)
 	}
 	return filepath.Join(s.groupsPath(), name), nil
@@ -134,7 +141,7 @@ func (s *Store) Groups() ([]Group, error) {
 	}
 	out := []Group{}
 	for _, e := range entries {
-		if e.IsDir() || !ValidName(e.Name()) {
+		if e.IsDir() || !validGroupName(e.Name()) {
 			continue
 		}
 		members, err := s.Group(e.Name())
@@ -177,8 +184,10 @@ func (s *Store) groupUpdate(dir, replacement string) (func() error, error) {
 		list := []string{}
 		hit := false
 		for _, m := range g.Projects {
-			if info, err := os.Stat(filepath.Join(s.Dir, m)); err == nil && ValidName(m) && os.SameFile(info, target) {
-				hit, m = true, replacement
+			if ValidName(m) {
+				if info, err := os.Stat(filepath.Join(s.Dir, m)); err == nil && os.SameFile(info, target) {
+					hit, m = true, replacement
+				}
 			}
 			if m != "" && !slices.Contains(list, m) {
 				list = append(list, m)

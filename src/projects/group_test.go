@@ -117,6 +117,24 @@ func TestReq001BadGroupNameIsCalledAGroupName(t *testing.T) {
 	}
 }
 
+// Finder writes .DS_Store into a folder that someone opens there.
+func TestReq001FinderFileIsNotAGroup(t *testing.T) {
+	s := groupStore(t, "a")
+	if err := s.AddGroup("work", []string{"a"}); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(filepath.Dir(s.Dir), "groups", ".DS_Store"), []byte("\x00\x01Bud1 a"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	got, err := s.Groups()
+	if err != nil || len(got) != 1 || got[0].Name != "work" {
+		t.Fatalf("got %v, %v", got, err)
+	}
+	if err := s.AddGroup(".DS_Store", []string{"a"}); !errors.Is(err, ErrInvalidName) {
+		t.Errorf("add: %v", err)
+	}
+}
+
 func TestReq001RemoveGroupKeepsItsProjects(t *testing.T) {
 	s := groupStore(t, "a")
 	if err := s.AddGroup("work", []string{"a"}); err != nil {

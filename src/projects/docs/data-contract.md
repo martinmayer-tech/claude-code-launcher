@@ -61,7 +61,7 @@ One file for each group. The folder sits beside the `projects/` folder.
 
 | File | Type | Nullable | Default | Constraints |
 |------|------|----------|---------|------------|
-| `groups/{group}` | text, one project name per line | yes | missing folder means no groups | The file name follows the project name rule. Lines keep the saved order. |
+| `groups/{group}` | text, one project name per line | yes | missing folder means no groups | The file name follows the project name rule. A `.DS_Store` file is not a group. Lines keep the saved order. |
 
 ## Invariants
 
