@@ -24,8 +24,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-10T12:59:25Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-12-10T12:59:53Z` |
+| Wall clock | `0` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -57,3 +57,12 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Decision applied (initiative chart): When the TUI reads git
 - Decision applied (initiative chart): How the row shows it
 - Decision applied (initiative chart): `ccl project list`
+- Backlog entry 0000115 pulled in and its folder deleted.
+- Key check: this step adds no key.
+- Baseline: `gofumpt`, `golangci-lint`, `govulncheck`, `go test -race ./...`, and both gate scripts passed with 0 failures (2026-12-10T12:59:53Z).
+- Scope Lock (happy path): each row of a repository shows its branch [source: draft-accepted (initiative)]
+- Scope Lock (first-run path): with no projects, no `git` process runs [source: draft-accepted (initiative)]
+- Scope Lock (error path): no repository, a failed `git`, or a timeout shows no branch [source: draft-accepted (initiative)]
+- Scope Lock (cross-session continuity): `ccl` stores no git state [source: draft-accepted (initiative)]
+- Design confirmed: draft-accepted (initiative). Planned version 0.33.0 (minor bump from 0.32.1).
+- Complete: P0 (2026-12-10T12:59:53Z)
