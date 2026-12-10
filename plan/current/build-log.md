@@ -81,8 +81,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-10T13:00:33Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-12-10T13:01:45Z` |
+| Wall clock | `2` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -99,3 +99,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Lint: U2: `golangci-lint run ./...` reported 0 issues (2026-12-10T13:01:06Z)
 - Done: U2 (content, inline, none, 2026-12-10T13:01:06Z)
 - Tests run: REQ-001: src/cli/coverage_terminal_test.go, src/cli/gates_test.go (2026-12-10T13:01:06Z)
+- Tests run: full suite: 834 passed, 0 failed (2026-12-10T13:01:45Z)
+- Complete: P2 (2026-12-10T13:01:45Z)

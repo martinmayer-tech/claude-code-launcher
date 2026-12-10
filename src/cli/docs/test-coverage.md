@@ -1,6 +1,6 @@
 # Test coverage: cli
 
-Statement coverage of the package is 88.4%. The gate fails below 80%.
+Statement coverage of the package is 88.2%. The gate fails below 80%.
 
 | Requirement | Tests |
 |-------------|-------|
