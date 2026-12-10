@@ -2,7 +2,7 @@
 
 **Feature:** Waiting sessions show how long
 **Version:** set by the merge queue at merge
-**PR:** pending
+**PR:** 95
 
 ## What changed
 
