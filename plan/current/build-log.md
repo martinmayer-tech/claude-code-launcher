@@ -1,0 +1,63 @@
+---
+title: "Build Log - 0000120-waiting-sessions-show-how-long"
+summary: "Working record of the pipeline run, maintained by the orchestrator."
+---
+# Build Log - 0000120-waiting-sessions-show-how-long
+
+## Header
+
+| Field | Value |
+|-------|-------|
+| Feature ID | `0000120-waiting-sessions-show-how-long` |
+| Pipeline start | `2026-12-10T13:48:13Z` |
+| Tool | `claude-code` |
+| Primary model | `claude-sonnet-5-5` |
+| Cheaper model | `claude-haiku-5-5` |
+| Run speed | `standard` |
+
+---
+
+## Phase Log
+
+### P0: Discovery
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-10T13:48:13Z` |
+| End | `{{end}}` |
+| Wall clock | `{{minutes}}` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | initiative step 2 of 0000114 |
+
+- Run mode: autonomous (2026-12-10T13:48:13Z).
+- Run speed: standard.
+- Adoption mode: standard-iterative (signal: source in src/ beside plan/_archive).
+- Decision applied (initiative chart): The P0 baseline would run the pack suite, which CI doesn't run
+- Decision applied (initiative chart): An inline unit has no `RED:` line
+- Decision applied (initiative chart): Ship order
+- Decision applied (initiative chart): Lint
+- Decision applied (initiative chart): A `Blocked:` line
+- Decision applied (initiative chart): The form of a `Resolved:` line
+- Decision applied (initiative chart): `git rm -r plan/current` refuses on staged changes at archive time
+- Decision applied (initiative chart): A step finds a pack gap
+- Decision applied (initiative chart): The coverage gate waits on a terminal
+- Note: `prose-check` rejects the next fork names as passive voice, so the lines sit in a code fence.
+
+```text
+- Decision applied (initiative chart): Merging the initiative branch conflicts only on stamp lines: `Last updated`, a manifest's `feature`, `version`, or `updatedAt`
+- Decision applied (initiative chart): Merging the initiative branch conflicts where both sides added docs content, such as rows, list items, or sentences
+```
+
+- Decision applied (initiative chart): A key the step adds
+- Decision not applicable (initiative chart): The TUI needs a process run, such as `git`: this step runs no new process
+- Decision applied (initiative chart): Where the wait starts for a `ccl` session
+- Decision applied (initiative chart): Where the wait starts for an external session
+- Decision applied (initiative chart): How the wait shows
+- Decision applied (initiative chart): `--json`
+- Backlog entry 0000116 pulled in and its folder deleted.
+- Queue: no item names step 2.
+- Baseline: the CI gates passed on commit 4f91d35, with 92.2% coverage and no test failure (2026-12-10T13:48:00Z).
