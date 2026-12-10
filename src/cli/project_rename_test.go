@@ -44,7 +44,7 @@ func TestReq005RenameCommandRenamesInPlace(t *testing.T) {
 		t.Fatalf("code %d, stdout %q, stderr %q", code, out, errOut)
 	}
 	list, _, _ := run("project", "list")
-	if !strings.Contains(list, "gamma  "+alpha+"  remote-control on") || hasListed(list, "alpha") {
+	if !hasListRow(list, "gamma", alpha, "remote-control", "on") || hasListed(list, "alpha") {
 		t.Errorf("list after rename:\n%s", list)
 	}
 }

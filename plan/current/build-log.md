@@ -100,3 +100,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Note: `go test ./src/cli` failed to build on the missing `gitRun`, `parseGitStatus`, `tui.GitState`, and `GitStates`.
 - Done: REQ-001 test-writer (test, cheaper, high, 2026-12-10T13:03:04Z)
 - In progress: REQ-001 implementer (2026-12-10T13:03:04Z)
+- GREEN: REQ-001 (2026-12-10T13:04:36Z)
+- Lint: REQ-001, `golangci-lint run ./...` reported 0 issues (2026-12-10T13:04:36Z)
+- Tests run: REQ-001: src/cli/project_git_test.go (2026-12-10T13:04:36Z)
+- Done: REQ-001 implementer (code, primary, high, 2026-12-10T13:04:36Z)
+- In progress: REQ-001 refactor (2026-12-10T13:04:36Z)

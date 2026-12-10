@@ -43,6 +43,7 @@ type fakeBackend struct {
 	notifyOff      bool
 	notifyErr      error
 	notices        []string
+	git            map[string]GitState
 }
 
 func (f *fakeBackend) record(s string) {
@@ -68,6 +69,13 @@ func (f *fakeBackend) Projects() ([]Project, error) { return f.projects, nil }
 func (f *fakeBackend) Sessions() ([]Session, error) {
 	f.record("sessions")
 	return f.sessions, f.sessionsErr
+}
+
+func (f *fakeBackend) GitStates([]string) map[string]GitState {
+	f.record("git")
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	return f.git
 }
 
 func (f *fakeBackend) PastSessions(project string) ([]PastSession, error) {
