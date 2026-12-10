@@ -91,7 +91,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Wall clock | `11` |
 | Model tier | primary / cheaper |
 | Skills loaded | ravintio-implement |
-| Agents spawned | `12` |
+| Agents spawned | `10` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | two requirements in sequence, because REQ-002 uses the type of REQ-001 |
@@ -132,3 +132,56 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: u3-living-docs (content, inline, none, 2026-12-10T13:11:55Z)
 - Tests run: full suite: all packages passed with the race detector, 0 failed (2026-12-10T13:12:13Z)
 - Complete: P2 (2026-12-10T13:12:13Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-10T13:12:13Z` |
+| End | `2026-12-10T13:14:27Z` |
+| Wall clock | `2` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `1` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | inline, one subagent for the docs edit pass |
+
+- Note: this block went in late. `gate-write` blocked the command that held it, so the Start is the P2 end time.
+- Tests run: full suite: clean clone, all packages passed, 0 failed (2026-12-10T13:14:12Z)
+- OS gap: local macos, CI ubuntu
+- Docs edit pass: two fixes in the changelog, `prose-check.mjs` exit 0.
+- Security: no critical or high finding, one medium (`security-report.md`).
+- Complete: P3 (2026-12-10T13:14:27Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-10T13:14:27Z` |
+| End | `2026-12-10T13:14:27Z` |
+| Wall clock | `0` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | initiative step, PR before archive |
+
+- Complete: P4 (2026-12-10T13:14:27Z)
+
+---
+
+## Summary (filled at ship, P4)
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | `5` |
+| Total wall clock | `15` |
+| Total agents spawned | `11` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `0` |
+| Primary tier agent calls | `9` |
+| Cheaper tier agent calls | `2` |
+| Self-corrections | `0` |
+| Phases skipped | none |
