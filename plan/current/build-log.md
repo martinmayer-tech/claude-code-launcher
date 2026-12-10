@@ -80,3 +80,18 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Notes | none |
 - Complete: P1 (2026-12-10T22:37:41Z)
 - Schema change approved (initiative chart): src/registry/docs/migrations/proposed-ended-at-restart.md.
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-10T22:37:53Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-implement |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | none |
+- In progress: REQ-001 test-writer (2026-12-10T22:37:53Z)
