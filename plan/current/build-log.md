@@ -86,8 +86,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-10T22:37:53Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-12-10T22:49:21Z` |
+| Wall clock | `11` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -139,3 +139,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Note: `docs/user-guide.md` named no restart reopen before this unit.
 - GREEN: u5-living-docs (2026-12-10T22:49:04Z)
 - Done: u5-living-docs (content, inline, none, 2026-12-10T22:49:04Z)
+- Tests run: full suite: all packages passed with the race detector, 0 failed (2026-12-10T22:49:21Z)
+- Complete: P2 (2026-12-10T22:49:21Z)
