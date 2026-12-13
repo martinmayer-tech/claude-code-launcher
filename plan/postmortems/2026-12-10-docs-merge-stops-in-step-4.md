@@ -39,5 +39,5 @@ First missed chance to catch it: Chart. Steps in different lanes add to the same
 | Type | Action | Status | Owner | Lives in | Verified by | Ref |
 |------|--------|--------|-------|----------|-------------|-----|
 | corrective | Merge the initiative branch, keep both sides, and renumber the ADR | done | coordinator | `docs/` | `go test ./...` | 0fab6c5 |
-| preventive | Add chart decisions for stamp lines and for docs conflicts | done | coordinator | `plan/current-initiative/initiative.md` | the next step that merges | 4f91d35 |
+| preventive | Add chart decisions for stamp lines and for docs conflicts | done | coordinator | `plan/_archive/0000114-ccl-knows-where-work-stands-initiative-2026-12-13/initiative.md` | the next step that merges | 4f91d35 |
 | detective | none, because the `mergeable` check found each conflict before the CI wait | none | none | none | none | none |
