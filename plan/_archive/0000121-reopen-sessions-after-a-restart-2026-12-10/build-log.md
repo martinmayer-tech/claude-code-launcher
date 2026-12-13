@@ -183,6 +183,7 @@ Postmortem: plan/postmortems/2026-12-13-govulncheck-ci-stop-in-step-3.md (2026-1
 - Merge: the initiative branch after step 4 landed. ADR 0000044 became ADR 0000045 to clear an id clash, and the docs follow (2026-12-13T12:57:20Z).
 Postmortem: plan/postmortems/2026-12-13-reused-tty-rework-in-req-002.md REQ-002 (2026-12-13T13:00:37Z)
 - Complete: P4 (2026-12-13T13:00:53Z)
+CI duration: 139s (run 49112358227, 2026-12-13T13:01:18Z)
 
 ## Summary (filled at ship, P4)
 
