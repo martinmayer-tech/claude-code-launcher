@@ -179,3 +179,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - To clear it: set the `go` line of `go.mod` to `1.27.5` on the initiative branch, then merge that branch into this one. Step 3 does not own `go.mod`, and `Step CI fixes` reads `stop`.
 Blocked: CI failed on PR #96 (2026-12-10T22:53:31Z)
 Resolved: CI failure on PR #96. The merge of the initiative branch sets go.mod to 1.27.5 (fc5866f, #98). Two step backlog ids moved to 0000126 and 0000127 after a clash (2026-12-13T12:39:40Z)
+Postmortem: plan/postmortems/2026-12-13-govulncheck-ci-stop-in-step-3.md (2026-12-13T12:40:37Z)
