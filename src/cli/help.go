@@ -40,6 +40,37 @@ var helpPages = map[string]Help{
 		Changes:     "Changes nothing and opens no window. Exit 1 means a check failed. A warning exits 0.",
 		Examples:    []string{"ccl doctor"},
 	},
+	"group": {
+		Usage: []string{
+			"ccl group add {group} {project}...",
+			"ccl group list [--json]",
+			"ccl group remove {group}",
+		},
+		Description: "Adds, lists, or removes a group: a named list of projects. Run ccl group {subcommand} --help for one page each.",
+		Changes:     "Writes or deletes a group. It opens no window. ccl open --group opens the sessions.",
+		Examples:    []string{"ccl group add work api web", "ccl group list"},
+		Subs: map[string]Help{
+			"add": {
+				Usage:       []string{"ccl group add {group} {project}..."},
+				Description: "Saves a group of projects in the order you give them. It refuses a taken group name and an unknown project, names each one, and then saves nothing.",
+				Changes:     "Saves the group. It opens no window.",
+				Examples:    []string{"ccl group add work api web"},
+			},
+			"list": {
+				Usage:       []string{"ccl group list [--json]"},
+				Description: "Lists each group with its projects.",
+				Flags:       []HelpFlag{jsonFlag},
+				Changes:     "Changes nothing and opens no window.",
+				Examples:    []string{"ccl group list"},
+			},
+			"remove": {
+				Usage:       []string{"ccl group remove {group}"},
+				Description: "Removes a group.",
+				Changes:     "Deletes the group. It leaves the projects and any open window as they are.",
+				Examples:    []string{"ccl group remove work"},
+			},
+		},
+	},
 	"install": {
 		Usage:       []string{"ccl install [--no-probe] [--json]"},
 		Description: "Places a signed ccl at ~/.local/bin/ccl, removes an old hub install, and tests the Terminal Automation grant.",
@@ -73,11 +104,11 @@ var helpPages = map[string]Help{
 		Examples:    []string{"ccl notify", "ccl notify off"},
 	},
 	"open": {
-		Usage:       []string{"ccl open {project} [--name {name}] [--json]"},
-		Description: "Opens a Claude Code session in the folder of a project.",
-		Flags:       []HelpFlag{{"--name {name}", "Name the session. The default is the project name."}, jsonFlag},
-		Changes:     "Opens a new Terminal window and starts Claude Code in it. It adds the session to the registry. It turns Remote Control on only when the project setting is on.",
-		Examples:    []string{"ccl open myproject", "ccl open myproject --name docs"},
+		Usage:       []string{"ccl open {project} [--name {name}] [--json]", "ccl open --group {group} [--json]"},
+		Description: "Opens a Claude Code session in the folder of a project, or one in each project of a group.",
+		Flags:       []HelpFlag{{"--name {name}", "Name the session. The default is the project name."}, {"--group {group}", "Open one session in each project of the group, in order. It takes no project and no --name."}, jsonFlag},
+		Changes:     "Opens a new Terminal window for each session and starts Claude Code in it. It adds each session to the registry. It turns Remote Control on only when the project setting is on. With --group, a failed open does not stop the rest, and the command exits 1.",
+		Examples:    []string{"ccl open myproject", "ccl open myproject --name docs", "ccl open --group work"},
 	},
 	"probe": {
 		Usage:       []string{"ccl probe terminal --out {file}"},
