@@ -8,7 +8,7 @@ The package path is `github.com/martinmayer-tech/claude-code-launcher/src/lifecy
 |------|--------|
 | `ccl snapshot` | Records the live sessions, which are the `running` and `waiting` ones, closes them, and prints each state. Exit 1 if any close failed. |
 | `ccl snapshot --json` | Prints `{"phase","idle","sessions":[{"name","state","detail"}]}`. |
-| `ccl restore` | Closes any session still pending, reopens each closed session once in list order, and prints each state. Prints `No job is waiting.` and exits 0 when no job is open. |
+| `ccl restore` | Closes any session still pending, reopens each closed session once in list order, and prints each state. With no job open, reopens the sessions that a restart ended, one line each. With none of those either, prints `No job is waiting.` and exits 0. Exits 1 if a session does not reopen. |
 | `ccl restore --json` | Prints the same shape as `ccl snapshot --json`. |
 | `ccl update` | Starts the update job in launchd, prints the job id and the status file path, and returns. |
 | `ccl restart` | Starts the same job with no upgrade. |
@@ -29,6 +29,7 @@ The package path is `github.com/martinmayer-tech/claude-code-launcher/src/lifecy
 | `Snapshot(ctx) (Report, error)` | Records, writes `snapshotted`, and closes. Refuses with `ErrJobOpen` while a job is open. |
 | `Restore(ctx) (Report, error)` | Finishes the open job. Returns an idle report when none is open. |
 | `Run(ctx) (Report, error)` | Takes a snapshot, then restores, under one lock. |
+| `Exclusive(fn func() error) error` | Runs `fn` under the job lock. Returns `ErrLocked` while a live process holds it. |
 | `Report{Phase, Sessions, Idle}` | The result. `Count(state)` counts the sessions in a state. |
 | `Launcher{Dir, Exe, UID, Home, Path, Runner, Rand, Now}` | Writes the plist and runs `launchctl bootstrap`. |
 | `Launcher.Start(ctx, kind) (string, error)` | Returns the job id. Refuses with `ErrJobOpen` while a job is open. |

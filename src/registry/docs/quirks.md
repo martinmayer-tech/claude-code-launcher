@@ -11,3 +11,4 @@
 - A waiting entry of `ccl` starts its wait at `updatedAt`. Any later write to the entry, such as a tty change, restarts the wait.
 - `Reconcile` computes statuses from a snapshot and applies them by name. An entry that a caller adds during the reconcile keeps its status until the next reconcile.
 - `ccl install` calls `RemoveByRepoPath` for the old hub folder. If `sessions.json` is unreadable, install fails with the registry error after it copies the binary.
+- If the first reconcile after a boot cannot list windows or processes, the entry reads `unknown` and gets no restart flag.

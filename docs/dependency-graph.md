@@ -2,7 +2,7 @@
 
 > Living document. Shows which component calls which.
 
-Last updated: 0000122-project-groups
+Last updated: 0000121-reopen-sessions-after-a-restart
 
 ```mermaid
 flowchart LR
