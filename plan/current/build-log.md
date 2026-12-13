@@ -180,3 +180,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 Blocked: CI failed on PR #96 (2026-12-10T22:53:31Z)
 Resolved: CI failure on PR #96. The merge of the initiative branch sets go.mod to 1.27.5 (fc5866f, #98). Two step backlog ids moved to 0000126 and 0000127 after a clash (2026-12-13T12:39:40Z)
 Postmortem: plan/postmortems/2026-12-13-govulncheck-ci-stop-in-step-3.md (2026-12-13T12:40:37Z)
+- Merge: the initiative branch after step 4 landed. ADR 0000044 became ADR 0000045 to clear an id clash, and the docs follow (2026-12-13T12:57:20Z).
