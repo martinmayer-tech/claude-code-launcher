@@ -104,12 +104,16 @@ type Model struct {
 	help    help.Model
 	// theme holds the styles of the palette variant.
 	theme theme
+	// now is the clock that the waiting badge reads.
+	now func() time.Time
 	// version is the release version that the header shows.
 	version string
 
 	projects []Project
 	sessions []Session
 	past     []PastSession
+	// git holds the last git read, keyed by project folder.
+	git map[string]GitState
 
 	focus         focus
 	projectCursor int
@@ -202,6 +206,12 @@ func WithVersion(v string) Option {
 	return func(m *Model) { m.version = v }
 }
 
+// WithClock sets the clock that the waiting badge reads. The default is
+// time.Now.
+func WithClock(now func() time.Time) Option {
+	return func(m *Model) { m.now = now }
+}
+
 // WithPlain turns plain mode on or off. In plain mode the screen holds no
 // colour code. New turns it on when NO_COLOR is set.
 func WithPlain(on bool) Option {
@@ -210,7 +220,7 @@ func WithPlain(on bool) Option {
 
 // New builds the model around a backend.
 func New(b Backend, opts ...Option) Model {
-	m := Model{backend: b, keys: newKeyMap(), theme: newTheme(true, os.Getenv("NO_COLOR") != "")}
+	m := Model{backend: b, keys: newKeyMap(), now: time.Now, theme: newTheme(true, os.Getenv("NO_COLOR") != "")}
 	for _, o := range opts {
 		o(&m)
 	}
@@ -237,9 +247,9 @@ func newHelp(th theme) help.Model {
 	return h
 }
 
-// Init loads both lists and starts the refresh timer.
+// Init loads both lists and starts the refresh and git timers.
 func (m Model) Init() tea.Cmd {
-	return tea.Batch(m.loadFirst(), scheduleTick(RefreshInterval), tea.RequestBackgroundColor)
+	return tea.Batch(m.loadFirst(), scheduleTick(RefreshInterval), scheduleGit(GitInterval), tea.RequestBackgroundColor)
 }
 
 // loadFirst drops the old exited sessions, then loads both lists. Only Init
@@ -398,6 +408,13 @@ func (m Model) update(msg tea.Msg) (tea.Model, tea.Cmd) {
 			cmds = append(cmds, m.pollUpdate())
 		}
 		return m, tea.Batch(cmds...)
+	case gitTickMsg:
+		if m.quitting {
+			return m, nil
+		}
+		return m, tea.Batch(m.readGit(), scheduleGit(GitInterval))
+	case gitMsg:
+		m.git = msg.states
 	case updateStartedMsg:
 		if msg.err != nil {
 			m.updating = false
@@ -408,6 +425,7 @@ func (m Model) update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	case updateStateMsg:
 		return m.onUpdateState(msg), nil
 	case loadedMsg:
+		first := !m.loaded
 		m.loaded = true
 		if msg.err != nil {
 			m.status = "error: " + msg.err.Error()
@@ -415,7 +433,11 @@ func (m Model) update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		}
 		m.projects = msg.projects
 		m.selectProject()
-		return m, m.notifyCmd(m.setSessions(msg.sessions))
+		if first {
+			m.offerReopen(msg.sessions)
+		}
+		notify := m.notifyCmd(m.setSessions(msg.sessions))
+		return m, tea.Batch(notify, m.readGit())
 	case sessionsMsg:
 		if msg.err != nil {
 			m.status = "error: " + msg.err.Error()
@@ -446,6 +468,22 @@ func (m Model) update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		return m.onKey(msg)
 	}
 	return m, nil
+}
+
+// offerReopen names the sessions that a restart ended on the status line.
+func (m *Model) offerReopen(sessions []Session) {
+	n := 0
+	for _, s := range sessions {
+		if s.EndedAtRestart {
+			n++
+		}
+	}
+	switch {
+	case n == 1:
+		m.status = "1 session ended at the last restart. Press R to reopen it."
+	case n > 1:
+		m.status = fmt.Sprintf("%d sessions ended at the last restart. Press R to reopen them.", n)
+	}
 }
 
 // startWave plays the bye wave for a session that a close just ended.
@@ -680,6 +718,9 @@ func (m Model) onKey(msg tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 		m.storing = 1
 		return m, m.act(b.Snapshot)
 	case key.Matches(msg, m.keys.Restore):
+		if m.storing == 2 {
+			return m, nil
+		}
 		b := m.backend
 		m.storing = 2
 		return m, m.act(b.Restore)

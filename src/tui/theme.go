@@ -99,8 +99,8 @@ func (th theme) box(focused bool) lipgloss.Style {
 	return lipgloss.NewStyle().Border(lipgloss.RoundedBorder()).BorderForeground(c).Padding(0, 1)
 }
 
-// badge draws a status word on its colour with one space on each side.
-func (th theme) badge(status string) string {
+// badge draws label on the colour of status with one space on each side.
+func (th theme) badge(status, label string) string {
 	var bg tone
 	switch status {
 	case "running":
@@ -110,9 +110,9 @@ func (th theme) badge(status string) string {
 	case "exited":
 		bg = badgeOff
 	default:
-		return th.dim.Render(" " + status + " ")
+		return th.dim.Render(" " + label + " ")
 	}
-	return lipgloss.NewStyle().Foreground(badgeText.colour(th.dark)).Background(bg.colour(th.dark)).Render(" " + status + " ")
+	return lipgloss.NewStyle().Foreground(badgeText.colour(th.dark)).Background(bg.colour(th.dark)).Render(" " + label + " ")
 }
 
 // selected draws a row as a bar of width w. A face or a badge ends its colour

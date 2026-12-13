@@ -132,7 +132,7 @@ func TestReq002AddThenListInNewCall(t *testing.T) {
 		t.Fatalf("%d windows", len(e.term.Windows()))
 	}
 	out, _, code = run("project", "list")
-	if code != 0 || !strings.Contains(out, "app  "+repo) {
+	if code != 0 || !hasListRow(out, "app", repo, "remote-control", "off") {
 		t.Fatalf("code %d, stdout %q", code, out)
 	}
 	out, _, code = run("project", "list", "--json")

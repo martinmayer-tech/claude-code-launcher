@@ -23,7 +23,7 @@ func TestReq002ProjectListReplacesRepos(t *testing.T) {
 	seedProject(t, e.data, "a", a, false)
 	seedProject(t, e.data, "b", b, false)
 	out, _, code := run("project", "list")
-	if code != 0 || !strings.Contains(out, "a  "+a) || !strings.Contains(out, "b  "+b) {
+	if code != 0 || !hasListRow(out, "a", a, "remote-control", "off") || !hasListRow(out, "b", b, "remote-control", "off") {
 		t.Fatalf("code %d, out %q", code, out)
 	}
 }

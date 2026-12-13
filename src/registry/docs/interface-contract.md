@@ -13,7 +13,7 @@ The package path is `github.com/martinmayer-tech/claude-code-launcher/src/regist
 | `Update(name, fn)` | Applies `fn` to the entry. Name and `createdAt` stay fixed. Fails with `ErrNotFound`. |
 | `Remove(name)` | Deletes the entry. Fails with `ErrNotFound`. |
 | `RemoveByRepoPath(path)` | Deletes every entry whose repo path equals `path` and returns the count. A path with no entry deletes nothing and gives no error. |
-| `External()` | Returns the live Claude Code sessions that no entry holds, in pid order, as `External{PID, SessionID, CWD, Status}`. It writes nothing. A missing session folder gives an empty result. |
+| `External()` | Returns the live Claude Code sessions that no entry holds, in pid order, as `External{PID, SessionID, CWD, Status, StatusUpdatedAt}`. It writes nothing. A missing session folder gives an empty result. |
 | `Reconcile()` | Sets each status from live windows and processes, stores it, and returns the entries. Fails with `ErrNoWindowLister` if no lister is set. |
 
 ## Options
@@ -26,6 +26,7 @@ The package path is `github.com/martinmayer-tech/claude-code-launcher/src/regist
 | `WithSessionStates(SessionStateReader)` | Sets the source of Claude Code session states. The default reads `~/.claude/sessions`. Nil turns the `waiting` status off. |
 
 | `WithExternalSource(ExternalSource)` | Sets the source of live Claude Code sessions. The default reads `~/.claude/sessions`. Nil turns `External` off. |
+| `WithBootTime(BootTimeSource)` | Sets the source of the last boot time. The default runs `sysctl -n kern.boottime`. |
 | `ClaudeExternals(dir, alive)`, `DefaultExternals()` | Build a source over a session folder. A nil `alive` checks the pid with signal 0. |
 
 ## Interfaces
@@ -36,8 +37,11 @@ The package path is `github.com/martinmayer-tech/claude-code-launcher/src/regist
 | `ProcessLister` | `Commands(tty string) ([]string, error)` |
 | `ExternalSource` | `Externals() ([]External, error)` lists the live session files that decode |
 | `SessionStateReader` | `States() (map[string]string, error)` maps a session id to the Claude Code status |
+| `BootTimeSource` | `BootTime() (time.Time, error)` |
 
 ## Reconcile rules
+
+`Reconcile` sets `endedAtRestart` when an entry moves from `running`, `waiting`, or `window-lost` to `exited`. The old `updatedAt` of the entry must also be before the boot time. It reads the boot time only for such a move. A failed read marks nothing. `Reconcile` and `Update` clear the flag when an entry turns live.
 
 | Window found | Process with `claude` on the tty | Status |
 |--------------|----------------------------------|--------|

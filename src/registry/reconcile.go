@@ -6,6 +6,8 @@ import (
 	"os/exec"
 	"path/filepath"
 	"strings"
+	"sync"
+	"time"
 )
 
 // Window is one live Terminal window.
@@ -90,14 +92,32 @@ func (r *Registry) Reconcile() ([]Entry, error) {
 			verdicts[e.Name] = v
 		}
 	}
+	// The boot time is read on the first exit only. A failed read gives the
+	// zero time, which is before no entry, so it marks nothing.
+	bootTime := sync.OnceValue(func() time.Time {
+		at, err := r.boot.BootTime()
+		if err != nil {
+			return time.Time{}
+		}
+		return at
+	})
 	var out []Entry
 	err = r.change(func(f *file) (bool, error) {
 		changed := false
 		for i := range f.Sessions {
 			e := &f.Sessions[i]
 			v, ok := verdicts[e.Name]
-			if !ok || (e.Status == v.status && e.TTY == v.tty) {
+			if !ok {
 				continue
+			}
+			if e.Status == v.status && e.TTY == v.tty {
+				continue
+			}
+			if v.status.Live() || v.status == StatusWindowLost {
+				e.EndedAtRestart = false
+			}
+			if v.status == StatusExited && (e.Status.Live() || e.Status == StatusWindowLost) {
+				e.EndedAtRestart = e.UpdatedAt.Before(bootTime())
 			}
 			e.Status, e.TTY, e.UpdatedAt = v.status, v.tty, r.now().UTC()
 			changed = true

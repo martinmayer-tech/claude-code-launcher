@@ -20,6 +20,10 @@
 | `ccl help {topic}` | Prints a usage error for a topic that names no command. Exit 2. |
 | `ccl doctor` | Prints one line per check with its level and a fix. Exit 0, or exit 1 if a check fails. A warning exits 0. |
 | `ccl list` | Also lists each live Claude Code session that runs in a project folder and that no entry holds. The row is named `external-{pid}` and its text ends with `external`. `--json` adds `"external": true` to the row. The `cwd` must equal the project folder. |
+| `ccl list`, waiting rows | The status reads `waiting 12m`, from the entry's `updatedAt` or the external `StatusUpdatedAt`. `--json` keeps `status` as `waiting` and adds `waitingSince` in RFC 3339 form. |
+| `ccl list`, restart rows | A flagged exited entry reads `exited (restart)`. `--json` adds `"endedAtRestart": true`. |
+| `ccl restore`, no job | Reopens each flagged session under the job lock. Prints `Reopened {name}` or `Not reopened {name}: {reason}`. `--json` lists them in `sessions`. |
+| `ccl close {name}` | Also clears the restart flag of the entry. |
 | `ccl list --prune` | Removes every exited session and prints `pruned {name}` for each. `ccl list` alone drops each exited session older than 7 days. See `src/sessions/docs/interface-contract.md`. |
 | `ccl list`, `ccl close` | After the command, remove the launchers of ended sessions. A prune failure never fails the command. |
 | `ccl doctor --json` | Prints `{"checks":[{"name","ok","status","detail","fix"}]}`. The `status` field reads `ok`, `warn`, or `fail`. The `ok` field is false only for `fail`. |
@@ -29,12 +33,14 @@
 | `ccl probe terminal --out {file}` | Hidden. Writes the Automation probe result. See `src/install/docs/interface-contract.md`. |
 | `ccl resume {project} [{id}]` | Lists past sessions, or resumes one. `{project}` is a project name and nothing else. A name with no project fails and names `ccl project add`. It follows the project's current Remote Control setting. See `src/resume/docs/interface-contract.md`. |
 | `ccl open {project} [--name {name}]` | Opens a session in the project's folder. A name with no project fails and names `ccl project add`. Passes `--remote-control` only when the project has the setting on. See `src/sessions/docs/interface-contract.md`. |
+| `ccl open --group {group}` | Opens one session in each project of the group, in the saved order, with each project's Remote Control setting. A failed open prints `ccl: {project}: {error}`, the rest still open, and the exit code is 1. An unknown or empty group exits 1. `--name` or a project argument with `--group` exits 2. With `--json`, prints `{"group","sessions","failures"}`. |
 | `ccl list` | Lists the sessions with their reconciled status. See `src/sessions/docs/interface-contract.md`. |
 | `ccl close {name}`, `ccl close --all` | Closes one session, or every session that has not exited. See `src/sessions/docs/interface-contract.md`. |
 | `ccl snapshot`, `ccl restore` | Records and closes the running sessions, then reopens each one once. See `src/lifecycle/docs/interface-contract.md`. |
 | `ccl update`, `ccl restart` | Start a launchd job that closes every session, upgrades Claude Code for `update`, and reopens the sessions in list order. Print the job id. See `src/lifecycle/docs/interface-contract.md`. |
 | `ccl hub` | Removed. The command prints the unknown command error. |
-| `ccl project add {path} [--name {name}]`, `ccl project list`, `ccl project rename {old} {new}`, `ccl project remove {name}`, `ccl project set {name} remote-control on|off`, `ccl project root [path]` | Adds, lists, renames, removes, or sets up a project: a local folder that Claude Code trusts. `add` saves the project. When Claude Code does not trust the folder, it asks `Open Claude Code in {folder} to accept the trust prompt? [y/N]` on a terminal. On yes, it opens a Terminal window that runs `claude` in the folder, reads the trust flag every 2 seconds for up to 2 minutes, and then saves the project. With `--json`, with no terminal, or on any other answer, it opens no window and fails with the trust error. Its default name joins the path below the projects folder with hyphens. `root` prints or saves that folder. Run `ccl open {name}` to start a session. See `src/projects/docs/interface-contract.md`. |
+| `ccl project add {path} [--name {name}]`, `ccl project list`, `ccl project rename {old} {new}`, `ccl project remove {name}`, `ccl project set {name} remote-control on|off`, `ccl project root [path]` | Adds, lists, renames, removes, or sets up a project: a local folder that Claude Code trusts. `add` saves the project. When Claude Code does not trust the folder, it asks `Open Claude Code in {folder} to accept the trust prompt? [y/N]` on a terminal. On yes, it opens a Terminal window that runs `claude` in the folder, reads the trust flag every 2 seconds for up to 2 minutes, and then saves the project. With `--json`, with no terminal, or on any other answer, it opens no window and fails with the trust error. Its default name joins the path below the projects folder with hyphens. `root` prints or saves that folder. `list` shows a `BRANCH` column with `*` when dirty, and `--json` adds `branch` and `dirty`. Run `ccl open {name}` to start a session. See `src/projects/docs/interface-contract.md`. |
+| `ccl group add {group} {project}...`, `ccl group list [--json]`, `ccl group remove {group}` | Saves, lists, or removes a project group. `add` refuses a taken group name and each unknown project, names each one, and saves nothing. Exit 1 for those and for an unknown group. Exit 2 for a bad name or argument count. See `src/projects/docs/interface-contract.md`. |
 | `ccl repos` | Removed. `ccl project list` replaces it. The command prints the unknown command error. |
 | `ccl nope` | Prints a usage error and `Run 'ccl --help'` to stderr. Exit 2. |
 
@@ -77,11 +83,17 @@ Neither call uses a shell or builds an argument from the text.
 |------|--------|
 | `tuiBackend.Focus(name)` | Reads the registry entry by name and calls `Focus` on the terminal with its window id. It returns `Brought session {name} to the front.` An unknown name wraps `registry.ErrNotFound`. An entry with no window id returns an error that names the session. |
 
+## TUI git state
+
+| Call | Result |
+|------|--------|
+| `tuiBackend.GitStates(paths)` | Runs `git --no-optional-locks -c core.fsmonitor=false -C {path} status --porcelain=v2 --branch --untracked-files=no` for each folder at once, with a 2-second timeout. It removes `GIT_DIR`, `GIT_WORK_TREE`, and `GIT_INDEX_FILE`. A folder that fails has no entry. |
+
 ## TUI external sessions
 
 | Call | Result |
 |------|--------|
-| `tuiBackend.Sessions()` | Also returns each external session of a project folder with `External` and `PID` set. A failure to read the files or the projects adds no row. |
+| `tuiBackend.Sessions()` | Also returns each external session of a project folder with `External` and `PID` set. A failure to read the files or the projects adds no row. A waiting row holds `WaitingSince`. |
 | `tuiBackend.FocusExternal(pid)` | Runs `ps -o tty= -p {pid}`, lists the Terminal windows, and calls `Focus` on the window with that tty. It returns `Brought session external-{pid} to the front.` A pid with no tty or no matching window returns an error that names the session. |
 | `ccl close external-{pid}` | Returns `{name} is a session ccl did not open. ccl cannot close it` when no entry holds the name. |
 

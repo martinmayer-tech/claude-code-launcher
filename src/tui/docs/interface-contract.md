@@ -11,8 +11,10 @@
 | `WithPlain(on bool) Option` | Turns plain mode on or off. `New` turns it on when `NO_COLOR` holds any value. |
 | `AnimInterval`, `BlinkInterval` | The animation interval of 400 ms and the idle burst interval of 8 seconds. |
 | `Backend` | The calls that the model makes. The `cli` component implements it. |
-| `Project`, `Session`, `PastSession`, `UpdateState` | The row types that the backend returns. `UpdateState` holds `Done`, `Failed`, and a one-line `Text`. |
+| `Project`, `Session`, `PastSession`, `UpdateState` | The row types that the backend returns. `Session.WaitingSince` is the start of a wait, or zero when it is not known. `UpdateState` holds `Done`, `Failed`, and a one-line `Text`. |
 | `RefreshInterval` | The refresh interval, 2 seconds. |
+| `GitState` | The `Branch` and `Dirty` state of one project folder. |
+| `GitInterval` | The git read interval, 10 seconds. |
 
 ## Dev tools
 
@@ -27,6 +29,7 @@
 |------|-----|
 | `Projects()` | Returns the projects with their Remote Control setting. |
 | `Sessions()` | Returns the reconciled sessions with their status. |
+| `GitStates(paths)` | Returns the git state of each folder that has a branch. The model calls it in a command after each load and on each git tick. |
 | `PastSessions(project)` | Returns the past sessions of a project. |
 | `Open(project)` | Opens a session and returns a result line. |
 | `Resume(project, id)` | Resumes a past session and returns a result line. |
@@ -38,7 +41,7 @@
 | `NotifyEnabled()` | Reports whether the notify setting is on. The model asks before each notification. |
 | `Notify(title, text)` | Shows one macOS notification. |
 | `Snapshot()` | Records and closes the running sessions and returns a result line. |
-| `Restore()` | Reopens the recorded sessions and returns a result line. |
+| `Restore()` | Reopens the recorded sessions, or the ones a restart ended, and returns a result line. |
 | `AddProject(path, name)` | Checks that Claude Code trusts the folder and saves the project. Opens no window. Returns a result line. For an untrusted folder, the error wraps `ErrNotTrusted`. |
 | `AddProjectAfterTrust(path, name)` | Opens Claude Code in the folder, waits up to 2 minutes for the trust flag, and saves the project. Returns when the wait ends. |
 | `DefaultName(path)` | Returns the name that `ccl project add` gives the folder at `path`. |
@@ -85,12 +88,15 @@
 
 - At 80 columns or more, the project pane sits left of the detail pane. Below 80, the detail pane sits below. A width of 0 counts as 100.
 - The project pane lists each project with its session count. The count is the number of sessions whose `Repo` equals the project's `Path`.
+- A project row shows the branch after the name in the dim colour, then `*` when dirty, as in `main *`. The branch ends with `…` when it does not fit, and goes when fewer than 2 columns remain. The name keeps priority.
 - The detail pane shows the selected project's folder, Remote Control setting, and sessions. Sessions that match no project follow under `Other sessions`.
 - A project row with waiting sessions shows `! {n}` before its session count, in the amber of the waiting badge.
 - The footer shows the keys of the focused pane. When any session waits, it ends with `{n} waiting`. The footer drops keys before it drops that total. The help view shows every key.
 - `x` in the session pane on an `exited` session asks `remove {name}? press x again to confirm, any other key cancels`. A second `x` calls `Forget`. On any other status the status line names the status and no call runs. `x` in the project pane does nothing.
 - A `Session` with `External` set shows the label `external` after its badge. `enter` on it calls `FocusExternal` with its `PID`. `c`, `x`, and `r` on it show `{name} is a session ccl did not open. ccl cannot {close|remove|resume} it` and call nothing.
 - The first load calls `DropOld` before it loads the lists. A refresh tick never calls it, and a failed drop never stops the load.
+- At the first load only, a `Session` with `EndedAtRestart` sets the status line to `{n} sessions ended at the last restart. Press R to reopen them.` One session reads in the singular.
+- While a restore runs, the model ignores `R`.
 - A session that changes to `waiting` sends one notification through `Notify`. The first load and a session that stays `waiting` send none. The model calls `Notify` only when `NotifyEnabled` returns true. A failed call shows in the status line. The text reads `Session {name} in project {project} waits for you`, or `Session {name} waits for you` when no project holds the folder.
 - The view sets the cell-motion mouse mode. A left click selects the row under the pointer and focuses its pane. A drag selects text instead. A click inside a pane focuses it. The wheel moves the cursor of the pane under the pointer.
 
@@ -102,6 +108,7 @@
 - The focused pane draws its border in the accent colour. The other pane draws it muted.
 - The selected row draws as a bar across the pane.
 - A status draws as a badge. `running` draws on green, `waiting` on amber, and `exited` on grey. Any other status draws muted.
+- A waiting badge holds the text of `WaitText(since, now)`, such as `waiting 12m`. A zero start gives `waiting`. The clock is `WithClock`, `time.Now` by default.
 - The footer draws key names in the accent colour and labels muted.
 - If `NO_COLOR` holds any value, the screen holds no colour code and keeps its layout. Bold and reverse stay, and the bar draws in reverse.
 
@@ -132,9 +139,10 @@ Each pose pairs the one-line face with a sprite of 6 lines by 15 columns. The sp
 ## Timers
 
 - The blink timer fires every 8 seconds while a session runs. Each firing starts a burst of 7 animation ticks.
+- The git timer fires every 10 seconds, with or without motion. Each firing reads the git state in a command.
 - The animation timer fires every 400 ms while a character needs it. At most one runs. A character needs it during any of these:
   - A dizzy or waiting session.
   - An update, a chick, or an open.
   - A snapshot or a restore.
   - A wave, a transition, or a burst.
-- With motion off, neither timer starts. The 2-second refresh stays.
+- With motion off, neither character timer starts. The 2-second refresh and the git timer stay.

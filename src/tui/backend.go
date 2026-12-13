@@ -29,6 +29,20 @@ type Session struct {
 	// It has no registry entry, and PID names its process.
 	External bool
 	PID      int
+	// WaitingSince is when a waiting session started to wait. It is zero when
+	// the start is not known.
+	WaitingSince time.Time
+	// EndedAtRestart is true for a session that the last boot ended.
+	EndedAtRestart bool
+}
+
+// GitState is the git state of one project folder.
+type GitState struct {
+	// Branch is the branch name, or the short hash of a detached head. It is
+	// empty for a folder with no branch.
+	Branch string `json:"branch"`
+	// Dirty is true when a tracked file has a change.
+	Dirty bool `json:"dirty"`
 }
 
 // PastSession is one earlier session of a project that resume can reopen.
@@ -53,6 +67,9 @@ type UpdateState struct {
 type Backend interface {
 	Projects() ([]Project, error)
 	Sessions() ([]Session, error)
+	// GitStates reads the git state of each folder. The map has one entry for
+	// each folder with a branch.
+	GitStates(paths []string) map[string]GitState
 	PastSessions(project string) ([]PastSession, error)
 	Open(project string) (string, error)
 	Resume(project, id string) (string, error)
