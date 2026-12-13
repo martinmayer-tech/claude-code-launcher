@@ -1,11 +1,11 @@
 ---
-title: "Backlog Entry: 0000126 - A failed first check loses the restart mark"
+title: "Backlog Entry: 0000127 - A failed first check loses the restart mark"
 summary: "If the first reconcile after a boot cannot list windows, the session never gets the restart mark."
 status: "open"
 priority: "medium"
 theme: "sessions"
 ---
-# Backlog Entry: 0000126 - A failed first check loses the restart mark
+# Backlog Entry: 0000127 - A failed first check loses the restart mark
 
 **Source feature:** 0000121-reopen-sessions-after-a-restart
 

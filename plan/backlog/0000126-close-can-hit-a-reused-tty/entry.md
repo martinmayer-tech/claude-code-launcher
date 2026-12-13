@@ -1,11 +1,11 @@
 ---
-title: "Backlog Entry: 0000125 - Close can hit a reused tty"
+title: "Backlog Entry: 0000126 - Close can hit a reused tty"
 summary: "Closing an exited session after a reboot can close an unrelated shell window on the same tty."
 status: "open"
 priority: "medium"
 theme: "sessions"
 ---
-# Backlog Entry: 0000125 - Close can hit a reused tty
+# Backlog Entry: 0000126 - Close can hit a reused tty
 
 **Source feature:** 0000121-reopen-sessions-after-a-restart
 
