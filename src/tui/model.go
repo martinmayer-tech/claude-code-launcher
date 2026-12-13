@@ -110,6 +110,8 @@ type Model struct {
 	projects []Project
 	sessions []Session
 	past     []PastSession
+	// git holds the last git read, keyed by project folder.
+	git map[string]GitState
 
 	focus         focus
 	projectCursor int
@@ -237,9 +239,9 @@ func newHelp(th theme) help.Model {
 	return h
 }
 
-// Init loads both lists and starts the refresh timer.
+// Init loads both lists and starts the refresh and git timers.
 func (m Model) Init() tea.Cmd {
-	return tea.Batch(m.loadFirst(), scheduleTick(RefreshInterval), tea.RequestBackgroundColor)
+	return tea.Batch(m.loadFirst(), scheduleTick(RefreshInterval), scheduleGit(GitInterval), tea.RequestBackgroundColor)
 }
 
 // loadFirst drops the old exited sessions, then loads both lists. Only Init
@@ -398,6 +400,13 @@ func (m Model) update(msg tea.Msg) (tea.Model, tea.Cmd) {
 			cmds = append(cmds, m.pollUpdate())
 		}
 		return m, tea.Batch(cmds...)
+	case gitTickMsg:
+		if m.quitting {
+			return m, nil
+		}
+		return m, tea.Batch(m.readGit(), scheduleGit(GitInterval))
+	case gitMsg:
+		m.git = msg.states
 	case updateStartedMsg:
 		if msg.err != nil {
 			m.updating = false
@@ -415,7 +424,8 @@ func (m Model) update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		}
 		m.projects = msg.projects
 		m.selectProject()
-		return m, m.notifyCmd(m.setSessions(msg.sessions))
+		notify := m.notifyCmd(m.setSessions(msg.sessions))
+		return m, tea.Batch(notify, m.readGit())
 	case sessionsMsg:
 		if msg.err != nil {
 			m.status = "error: " + msg.err.Error()

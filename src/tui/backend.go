@@ -31,6 +31,15 @@ type Session struct {
 	PID      int
 }
 
+// GitState is the git state of one project folder.
+type GitState struct {
+	// Branch is the branch name, or the short hash of a detached head. It is
+	// empty for a folder with no branch.
+	Branch string `json:"branch"`
+	// Dirty is true when a tracked file has a change.
+	Dirty bool `json:"dirty"`
+}
+
 // PastSession is one earlier session of a project that resume can reopen.
 type PastSession struct {
 	ID         string
@@ -53,6 +62,9 @@ type UpdateState struct {
 type Backend interface {
 	Projects() ([]Project, error)
 	Sessions() ([]Session, error)
+	// GitStates reads the git state of each folder. The map has one entry for
+	// each folder with a branch.
+	GitStates(paths []string) map[string]GitState
 	PastSessions(project string) ([]PastSession, error)
 	Open(project string) (string, error)
 	Resume(project, id string) (string, error)
