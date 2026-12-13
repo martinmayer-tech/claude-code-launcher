@@ -54,9 +54,12 @@ type Entry struct {
 	Status    Status `json:"status"`
 	// RemoteControl is true when the session started with Remote Control on.
 	// A missing field reads as false.
-	RemoteControl bool      `json:"remoteControl"`
-	CreatedAt     time.Time `json:"createdAt"`
-	UpdatedAt     time.Time `json:"updatedAt"`
+	RemoteControl bool `json:"remoteControl"`
+	// EndedAtRestart is true when the last boot ended the session. A missing
+	// field reads as false.
+	EndedAtRestart bool      `json:"endedAtRestart"`
+	CreatedAt      time.Time `json:"createdAt"`
+	UpdatedAt      time.Time `json:"updatedAt"`
 }
 
 // Registry is a handle on one registry folder. Handles hold no cached state,
@@ -68,6 +71,7 @@ type Registry struct {
 	procs        ProcessLister
 	states       SessionStateReader
 	externals    ExternalSource
+	boot         BootTimeSource
 	beforeRename func() error
 }
 
@@ -101,6 +105,11 @@ func WithExternalSource(s ExternalSource) Option {
 	return func(r *Registry) { r.externals = s }
 }
 
+// WithBootTime sets the source of the last boot time.
+func WithBootTime(b BootTimeSource) Option {
+	return func(r *Registry) { r.boot = b }
+}
+
 // withBeforeRename injects a fault between the temp write and the rename.
 func withBeforeRename(f func() error) Option {
 	return func(r *Registry) { r.beforeRename = f }
@@ -117,7 +126,7 @@ func DefaultDir() (string, error) {
 
 // Open returns a handle on dir. It touches no file until a call needs one.
 func Open(dir string, opts ...Option) *Registry {
-	r := &Registry{dir: dir, now: time.Now, procs: defaultProcessLister(), states: ClaudeSessionStates(), externals: DefaultExternals()}
+	r := &Registry{dir: dir, now: time.Now, procs: defaultProcessLister(), states: ClaudeSessionStates(), externals: DefaultExternals(), boot: sysctlBoot{}}
 	for _, o := range opts {
 		o(r)
 	}
@@ -164,6 +173,9 @@ func (r *Registry) Update(name string, fn func(*Entry)) error {
 		fn(&e)
 		e.Name, e.CreatedAt = f.Sessions[i].Name, f.Sessions[i].CreatedAt
 		e.UpdatedAt = r.now().UTC()
+		if e.Status.Live() {
+			e.EndedAtRestart = false
+		}
 		f.Sessions[i] = e
 		return true, nil
 	})

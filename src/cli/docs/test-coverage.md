@@ -50,3 +50,10 @@ The `main` function has no test. It holds one statement that calls `cli.Run`.
 | 0000120 REQ-003 | `TestReq003WaitTime` in `wait_test.go` |
 | 0000122 REQ-002 | `TestReq002Group*` in `group_test.go` |
 | 0000122 REQ-003 | `TestReq003OpenGroup*` in `open_group_test.go` |
+
+Feature 0000121 adds these files:
+
+- `restart_list_test.go`
+- `restart_reopen_test.go`
+- `restart_tui_sessions_test.go`
+- `restart_close_test.go`

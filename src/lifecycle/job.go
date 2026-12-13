@@ -176,6 +176,16 @@ func (j *Job) Restore(ctx context.Context) (Report, error) {
 	return j.restore(ctx, s)
 }
 
+// Exclusive runs fn under the job lock and returns its error.
+func (j *Job) Exclusive(fn func() error) error {
+	release, err := j.store().lock(j.pid()(), j.alive())
+	if err != nil {
+		return err
+	}
+	defer release()
+	return fn()
+}
+
 func (j *Job) restore(ctx context.Context, s store) (Report, error) {
 	f, ok, err := s.load()
 	if err != nil {

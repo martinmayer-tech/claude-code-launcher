@@ -62,6 +62,8 @@ type sessionRow struct {
 	Status    registry.Status `json:"status"`
 	// RemoteControl is true for a session that started with Remote Control on.
 	RemoteControl bool `json:"remoteControl"`
+	// EndedAtRestart is true for a session that the last boot ended.
+	EndedAtRestart bool `json:"endedAtRestart,omitempty"`
 	// External is true for a live Claude Code session that ccl did not open.
 	External bool `json:"external,omitempty"`
 	// WaitingSince is the start of the wait of a waiting session, to the second.
@@ -84,6 +86,9 @@ func (r sessionRow) withWait(start time.Time) sessionRow {
 
 // statusText is the text of the status column.
 func (r sessionRow) statusText(now time.Time) string {
+	if r.Status == registry.StatusExited && r.EndedAtRestart {
+		return string(r.Status) + " (restart)"
+	}
 	if r.Status != registry.StatusWaiting {
 		return string(r.Status)
 	}
@@ -119,7 +124,7 @@ func runList(ctx *Context, args []string) error {
 	rows := make([]sessionRow, len(entries))
 	width := len("NAME")
 	for i, e := range entries {
-		rows[i] = sessionRow{Name: e.Name, RepoPath: e.RepoPath, SessionID: e.SessionID, WindowID: e.WindowID, Status: e.Status, RemoteControl: e.RemoteControl}.withWait(e.UpdatedAt)
+		rows[i] = sessionRow{Name: e.Name, RepoPath: e.RepoPath, SessionID: e.SessionID, WindowID: e.WindowID, Status: e.Status, RemoteControl: e.RemoteControl, EndedAtRestart: e.EndedAtRestart}.withWait(e.UpdatedAt)
 		width = max(width, len(e.Name))
 	}
 	for _, x := range externalSessions(reg) {

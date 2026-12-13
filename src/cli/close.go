@@ -79,12 +79,21 @@ func runClose(ctx *Context, args []string) error {
 	if err != nil {
 		return err
 	}
+	if err := clearRestartFlag(c, res.Name); err != nil {
+		return err
+	}
 	pruneAfterClose(c)
 	return ctx.Print(closedText(res), map[string]any{
 		"name":      res.Name,
 		"sessionId": res.SessionID,
 		"method":    res.Method,
 	})
+}
+
+// clearRestartFlag drops the restart flag of a session that the human closed,
+// so a later restore does not reopen it.
+func clearRestartFlag(c *sessions.Closer, name string) error {
+	return c.Registry.Update(name, func(e *registry.Entry) { e.EndedAtRestart = false })
 }
 
 // pruneAfterClose removes the launchers of ended sessions once a close ends.
