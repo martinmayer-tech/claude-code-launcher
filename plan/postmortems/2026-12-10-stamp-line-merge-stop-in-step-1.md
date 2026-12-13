@@ -17,7 +17,7 @@ PR #92 conflicted with the initiative branch after step 5 merged. The step stopp
 
 | Time | Event | Evidence |
 |------|-------|----------|
-| 2026-12-10T13:10:37Z | Step 5 merged into the initiative branch | `## Merges` table in `plan/current-initiative/initiative.md` |
+| 2026-12-10T13:10:37Z | Step 5 merged into the initiative branch | `## Merges` table in `plan/_archive/0000114-ccl-knows-where-work-stands-initiative-2026-12-13/initiative.md` |
 | 2026-12-10T13:15:12Z | The step stopped on conflicts in three files that `shared-files.mjs` does not resolve | `Blocked:` line in the build log, commit `d92c255` |
 | 2026-12-10T13:18:34Z | The initiative branch merged into the step branch | commit `b4a90fe` |
 | 2026-12-10T13:18:44Z | The stop cleared | `Resolved:` line in the build log, commit `95ed8d3` |
