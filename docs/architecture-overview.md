@@ -3,7 +3,7 @@
 > Living document. Reflects current system state. Updated after every pipeline run.
 > Do not archive this file. Update it in place.
 
-Last updated: 0000112-project-add-offers-the-trust-prompt
+Last updated: 0000123-coverage-gate-refuses-a-terminal
 
 ## System Summary
 

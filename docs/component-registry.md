@@ -2,7 +2,7 @@
 
 > Living document. Lists every component and links its purpose doc.
 
-Last updated: 0000112-project-add-offers-the-trust-prompt
+Last updated: 0000123-coverage-gate-refuses-a-terminal
 
 | Component | Purpose | Manifest | Docs |
 |-----------|---------|----------|------|
