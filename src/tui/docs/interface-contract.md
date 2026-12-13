@@ -11,7 +11,7 @@
 | `WithPlain(on bool) Option` | Turns plain mode on or off. `New` turns it on when `NO_COLOR` holds any value. |
 | `AnimInterval`, `BlinkInterval` | The animation interval of 400 ms and the idle burst interval of 8 seconds. |
 | `Backend` | The calls that the model makes. The `cli` component implements it. |
-| `Project`, `Session`, `PastSession`, `UpdateState` | The row types that the backend returns. `UpdateState` holds `Done`, `Failed`, and a one-line `Text`. |
+| `Project`, `Session`, `PastSession`, `UpdateState` | The row types that the backend returns. `Session.WaitingSince` is the start of a wait, or zero when it is not known. `UpdateState` holds `Done`, `Failed`, and a one-line `Text`. |
 | `RefreshInterval` | The refresh interval, 2 seconds. |
 | `GitState` | The `Branch` and `Dirty` state of one project folder. |
 | `GitInterval` | The git read interval, 10 seconds. |
@@ -106,6 +106,7 @@
 - The focused pane draws its border in the accent colour. The other pane draws it muted.
 - The selected row draws as a bar across the pane.
 - A status draws as a badge. `running` draws on green, `waiting` on amber, and `exited` on grey. Any other status draws muted.
+- A waiting badge holds the text of `WaitText(since, now)`, such as `waiting 12m`. A zero start gives `waiting`. The clock is `WithClock`, `time.Now` by default.
 - The footer draws key names in the accent colour and labels muted.
 - If `NO_COLOR` holds any value, the screen holds no colour code and keeps its layout. Bold and reverse stay, and the bar draws in reverse.
 

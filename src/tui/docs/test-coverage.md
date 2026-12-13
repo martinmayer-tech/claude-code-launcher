@@ -28,3 +28,4 @@ Statement coverage of the repo is 92.1%. The gate fails below 80%.
 | REQ-003 of feature 0000111 (external rows) | `TestReq003*` in `external_test.go` |
 | REQ-002 of feature 0000112 (trust offer) | `TestReq002*` in `trust_test.go` |
 | REQ-002 of feature 0000119 (git branch) | `TestReq002*` in `branch_test.go` |
+| REQ-002 of feature 0000120 (wait time) | `TestReq002WaitTime` in `wait_test.go` |

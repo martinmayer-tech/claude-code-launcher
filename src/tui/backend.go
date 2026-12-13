@@ -29,6 +29,9 @@ type Session struct {
 	// It has no registry entry, and PID names its process.
 	External bool
 	PID      int
+	// WaitingSince is when a waiting session started to wait. It is zero when
+	// the start is not known.
+	WaitingSince time.Time
 }
 
 // GitState is the git state of one project folder.

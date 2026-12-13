@@ -10,12 +10,16 @@ import (
 	"github.com/martinmayer-tech/claude-code-launcher/src/registry"
 	"github.com/martinmayer-tech/claude-code-launcher/src/sessions"
 	"github.com/martinmayer-tech/claude-code-launcher/src/terminal"
+	"github.com/martinmayer-tech/claude-code-launcher/src/tui"
 )
 
 const listUsage = "usage: ccl list [--json] [--prune]"
 
 // newLister is a variable so tests can swap it.
 var newLister = defaultLister
+
+// listNow is the clock of the wait times. Tests swap it.
+var listNow = time.Now
 
 func init() {
 	Register(Command{
@@ -60,6 +64,30 @@ type sessionRow struct {
 	RemoteControl bool `json:"remoteControl"`
 	// External is true for a live Claude Code session that ccl did not open.
 	External bool `json:"external,omitempty"`
+	// WaitingSince is the start of the wait of a waiting session, to the second.
+	WaitingSince time.Time `json:"waitingSince,omitzero"`
+}
+
+// waitingSince is the start of the wait for a waiting session, else zero.
+func waitingSince(status registry.Status, start time.Time) time.Time {
+	if status != registry.StatusWaiting {
+		return time.Time{}
+	}
+	return start
+}
+
+// withWait sets the wait start on the row of a waiting session.
+func (r sessionRow) withWait(start time.Time) sessionRow {
+	r.WaitingSince = waitingSince(r.Status, start).Truncate(time.Second)
+	return r
+}
+
+// statusText is the text of the status column.
+func (r sessionRow) statusText(now time.Time) string {
+	if r.Status != registry.StatusWaiting {
+		return string(r.Status)
+	}
+	return tui.WaitText(r.WaitingSince, now)
 }
 
 func runList(ctx *Context, args []string) error {
@@ -91,22 +119,28 @@ func runList(ctx *Context, args []string) error {
 	rows := make([]sessionRow, len(entries))
 	width := len("NAME")
 	for i, e := range entries {
-		rows[i] = sessionRow{e.Name, e.RepoPath, e.SessionID, e.WindowID, e.Status, e.RemoteControl, false}
+		rows[i] = sessionRow{Name: e.Name, RepoPath: e.RepoPath, SessionID: e.SessionID, WindowID: e.WindowID, Status: e.Status, RemoteControl: e.RemoteControl}.withWait(e.UpdatedAt)
 		width = max(width, len(e.Name))
 	}
 	for _, x := range externalSessions(reg) {
-		rows = append(rows, sessionRow{Name: externalName(x.PID), RepoPath: x.CWD, SessionID: x.SessionID, Status: x.Status, External: true})
+		row := sessionRow{Name: externalName(x.PID), RepoPath: x.CWD, SessionID: x.SessionID, Status: x.Status, External: true}
+		rows = append(rows, row.withWait(x.StatusUpdatedAt))
 		width = max(width, len(externalName(x.PID)))
 	}
 	text := "no sessions"
 	if len(rows) > 0 {
-		lines := []string{fmt.Sprintf("%-*s  %-11s  %-3s  %s", width, "NAME", "STATUS", "RC", "REPO")}
+		now := listNow()
+		statusWidth := 11
+		for _, r := range rows {
+			statusWidth = max(statusWidth, len(r.statusText(now)))
+		}
+		lines := []string{fmt.Sprintf("%-*s  %-*s  %-3s  %s", width, "NAME", statusWidth, "STATUS", "RC", "REPO")}
 		for _, r := range rows {
 			rc := ""
 			if r.RemoteControl {
 				rc = "on"
 			}
-			line := fmt.Sprintf("%-*s  %-11s  %-3s  %s", width, r.Name, r.Status, rc, r.RepoPath)
+			line := fmt.Sprintf("%-*s  %-*s  %-3s  %s", width, r.Name, statusWidth, r.statusText(now), rc, r.RepoPath)
 			if r.External {
 				line += "  external"
 			}

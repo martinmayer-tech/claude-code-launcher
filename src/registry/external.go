@@ -6,18 +6,25 @@ import (
 	"os"
 	"path/filepath"
 	"sort"
+	"strconv"
 	"strings"
 	"syscall"
+	"time"
 )
 
 // External is one live Claude Code session that ccl did not open. It holds the
-// four fields that ccl reads from the session file and no other.
+// five fields that ccl reads from the session file and no other.
 type External struct {
 	PID       int
 	SessionID string
 	CWD       string
 	Status    Status
+	// StatusUpdatedAt is zero when the file gives no usable time.
+	StatusUpdatedAt time.Time
 }
+
+// maxStatusMillis is the end of the year 9999. JSON cannot hold a later time.
+const maxStatusMillis = 253402214400000
 
 // ExternalSource lists the live sessions that Claude Code reports. The
 // registry only reads it.
@@ -26,7 +33,8 @@ type ExternalSource interface {
 }
 
 // fileExternals reads ~/.claude/sessions/{pid}.json. It decodes only pid,
-// sessionId, cwd, and status, so no other field of those files reaches ccl.
+// sessionId, cwd, status, and statusUpdatedAt, so no other field of those files
+// reaches ccl.
 type fileExternals struct {
 	dir   string
 	alive func(pid int) bool
@@ -86,6 +94,8 @@ func (f fileExternals) Externals() ([]External, error) {
 			SessionID string `json:"sessionId"`
 			CWD       string `json:"cwd"`
 			Status    string `json:"status"`
+			// Raw, so that a non-number value does not fail the whole file.
+			StatusUpdatedAt json.RawMessage `json:"statusUpdatedAt"`
 		}
 		if json.Unmarshal(b, &s) != nil || s.SessionID == "" || s.CWD == "" || s.PID <= 0 || !f.alive(s.PID) {
 			continue
@@ -93,6 +103,9 @@ func (f fileExternals) Externals() ([]External, error) {
 		e := External{PID: s.PID, SessionID: s.SessionID, CWD: s.CWD, Status: StatusRunning}
 		if s.Status == "waiting" {
 			e.Status = StatusWaiting
+		}
+		if ms, err := strconv.ParseInt(string(s.StatusUpdatedAt), 10, 64); err == nil && ms > 0 && ms <= maxStatusMillis {
+			e.StatusUpdatedAt = time.UnixMilli(ms)
 		}
 		out = append(out, e)
 	}

@@ -6,6 +6,7 @@ import (
 	"path/filepath"
 	"reflect"
 	"testing"
+	"time"
 )
 
 // writeSession writes one Claude Code session file named {pid}.json.
@@ -102,10 +103,10 @@ func TestReq001ExternalMissingFolderGivesNothing(t *testing.T) {
 	}
 }
 
-func TestReq001ExternalHoldsOnlyFourFields(t *testing.T) {
+func TestReq001ExternalHoldsOnlyFiveFields(t *testing.T) {
 	typ := reflect.TypeOf(External{})
-	if typ.NumField() != 4 {
-		t.Fatalf("External has %d fields, want 4", typ.NumField())
+	if typ.NumField() != 5 {
+		t.Fatalf("External has %d fields, want 5", typ.NumField())
 	}
 	dir := t.TempDir()
 	writeSession(t, dir, 7, `{"pid":7,"sessionId":"s7","cwd":"/p/a","status":"waiting","name":"secret","messagingSocketPath":"/tmp/x"}`)
@@ -141,5 +142,41 @@ func TestReq001DefaultAliveCheck(t *testing.T) {
 	}
 	if pidAlive(0) || pidAlive(-5) {
 		t.Error("a non-positive pid reads as alive")
+	}
+}
+
+// REQ-001 AC-1 and AC-2: statusUpdatedAt in Unix milliseconds reaches
+// External.StatusUpdatedAt. Any other value gives the zero time, and the
+// session stays listed.
+func TestReq001ExternalStatusUpdatedAt(t *testing.T) {
+	const ms = 1767225600123
+	cases := []struct {
+		name  string
+		field string
+		want  time.Time
+	}{
+		{"unix milliseconds", fmt.Sprintf(`,"statusUpdatedAt":%d`, ms), time.UnixMilli(ms)},
+		{"missing", "", time.Time{}},
+		{"zero", `,"statusUpdatedAt":0`, time.Time{}},
+		{"negative", `,"statusUpdatedAt":-1`, time.Time{}},
+		{"past year 9999", `,"statusUpdatedAt":999999999999999999`, time.Time{}},
+		{"string", fmt.Sprintf(`,"statusUpdatedAt":"%d"`, ms), time.Time{}},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			dir := t.TempDir()
+			body := `{"pid":7,"sessionId":"s7","cwd":"/p/a","status":"waiting"` + tc.field + `}`
+			writeSession(t, dir, 7, body)
+			got, err := externalReg(t, dir, aliveOnly(7)).External()
+			if err != nil {
+				t.Fatal(err)
+			}
+			if len(got) != 1 || got[0].PID != 7 {
+				t.Fatalf("got %+v, want the session listed", got)
+			}
+			if !got[0].StatusUpdatedAt.Equal(tc.want) {
+				t.Fatalf("StatusUpdatedAt = %v, want %v", got[0].StatusUpdatedAt, tc.want)
+			}
+		})
 	}
 }

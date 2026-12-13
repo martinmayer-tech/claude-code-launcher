@@ -52,10 +52,10 @@ func (tuiBackend) Sessions() ([]tui.Session, error) {
 	}
 	out := make([]tui.Session, len(entries))
 	for i, e := range entries {
-		out[i] = tui.Session{Name: e.Name, Repo: e.RepoPath, Status: string(e.Status), RemoteControl: e.RemoteControl}
+		out[i] = tui.Session{Name: e.Name, Repo: e.RepoPath, Status: string(e.Status), RemoteControl: e.RemoteControl, WaitingSince: waitingSince(e.Status, e.UpdatedAt)}
 	}
 	for _, x := range externalSessions(reg) {
-		out = append(out, tui.Session{Name: externalName(x.PID), Repo: x.CWD, Status: string(x.Status), External: true, PID: x.PID})
+		out = append(out, tui.Session{Name: externalName(x.PID), Repo: x.CWD, Status: string(x.Status), External: true, PID: x.PID, WaitingSince: waitingSince(x.Status, x.StatusUpdatedAt)})
 	}
 	return out, nil
 }

@@ -1,8 +1,8 @@
 # RAVINTIO Component Manifest
 id: "registry"
 name: "Session registry"
-feature: "0000111-show-sessions-ccl-did-not-open"
-version: "0.4.0"
+feature: "0000120-waiting-sessions-show-how-long"
+version: "0.5.0"
 status: "active"
 type: "component-pack"
 domain: "session-launching"
@@ -10,6 +10,7 @@ summary: "Owns sessions.json and offers the only API to load, add, update, remov
 systemContext: "Later commands of ccl record and read sessions through this component. It reads window and process state through injected interfaces and calls no network service."
 
 responsibilities:
+  - "Read the start of an external wait from statusUpdatedAt in the session file"
   - "Read the live session files of Claude Code and return the sessions that no entry holds, with no write to sessions.json"
   - "Own the session file and keep its folder at 0700 and the file at 0600"
   - "Write every change through a temp file under an flock lock"
@@ -79,7 +80,7 @@ quality:
     e2e: 0
   techDebt: []
   quirks:
-    - "External reads four fields of the Claude Code session files and skips a file whose pid is not alive. See docs/quirks.md."
+    - "External reads five fields of the Claude Code session files and skips a file whose pid is not alive. See docs/quirks.md."
     - "Component schema has no go-package input type, so the manifest uses http. See docs/quirks.md."
     - "The waiting status comes from Claude Code session files that the registry only reads. See docs/quirks.md."
     - "An entry with a session id counts only a claude command line that holds that id, because macOS reuses tty names."
@@ -91,7 +92,7 @@ pipeline:
 
 metadata:
   createdAt: "2026-11-23T01:37:00Z"
-  updatedAt: "2026-12-09T05:16:51Z"
+  updatedAt: "2026-12-10T13:58:14Z"
   createdBy: "agent"
   lastModifiedBy: "agent"
   skill: "ravintio-plan"
