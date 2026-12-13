@@ -1,11 +1,11 @@
 ---
-title: "ADR 0000044: mark sessions that a restart ended by boot time"
+title: "ADR 0000045: mark sessions that a restart ended by boot time"
 summary: "Reconcile flags a live entry that turns exited when its last change is older than the boot."
 status: "proposed"
 component: "registry"
 version: "0.1.0"
 ---
-# ADR-0000044 - Mark sessions that a restart ended by boot time
+# ADR-0000045 - Mark sessions that a restart ended by boot time
 
 **Feature:** 0000121-reopen-sessions-after-a-restart
 **Component:** registry

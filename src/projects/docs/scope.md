@@ -2,7 +2,7 @@
 
 ## In scope
 
-- The trust check, the project folders, and the Remote Control setting.
+- The trust check, the project folders, the project groups, and the Remote Control setting.
 
 ## Out of scope
 
