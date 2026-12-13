@@ -166,8 +166,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-10T22:51:28Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-12-13T13:00:49Z` |
+| Wall clock | `3729` |
 | Model tier | primary |
 | Skills loaded | ravintio-ship |
 | Agents spawned | `0` |
@@ -181,3 +181,19 @@ Blocked: CI failed on PR #96 (2026-12-10T22:53:31Z)
 Resolved: CI failure on PR #96. The merge of the initiative branch sets go.mod to 1.27.5 (fc5866f, #98). Two step backlog ids moved to 0000126 and 0000127 after a clash (2026-12-13T12:39:40Z)
 Postmortem: plan/postmortems/2026-12-13-govulncheck-ci-stop-in-step-3.md (2026-12-13T12:40:37Z)
 - Merge: the initiative branch after step 4 landed. ADR 0000044 became ADR 0000045 to clear an id clash, and the docs follow (2026-12-13T12:57:20Z).
+Postmortem: plan/postmortems/2026-12-13-reused-tty-rework-in-req-002.md REQ-002 (2026-12-13T13:00:37Z)
+- Complete: P4 (2026-12-13T13:00:53Z)
+
+## Summary (filled at ship, P4)
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | `5` |
+| Total wall clock | `3746` |
+| Total agents spawned | `0` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `0` |
+| Primary tier agent calls | `0` |
+| Cheaper tier agent calls | `0` |
+| Self-corrections | `1` |
+| Phases skipped | `none` |
