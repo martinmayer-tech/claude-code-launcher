@@ -2,7 +2,7 @@
 
 > Living document. Shows which component calls which.
 
-Last updated: 0000120-waiting-sessions-show-how-long
+Last updated: 0000122-project-groups
 
 ```mermaid
 flowchart LR

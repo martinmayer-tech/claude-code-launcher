@@ -2,7 +2,7 @@
 
 > Living document. Describes how to install, check, and recover `ccl`.
 
-Last updated: 0000120-waiting-sessions-show-how-long
+Last updated: 0000122-project-groups
 
 `ccl` opens Claude Code sessions in visible Terminal windows. Remote Control is off until you turn it on for a project. You then drive that project's sessions from the Claude phone app. This guide covers setup, health checks, the security model, and recovery.
 
@@ -77,8 +77,8 @@ A `ccl` project is a local folder that Claude Code trusts. It differs from Proje
 | `ccl project add {path}` | Saves the folder as a project. `--name {name}` sets another name. If Claude Code does not trust the folder, it asks whether to open Claude Code there. |
 | `ccl project root [path]` | Prints the projects folder. With a path, saves that folder first. |
 | `ccl project list` | Lists each project with its git branch and its folder. |
-| `ccl project rename {old} {new}` | Renames the project. The folder, the setting, and the sessions stay as they are. |
-| `ccl project remove {name}` | Forgets the project and leaves the folder alone. |
+| `ccl project rename {old} {new}` | Renames the project and updates its groups. The folder, the setting, and the sessions stay as they are. |
+| `ccl project remove {name}` | Forgets the project and drops it from its groups. The folder stays. |
 | `ccl project set {name} remote-control on` | Turns Remote Control on for the project. Use `off` to turn it off again. |
 
 `ccl project add` reads `~/.claude.json`. It refuses a folder whose own entry lacks `hasTrustDialogAccepted: true`. A trusted parent folder does not count. If the file or the `projects` key is missing, the command fails and names both.
@@ -114,6 +114,23 @@ Before version 0.15.0, `ccl` searched the roots in `~/.ccl/repos.json`, or `~/d`
 Remote Control is off for every project until you turn it on. Run `ccl project set {name} remote-control on`. The next `ccl open`, `ccl resume`, or `ccl restore` for that folder passes `--remote-control`. A session that already runs keeps the setting it started with.
 
 A resume follows the project's current setting, not the setting of the old session. A folder that is not a project opens with Remote Control off. `ccl project list` shows the setting. `ccl list` shows an `RC` column for each session.
+
+### Project groups
+
+A group is a named list of projects that you open with one command.
+
+| Command | What it does |
+|---------|--------------|
+| `ccl group add {group} {project}...` | Saves the projects as a group, in the order you give them. |
+| `ccl group list` | Lists each group with its projects. `--json` prints them as one object. |
+| `ccl group remove {group}` | Removes the group. The projects stay. |
+| `ccl open --group {group}` | Opens one session in each project of the group, in order. |
+
+A group name follows the same rule as a project name. `ccl group add` refuses a taken group name and an unknown project. It names each one and saves nothing. To change a group, remove it and add it again.
+
+`ccl open --group` uses each project's Remote Control setting. If a session fails to open, the command prints the project and its error. It still opens the rest, then exits 1. The flag takes no project name and no `--name`.
+
+If you remove the last project of a group, the group stays in the list. `ccl open --group` then fails for that group.
 
 ## The TUI
 
@@ -227,6 +244,7 @@ Remote Control lets the Claude phone app drive a session that runs on your Mac. 
 
 ### What `ccl` stores
 
+- Group files in `~/Library/Application Support/ccl/groups/`, each with a list of project names.
 - Session names, folders, and ids in `~/Library/Application Support/ccl/sessions.json`, with mode `0600`.
 - Launcher scripts with mode `0700`. They hold no token.
 - Probe files that hold a status and a short note. Each probe deletes its file.
