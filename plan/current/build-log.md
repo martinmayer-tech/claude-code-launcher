@@ -26,8 +26,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-15T03:20:19Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-12-15T03:22:13Z` |
+| Wall clock | `2` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -57,3 +57,19 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Brief built from backlog entry 0000126, and deletes it in the same commit. The queue holds no item for step 3.
 - Version: last known 0.36.0, patch bump, planned 0.36.1. The merge queue sets the released version.
 - Complete: P0 (2026-12-15T03:21:48Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-15T03:22:13Z` |
+| End | `2026-12-15T03:22:38Z` |
+| Wall clock | `1` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | no ADR: no decision meets an ADR criterion |
+
+- Complete: P1 (2026-12-15T03:22:38Z)
