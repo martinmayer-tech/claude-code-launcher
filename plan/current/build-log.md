@@ -61,3 +61,19 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Scope Lock (cross-session continuity): the row stores the new id in sessions.json, so a later ccl run reads it [source: draft-accepted (initiative)].
 - Design confirmed: draft-accepted (initiative). Planned version 0.36.1 (patch bump from 0.36.0).
 - Complete: P0 (2026-12-15T03:21:24Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-15T03:22:17Z` |
+| End | `2026-12-15T03:22:17Z` |
+| Wall clock | `1` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | single component, no ADR needed |
+
+- Complete: P1 (2026-12-15T03:22:17Z)
