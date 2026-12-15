@@ -53,3 +53,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Decision applied (initiative chart): A key the step adds
 - Decision applied (initiative chart): How a session file maps to a ccl row
 - Decision applied (initiative chart): The row's session id after a resume inside Claude Code
+- Backlog entry 0000125 pulled in and its folder deleted.
