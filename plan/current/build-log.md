@@ -69,7 +69,7 @@ Skipped: P1 (chart row: step 5, a chore with one exact task: add a scheduled CI 
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-15T03:31:39Z` |
-| End | `ENDP2` |
+| End | `2026-12-15T03:32:54Z` |
 | Wall clock | `1` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
@@ -92,10 +92,28 @@ Skipped: P1 (chart row: step 5, a chore with one exact task: add a scheduled CI 
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-15T03:32:54Z` |
-| End | `ENDP3` |
+| End | `2026-12-15T03:33:37Z` |
 | Wall clock | `1` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | none |
+- OS gap: local macos, CI macos-latest for the Go suite
+- Docs edit pass: the agent ran `prose-check.mjs` on the changelog and the registry. It exited 0 and the pass ran no cycle (2026-12-15T03:33:37Z).
+- Tests run: full suite: all passed, 0 failed (2026-12-15T03:33:37Z)
+- Complete: P3 (2026-12-15T03:33:37Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-15T03:33:37Z` |
+| End | `ENDP4` |
+| Wall clock | `1` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
