@@ -26,8 +26,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-15T03:20:46Z` |
-| End | `PENDING` |
-| Wall clock | `PENDING` |
+| End | `2026-12-15T03:21:24Z` |
+| Wall clock | `2` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -54,3 +54,10 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Decision applied (initiative chart): How a session file maps to a ccl row
 - Decision applied (initiative chart): The row's session id after a resume inside Claude Code
 - Backlog entry 0000125 pulled in and its folder deleted.
+- Baseline: `go test ./...`, `golangci-lint run ./...`, `gofumpt -l .`, and `govulncheck ./...` passed with 0 failures (2026-12-15T03:21:24Z).
+- Scope Lock (happy path): a resumed session shows as one row with the new id [source: draft-accepted (initiative)].
+- Scope Lock (first-run path): a session ccl opens and never resumes shows as before [source: draft-accepted (initiative)].
+- Scope Lock (error path): a failed pid probe leaves the session file external and the row unchanged [source: draft-accepted (initiative)].
+- Scope Lock (cross-session continuity): the row stores the new id in sessions.json, so a later ccl run reads it [source: draft-accepted (initiative)].
+- Design confirmed: draft-accepted (initiative). Planned version 0.36.1 (patch bump from 0.36.0).
+- Complete: P0 (2026-12-15T03:21:24Z)
