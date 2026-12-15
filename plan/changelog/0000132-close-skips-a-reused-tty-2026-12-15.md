@@ -9,7 +9,7 @@ version: "1.0.0"
 
 **Feature:** Close skips a reused tty
 **Version:** set by the merge queue at merge
-**PR:** pending
+**PR:** 103
 
 ## What changed
 
