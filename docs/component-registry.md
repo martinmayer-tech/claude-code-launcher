@@ -2,7 +2,7 @@
 
 > Living document. Lists every component and links its purpose doc.
 
-Last updated: 0000121-reopen-sessions-after-a-restart
+Last updated: 0000130-resumed-sessions-show-once
 
 | Component | Purpose | Manifest | Docs |
 |-----------|---------|----------|------|

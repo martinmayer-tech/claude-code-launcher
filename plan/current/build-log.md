@@ -105,3 +105,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: U2 (code, inline, none, 2026-12-15T03:23:47Z)
 - Tests run: REQ-002: src/registry/reconcile_test.go (2026-12-15T03:23:47Z)
 - In progress: U3 (2026-12-15T03:23:47Z)
+- Deviation: two `cli` tests read the real session folder, so the run added `src/cli/` to `design.md` and the execution plan (2026-12-15T03:25:40Z).
+- Lint: U3: `golangci-lint run ./...` reported 0 issues (2026-12-15T03:25:40Z)
+- Done: U3 (content, inline, none, 2026-12-15T03:25:40Z)
+- Note: `U3` (living docs) had no failing test, so it has no `RED:` or `GREEN:` line.
+- Tests run: full suite: 0 failed (2026-12-15T03:25:40Z)

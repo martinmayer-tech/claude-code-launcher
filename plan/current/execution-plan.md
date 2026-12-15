@@ -50,7 +50,7 @@
 |------|------------|--------|-------|-------------------|------------------|
 | U1 | none | `src/registry/external.go`, `src/registry/external_test.go`, `src/registry/registry.go` | 1 | the probe is new | none |
 | U2 | U1 | `src/registry/reconcile.go`, `src/registry/reconcile_test.go`, `src/cli/list_test.go`, `src/cli/restart_list_test.go` | 2 | it uses the probe from U1 | none |
-| U3 | U2 | `src/registry/component.yml`, `src/registry/docs/quirks.md`, `src/registry/docs/interface-contract.md`, `src/registry/docs/test-coverage.md`, `docs/architecture-overview.md`, `docs/component-registry.md`, `docs/decisions-index.md`, `docs/dependency-graph.md`, `docs/about.md`, `product.yml` | 3 | the living docs describe U1 and U2 | none |
+| U3 | U2 | `src/registry/component.yml`, `src/registry/docs/quirks.md`, `src/registry/docs/interface-contract.md`, `src/registry/docs/test-coverage.md`, `docs/architecture-overview.md`, `docs/component-registry.md`, `docs/decisions-index.md`, `docs/dependency-graph.md` | 3 | the living docs describe U1 and U2 | none |
 
 ## Assumptions
 
