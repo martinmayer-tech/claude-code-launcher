@@ -48,3 +48,7 @@ Decision not applicable (initiative chart): Merging the initiative branch confli
 Decision not applicable (initiative chart): Merging the initiative branch conflicts where both sides added docs content: no merge has run yet.
 Decision not applicable (initiative chart): Waiting for CI on the step PR: P4 has not started.
 Decision applied (initiative chart): A key the step adds.
+
+Scope Lock Challenge: skipped on the light track. Design confirmed as draft-accepted (initiative).
+Backlog entry 0000124 pulled in and deleted. Version plan: patch bump, 0.36.0 to 0.36.1, set by the merge queue.
+Queue: no items name step 4.
