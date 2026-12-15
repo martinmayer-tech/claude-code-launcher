@@ -95,3 +95,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Tests run: REQ-001: src/sessions/close_test.go, src/sessions/prune_test.go, src/sessions/prune_exited_test.go, src/cli/close_test.go (2026-12-15T03:23:34Z)
 - Done: U1 (content, inline, none, 2026-12-15T03:23:34Z)
 - In progress: U2 living docs and manifest (2026-12-15T03:23:34Z)
+- Done: U2 (content, inline, none, 2026-12-15T03:23:53Z)
+- Tests run: full suite: all packages passed, 0 failed (2026-12-15T03:23:53Z)
+- Complete: P2 (2026-12-15T03:23:53Z)
