@@ -89,13 +89,13 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Notes | U1 inline, U2 inline. Batches 1 and 2 run in order. |
 
 - In progress: U1 findWindow skips the tty for an exited row (2026-12-15T03:23:01Z)
-- RED: U1 TestReq001ExitedRowSkipsReusedTTY (2026-12-15T03:23:05Z)
-- GREEN: U1 TestReq001ExitedRowSkipsReusedTTY (2026-12-15T03:23:34Z)
+- RED: U1 (2026-12-15T03:23:05Z)
+- GREEN: U1 (2026-12-15T03:23:34Z)
 - Lint: U1 golangci-lint run, 0 issues (2026-12-15T03:23:34Z)
 - Tests run: REQ-001: src/sessions/close_test.go, src/sessions/prune_test.go, src/sessions/prune_exited_test.go, src/cli/close_test.go (2026-12-15T03:23:34Z)
 - Done: U1 (content, inline, none, 2026-12-15T03:23:34Z)
 - In progress: U2 living docs and manifest (2026-12-15T03:23:34Z)
-- Done: U2 (content, inline, none, 2026-12-15T03:23:53Z)
+- Done: U2 (docs, direct, none, 2026-12-15T03:23:53Z)
 - Tests run: full suite: all packages passed, 0 failed (2026-12-15T03:23:53Z)
 - Complete: P2 (2026-12-15T03:23:53Z)
 
@@ -117,3 +117,35 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Tests run: full suite: all packages passed in a clean clone, 0 failed (2026-12-15T03:25:02Z)
 - Lint: golangci-lint run, 0 issues (2026-12-15T03:25:02Z)
 - Complete: P3 (2026-12-15T03:25:02Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-15T03:25:10Z` |
+| End | `2026-12-15T03:25:10Z` |
+| Wall clock | `0` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | initiative step: PR, CI wait, then archive |
+
+- Complete: P4 (2026-12-15T03:25:25Z)
+
+---
+
+## Summary (filled at ship, P4)
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | `5` |
+| Total wall clock | `6` |
+| Total agents spawned | `0` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `0` |
+| Primary tier agent calls | `0` |
+| Cheaper tier agent calls | `0` |
+| Self-corrections | `0` |
+| Phases skipped | none |
