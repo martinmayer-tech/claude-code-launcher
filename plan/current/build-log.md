@@ -68,3 +68,21 @@ Queue: no items name step 4.
 | Notes | No ADR, no component manifest, and no conditional artifact. The step ships no code. |
 
 Autonomous run: the plan gate self-confirms (draft-accepted (initiative)).
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-15T03:22:09Z` |
+| End | `2026-12-15T03:22:09Z` |
+| Wall clock | 1 |
+| Model tier | primary |
+| Skills loaded | ravintio-implement |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | U-001 done in P0. U-002 needs no docs change, because no component changes. |
+
+Done: U-001 (docs, primary, low, 2026-12-15T03:22:09Z).
+Done: U-002 (docs, primary, low, 2026-12-15T03:22:09Z).
+Lint: not run. No Go file changed.
