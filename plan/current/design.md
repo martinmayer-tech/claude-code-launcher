@@ -25,13 +25,14 @@
 
 ## Engineering Layer
 - Stack: Go standard library, go-test, GitHub Actions on macOS, build target local
-- Components: `registry` holds the change
+- Components: `registry` holds the change. `cli` tests close the default session source.
 - Data ownership: `registry` owns `sessions.json` and writes the new session id
 - Deployment: none
 - API versioning: a new option and interface, no breaking change
 
 ## Component Paths
 - src/registry/
+- src/cli/
 - docs/
 
 ## Scope
