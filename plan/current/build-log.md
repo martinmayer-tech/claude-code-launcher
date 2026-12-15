@@ -27,7 +27,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 |-------|-------|
 | Start | `2026-12-15T03:20:46Z` |
 | End | `2026-12-15T03:21:24Z` |
-| Wall clock | `2` |
+| Wall clock | `1` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -104,10 +104,14 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Lint: U2: `golangci-lint run ./...` reported 0 issues (2026-12-15T03:23:47Z)
 - Done: U2 (code, inline, none, 2026-12-15T03:23:47Z)
 - Tests run: REQ-002: src/registry/reconcile_test.go (2026-12-15T03:23:47Z)
-- In progress: U3 (2026-12-15T03:23:47Z)
 - Deviation: two `cli` tests read the real session folder, so the run added `src/cli/` to `design.md` and the execution plan (2026-12-15T03:25:40Z).
+- Note: `U3` (living docs) had no failing test, so it has no `RED:` or `GREEN:` line. The block keeps its original marker lines.
+
+```text
+- In progress: U3 (2026-12-15T03:23:47Z)
 - Lint: U3: `golangci-lint run ./...` reported 0 issues (2026-12-15T03:25:40Z)
 - Done: U3 (content, inline, none, 2026-12-15T03:25:40Z)
+```
 - Note: `U3` (living docs) had no failing test, so it has no `RED:` or `GREEN:` line.
 - Tests run: full suite: 0 failed (2026-12-15T03:25:40Z)
 - Complete: P2 (2026-12-15T03:25:59Z)
@@ -118,7 +122,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 |-------|-------|
 | Start | `2026-12-15T03:27:06Z` |
 | End | `2026-12-15T03:27:06Z` |
-| Wall clock | `2` |
+| Wall clock | `0` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
 | Agents spawned | `0` |
@@ -130,3 +134,34 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Docs edit pass: no subagent. `prose-check.mjs` exited 0 on the 5 changed docs (2026-12-15T03:27:06Z).
 - Tests run: full suite: 0 failed (2026-12-15T03:27:06Z)
 - Complete: P3 (2026-12-15T03:27:06Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-15T03:27:13Z` |
+| End | `2026-12-15T03:27:13Z` |
+| Wall clock | `1` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | initiative step, version set by the merge queue |
+- Complete: P4 (2026-12-15T03:27:13Z)
+
+---
+
+## Summary
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | `5` |
+| Total wall clock | `9` |
+| Total agents spawned | `0` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `0` |
+| Primary tier agent calls | `0` |
+| Cheaper tier agent calls | `0` |
+| Self-corrections | `0` |
+| Phases skipped | `none` |
