@@ -73,3 +73,25 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Notes | no ADR: no decision meets an ADR criterion |
 
 - Complete: P1 (2026-12-15T03:22:38Z)
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-15T03:23:01Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-implement |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | U1 inline, U2 inline. Batches 1 and 2 run in order. |
+
+- In progress: U1 findWindow skips the tty for an exited row (2026-12-15T03:23:01Z)
+- RED: U1 TestReq001ExitedRowSkipsReusedTTY (2026-12-15T03:23:05Z)
+- GREEN: U1 TestReq001ExitedRowSkipsReusedTTY (2026-12-15T03:23:34Z)
+- Lint: U1 golangci-lint run, 0 issues (2026-12-15T03:23:34Z)
+- Tests run: REQ-001: src/sessions/close_test.go, src/sessions/prune_test.go, src/sessions/prune_exited_test.go, src/cli/close_test.go (2026-12-15T03:23:34Z)
+- Done: U1 (content, inline, none, 2026-12-15T03:23:34Z)
+- In progress: U2 living docs and manifest (2026-12-15T03:23:34Z)
