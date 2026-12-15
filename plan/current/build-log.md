@@ -79,8 +79,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-15T03:23:01Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-12-15T03:24:05Z` |
+| Wall clock | `2` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
