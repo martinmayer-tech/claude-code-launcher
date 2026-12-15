@@ -53,3 +53,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Decision not applicable (initiative chart): Waiting for CI on the step PR: no such event at P0. A later event logs an applied line.
 - Decision not applicable (initiative chart): A key the step adds: no such event at P0. A later event logs an applied line.
 - Decision applied (initiative chart): How `ccl close` finds the window of an exited row
+- Track: light (accepted by the initiative chart). The agent skips the Scope Lock Challenge. The design records draft-accepted (initiative).
+- Brief built from backlog entry 0000126, and deletes it in the same commit. The queue holds no item for step 3.
+- Version: last known 0.36.0, patch bump, planned 0.36.1. The merge queue sets the released version.
+- Complete: P0 (2026-12-15T03:21:48Z)
