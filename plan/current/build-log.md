@@ -51,6 +51,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Decision applied (initiative chart): Merging the initiative branch conflicts where both sides added docs content.
 - Decision applied (initiative chart): Waiting for CI on the step PR.
 - Decision applied (initiative chart): A key the step adds.
+- Decision not applicable (initiative chart): Merging the initiative branch conflicts only on stamp lines: `Last updated`, a manifest's `feature`, `version`, or `updatedAt`: no merge conflict arose.
+- Decision not applicable (initiative chart): Merging the initiative branch conflicts where both sides added docs content, such as rows, list items, or sentences. No merge conflict arose.
 - Backlog entry 0000128 pulled in and its folder deleted.
 - Light track: the initiative chart accepts it. The step has one file and no Go code.
 - Decisions: none name step 5 beyond the rows above.
@@ -110,11 +112,28 @@ Skipped: P1 (chart row: step 5, a chore with one exact task: add a scheduled CI 
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-15T03:33:37Z` |
-| End | `ENDP4` |
-| Wall clock | `1` |
+| End | `2026-12-15T03:40:31Z` |
+| Wall clock | `7` |
 | Model tier | primary |
 | Skills loaded | ravintio-ship |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | none |
+- Complete: P4 (2026-12-15T03:40:31Z)
+
+---
+
+## Summary
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | `4` |
+| Total wall clock | `10` |
+| Total agents spawned | `0` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `0` |
+| Primary tier agent calls | `0` |
+| Cheaper tier agent calls | `0` |
+| Self-corrections | `0` |
+| Phases skipped | `P1` |
