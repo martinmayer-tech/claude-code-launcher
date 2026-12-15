@@ -7,4 +7,5 @@
 - No agent has run a real `ccl open`, `ccl list`, or `ccl close`. The human records that run.
 - The package keeps its own `ps` reader and session-id match. Importing `resume` would add a dependency from `sessions` to `resume`.
 - The close refuses on any non-shell program when no claude process names the session. A tab that runs an unknown program blocks the close until the user ends it.
+- An exited entry finds its window by window id and title, never by tty. If its window got a new id, the close marks the entry and leaves the window open.
 - A window that Terminal no longer lists skips `/exit`. The close then goes straight to `SIGTERM` for a session that still runs.

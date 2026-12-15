@@ -3,7 +3,7 @@
 > Living document. Reflects current system state. Updated after every pipeline run.
 > Do not archive this file. Update it in place.
 
-Last updated: 0000121-reopen-sessions-after-a-restart
+Last updated: 0000132-close-skips-a-reused-tty
 
 ## System Summary
 

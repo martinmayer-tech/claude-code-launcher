@@ -2,7 +2,7 @@
 
 > Living document. Shows which component calls which.
 
-Last updated: 0000121-reopen-sessions-after-a-restart
+Last updated: 0000132-close-skips-a-reused-tty
 
 ```mermaid
 flowchart LR

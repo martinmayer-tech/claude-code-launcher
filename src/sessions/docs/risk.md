@@ -12,3 +12,4 @@ Overall risk level: medium.
 | R-006 | A close types `/exit` into a tab that runs another program | The tty check refuses unless a `claude` process names the session id. |
 | R-007 | `SIGTERM` ends a session that holds unsaved state | The close sends it only after 15 seconds of silence after `/exit`. |
 | R-008 | A process survives `SIGTERM` | The close fails with `ErrStillRunning` and leaves the window and the entry unchanged. |
+| R-009 | An exited entry whose window got a new id leaves its window open | The close still marks the entry `exited`. The user closes the window. |
