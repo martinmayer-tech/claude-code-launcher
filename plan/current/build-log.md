@@ -79,3 +79,9 @@ Skipped: P1 (chart row: step 5, a chore with one exact task: add a scheduled CI 
 | Notes | one workflow file, no Go code |
 
 - In progress: U1 (2026-12-15T03:31:39Z)
+- Deviation: the design added `src/cli/` to Component Paths, so a Go test can read the workflow file and give the unit a RED line (2026-12-15T03:32:05Z).
+- RED: U1 (2026-12-15T03:32:09Z)
+- GREEN: U1 (2026-12-15T03:32:16Z)
+- Lint: U1: `golangci-lint run ./...` reported 0 issues (2026-12-15T03:32:36Z)
+- Done: U1 (content, inline, none, 2026-12-15T03:32:36Z)
+- Tests run: REQ-001: src/cli/workflow_test.go (2026-12-15T03:32:36Z)

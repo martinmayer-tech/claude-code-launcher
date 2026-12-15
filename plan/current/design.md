@@ -20,22 +20,23 @@
 - Security: no authentication, no data. The workflow holds read-only repository access.
 - Data privacy: no regulated data
 - Observability: the workflow run status and the GitHub failure email
-- Cost boundary: one short macOS-free run a day on `ubuntu-latest`
+- Cost boundary: one short run a day on `macos-latest`, the runner that `go.yml` uses
 
 ## Engineering Layer
 - Stack: GitHub Actions, Go from `go.mod`, `govulncheck@v1.10.0`, build target ci-only
-- Components: none. The step adds one workflow file.
+- Components: `cli` holds a Go test that reads the workflow file. The step adds one workflow file.
 - Data ownership: none
 - Deployment: none
 - API versioning: not applicable
 
 ## Component Paths
 - .github/workflows/
+- src/cli/
 - docs/
 - plan/
 
 ## Scope
-- In: `.github/workflows/govulncheck.yml` with `schedule`, `workflow_dispatch`, and a `pull_request` trigger on its own path. A living-docs line that names it.
+- In: `.github/workflows/govulncheck.yml` with `schedule`, `workflow_dispatch`, and a `pull_request` trigger on its own path. A `cli` test that reads it. A living-docs line that names it.
 - Out: the pack change at I-B Activate, and notifications beyond the default email
 - Deferred: nothing deferred
 

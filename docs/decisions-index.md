@@ -3,7 +3,7 @@
 > Living document. Index of all ADRs across all features. Updated after every pipeline run.
 > Do not archive this file. Update it in place.
 
-Last updated: 0000121-reopen-sessions-after-a-restart
+Last updated: 0000134-scheduled-vulnerability-check
 
 ## All Architecture Decision Records
 
