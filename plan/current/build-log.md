@@ -26,7 +26,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-15T03:31:08Z` |
-| End | `ENDP0` |
+| End | `2026-12-15T03:31:39Z` |
 | Wall clock | `1` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
@@ -53,3 +53,29 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Decision applied (initiative chart): A key the step adds.
 - Backlog entry 0000128 pulled in and its folder deleted.
 - Light track: the initiative chart accepts it. The step has one file and no Go code.
+- Decisions: none name step 5 beyond the rows above.
+- Baseline: `go test ./...`, `golangci-lint run ./...`, and `govulncheck ./...` passed with 0 failures.
+- Scope Lock (happy path): the daily run finds no advisory and exits 0 [source: draft-accepted (initiative)].
+- Scope Lock (first-run path): `workflow_dispatch` and a pull request trigger start the first run [source: draft-accepted (initiative)].
+- Scope Lock (error path): an advisory fails the run and GitHub emails the maintainer [source: draft-accepted (initiative)].
+- Scope Lock (cross-session continuity): the workflow holds no state [source: draft-accepted (initiative)].
+- Design confirmed: draft-accepted (initiative). Planned version 0.36.1 (patch bump from 0.36.0).
+- Complete: P0 (2026-12-15T03:31:39Z)
+
+Skipped: P1 (chart row: step 5, a chore with one exact task: add a scheduled CI job)
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-15T03:31:39Z` |
+| End | `ENDP2` |
+| Wall clock | `1` |
+| Model tier | primary |
+| Skills loaded | ravintio-implement |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | one workflow file, no Go code |
+
+- In progress: U1 (2026-12-15T03:31:39Z)
