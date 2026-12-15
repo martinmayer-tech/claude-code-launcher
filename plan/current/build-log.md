@@ -52,3 +52,19 @@ Decision applied (initiative chart): A key the step adds.
 Scope Lock Challenge: skipped on the light track. Design confirmed as draft-accepted (initiative).
 Backlog entry 0000124 pulled in and deleted. Version plan: patch bump, 0.36.0 to 0.36.1, set by the merge queue.
 Queue: no items name step 4.
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-15T03:22:04Z` |
+| End | `2026-12-15T03:22:04Z` |
+| Wall clock | 1 |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | No ADR, no component manifest, and no conditional artifact. The step ships no code. |
+
+Autonomous run: the plan gate self-confirms (draft-accepted (initiative)).
