@@ -83,8 +83,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-15T03:22:42Z` |
-| End | `PENDING` |
-| Wall clock | `PENDING` |
+| End | `2026-12-15T03:25:59Z` |
+| Wall clock | `3` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -110,3 +110,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: U3 (content, inline, none, 2026-12-15T03:25:40Z)
 - Note: `U3` (living docs) had no failing test, so it has no `RED:` or `GREEN:` line.
 - Tests run: full suite: 0 failed (2026-12-15T03:25:40Z)
+- Complete: P2 (2026-12-15T03:25:59Z)
