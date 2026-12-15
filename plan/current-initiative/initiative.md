@@ -1,7 +1,7 @@
 ---
 title: "Initiative: 0000129 - ccl sessions stay accurate"
 summary: "Fixes every open ccl backlog entry, so session rows, restart marks, and close actions match what runs."
-status: "charted"
+status: "active"
 ---
 # Initiative: 0000129 - ccl sessions stay accurate
 
@@ -9,7 +9,7 @@ status: "charted"
 
 **Branch:** initiative/0000129-ccl-sessions-stay-accurate
 
-**Status:** charted
+**Status:** active
 
 **Position:** 1
 
