@@ -46,7 +46,9 @@ Decision applied (initiative chart): `git rm -r plan/current` refuses on staged 
 Decision applied (initiative chart): A step finds a pack gap.
 Decision applied (initiative chart): The coverage gate waits on a terminal.
 Decision not applicable (initiative chart): Merging the initiative branch conflicts only on stamp lines: `Last updated`, a manifest's `feature`, `version`, or `updatedAt`: no merge has run.
-Decision not applicable (initiative chart): `Merging the initiative branch conflicts where both sides added docs content, such as rows, list items, or sentences`: no merge ran.
+
+- Decision not applicable (initiative chart): Merging the initiative branch conflicts where both sides added docs content, such as rows, list items, or sentences
+
 Decision not applicable (initiative chart): Waiting for CI on the step PR: P4 has not started.
 Decision applied (initiative chart): A key the step adds.
 
