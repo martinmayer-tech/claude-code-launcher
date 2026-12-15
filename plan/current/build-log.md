@@ -77,3 +77,24 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Notes | single component, no ADR needed |
 
 - Complete: P1 (2026-12-15T03:22:17Z)
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-15T03:22:42Z` |
+| End | `PENDING` |
+| Wall clock | `PENDING` |
+| Model tier | primary |
+| Skills loaded | ravintio-implement |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | three inline units, run in order |
+
+- In progress: U1 (2026-12-15T03:22:42Z)
+- RED: U1 (2026-12-15T03:22:53Z)
+- GREEN: U1 (2026-12-15T03:23:04Z)
+- Lint: U1: `golangci-lint run ./...` reported 0 issues (2026-12-15T03:23:04Z)
+- Done: U1 (code, inline, none, 2026-12-15T03:23:04Z)
+- Tests run: REQ-001: src/registry/external_test.go (2026-12-15T03:23:04Z)
