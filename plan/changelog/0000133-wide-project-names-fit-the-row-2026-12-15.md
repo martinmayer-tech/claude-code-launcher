@@ -9,7 +9,7 @@ version: "1.0.0"
 
 **Feature:** Wide project names fit the row
 **Version:** set by the merge queue at merge
-**PR:** pending
+**PR:** 102
 
 ## What changed
 
