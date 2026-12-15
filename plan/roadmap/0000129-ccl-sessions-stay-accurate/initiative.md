@@ -1,7 +1,7 @@
 ---
 title: "Initiative: 0000129 - ccl sessions stay accurate"
 summary: "Fixes every open ccl backlog entry, so session rows, restart marks, and close actions match what runs."
-status: "proposed"
+status: "charted"
 ---
 # Initiative: 0000129 - ccl sessions stay accurate
 
@@ -9,7 +9,7 @@ status: "proposed"
 
 **Branch:** initiative/0000129-ccl-sessions-stay-accurate
 
-**Status:** proposed
+**Status:** charted
 
 **Position:** 1
 
@@ -19,15 +19,17 @@ status: "proposed"
 
 **Concurrency:** 3
 
-## Open at Chart
+## Chart outcomes
 
-The human said to include every open backlog entry. Chart settles these points before it asks for approval:
+The human approved the chart on 2026-12-15 with each default below.
 
-1. **Entry 0000128 lives in the pack.** Its suggested action changes `ravintio-zero/scripts/initiative-activate.mjs`. A ccl step that edits the vendored pack drifts from `~/d/ravintio/zero`. The default is a ccl-owned fix with the same outcome. The fix is a scheduled CI run of `govulncheck` on `main`, so an advisory shows before any initiative starts. The pack change goes to `~/d/ravintio/zero` as its own entry.
-2. **Entry 0000124 may be a no-op.** Its "Why deferred" asks whether a wide name can reach the row, because a project name holds only letters, digits, dot, underscore, and hyphen. Step 4 checks this first in P0. If no wide name can reach the row, it closes the entry with that evidence and ships no code.
-3. **Entry 0000125 has two parts.** Part 1 hides a session file whose pid runs on a ccl row's tty. Part 2 lets the ccl row follow the new session id. Part 2 changes what `R`, `ccl resume`, and the waiting time use. The default takes both parts.
-4. **Clarity and guard checks.** Chart runs both on each entry. The draft predicts that no entry widens a guard.
-5. **Retrospective changes.** The 0000114 retrospective filed zero entries 0000908 to 0000912. They belong to the pack, not to this initiative. The `## Decisions` rows below cover the CI wait gap inside the steps.
+1. **Entry 0000128 lives in the pack.** Step 5 ships a ccl-owned fix with the same outcome. A scheduled CI run of `govulncheck` on `main` shows an advisory before any initiative starts. The pack change goes to `~/d/ravintio/zero` as its own entry.
+2. **Entry 0000124 may need no code.** Step 4 checks in P0 whether a wide name can reach the row. If none can, the step closes the entry with that evidence and ships no code.
+3. **Entry 0000125 has two parts.** Step 1 takes both. Part 1 hides a session file whose pid runs on a ccl row's tty. Part 2 lets the ccl row follow the new session id.
+4. **Clarity check.** Each entry states a problem and a fix. The `## Criteria` table gives each one an observable condition.
+5. **Guard check.** No entry widens a guard. Step 5 adds a CI workflow file, which no hook guards.
+6. **Retrospectives.** The 0000114 retrospective filed zero entries 0000908 to 0000912. They belong to the pack, not to this initiative. The CI wait row in `## Decisions` covers the gap inside the steps.
+7. **Migrations.** Resume detection found no pending migration.
 
 ## Stop conditions
 
