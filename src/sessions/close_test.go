@@ -485,3 +485,73 @@ func TestReq002RealClockSleeps(t *testing.T) {
 		t.Fatal("clock did not move")
 	}
 }
+
+// exitedEntry marks the entry exited and points it at the given window id.
+func (e *closeEnv) exitedEntry(t *testing.T, name, windowID string) {
+	t.Helper()
+	err := e.reg.Update(name, func(en *registry.Entry) {
+		en.Status = registry.StatusExited
+		en.WindowID = windowID
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestReq001ExitedRowSkipsReusedTTY(t *testing.T) {
+	e := newCloseEnv(t)
+	ent := e.session(t, "api")
+	e.procs.dropClaude(ent.TTY)
+	e.exitedEntry(t, "api", "gone")
+	if _, err := e.closer.Close(t.Context(), "api"); err != nil {
+		t.Fatal(err)
+	}
+	if left := e.term.Windows(); len(left) != 1 || left[0].TTY != ent.TTY {
+		t.Fatalf("the shell window on the reused tty closed: %+v", left)
+	}
+	if e.entry(t, "api").Status != registry.StatusExited {
+		t.Fatal("entry not exited")
+	}
+}
+
+func TestReq001ExitedRowClosesWindowByIDAndTitle(t *testing.T) {
+	e := newCloseEnv(t)
+	ent := e.session(t, "api")
+	e.procs.dropClaude(ent.TTY)
+	e.exitedEntry(t, "api", ent.WindowID)
+	if _, err := e.closer.Close(t.Context(), "api"); err != nil {
+		t.Fatal(err)
+	}
+	if len(e.term.Windows()) != 0 {
+		t.Fatalf("window still open: %+v", e.term.Windows())
+	}
+}
+
+func TestReq001ExitedRowIgnoresWindowIDWithOtherTitle(t *testing.T) {
+	e := newCloseEnv(t)
+	ent := e.session(t, "api")
+	other := e.session(t, "web")
+	e.procs.dropClaude(ent.TTY)
+	e.exitedEntry(t, "api", other.WindowID)
+	if _, err := e.closer.Close(t.Context(), "api"); err != nil {
+		t.Fatal(err)
+	}
+	if len(e.term.Windows()) != 2 {
+		t.Fatalf("a window closed: %+v", e.term.Windows())
+	}
+}
+
+func TestReq001RunningRowFindsWindowByTTY(t *testing.T) {
+	e := newCloseEnv(t)
+	ent := e.session(t, "api")
+	e.procs.dropClaude(ent.TTY)
+	if err := e.reg.Update("api", func(en *registry.Entry) { en.WindowID = "gone" }); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := e.closer.Close(t.Context(), "api"); err != nil {
+		t.Fatal(err)
+	}
+	if len(e.term.Windows()) != 0 {
+		t.Fatalf("window on the entry tty still open: %+v", e.term.Windows())
+	}
+}

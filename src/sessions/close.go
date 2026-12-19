@@ -205,12 +205,16 @@ func (c *Closer) entry(name string) (registry.Entry, error) {
 	return registry.Entry{}, fmt.Errorf("%w: %q", registry.ErrNotFound, name)
 }
 
-// findWindow finds the window of an entry by tty. A window id match counts only
-// when the title names the session.
+// findWindow finds the window of an entry by tty, then by window id. A window
+// id match counts only when the title names the session. An exited entry skips
+// the tty match, because macOS reuses a tty name after a reboot and a new shell
+// window can hold the old one.
 func findWindow(e registry.Entry, windows []terminal.Window) (terminal.Window, bool) {
-	for _, w := range windows {
-		if w.TTY == e.TTY {
-			return w, true
+	if e.Status != registry.StatusExited {
+		for _, w := range windows {
+			if w.TTY == e.TTY {
+				return w, true
+			}
 		}
 	}
 	for _, w := range windows {

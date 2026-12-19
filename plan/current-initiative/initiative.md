@@ -110,8 +110,8 @@ The human approved the chart on 2026-12-15 with each default below.
 |------|------------|-------|-----------------|------|---------|--------|------|-------|
 | 1 | 0000130-resumed-sessions-show-once | Resumed sessions show once | 0000125 | patch | | pending | registry | |
 | 2 | 0000131-restart-mark-survives-a-failed-check | Restart mark survives a failed check | 0000127 | patch | | pending | registry | |
-| 3 | 0000132-close-skips-a-reused-tty | Close skips a reused tty | 0000126 | patch | | pending | sessions | |
-| 4 | 0000133-wide-project-names-fit-the-row | Wide project names fit the row | 0000124 | patch | | pending | tui | |
+| 3 | 0000132-close-skips-a-reused-tty | Close skips a reused tty | 0000126 | patch | 0.36.2 | merged | sessions | |
+| 4 | 0000133-wide-project-names-fit-the-row | Wide project names fit the row | 0000124 | patch | 0.36.1 | merged | tui | |
 | 5 | 0000134-scheduled-vulnerability-check | Scheduled vulnerability check | 0000128 | patch | | pending | tools | |
 
 ## Merges
@@ -120,3 +120,5 @@ The merge queue adds one row for each step it merges. See the merge queue sectio
 
 | Step | PR | Merge commit | Version | Merged at |
 |------|----|--------------|---------|-----------|
+| 4 | #102 | tag v0.36.1 | 0.36.1 | 2026-12-15T03:30:22Z |
+| 3 | #103 | tag v0.36.2 | 0.36.2 | 2026-12-15T03:45:58Z |
