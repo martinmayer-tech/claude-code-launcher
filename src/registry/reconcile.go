@@ -116,13 +116,22 @@ func (r *Registry) Reconcile() ([]Entry, error) {
 			if e.Status == v.status && e.TTY == v.tty && e.SessionID == v.sessionID {
 				continue
 			}
+			// A failed check says nothing new about a row that already exited.
+			if v.status == StatusUnknown && e.Status == StatusExited {
+				continue
+			}
 			if v.status.Live() || v.status == StatusWindowLost {
 				e.EndedAtRestart = false
 			}
-			if v.status == StatusExited && (e.Status.Live() || e.Status == StatusWindowLost) {
+			if v.status == StatusExited && (e.Status.Live() || e.Status == StatusWindowLost || e.Status == StatusUnknown) {
 				e.EndedAtRestart = e.UpdatedAt.Before(bootTime())
 			}
-			e.Status, e.TTY, e.SessionID, e.UpdatedAt = v.status, v.tty, v.sessionID, r.now().UTC()
+			e.Status, e.TTY, e.SessionID = v.status, v.tty, v.sessionID
+			// A change to unknown keeps the time of the last real status, so a
+			// later exit still compares that time with the boot.
+			if v.status != StatusUnknown {
+				e.UpdatedAt = r.now().UTC()
+			}
 			changed = true
 		}
 		out = append([]Entry(nil), f.Sessions...)

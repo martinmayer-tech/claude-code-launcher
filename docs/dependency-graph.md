@@ -2,7 +2,7 @@
 
 > Living document. Shows which component calls which.
 
-Last updated: 0000130-resumed-sessions-show-once
+Last updated: 0000131-restart-mark-survives-a-failed-check
 
 ```mermaid
 flowchart LR
