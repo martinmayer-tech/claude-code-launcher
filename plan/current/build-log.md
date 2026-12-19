@@ -27,7 +27,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 |-------|-------|
 | Start | `2026-12-19T11:57:51Z` |
 | End | `2026-12-19T11:58:07Z` |
-| Wall clock | `2` |
+| Wall clock | `0` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -48,7 +48,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Decision not applicable (initiative chart): A step finds a pack gap: no such event at P0. A later event logs an applied line.
 - Decision applied (initiative chart): The coverage gate waits on a terminal
 - Decision not applicable (initiative chart): Merging the initiative branch conflicts only on stamp lines: `Last updated`, a manifest's `feature`, `version`, or `updatedAt`: no event at P0.
-- Decision not applicable (initiative chart): A docs merge conflict where both sides added content: no event at P0.
+- Decision not applicable (initiative chart): Merging the initiative branch conflicts where both sides added docs content, such as rows, list items, or sentences
 - Decision not applicable (initiative chart): Waiting for CI on the step PR: no such event at P0. A later event logs an applied line.
 - Decision not applicable (initiative chart): A key the step adds: no such event at P0. A later event logs an applied line.
 - Decision applied (initiative chart): How the restart mark survives a failed first check
@@ -80,7 +80,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 |-------|-------|
 | Start | `2026-12-19T11:59:10Z` |
 | End | `2026-12-19T12:00:09Z` |
-| Wall clock | `2` |
+| Wall clock | `1` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -123,8 +123,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-19T12:01:10Z` |
-| End | `pending` |
-| Wall clock | `pending` |
+| End | `2026-12-19T12:04:39Z` |
+| Wall clock | `3` |
 | Model tier | primary |
 | Skills loaded | ravintio-ship |
 | Agents spawned | `0` |
@@ -132,3 +132,21 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | `0` |
 | Notes | initiative step: PR, CI wait, then archive |
 
+- Complete: P4 (2026-12-19T12:04:39Z)
+
+---
+
+## Summary (filled at ship, P4)
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | `5` |
+| Total wall clock | `6` |
+| Total agents spawned | `0` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `0` |
+| Primary tier agent calls | `0` |
+| Cheaper tier agent calls | `0` |
+| Self-corrections | `0` |
+| Phases skipped | none |
+- CI duration: 165s (run 50484831184, 2026-12-19T12:04:39Z)
