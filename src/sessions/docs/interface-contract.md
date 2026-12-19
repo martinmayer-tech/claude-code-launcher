@@ -67,7 +67,7 @@ With no `--name`, the name is the base name of the repo folder. If a registry en
 |------|------|
 | 1. Find the entry | A registry name only. An unknown name fails with `registry.ErrNotFound`. |
 | 2. tty check | A `claude` process that names the session id passes. Other processes on the tty, such as MCP servers, do not count against it. If none names the session, any other non-shell process, or an entry with no tty, fails with `ErrWrongProcess`. A tty with only shells means the session ended. |
-| 3. Window list | `Terminal.List` finds the window by tty. A failure, such as a permission denial, stops the close before it acts. |
+| 3. Window list | `Terminal.List` finds the window by tty. An entry that reads `exited` skips the tty match, because macOS reuses a tty name after a reboot. It matches a window by window id when the title names the session. A failure, such as a permission denial, stops the close before it acts. |
 | 4. `/exit` | `Send` types `/exit` into the window. The close polls every 500 milliseconds for up to 15 seconds. With no window, this step is skipped. |
 | 5. `SIGTERM` | Each pid that names the session gets `SIGTERM`. The close polls for up to 10 more seconds. A survivor fails with `ErrStillRunning`. The window stays open and the entry stays `running`. |
 | 6. Finish | The window closes. The entry becomes `exited` and keeps its session id, repo path, and name. |
