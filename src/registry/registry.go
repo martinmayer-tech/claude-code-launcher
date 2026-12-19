@@ -71,6 +71,7 @@ type Registry struct {
 	procs        ProcessLister
 	states       SessionStateReader
 	externals    ExternalSource
+	pids         PIDProber
 	boot         BootTimeSource
 	beforeRename func() error
 }
@@ -105,6 +106,12 @@ func WithExternalSource(s ExternalSource) Option {
 	return func(r *Registry) { r.externals = s }
 }
 
+// WithPIDProber sets the source of the tty and command line of one pid. Nil
+// turns the match of session files to entries by process off.
+func WithPIDProber(p PIDProber) Option {
+	return func(r *Registry) { r.pids = p }
+}
+
 // WithBootTime sets the source of the last boot time.
 func WithBootTime(b BootTimeSource) Option {
 	return func(r *Registry) { r.boot = b }
@@ -126,7 +133,7 @@ func DefaultDir() (string, error) {
 
 // Open returns a handle on dir. It touches no file until a call needs one.
 func Open(dir string, opts ...Option) *Registry {
-	r := &Registry{dir: dir, now: time.Now, procs: defaultProcessLister(), states: ClaudeSessionStates(), externals: DefaultExternals(), boot: sysctlBoot{}}
+	r := &Registry{dir: dir, now: time.Now, procs: defaultProcessLister(), states: ClaudeSessionStates(), externals: DefaultExternals(), pids: defaultPIDProber(), boot: sysctlBoot{}}
 	for _, o := range opts {
 		o(r)
 	}

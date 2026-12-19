@@ -68,6 +68,8 @@ func (p psLister) Commands(tty string) ([]string, error) {
 type verdict struct {
 	status Status
 	tty    string
+	// sessionID is the id that the entry holds after the reconcile.
+	sessionID string
 }
 
 // Reconcile compares every entry with the live windows and processes, stores
@@ -83,10 +85,11 @@ func (r *Registry) Reconcile() ([]Entry, error) {
 	}
 	windows, werr := r.windows.Windows()
 	states := r.sessionStates()
+	onTTY := r.sessionsOnTTY()
 	verdicts := make(map[string]verdict, len(entries))
 	for _, e := range entries {
-		verdicts[e.Name] = r.judge(e, windows, werr)
-		if verdicts[e.Name].status == StatusRunning && states[e.SessionID] == "waiting" && e.SessionID != "" {
+		verdicts[e.Name] = r.judge(e, windows, werr, onTTY)
+		if id := verdicts[e.Name].sessionID; verdicts[e.Name].status == StatusRunning && states[id] == "waiting" && id != "" {
 			v := verdicts[e.Name]
 			v.status = StatusWaiting
 			verdicts[e.Name] = v
@@ -110,7 +113,7 @@ func (r *Registry) Reconcile() ([]Entry, error) {
 			if !ok {
 				continue
 			}
-			if e.Status == v.status && e.TTY == v.tty {
+			if e.Status == v.status && e.TTY == v.tty && e.SessionID == v.sessionID {
 				continue
 			}
 			if v.status.Live() || v.status == StatusWindowLost {
@@ -119,7 +122,7 @@ func (r *Registry) Reconcile() ([]Entry, error) {
 			if v.status == StatusExited && (e.Status.Live() || e.Status == StatusWindowLost) {
 				e.EndedAtRestart = e.UpdatedAt.Before(bootTime())
 			}
-			e.Status, e.TTY, e.UpdatedAt = v.status, v.tty, r.now().UTC()
+			e.Status, e.TTY, e.SessionID, e.UpdatedAt = v.status, v.tty, v.sessionID, r.now().UTC()
 			changed = true
 		}
 		out = append([]Entry(nil), f.Sessions...)
@@ -141,8 +144,21 @@ func (r *Registry) sessionStates() map[string]string {
 	return m
 }
 
-func (r *Registry) judge(e Entry, windows []Window, werr error) verdict {
-	v := verdict{status: StatusUnknown, tty: e.TTY}
+// sessionsOnTTY lists the live session files by the tty of their process. A
+// failure to read the files or probe a pid gives fewer matches, never an error.
+func (r *Registry) sessionsOnTTY() map[string]External {
+	if r.externals == nil || r.pids == nil {
+		return nil
+	}
+	found, err := r.externals.Externals()
+	if err != nil || len(found) == 0 {
+		return nil
+	}
+	return r.onTTY(found)
+}
+
+func (r *Registry) judge(e Entry, windows []Window, werr error, onTTY map[string]External) verdict {
+	v := verdict{status: StatusUnknown, tty: e.TTY, sessionID: e.SessionID}
 	if werr != nil {
 		return v
 	}
@@ -163,6 +179,12 @@ func (r *Registry) judge(e Entry, windows []Window, werr error) verdict {
 			alive = true
 			break
 		}
+	}
+	// A resume inside Claude Code keeps the command line and writes a new id to
+	// the session file. A live entry follows the file of the process on its tty.
+	if f, ok := onTTY[strings.TrimPrefix(v.tty, "/dev/")]; ok && e.SessionID != "" && (alive || e.Status.Live()) {
+		alive = true
+		v.sessionID = f.SessionID
 	}
 	switch {
 	case alive && found:

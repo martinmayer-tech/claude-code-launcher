@@ -11,7 +11,7 @@ status: "active"
 
 **Status:** active
 
-**Position:** 1
+**Position:** 2
 
 **Speed:** standard
 
@@ -108,7 +108,7 @@ The human approved the chart on 2026-12-15 with each default below.
 
 | Step | Feature id | Title | Backlog entries | Bump | Version | Status | Lane | After |
 |------|------------|-------|-----------------|------|---------|--------|------|-------|
-| 1 | 0000130-resumed-sessions-show-once | Resumed sessions show once | 0000125 | patch | | pending | registry | |
+| 1 | 0000130-resumed-sessions-show-once | Resumed sessions show once | 0000125 | patch | 0.36.3 | merged | registry | |
 | 2 | 0000131-restart-mark-survives-a-failed-check | Restart mark survives a failed check | 0000127 | patch | | pending | registry | |
 | 3 | 0000132-close-skips-a-reused-tty | Close skips a reused tty | 0000126 | patch | 0.36.2 | merged | sessions | |
 | 4 | 0000133-wide-project-names-fit-the-row | Wide project names fit the row | 0000124 | patch | 0.36.1 | merged | tui | |
@@ -122,3 +122,4 @@ The merge queue adds one row for each step it merges. See the merge queue sectio
 |------|----|--------------|---------|-----------|
 | 4 | #102 | tag v0.36.1 | 0.36.1 | 2026-12-15T03:30:22Z |
 | 3 | #103 | tag v0.36.2 | 0.36.2 | 2026-12-15T03:45:58Z |
+| 1 | #104 | tag v0.36.3 | 0.36.3 | 2026-12-19T11:52:45Z |

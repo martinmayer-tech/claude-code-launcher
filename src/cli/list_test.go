@@ -166,7 +166,7 @@ func TestReq001ListRemovesTheLauncherOfAnEndedSession(t *testing.T) {
 	}
 	t.Cleanup(func() { pruneLaunchers = saved })
 	// The fake process lister reports claude on every tty, so mark the entry exited by hand.
-	reg := registry.Open(e.dir, registry.WithWindowLister(sessions.WindowSource(e.term)), registry.WithProcessLister(exitedOn{ended.TTY, e.dir}))
+	reg := registry.Open(e.dir, registry.WithWindowLister(sessions.WindowSource(e.term)), registry.WithProcessLister(exitedOn{ended.TTY, e.dir}), registry.WithExternalSource(nil), registry.WithPIDProber(nil))
 	newLister = func() (*registry.Registry, error) { return reg, nil }
 	if _, errOut, code := run("list", "--json"); code != 0 {
 		t.Fatalf("code %d, %s", code, errOut)

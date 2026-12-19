@@ -35,7 +35,7 @@ func restartListEnv(t *testing.T, boot time.Time) *listEnv {
 	newLister = func() (*registry.Registry, error) {
 		return registry.Open(e.dir,
 			registry.WithWindowLister(restartNoWindows{}),
-			registry.WithProcessLister(restartNoProcs{}),
+			registry.WithProcessLister(restartNoProcs{}), registry.WithExternalSource(nil), registry.WithPIDProber(nil),
 			registry.WithBootTime(restartBootAt{at: boot})), nil
 	}
 	t.Cleanup(func() { newLister = saved })
