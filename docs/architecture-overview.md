@@ -3,7 +3,7 @@
 > Living document. Reflects current system state. Updated after every pipeline run.
 > Do not archive this file. Update it in place.
 
-Last updated: 0000130-resumed-sessions-show-once
+Last updated: 0000131-restart-mark-survives-a-failed-check
 
 ## System Summary
 

@@ -77,7 +77,7 @@ func TestReq001RestartOnlyOlderSessionIsFlagged(t *testing.T) {
 	}
 }
 
-func TestReq001RestartMarksWaitingAndWindowLostOnly(t *testing.T) {
+func TestReq001RestartMarksWaitingWindowLostAndUnknown(t *testing.T) {
 	now := restartBoot.Add(-time.Hour)
 	r, _ := restartReg(t, &now,
 		WithWindowLister(fakeWindows{}), WithProcessLister(fakeProcs{}),
@@ -96,7 +96,7 @@ func TestReq001RestartMarksWaitingAndWindowLostOnly(t *testing.T) {
 	if _, err := r.Reconcile(); err != nil {
 		t.Fatal(err)
 	}
-	want := map[string]bool{"waiting": true, "lost": true, "unknown": false, "exited": false}
+	want := map[string]bool{"waiting": true, "lost": true, "unknown": true, "exited": false}
 	for name, flagged := range want {
 		if got := restartFlag(t, r, name); got != flagged {
 			t.Errorf("%s: got endedAtRestart %v, want %v", name, got, flagged)
@@ -213,5 +213,87 @@ func TestReq001RestartParseBootTimeBad(t *testing.T) {
 		if got, err := parseBootTime(in); err == nil {
 			t.Errorf("%q: got %v, want an error", in, got)
 		}
+	}
+}
+
+// REQ-001 (feature 0000131-restart-mark-survives-a-failed-check): a failed
+// check keeps the restart mark.
+
+func TestReq001FailedFirstCheckKeepsRestartMark(t *testing.T) {
+	now := restartBoot.Add(-time.Hour)
+	failed := fakeWindows{err: errors.New("window list failed")}
+	r, dir := restartReg(t, &now,
+		WithWindowLister(failed), WithProcessLister(fakeProcs{}),
+		WithBootTime(fakeBoot{at: restartBoot}))
+	if err := r.Add(Entry{Name: "a1", TTY: "/dev/ttys001", Status: StatusRunning}); err != nil {
+		t.Fatal(err)
+	}
+	now = restartBoot.Add(time.Hour)
+	if _, err := r.Reconcile(); err != nil {
+		t.Fatal(err)
+	}
+	if got := statusOf(t, r, "a1"); got != StatusUnknown {
+		t.Fatalf("setup: got status %s, want unknown", got)
+	}
+	now = restartBoot.Add(2 * time.Hour)
+	later := Open(dir,
+		WithClock(func() time.Time { return now }),
+		WithWindowLister(fakeWindows{}), WithProcessLister(fakeProcs{}),
+		WithBootTime(fakeBoot{at: restartBoot}))
+	if _, err := later.Reconcile(); err != nil {
+		t.Fatal(err)
+	}
+	if got := statusOf(t, later, "a1"); got != StatusExited {
+		t.Fatalf("got status %s, want exited", got)
+	}
+	if !restartFlag(t, later, "a1") {
+		t.Error("a1: no endedAtRestart flag after a failed first check")
+	}
+}
+
+func TestReq001FailedCheckKeepsUpdatedAt(t *testing.T) {
+	now := restartBoot.Add(-time.Hour)
+	r, _ := restartReg(t, &now,
+		WithWindowLister(fakeWindows{err: errors.New("window list failed")}),
+		WithProcessLister(fakeProcs{}), WithBootTime(fakeBoot{at: restartBoot}))
+	if err := r.Add(Entry{Name: "a1", TTY: "/dev/ttys001", Status: StatusRunning}); err != nil {
+		t.Fatal(err)
+	}
+	added := now
+	now = restartBoot.Add(time.Hour)
+	got, err := r.Reconcile()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got[0].Status != StatusUnknown || !got[0].UpdatedAt.Equal(added) {
+		t.Errorf("got status %s updatedAt %v, want unknown and %v", got[0].Status, got[0].UpdatedAt, added)
+	}
+}
+
+func TestReq001FailedCheckLeavesExitedRowAlone(t *testing.T) {
+	now := restartBoot.Add(-time.Hour)
+	r, dir := restartReg(t, &now,
+		WithWindowLister(fakeWindows{err: errors.New("window list failed")}),
+		WithProcessLister(fakeProcs{}), WithBootTime(fakeBoot{at: restartBoot}))
+	if err := r.Add(Entry{Name: "old", TTY: "/dev/ttys001", Status: StatusExited}); err != nil {
+		t.Fatal(err)
+	}
+	now = restartBoot.Add(time.Hour)
+	if _, err := r.Reconcile(); err != nil {
+		t.Fatal(err)
+	}
+	if got := statusOf(t, r, "old"); got != StatusExited {
+		t.Fatalf("got status %s after a failed check, want exited", got)
+	}
+	now = restartBoot.Add(2 * time.Hour)
+	later := Open(dir,
+		WithClock(func() time.Time { return now }),
+		WithWindowLister(fakeWindows{}), WithProcessLister(fakeProcs{}),
+		WithBootTime(fakeBoot{at: restartBoot}))
+	if _, err := later.Reconcile(); err != nil {
+		t.Fatal(err)
+	}
+	if restartFlag(t, later, "old") {
+		t.Error("old: endedAtRestart flag set on a row that exited before the boot")
 	}
 }

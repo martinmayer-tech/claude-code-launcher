@@ -1,8 +1,8 @@
 # RAVINTIO Component Manifest
 id: "registry"
 name: "Session registry"
-feature: "0000130-resumed-sessions-show-once"
-version: "0.6.1"
+feature: "0000131-restart-mark-survives-a-failed-check"
+version: "0.6.2"
 status: "active"
 type: "component-pack"
 domain: "session-launching"
@@ -17,7 +17,7 @@ responsibilities:
   - "Write every change through a temp file under an flock lock"
   - "Add, update, remove, and list session entries by name, and remove the entries of one repo path"
   - "Reconcile each entry against live windows, the process table by session id, and the Claude Code session files"
-  - "Mark each entry that the last boot ended, from the boot time that sysctl reports"
+  - "Mark each entry that the last boot ended, from the boot time that sysctl reports, also when a failed first check stored unknown"
 
 exceptions:
   - "Must not let another component write sessions.json"
@@ -87,6 +87,7 @@ quality:
     - "The waiting status comes from Claude Code session files that the registry only reads. See docs/quirks.md."
     - "An entry with a session id counts only a claude command line that holds that id, because macOS reuses tty names."
     - "A live entry follows the session id of the session file on its tty, because a resume inside Claude Code keeps the command line. See docs/quirks.md."
+    - "A change to unknown keeps updatedAt, and a failed check leaves an exited entry as it is, so a later exit still gets the restart mark. See docs/quirks.md."
 
 pipeline:
   templateVersion: "1.0.0"
@@ -95,7 +96,7 @@ pipeline:
 
 metadata:
   createdAt: "2026-11-23T01:37:00Z"
-  updatedAt: "2026-12-15T03:25:19Z"
+  updatedAt: "2026-12-19T11:59:57Z"
   createdBy: "agent"
   lastModifiedBy: "agent"
   skill: "ravintio-plan"
