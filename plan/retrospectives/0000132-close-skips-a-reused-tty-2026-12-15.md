@@ -15,7 +15,7 @@ status: "open"
 
 ## What helped
 
-- The chart row named the exact fix, so P0 had no open fork (`plan/current-initiative/initiative.md`, `## Decisions`).
+- The chart row named the exact fix, so P0 had no open fork (`plan/_archive/0000129-ccl-sessions-stay-accurate-initiative-2026-12-19/initiative.md`, `## Decisions`).
 - The terminal fake and the temporary registry let the tests model a reused tty with no real window (`src/sessions/close_test.go:501`).
 - A check of the callers of `findWindow` found that `PruneLaunchers` shares it, before the code changed (`src/sessions/prune.go:29`).
 

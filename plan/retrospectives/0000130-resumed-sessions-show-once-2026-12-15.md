@@ -15,7 +15,7 @@ status: "open"
 
 ## What helped
 
-- The chart row named the match rule and the id rule, so P0 had no open fork (`plan/current-initiative/initiative.md`, `## Decisions`).
+- The chart row named the match rule and the id rule, so P0 had no open fork (`plan/_archive/0000129-ccl-sessions-stay-accurate-initiative-2026-12-19/initiative.md`, `## Decisions`).
 - Fake sources for the file list and the prober let the tests cover the match with no live process (plan/_archive/0000130-resumed-sessions-show-once-2026-12-15/verification-report.md).
 
 ## What slowed the work

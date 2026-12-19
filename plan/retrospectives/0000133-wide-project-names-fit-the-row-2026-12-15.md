@@ -15,7 +15,7 @@ The step showed that no wide name reaches the row and closed entry 0000124 with 
 
 ## What helped
 
-- The chart row told P0 to check reachability first, so the run avoided a code change (`plan/current-initiative/initiative.md`, Chart outcomes item 2).
+- The chart row told P0 to check reachability first, so the run avoided a code change (`plan/_archive/0000129-ccl-sessions-stay-accurate-initiative-2026-12-19/initiative.md`, Chart outcomes item 2).
 - The backlog entry named the name rule, which pointed straight at `src/projects/names.go` (`plan/_archive/0000133-wide-project-names-fit-the-row-2026-12-15/discovery.md`).
 
 ## What slowed the work

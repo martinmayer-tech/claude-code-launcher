@@ -15,7 +15,7 @@ A failed first check after a boot no longer costs a session its restart mark. PR
 
 ## What helped
 
-- The chart row named the exact fix, so P0 had no open fork (`plan/current-initiative/initiative.md`, `## Decisions`).
+- The chart row named the exact fix, so P0 had no open fork (`plan/_archive/0000129-ccl-sessions-stay-accurate-initiative-2026-12-19/initiative.md`, `## Decisions`).
 - The fake listers and the fake boot time let the tests model a failed first check with no real reboot (`src/registry/restart_test.go:222`).
 - A read of the stored states before the change showed that an old exited row would gain the mark. The step added a guard before the first test ran (`design.md`, `## Risks`).
 
