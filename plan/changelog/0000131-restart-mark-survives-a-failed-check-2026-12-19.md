@@ -9,7 +9,7 @@ version: "1.0.0"
 
 **Feature:** Restart mark survives a failed check
 **Version:** set by the merge queue at merge
-**PR:** pending
+**PR:** 106
 
 ## What changed
 
