@@ -117,3 +117,18 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Tests run: full suite: all packages passed in a clean clone, 0 failed (2026-12-19T12:00:56Z)
 - Lint: golangci-lint run, 0 issues (2026-12-19T12:00:56Z)
 - Complete: P3 (2026-12-19T12:00:56Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-19T12:01:10Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | initiative step: PR, CI wait, then archive |
+
