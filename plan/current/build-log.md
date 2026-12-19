@@ -57,3 +57,19 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Version: last known 0.36.3, patch bump, planned 0.36.4. The merge queue sets the released version.
 - Baseline: go test ./... passes on the base commit, no failures. plan/current/baseline-failures.md records None.
 - Complete: P0 (2026-12-19T11:58:07Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-19T11:58:56Z` |
+| End | `2026-12-19T11:58:59Z` |
+| Wall clock | `1` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | no ADR: no decision meets an ADR criterion |
+
+- Complete: P1 (2026-12-19T11:58:59Z)
