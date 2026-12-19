@@ -73,3 +73,24 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Notes | no ADR: no decision meets an ADR criterion |
 
 - Complete: P1 (2026-12-19T11:58:59Z)
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-19T11:59:10Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-implement |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | U1 inline, U2 inline. Batches 1 and 2 run in order. |
+
+- In progress: U1 failed check keeps the restart mark (2026-12-19T11:59:10Z)
+- RED: U1 (2026-12-19T11:59:12Z)
+- GREEN: U1 (2026-12-19T11:59:41Z)
+- Lint: U1 golangci-lint run, 0 issues (2026-12-19T11:59:41Z)
+- Tests run: REQ-001: src/registry/restart_test.go, src/registry/reconcile_test.go (2026-12-19T11:59:41Z)
+- Done: U1 (content, inline, none, 2026-12-19T11:59:41Z)
