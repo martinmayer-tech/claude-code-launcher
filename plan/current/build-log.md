@@ -79,8 +79,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-19T11:59:10Z` |
-| End | `pending` |
-| Wall clock | `pending` |
+| End | `2026-12-19T12:00:09Z` |
+| Wall clock | `2` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -94,3 +94,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Lint: U1 golangci-lint run, 0 issues (2026-12-19T11:59:41Z)
 - Tests run: REQ-001: src/registry/restart_test.go, src/registry/reconcile_test.go (2026-12-19T11:59:41Z)
 - Done: U1 (content, inline, none, 2026-12-19T11:59:41Z)
+- In progress: U2 living docs and manifest (2026-12-19T12:00:02Z)
+- Done: U2 (docs, direct, none, 2026-12-19T12:00:02Z)
+- Tests run: full suite: all packages passed, 0 failed (2026-12-19T12:00:09Z)
+- Complete: P2 (2026-12-19T12:00:09Z)
