@@ -1,6 +1,7 @@
 package registry
 
 import (
+	"errors"
 	"fmt"
 	"os"
 	"path/filepath"
@@ -178,5 +179,147 @@ func TestReq001ExternalStatusUpdatedAt(t *testing.T) {
 				t.Fatalf("StatusUpdatedAt = %v, want %v", got[0].StatusUpdatedAt, tc.want)
 			}
 		})
+	}
+}
+
+// fakeProber maps a pid to the tty and command line that the probe reports.
+type fakeProber struct {
+	info  map[int][2]string
+	err   error
+	calls *int
+}
+
+func (f fakeProber) Probe(pid int) (string, string, error) {
+	if f.calls != nil {
+		*f.calls++
+	}
+	if f.err != nil {
+		return "", "", f.err
+	}
+	i, ok := f.info[pid]
+	if !ok {
+		return "", "", errors.New("no such pid")
+	}
+	return i[0], i[1], nil
+}
+
+func probedReg(t *testing.T, dir string, p PIDProber, alive ...int) *Registry {
+	t.Helper()
+	r, _ := newReg(t, WithExternalSource(ClaudeExternals(dir, aliveOnly(alive...))), WithPIDProber(p))
+	return r
+}
+
+func TestReq001ExternalHidesASessionOnAnEntryTTY(t *testing.T) {
+	dir := t.TempDir()
+	writeSession(t, dir, 100, sessionBody(100, "resumed-y", "/p/a", "idle"))
+	writeSession(t, dir, 200, sessionBody(200, "other", "/p/b", "idle"))
+	p := fakeProber{info: map[int][2]string{
+		100: {"ttys001", "claude --session-id sid-a1"},
+		200: {"ttys009", "claude"},
+	}}
+	r := probedReg(t, dir, p, 100, 200)
+	e := sample("a1")
+	e.TTY = "/dev/ttys001"
+	if err := r.Add(e); err != nil {
+		t.Fatal(err)
+	}
+	got, err := r.External()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(got) != 1 || got[0].SessionID != "other" {
+		t.Fatalf("got %+v, want only the session on no entry's tty", got)
+	}
+}
+
+func TestReq001ExternalKeepsASessionWhenTheProbeFails(t *testing.T) {
+	dir := t.TempDir()
+	writeSession(t, dir, 100, sessionBody(100, "resumed-y", "/p/a", "idle"))
+	r := probedReg(t, dir, fakeProber{err: errors.New("ps failed")}, 100)
+	e := sample("a1")
+	e.TTY = "/dev/ttys001"
+	if err := r.Add(e); err != nil {
+		t.Fatal(err)
+	}
+	got, err := r.External()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(got) != 1 {
+		t.Fatalf("got %+v, want the session to stay external", got)
+	}
+}
+
+func TestReq001ExternalKeepsASessionOnTheTTYOfAnExitedEntry(t *testing.T) {
+	dir := t.TempDir()
+	writeSession(t, dir, 100, sessionBody(100, "later", "/p/a", "idle"))
+	p := fakeProber{info: map[int][2]string{100: {"ttys001", "claude"}}}
+	r := probedReg(t, dir, p, 100)
+	e := sample("a1")
+	e.TTY, e.Status = "/dev/ttys001", StatusExited
+	if err := r.Add(e); err != nil {
+		t.Fatal(err)
+	}
+	got, err := r.External()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(got) != 1 {
+		t.Fatalf("got %+v, want the session to stay external", got)
+	}
+}
+
+func TestReq001ExternalKeepsAProcessThatIsNotClaude(t *testing.T) {
+	dir := t.TempDir()
+	writeSession(t, dir, 100, sessionBody(100, "y", "/p/a", "idle"))
+	p := fakeProber{info: map[int][2]string{100: {"ttys001", "-zsh"}}}
+	r := probedReg(t, dir, p, 100)
+	e := sample("a1")
+	e.TTY = "/dev/ttys001"
+	if err := r.Add(e); err != nil {
+		t.Fatal(err)
+	}
+	got, _ := r.External()
+	if len(got) != 1 {
+		t.Fatalf("got %+v, want the session to stay external", got)
+	}
+}
+
+func TestReq001ExternalProbesEachFileOnce(t *testing.T) {
+	dir := t.TempDir()
+	writeSession(t, dir, 100, sessionBody(100, "y", "/p/a", "idle"))
+	writeSession(t, dir, 200, sessionBody(200, "z", "/p/b", "idle"))
+	calls := 0
+	p := fakeProber{info: map[int][2]string{100: {"ttys001", "claude"}, 200: {"ttys002", "claude"}}, calls: &calls}
+	r := probedReg(t, dir, p, 100, 200)
+	e := sample("a1")
+	e.TTY = "/dev/ttys001"
+	if err := r.Add(e); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := r.External(); err != nil {
+		t.Fatal(err)
+	}
+	if calls != 2 {
+		t.Fatalf("got %d probes, want 2", calls)
+	}
+}
+
+func TestReq001PsProberParsesTTYAndCommand(t *testing.T) {
+	var gotArgs []string
+	p := psProber{run: func(name string, args ...string) ([]byte, error) {
+		gotArgs = append([]string{name}, args...)
+		return []byte("ttys003 claude --session-id abc\n"), nil
+	}}
+	tty, cmd, err := p.Probe(4242)
+	if err != nil || tty != "ttys003" || cmd != "claude --session-id abc" {
+		t.Fatalf("got %q %q %v", tty, cmd, err)
+	}
+	want := []string{"ps", "-o", "tty=,command=", "-p", "4242"}
+	if !reflect.DeepEqual(gotArgs, want) {
+		t.Fatalf("got args %v, want %v", gotArgs, want)
+	}
+	if _, _, err := p.Probe(0); err == nil {
+		t.Fatal("want an error for pid 0")
 	}
 }

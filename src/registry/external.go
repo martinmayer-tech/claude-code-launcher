@@ -134,11 +134,37 @@ func (r *Registry) External() ([]External, error) {
 			held[e.SessionID] = true
 		}
 	}
-	var out []External
-	for _, e := range found {
-		if !held[e.SessionID] {
-			out = append(out, e)
+	liveTTY := make(map[string]bool, len(entries))
+	for _, e := range entries {
+		if e.Status.Live() && e.TTY != "" {
+			liveTTY[strings.TrimPrefix(e.TTY, "/dev/")] = true
 		}
 	}
+	var onTTY map[string]External
+	if len(liveTTY) > 0 {
+		onTTY = r.onTTY(found)
+	}
+	var out []External
+	for _, e := range found {
+		if held[e.SessionID] {
+			continue
+		}
+		if hidden(e, onTTY, liveTTY) {
+			continue
+		}
+		out = append(out, e)
+	}
 	return out, nil
+}
+
+// hidden reports whether the process of a session file runs on the tty of a
+// live entry. That file is the current conversation of the entry, so it is
+// not an external session.
+func hidden(e External, onTTY map[string]External, liveTTY map[string]bool) bool {
+	for tty, f := range onTTY {
+		if f.PID == e.PID && liveTTY[tty] {
+			return true
+		}
+	}
+	return false
 }
