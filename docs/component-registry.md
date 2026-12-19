@@ -2,7 +2,7 @@
 
 > Living document. Lists every component and links its purpose doc.
 
-Last updated: 0000131-restart-mark-survives-a-failed-check
+Last updated: 0000134-scheduled-vulnerability-check
 
 | Component | Purpose | Manifest | Docs |
 |-----------|---------|----------|------|
