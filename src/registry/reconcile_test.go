@@ -330,3 +330,102 @@ func TestReq001NamesSessionForms(t *testing.T) {
 		}
 	}
 }
+
+// resumeReg builds a registry with one entry on ttys001 and one session file
+// for pid 100 on that tty. The entry holds the id that the command line names.
+func resumeReg(t *testing.T, status Status, fileID, cmd string, states map[string]string) *Registry {
+	t.Helper()
+	dir := t.TempDir()
+	writeSession(t, dir, 100, sessionBody(100, fileID, "/repo/a1", "idle"))
+	wl := fakeWindows{ws: []Window{{ID: "w-a1", Title: "a1", TTY: "/dev/ttys001"}}}
+	procs := fakeProcs{byTTY: map[string][]string{"/dev/ttys001": {"-zsh", cmd}}}
+	prober := fakeProber{info: map[int][2]string{100: {"ttys001", cmd}}}
+	r, _ := newReg(t, WithWindowLister(wl), WithProcessLister(procs), WithPIDProber(prober),
+		WithExternalSource(ClaudeExternals(dir, aliveOnly(100))),
+		WithSessionStates(fakeStates{byID: states}))
+	e := sample("a1")
+	e.TTY, e.Status = "/dev/ttys001", status
+	if err := r.Add(e); err != nil {
+		t.Fatal(err)
+	}
+	return r
+}
+
+func idOf(t *testing.T, r *Registry) string {
+	t.Helper()
+	got, err := r.List()
+	if err != nil || len(got) != 1 {
+		t.Fatalf("got %+v, %v", got, err)
+	}
+	return got[0].SessionID
+}
+
+func TestReq002ReconcileStoresTheIDOfTheSessionFile(t *testing.T) {
+	r := resumeReg(t, StatusRunning, "resumed-y", "claude --session-id sid-a1", nil)
+	if _, err := r.Reconcile(); err != nil {
+		t.Fatal(err)
+	}
+	if got := idOf(t, r); got != "resumed-y" {
+		t.Fatalf("got id %q, want resumed-y", got)
+	}
+	if got := statusOf(t, r, "a1"); got != StatusRunning {
+		t.Fatalf("got %s", got)
+	}
+}
+
+func TestReq002AFollowedEntryStaysLiveAndFollowsAgain(t *testing.T) {
+	r := resumeReg(t, StatusRunning, "resumed-y", "claude --session-id sid-a1", nil)
+	if _, err := r.Reconcile(); err != nil {
+		t.Fatal(err)
+	}
+	// The command line still names sid-a1, and the file now names z.
+	dir := t.TempDir()
+	writeSession(t, dir, 100, sessionBody(100, "resumed-z", "/repo/a1", "idle"))
+	r.externals = ClaudeExternals(dir, aliveOnly(100))
+	if _, err := r.Reconcile(); err != nil {
+		t.Fatal(err)
+	}
+	if got := idOf(t, r); got != "resumed-z" {
+		t.Fatalf("got id %q, want resumed-z", got)
+	}
+	if got := statusOf(t, r, "a1"); got != StatusRunning {
+		t.Fatalf("got %s", got)
+	}
+}
+
+func TestReq002TheWaitingStatusUsesTheNewID(t *testing.T) {
+	r := resumeReg(t, StatusRunning, "resumed-y", "claude --session-id sid-a1", map[string]string{"resumed-y": "waiting"})
+	if _, err := r.Reconcile(); err != nil {
+		t.Fatal(err)
+	}
+	if got := statusOf(t, r, "a1"); got != StatusWaiting {
+		t.Fatalf("got %s, want waiting", got)
+	}
+}
+
+func TestReq002AnExitedEntryNeverTakesAnID(t *testing.T) {
+	r := resumeReg(t, StatusExited, "later-claude", "claude", nil)
+	if _, err := r.Reconcile(); err != nil {
+		t.Fatal(err)
+	}
+	if got := idOf(t, r); got != "sid-a1" {
+		t.Fatalf("got id %q, want sid-a1", got)
+	}
+	if got := statusOf(t, r, "a1"); got != StatusExited {
+		t.Fatalf("got %s", got)
+	}
+}
+
+func TestReq002NoSessionFileKeepsTheIDAndExitsAnEndedSession(t *testing.T) {
+	r := resumeReg(t, StatusRunning, "x", "-zsh", nil)
+	r.externals = nil
+	if _, err := r.Reconcile(); err != nil {
+		t.Fatal(err)
+	}
+	if got := idOf(t, r); got != "sid-a1" {
+		t.Fatalf("got id %q", got)
+	}
+	if got := statusOf(t, r, "a1"); got != StatusExited {
+		t.Fatalf("got %s", got)
+	}
+}

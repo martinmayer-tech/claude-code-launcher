@@ -11,4 +11,8 @@
 - A waiting entry of `ccl` starts its wait at `updatedAt`. Any later write to the entry, such as a tty change, restarts the wait.
 - `Reconcile` computes statuses from a snapshot and applies them by name. An entry that a caller adds during the reconcile keeps its status until the next reconcile.
 - `ccl install` calls `RemoveByRepoPath` for the old hub folder. If `sessions.json` is unreadable, install fails with the registry error after it copies the binary.
-- If the first reconcile after a boot cannot list windows or processes, the entry reads `unknown` and gets no restart flag.
+- If the first reconcile after a boot cannot list windows or processes, a live entry reads `unknown` and keeps its old `updatedAt`. The next good check that finds the session exited sets the restart flag when that time is before the boot.
+- A failed check leaves an `exited` entry as it is. Without that rule, an old exited row would read `unknown` and then gain the restart flag.
+- A resume inside Claude Code keeps the command line of the process, such as `claude --session-id {X}`, and writes the new session id `{Y}` to `~/.claude/sessions/{pid}.json`. `External` and `Reconcile` match that file to an entry by the tty of its process. The `PIDProber` reads the tty and command line with `ps -o tty=,command= -p {pid}`.
+- A session file on the tty of a live entry is not an external session. `Reconcile` stores its session id in the entry and keeps the entry live, even when the command line names the old id. An exited entry never takes an id. A claude that a person starts later on the reused tty of a live row takes that row's id until the row reads `exited`.
+- A failed probe, a tty of `??`, or a process that does not run claude leaves the session file external and the entry unchanged.
