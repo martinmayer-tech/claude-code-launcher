@@ -2,7 +2,7 @@
 
 > Living document. Shows which component calls which.
 
-Last updated: 0000121-reopen-sessions-after-a-restart
+Last updated: 0000134-scheduled-vulnerability-check
 
 ```mermaid
 flowchart LR

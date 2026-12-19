@@ -3,7 +3,7 @@
 > Living document. Index of all ADRs across all features. Updated after every pipeline run.
 > Do not archive this file. Update it in place.
 
-Last updated: 0000121-reopen-sessions-after-a-restart
+Last updated: 0000134-scheduled-vulnerability-check
 
 ## All Architecture Decision Records
 
@@ -53,7 +53,7 @@ Last updated: 0000121-reopen-sessions-after-a-restart
 | ADR-0000042 | ccl runs git with no monitor and no lock | 0000119-project-rows-show-the-git-branch | active | A branch read starts no monitor command and takes no index lock. |
 | ADR-0000043 | The registry reads the wait start from the session file | 0000120-waiting-sessions-show-how-long | active | The wait of an external session starts at `statusUpdatedAt`, read as Unix milliseconds. |
 | ADR-0000044 | The projects component owns the project groups | 0000122-project-groups | active | Each group is one file of project names. A project rename or remove updates the groups that name it. |
-| ADR-0000045 | Mark the sessions that a restart ended by boot time | 0000121-reopen-sessions-after-a-restart | active | `Reconcile` flags a live entry that turns `exited` when its last change is older than the boot. |
+| ADR-0000045 | Mark the sessions that a restart ended by boot time | 0000121-reopen-sessions-after-a-restart | active | `Reconcile` flags a live or `unknown` entry that turns `exited` when its last real change is older than the boot. |
 
 ## Status Definitions
 

@@ -1,8 +1,8 @@
 # RAVINTIO Component Manifest
 id: "sessions"
 name: "Session opener"
-feature: "0000110-clear-exited-sessions"
-version: "0.8.0"
+feature: "0000132-close-skips-a-reused-tty"
+version: "0.8.1"
 status: "active"
 type: "component-pack"
 domain: "session-launching"
@@ -18,6 +18,7 @@ responsibilities:
   - "Record a running entry in the registry and close the window if the write fails"
   - "Check that a claude process on the entry tty names the session id before it types or signals"
   - "Close a session with /exit, SIGTERM after 15 seconds, and the window, then mark the entry exited and keep its session id"
+  - "Find the window of an exited entry by window id and title, never by tty"
   - "Close every session that has not exited, and report each result"
 
 exceptions:
@@ -80,10 +81,11 @@ risk:
     - "R-002: a registry failure leaves a window"
     - "R-006: a close types into a tab that runs another program"
     - "R-007: SIGTERM ends a session with unsaved state"
+    - "R-009: an exited entry whose window got a new id leaves its window open"
 
 quality:
   testCoverage:
-    unit: 86
+    unit: 89
     integration: 0
     e2e: 0
   techDebt: []
@@ -91,6 +93,7 @@ quality:
     - "Component schema has no library input type, so the manifest uses http."
     - "The real-window check needs a Terminal Automation grant and stays human-verified."
     - "The package keeps its own ps reader and session-id match to avoid a dependency on resume."
+    - "An exited entry finds its window by window id and title, never by tty."
 
 pipeline:
   templateVersion: "1.0.0"
@@ -99,7 +102,7 @@ pipeline:
 
 metadata:
   createdAt: "2026-11-24T00:35:00Z"
-  updatedAt: "2026-12-09T04:51:51Z"
+  updatedAt: "2026-12-15T03:23:41Z"
   createdBy: "agent"
   lastModifiedBy: "agent"
   skill: "ravintio-plan"

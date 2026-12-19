@@ -1,0 +1,33 @@
+name: Scheduled govulncheck
+
+# GitHub starts a scheduled run from the default branch only.
+on:
+  schedule:
+    - cron: '17 5 * * *'
+  workflow_dispatch:
+  pull_request:
+    types: [ opened, synchronize, reopened ]
+    branches: [ main, master, 'initiative/**' ]
+    paths:
+      - .github/workflows/govulncheck.yml
+
+permissions:
+  contents: read
+
+jobs:
+  govulncheck:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+
+      - name: Install govulncheck
+        run: go install golang.org/x/vuln/cmd/govulncheck@v1.10.0
+
+      - name: Scan for vulnerabilities
+        run: $(go env GOPATH)/bin/govulncheck ./...

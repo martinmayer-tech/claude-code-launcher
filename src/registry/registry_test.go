@@ -16,7 +16,7 @@ var fixedNow = time.Date(2026, 11, 23, 1, 0, 0, 0, time.UTC)
 func newReg(t *testing.T, opts ...Option) (*Registry, string) {
 	t.Helper()
 	dir := filepath.Join(t.TempDir(), "ccl")
-	opts = append([]Option{WithClock(func() time.Time { return fixedNow })}, opts...)
+	opts = append([]Option{WithClock(func() time.Time { return fixedNow }), WithExternalSource(nil), WithPIDProber(nil)}, opts...)
 	return Open(dir, opts...), dir
 }
 
