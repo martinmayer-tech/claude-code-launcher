@@ -11,7 +11,7 @@ status: "active"
 
 **Status:** active
 
-**Position:** 5
+**Position:** 6
 
 **Speed:** standard
 
@@ -112,7 +112,7 @@ The human approved the chart on 2026-12-15 with each default below.
 | 2 | 0000131-restart-mark-survives-a-failed-check | Restart mark survives a failed check | 0000127 | patch | 0.36.4 | merged | registry | |
 | 3 | 0000132-close-skips-a-reused-tty | Close skips a reused tty | 0000126 | patch | 0.36.2 | merged | sessions | |
 | 4 | 0000133-wide-project-names-fit-the-row | Wide project names fit the row | 0000124 | patch | 0.36.1 | merged | tui | |
-| 5 | 0000134-scheduled-vulnerability-check | Scheduled vulnerability check | 0000128 | patch | | pending | tools | |
+| 5 | 0000134-scheduled-vulnerability-check | Scheduled vulnerability check | 0000128 | patch | 0.36.5 | merged | tools | |
 
 ## Merges
 
@@ -124,3 +124,4 @@ The merge queue adds one row for each step it merges. See the merge queue sectio
 | 3 | #103 | tag v0.36.2 | 0.36.2 | 2026-12-15T03:45:58Z |
 | 1 | #104 | tag v0.36.3 | 0.36.3 | 2026-12-19T11:52:45Z |
 | 2 | #106 | tag v0.36.4 | 0.36.4 | 2026-12-19T12:09:03Z |
+| 5 | #105 | tag v0.36.5 | 0.36.5 | 2026-12-19T12:16:05Z |
