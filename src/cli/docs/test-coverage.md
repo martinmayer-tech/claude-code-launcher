@@ -26,6 +26,7 @@ Statement coverage of the package is 89.3%. The gate fails below 80%.
 | `ccl close` | `TestReq002Close*` and `TestReq003Close*` in `close_test.go` |
 | `ccl snapshot` | `TestReq002Snapshot*` in `snapshot_test.go` |
 | `ccl restore` | `TestReq003Restore*` in `restore_test.go` |
+| 0000137 REQ-001: tests use a temporary home | `TestReq001Guard*` in `main_test.go`. `TestMain` sets `HOME` and `CLAUDE_CONFIG_DIR` to a temporary folder and stops when the ccl data folder resolves outside it. |
 | `ccl update`, `ccl restart`, `ccl job-run` | `TestReq004*` in `update_test.go` |
 | `ccl hub` | `hub_removed_test.go` checks that the command no longer exists |
 

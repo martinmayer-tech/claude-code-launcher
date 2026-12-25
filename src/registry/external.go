@@ -113,7 +113,7 @@ func (f fileExternals) Externals() ([]External, error) {
 	return out, nil
 }
 
-// External returns the live Claude Code sessions that no entry holds, in pid
+// External returns the live Claude Code sessions that no live entry holds, in pid
 // order. It writes nothing. A failure to read the session files gives an
 // error, and the caller decides whether that matters.
 func (r *Registry) External() ([]External, error) {
@@ -130,7 +130,7 @@ func (r *Registry) External() ([]External, error) {
 	}
 	held := make(map[string]bool, len(entries))
 	for _, e := range entries {
-		if e.SessionID != "" {
+		if e.SessionID != "" && e.Status.Live() {
 			held[e.SessionID] = true
 		}
 	}

@@ -323,3 +323,41 @@ func TestReq001PsProberParsesTTYAndCommand(t *testing.T) {
 		t.Fatal("want an error for pid 0")
 	}
 }
+
+func TestReq003AnExitedRowHidesNoExternalSession(t *testing.T) {
+	dir := t.TempDir()
+	writeSession(t, dir, 100, sessionBody(100, "sid-a1", "/p/a", "idle"))
+	r := externalReg(t, dir, aliveOnly(100))
+	e := sample("a1")
+	e.Status = StatusExited
+	if err := r.Add(e); err != nil {
+		t.Fatal(err)
+	}
+	got, err := r.External()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(got) != 1 || got[0].SessionID != "sid-a1" {
+		t.Fatalf("got %+v, want the file for sid-a1", got)
+	}
+}
+
+func TestReq003ALiveRowHidesItsSession(t *testing.T) {
+	for _, st := range []Status{StatusRunning, StatusWaiting} {
+		dir := t.TempDir()
+		writeSession(t, dir, 100, sessionBody(100, "sid-a1", "/p/a", "idle"))
+		r := externalReg(t, dir, aliveOnly(100))
+		e := sample("a1")
+		e.Status = st
+		if err := r.Add(e); err != nil {
+			t.Fatal(err)
+		}
+		got, err := r.External()
+		if err != nil {
+			t.Fatal(err)
+		}
+		if len(got) != 0 {
+			t.Fatalf("%s: got %+v, want none", st, got)
+		}
+	}
+}

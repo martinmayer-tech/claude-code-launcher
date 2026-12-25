@@ -13,7 +13,7 @@ The package path is `github.com/martinmayer-tech/claude-code-launcher/src/regist
 | `Update(name, fn)` | Applies `fn` to the entry. Name and `createdAt` stay fixed. Fails with `ErrNotFound`. |
 | `Remove(name)` | Deletes the entry. Fails with `ErrNotFound`. |
 | `RemoveByRepoPath(path)` | Deletes every entry whose repo path equals `path` and returns the count. A path with no entry deletes nothing and gives no error. |
-| `External()` | Returns the live Claude Code sessions that no entry holds and that run on the tty of no live entry, in pid order, as `External{PID, SessionID, CWD, Status, StatusUpdatedAt}`. It writes nothing. A missing session folder gives an empty result. |
+| `External()` | Returns the live Claude Code sessions that no live entry holds and that run on the tty of no live entry, in pid order, as `External{PID, SessionID, CWD, Status, StatusUpdatedAt}`. It writes nothing. A missing session folder gives an empty result. |
 | `Reconcile()` | Sets each status from live windows and processes, stores it, and returns the entries. Fails with `ErrNoWindowLister` if no lister is set. |
 
 ## Options
@@ -58,6 +58,8 @@ The package path is `github.com/martinmayer-tech/claude-code-launcher/src/regist
 A process counts for an entry with a session id only when its command line runs `claude` with that id. The forms are `--session-id {id}`, `--session-id={id}`, `--resume {id}`, `--resume={id}`, and `-r {id}`. The id must match a whole token. If the tty holds `claude` with another id, the entry reads `exited`. An entry with no session id counts any command line that contains `claude`.
 
 A live entry follows a session file by process. Suppose a session file's pid runs claude on the entry's tty. The entry then stores that file's session id and stays live. Its command line may still name the old id. An exited entry never takes an id.
+
+An exited entry returns to live when the session file on its tty names its own id. One id gives at most one returned entry. A live entry keeps the id. Otherwise the entry with the latest `updatedAt` returns.
 
 A window matches an entry by tty, then by window id, then by a title that contains the entry name.
 

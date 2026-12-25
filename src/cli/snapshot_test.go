@@ -56,6 +56,12 @@ func newJobEnv(t *testing.T, names ...string) *jobEnv {
 		return &lifecycle.Job{Dir: dir, Registry: fakeEntries{entries}, Closer: e.closer, Reopener: e.opener, RepoExists: func(string) bool { return true }}, nil
 	}
 	t.Cleanup(func() { newJob = saved })
+	listDir := t.TempDir()
+	savedLister := newLister
+	newLister = func() (*registry.Registry, error) {
+		return registry.Open(listDir, registry.WithWindowLister(restartNoWindows{}), registry.WithProcessLister(restartNoProcs{}), registry.WithSessionStates(nil)), nil
+	}
+	t.Cleanup(func() { newLister = savedLister })
 	return e
 }
 
