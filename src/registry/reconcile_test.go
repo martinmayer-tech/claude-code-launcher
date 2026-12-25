@@ -7,6 +7,7 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+	"time"
 )
 
 type fakeWindows struct {
@@ -427,5 +428,96 @@ func TestReq002NoSessionFileKeepsTheIDAndExitsAnEndedSession(t *testing.T) {
 	}
 	if got := statusOf(t, r, "a1"); got != StatusExited {
 		t.Fatalf("got %s", got)
+	}
+}
+
+func TestReq002AnExitedEntryReturnsForItsOwnSession(t *testing.T) {
+	r := resumeReg(t, StatusExited, "sid-a1", "claude", nil)
+	if _, err := r.Reconcile(); err != nil {
+		t.Fatal(err)
+	}
+	if got := idOf(t, r); got != "sid-a1" {
+		t.Fatalf("got id %q, want sid-a1", got)
+	}
+	if got := statusOf(t, r, "a1"); got != StatusRunning {
+		t.Fatalf("got %s, want running", got)
+	}
+}
+
+func TestReq002AnExitedEntryReturnsAsWaiting(t *testing.T) {
+	r := resumeReg(t, StatusExited, "sid-a1", "claude", map[string]string{"sid-a1": "waiting"})
+	if _, err := r.Reconcile(); err != nil {
+		t.Fatal(err)
+	}
+	if got := statusOf(t, r, "a1"); got != StatusWaiting {
+		t.Fatalf("got %s, want waiting", got)
+	}
+}
+
+func TestReq002OnlyTheLatestExitedRowReturns(t *testing.T) {
+	dir := t.TempDir()
+	writeSession(t, dir, 100, sessionBody(100, "sid-x", "/repo/x", "idle"))
+	wl := fakeWindows{ws: []Window{{ID: "w-1", Title: "none", TTY: "/dev/ttys001"}}}
+	procs := fakeProcs{byTTY: map[string][]string{"/dev/ttys001": {"-zsh", "claude"}}}
+	prober := fakeProber{info: map[int][2]string{100: {"ttys001", "claude"}}}
+	now := fixedNow
+	r, _ := newReg(t, WithClock(func() time.Time { return now }), WithWindowLister(wl),
+		WithProcessLister(procs), WithPIDProber(prober),
+		WithExternalSource(ClaudeExternals(dir, aliveOnly(100))))
+	// The row that sorts last by name is the older one.
+	for _, name := range []string{"z-old", "a-new"} {
+		e := sample("a1")
+		e.Name, e.SessionID, e.TTY, e.Status = name, "sid-x", "/dev/ttys001", StatusExited
+		if err := r.Add(e); err != nil {
+			t.Fatal(err)
+		}
+		now = now.Add(time.Hour)
+	}
+	if _, err := r.Reconcile(); err != nil {
+		t.Fatal(err)
+	}
+	for name, want := range map[string]Status{"z-old": StatusExited, "a-new": StatusRunning} {
+		if got := statusOf(t, r, name); got != want {
+			t.Errorf("%s: got %s, want %s", name, got, want)
+		}
+	}
+}
+
+func TestReq002AReturnedRowKeepsTheOtherRowExited(t *testing.T) {
+	// Each pair is {older, newer}, in both name orders.
+	for _, pair := range [][2]string{{"z-old", "a-new"}, {"a-old", "z-new"}} {
+		t.Run(pair[1], func(t *testing.T) { returnedRowKeepsOtherExited(t, pair[0], pair[1]) })
+	}
+}
+
+func returnedRowKeepsOtherExited(t *testing.T, older, newer string) {
+	t.Helper()
+	dir := t.TempDir()
+	writeSession(t, dir, 100, sessionBody(100, "sid-x", "/repo/x", "idle"))
+	wl := fakeWindows{ws: []Window{{ID: "w-1", Title: "none", TTY: "/dev/ttys001"}}}
+	procs := fakeProcs{byTTY: map[string][]string{"/dev/ttys001": {"-zsh", "claude"}}}
+	prober := fakeProber{info: map[int][2]string{100: {"ttys001", "claude"}}}
+	now := fixedNow
+	r, _ := newReg(t, WithClock(func() time.Time { return now }), WithWindowLister(wl),
+		WithProcessLister(procs), WithPIDProber(prober),
+		WithExternalSource(ClaudeExternals(dir, aliveOnly(100))))
+	for _, name := range []string{older, newer} {
+		e := sample("a1")
+		e.Name, e.SessionID, e.TTY, e.Status = name, "sid-x", "/dev/ttys001", StatusExited
+		if err := r.Add(e); err != nil {
+			t.Fatal(err)
+		}
+		now = now.Add(time.Hour)
+	}
+	// The second reconcile sees a-new live, so z-old is the only exited row.
+	for range 2 {
+		if _, err := r.Reconcile(); err != nil {
+			t.Fatal(err)
+		}
+	}
+	for name, want := range map[string]Status{older: StatusExited, newer: StatusRunning} {
+		if got := statusOf(t, r, name); got != want {
+			t.Errorf("%s: got %s, want %s", name, got, want)
+		}
 	}
 }

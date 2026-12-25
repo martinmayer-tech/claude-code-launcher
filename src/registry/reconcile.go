@@ -95,6 +95,7 @@ func (r *Registry) Reconcile() ([]Entry, error) {
 			verdicts[e.Name] = v
 		}
 	}
+	returnOnlyLatest(entries, verdicts)
 	// The boot time is read on the first exit only. A failed read gives the
 	// zero time, which is before no entry, so it marks nothing.
 	bootTime := sync.OnceValue(func() time.Time {
@@ -138,6 +139,33 @@ func (r *Registry) Reconcile() ([]Entry, error) {
 		return changed, nil
 	})
 	return out, err
+}
+
+// returnOnlyLatest keeps one live row per session id. An exited row returns
+// when the live process on its tty names its own id. A row that is already
+// live keeps the id. Otherwise only the exited row with the latest UpdatedAt
+// returns, and the others stay exited.
+func returnOnlyLatest(entries []Entry, verdicts map[string]verdict) {
+	latest := map[string]Entry{}
+	for _, e := range entries {
+		v := verdicts[e.Name]
+		if v.sessionID == "" || !v.status.Live() || (e.Status != StatusExited && !e.Status.Live()) {
+			continue
+		}
+		best, ok := latest[v.sessionID]
+		switch {
+		case !ok:
+			latest[v.sessionID] = e
+		case best.Status.Live():
+		case e.Status.Live() || e.UpdatedAt.After(best.UpdatedAt):
+			latest[v.sessionID] = e
+		}
+	}
+	for _, e := range entries {
+		if best, ok := latest[e.SessionID]; ok && e.Status == StatusExited && best.Name != e.Name && verdicts[e.Name].status.Live() {
+			verdicts[e.Name] = verdict{status: StatusExited, tty: e.TTY, sessionID: e.SessionID}
+		}
+	}
 }
 
 // sessionStates reads the Claude Code states. A failure gives none, so every
@@ -191,7 +219,7 @@ func (r *Registry) judge(e Entry, windows []Window, werr error, onTTY map[string
 	}
 	// A resume inside Claude Code keeps the command line and writes a new id to
 	// the session file. A live entry follows the file of the process on its tty.
-	if f, ok := onTTY[strings.TrimPrefix(v.tty, "/dev/")]; ok && e.SessionID != "" && (alive || e.Status.Live()) {
+	if f, ok := onTTY[strings.TrimPrefix(v.tty, "/dev/")]; ok && e.SessionID != "" && (alive || e.Status.Live() || f.SessionID == e.SessionID) {
 		alive = true
 		v.sessionID = f.SessionID
 	}

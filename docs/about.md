@@ -1,5 +1,5 @@
 ---
-version: "0.36.5"
+version: "0.36.6"
 feature: "0000002-scaffold-and-gates"
 updated: "22 Nov 2026"
 ---
@@ -11,6 +11,6 @@ updated: "22 Nov 2026"
 
 | Field | Value |
 |-------|-------|
-| Version | `0.36.5` |
+| Version | `0.36.6` |
 | Last feature | `0000002-scaffold-and-gates` |
 | Updated | `22 Nov 2026` |

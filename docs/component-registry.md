@@ -2,7 +2,7 @@
 
 > Living document. Lists every component and links its purpose doc.
 
-Last updated: 0000134-scheduled-vulnerability-check
+Last updated: 0000137-live-sessions-stay-listed
 
 | Component | Purpose | Manifest | Docs |
 |-----------|---------|----------|------|
